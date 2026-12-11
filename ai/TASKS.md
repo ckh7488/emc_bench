@@ -37,10 +37,10 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done (Addendum 3 rev) |
 | P4 | Design numbers table (approved 2026-12-11 + Addendum 3 + R2 L3/16-pin J_CTRL) | – | `design/design.md` | Gemini | done (R2 rev3) |
-| P2 | BOM v2.2 + RFQ (R1 ②안 + Addendum 3 + R2 +2 G6K/+1 HF3/16-pin J_CTRL) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 rev3) |
+| P2 | BOM v2.2 + RFQ (R1 ②안 + Addendum 3 + R2 +2 G6K/+1 HF3/16-pin J_CTRL) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (v2.2; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.1 done; R2 v2.2 update after P2-rev3) | P2-rev3 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.1; v2.2 pending P2-rev3) |
+| D3 | BOM page (v2.2 R2 update: +2 G6K, +1 HF3, 16-pin J_CTRL, 0 Option B) | P2-rev3 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (v2.2 rev2) |
 | D4 | 3D usage guide (Full expansion: Stage 1 KiCad GLB + status badges → Stage 2 all products/scenes → R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | in_progress (Stage 1: KiCad GLB + badges) |
 | H1 | LISN schematic + layout (R2 rework: +2 G6K +1 HF3 L3 +/−, 16-pin J_CTRL, VBUS check) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 rework) |
 | H2 | Unified ISN_T8 (16-pin J_CTRL done) + 2-wire BMS ISN (done) + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | Gemini (`H2-CTRL`) | in_progress (ISN_T8 & BMS_ISN done; CTRL_1/2 running) |
