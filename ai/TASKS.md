@@ -43,7 +43,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D3 | BOM page (v2.1 done; R2 v2.2 update after P2-rev3) | P2-rev3 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.1; v2.2 pending P2-rev3) |
 | D4 | 3D usage guide (Full expansion: Stage 1 KiCad GLB + status badges → Stage 2 all products/scenes → R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | in_progress (Stage 1: KiCad GLB + badges) |
 | H1 | LISN schematic + layout (R2 rework: +2 G6K +1 HF3 L3 +/−, 16-pin J_CTRL, VBUS check) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 rework) |
-| H2 | Unified ISN_T8 (16-pin J_CTRL mating rev) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | Gemini (`H2-A-hdr`, `H2-CTRL`) | in_progress (16-pin hdr + CTRL_1/2) |
+| H2 | Unified ISN_T8 (16-pin J_CTRL done) + 2-wire BMS ISN (done) + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | Gemini (`H2-CTRL`) | in_progress (ISN_T8 & BMS_ISN done; CTRL_1/2 running) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 

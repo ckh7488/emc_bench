@@ -19,20 +19,20 @@ STATUS: done
 
 **→ K5(`RLY_1`)는 SMA 입력을 고르고 K6(`RLY_2`)는 반대 경로를 49.9 Ω으로 종단합니다.** OFF/OFF는 데이터 측정·실드 종단, ON/ON은 실드 측정·데이터 종단입니다. RF 인가를 멈춘 상태에서 두 출력을 함께 전환합니다. 실드 결합은 `CRM2512-FX-2000ELF` 200 Ω·2 W 두 개 병렬로 100 Ω입니다. [Omron 데이터시트](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf)
 
-**→ `J_CTRL`은 J9이며 1~8번은 +5V_VBUS, GND, +3V3, GND, RLY_1, RLY_2, RLY_3, RLY_4 순서입니다.** +3V3와 예비 RLY_4는 헤더에서 이름을 유지하고 보드 내 부하는 두지 않았습니다. 9–12번은 NC입니다. K1–K4 코일은 1번·8번을 각각 +5V_VBUS·RLY_3에 4병렬로 연결했고, D1 `S1B-13-F`의 캐소드를 +5V_VBUS에 뒀습니다. K5·K6 환류는 CTRL_2 `TBD62003` COM의 +5V_VBUS 연결을 회로도에 명시했습니다.
+**→ `J_CTRL`은 J9이며 공통 16핀 `CTRL_2` 1:1 정합을 위해 2×8 (16핀) 헤더(`61301621121` / `Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical`)로 상향했습니다(R2 #2).** 1–12번은 기존과 100% 동일합니다(1:`+5V_VBUS`, 2:`GND`, 3:`+3V3` NC, 4:`GND`, 5:`RLY_1`, 6:`RLY_2`, 7:`RLY_3`, 8:`RLY_4` NC, 9–12:`NC`). 추가된 13–16번은 **13:`NC`**(LISN `RLY_5/LINE_MODE` 미사용), **14:`NC`**(LISN `RLY_6/PM_SEL` 미사용), **15:`GND`**(보드 `B.Cu` GND 면 직결), **16:`NC`**(예비 `RLY_7`)로 배선하고 모든 미사용 핀에 KiCad 무접속(no-connect) 플래그를 배치했습니다. K1–K4 코일은 1번·8번을 각각 `+5V_VBUS`·`RLY_3`에 4병렬로 연결했고, D1 `S1B-13-F`의 캐소드를 `+5V_VBUS`에 뒀습니다. K5·K6 환류는 CTRL_2 `TBD62003` COM의 `+5V_VBUS` 연결을 회로도에 명시했습니다.
 
 **→ CTRL_2 활성 VBUS는 공칭 188.9 mA, 최악 223.3 mA 계산값입니다.** 동시 여자, 5.25 V·코일 저항 −10% 조건에서 500 mA 대비 여유는 **276.7 mA**입니다. 열거 전 코일 OFF 기준은 34.4 mA 공칭, 43.0 mA 최대입니다. [G4 예산](G4.md)
 
 ## KiCad 10.0 ERC/DRC 검증 결과
 
-- `temp/H2-A/verify_isn_t8_math.py` 실행 통과. KiCad XML을 읽어 분기·접점·종단·코일·VBUS와 두 모드 계산을 확인했습니다.
+- `temp/H2-A/verify_isn_t8_math.py` 실행 통과. KiCad XML을 읽어 16핀 `J9`(`61301621121`, 1–12번 유지·15번 `GND`·13/14/16번 `NC`), 분기·접점·종단·코일·VBUS와 두 모드 계산을 재확인했습니다.
 - `sch export netlist --format kicadxml` 성공. `sch erc --format json --exit-code-violations`는 **오류 0, 경고 0**입니다.
-- `pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations`는 **오류 0, 경고 0, 미연결 0, 회로도 패리티 0**입니다. 채워진 구리면을 PCB에 저장했습니다.
+- `pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations`는 **오류 0, 경고 0, 미연결 0, 회로도 패리티 0**입니다. 채워진 구리면을 PCB에 저장했고 `J9` 핀 15가 `B.Cu` GND 면에 직결됨을 확인했습니다.
 - 실행 증거는 로컬 `temp/H2-A/`의 `math.json`, `erc.json`, `drc.json`, `breakout_skew.json`, `ISN_T8_silk.svg`, `gerber/`에 있습니다.
 
 ## STATE.md 반영 사항
 
-**→ §6·§8·§9 병합용.** H2-A 완료. 통합 2층 ISN_T8 Rev1 파일과 XML 넷리스트 생성. P3 릴레이 배치 및 무전원 2쌍·데이터 기본 적용. 명목 150.5 Ω·9.57 dB, CTRL_2 VBUS 188.9/223.3 mA. ERC·DRC·미연결·회로도 패리티 모두 0. 1 GbE 부품 등급과 1월 시제품 검증을 열린 항목으로 유지합니다.
+**→ §6·§8·§9 병합용.** H2-A / H2-A-hdr 완료. 통합 2층 ISN_T8 Rev1 파일과 XML 넷리스트 갱신(`J9` `J_CTRL` 헤더 2×6 → 2×8 16핀 `61301621121` 상향, 1–12번 100% 유지, 15번 `GND`, 13/14/16번 `NC`). P3 릴레이 배치 및 무전원 2쌍·데이터 기본 적용. 명목 150.5 Ω·9.57 dB, CTRL_2 VBUS 188.9/223.3 mA. 재검증 결과 ERC·DRC·미연결·회로도 패리티 모두 0. 1 GbE 부품 등급과 1월 시제품 검증을 열린 항목으로 유지합니다.
 
 ## 미검증 / 결정 필요 사항
 

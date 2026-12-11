@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>D:\emc_bench\hw\isn\isn_t8\isn_t8.kicad_sch</source>
-    <date>2026-12-11T16:50:21</date>
+    <source>d:\emc_bench\hw\isn\isn_t8\isn_t8.kicad_sch</source>
+    <date>2026-12-11T16:58:29</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -570,13 +570,16 @@
     </comp>
     <comp ref="J9">
       <value>J_CTRL</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical</footprint>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</footprint>
+      <description>2x8 2.54mm vertical pin header, CTRL_2 mating</description>
       <fields>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical</field>
+        <field name="MPN">61301621121</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">2x8 2.54mm vertical pin header, CTRL_2 mating</field>
       </fields>
-      <libsource lib="isn_t8_local" part="J_CTRL" description=""/>
+      <libsource lib="isn_t8_local" part="J_CTRL" description="2x8 2.54mm CTRL_2 mating header (pins 1-12 identical to 2x6; 13/14/16 NC, 15 GND)"/>
+      <property name="MPN" value="61301621121"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="isn_t8.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -596,6 +599,10 @@
             <pin num="10"/>
             <pin num="11"/>
             <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
           </pins>
         </unit>
       </units>
@@ -2559,12 +2566,13 @@
       </pins>
     </libpart>
     <libpart lib="isn_t8_local" part="J_CTRL">
+      <description>2x8 2.54mm CTRL_2 mating header (pins 1-12 identical to 2x6; 13/14/16 NC, 15 GND)</description>
       <fields>
         <field name="Reference">J</field>
         <field name="Value">J_CTRL</field>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">2x8 2.54mm CTRL_2 mating header (pins 1-12 identical to 2x6; 13/14/16 NC, 15 GND)</field>
       </fields>
       <pins>
         <pin num="1" name="+5V_VBUS" type="passive"/>
@@ -2579,6 +2587,10 @@
         <pin num="10" name="NC" type="passive"/>
         <pin num="11" name="NC" type="passive"/>
         <pin num="12" name="NC" type="passive"/>
+        <pin num="13" name="NC" type="passive"/>
+        <pin num="14" name="NC" type="passive"/>
+        <pin num="15" name="GND" type="passive"/>
+        <pin num="16" name="NC" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="isn_t8_local" part="M3_GND_3.2_6.5">
@@ -2933,6 +2945,7 @@
       <node ref="J5" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
       <node ref="J8" pin="1" pinfunction="Shield_1" pintype="passive"/>
       <node ref="J8" pin="2" pinfunction="Return_2" pintype="passive"/>
+      <node ref="J9" pin="15" pinfunction="GND_15" pintype="passive"/>
       <node ref="J9" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="J9" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="K5" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
@@ -3046,37 +3059,46 @@
     <net code="87" name="unconnected-(J9-NC-Pad12)" class="Default">
       <node ref="J9" pin="12" pinfunction="NC_12" pintype="passive+no_connect"/>
     </net>
-    <net code="88" name="unconnected-(J9-RLY_4-Pad8)" class="Default">
+    <net code="88" name="unconnected-(J9-NC-Pad13)" class="Default">
+      <node ref="J9" pin="13" pinfunction="NC_13" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(J9-NC-Pad14)" class="Default">
+      <node ref="J9" pin="14" pinfunction="NC_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(J9-NC-Pad16)" class="Default">
+      <node ref="J9" pin="16" pinfunction="NC_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(J9-RLY_4-Pad8)" class="Default">
       <node ref="J9" pin="8" pinfunction="RLY_4_8" pintype="passive+no_connect"/>
     </net>
-    <net code="89" name="unconnected-(K3-NC1-Pad2)" class="Default">
+    <net code="92" name="unconnected-(K3-NC1-Pad2)" class="Default">
       <node ref="K3" pin="2" pinfunction="NC1_2" pintype="passive+no_connect"/>
     </net>
-    <net code="90" name="unconnected-(K3-NC2-Pad7)" class="Default">
+    <net code="93" name="unconnected-(K3-NC2-Pad7)" class="Default">
       <node ref="K3" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="91" name="unconnected-(K4-NC1-Pad2)" class="Default">
+    <net code="94" name="unconnected-(K4-NC1-Pad2)" class="Default">
       <node ref="K4" pin="2" pinfunction="NC1_2" pintype="passive+no_connect"/>
     </net>
-    <net code="92" name="unconnected-(K4-NC2-Pad7)" class="Default">
+    <net code="95" name="unconnected-(K4-NC2-Pad7)" class="Default">
       <node ref="K4" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="93" name="unconnected-(K5-COM2-Pad6)" class="Default">
+    <net code="96" name="unconnected-(K5-COM2-Pad6)" class="Default">
       <node ref="K5" pin="6" pinfunction="COM2_6" pintype="passive+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(K5-NC2-Pad7)" class="Default">
+    <net code="97" name="unconnected-(K5-NC2-Pad7)" class="Default">
       <node ref="K5" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(K5-NO2-Pad5)" class="Default">
+    <net code="98" name="unconnected-(K5-NO2-Pad5)" class="Default">
       <node ref="K5" pin="5" pinfunction="NO2_5" pintype="passive+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(K6-COM2-Pad6)" class="Default">
+    <net code="99" name="unconnected-(K6-COM2-Pad6)" class="Default">
       <node ref="K6" pin="6" pinfunction="COM2_6" pintype="passive+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(K6-NC2-Pad7)" class="Default">
+    <net code="100" name="unconnected-(K6-NC2-Pad7)" class="Default">
       <node ref="K6" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(K6-NO2-Pad5)" class="Default">
+    <net code="101" name="unconnected-(K6-NO2-Pad5)" class="Default">
       <node ref="K6" pin="5" pinfunction="NO2_5" pintype="passive+no_connect"/>
     </net>
   </nets>
