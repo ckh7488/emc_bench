@@ -47,7 +47,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 | V0 | Shared ngspice-45.2 CLI runner + standalone KiCad 10.0 PCB parasitic extractor | – | `tools/run_ngspice.py`, `tools/pcb_parasitics.py`, `ai/work/V0.md` | Gemini | done |
-| V1 | LISN parasitic-extracted ngspice verification (5/50 µH, L3 4-mode, U4, min/max) | V0, H1 | `sim/lisn/`, `ai/work/V1.md` | GPT 6.2 sol xhigh (CLI) | in_progress |
+| V1 | LISN parasitic-extracted ngspice verification (5/50 µH, L3 4-mode, U4, min/max) | V0, H1 | `sim/lisn/`, `ai/work/V1.md` | GPT 6.2 sol xhigh (CLI) | done (위반 1건 확정: 5µH −선 DIRECT_BUS + 1건 조건부: 50µH +10% 150kHz) |
 | V2 | Unified ISN_T8 parasitic-extracted ngspice verification (4P/2P CM, Shield, 100 MHz Eth, U4, min/max) | V0, H2 | `sim/isn_t8/`, `ai/work/V2.md` | Opus xhigh (CLI) | in_progress |
 | V3 | 2-wire BMS_ISN parasitic-extracted ngspice verification (CM 30 MHz, Diff CAN/RS-485, min/max) | V0, H2 | `sim/bms_isn/`, `ai/work/V3.md` | Gemini | done (위반 0건) |
 | V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100, Limiter2, LPad, OSL/Star, CoilJig, min/max) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | done (위반 2건: CoilJig S2·IEC100 500M S1) |
