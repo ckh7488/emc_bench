@@ -175,3 +175,9 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
 
 - Fallback: if P1 is not ready on 12/17, send P2 first.
 - If the total exceeds 3.7M, cut in this order: injection kit → T8 → comb → preamp.
+
+---
+
+## 9. Completed work (merged from `ai/work/`)
+
+- **D1** (Claude `[auto-fallback: sonnet]`): Built `doc/reports/emc-bench-flow/` (`index.html`, `report.css`, `flow.js`) in ATLAS offline `file://` format rendering `window.FLOW` (6-stage progress strip, dynamic owner/state filters, 4 review gates, chronological log). Supports optional `stage` field on `nextActions`/`reviewGates`. Browser visual/mobile check still `[unverified]`.

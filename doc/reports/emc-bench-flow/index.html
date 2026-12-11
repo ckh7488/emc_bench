@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진행 흐름과 다음 할 일 | ATLAS</title>
+<link rel="stylesheet" href="../../assets/theme.v1.css">
+<link rel="stylesheet" href="report.css">
+<link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a href="../../index.html" aria-label="목록으로 돌아가기">← EMC 벤치</a>
+  <span class="review-tag" id="tag">EMC 벤치 · 갱신 불러오는 중</span>
+  <nav aria-label="문서 목차"><a href="#visual">6단계</a><a href="#actions">다음 할 일</a><a href="#gates">검토 시점</a><a href="#log">작업 기록</a><a href="#detail">읽는 법</a></nav>
+</header>
+<main>
+<section class="intro">
+  <h1>진행 흐름과 다음 할 일</h1>
+  <p class="lead">전자파 시험 장비(EMC 벤치)를 만드는 일이 6단계 중 어디까지 왔는지, 누가 무엇을 하고 있는지 한곳에서 확인합니다.</p>
+  <p class="meta" id="meta">갱신 정보를 불러오는 중입니다.</p>
+  <noscript><p class="note unverified">이 페이지는 자바스크립트가 켜져 있어야 내용이 보입니다.</p></noscript>
+</section>
+
+<section id="visual" class="sheet">
+  <p class="eyebrow">핵심 그림 · 6단계 진행 막대</p>
+  <h2>지금 어느 단계일까요?</h2>
+  <p>아래 여섯 칸 중 테두리가 굵은 칸이 지금 단계이고, 칸을 누르면 그 단계의 설명과 관련된 할 일·검토가 바로 아래에 바뀌어 나옵니다.</p>
+  <ol class="steps" id="steps" aria-label="6단계 진행 막대"></ol>
+  <div class="legend" aria-label="상태 표시 설명">
+    <span class="badge st-done">✔ 완료</span>
+    <span class="badge st-active">● 진행 중</span>
+    <span class="badge st-pending">○ 대기</span>
+  </div>
+  <div class="panel" id="stage-panel" aria-live="polite"></div>
+</section>
+
+<section id="actions" class="sheet">
+  <p class="eyebrow">결과 · 다음 할 일</p>
+  <h2>누가 무엇을 하고 있나요?</h2>
+  <p>담당자와 상태 버튼을 누르면 아래 목록이 그 조건에 맞는 일만 남도록 바뀝니다.</p>
+  <div class="filters">
+    <div class="fgroup" role="group" aria-label="담당자로 거르기"><span class="flabel">담당</span><span id="f-owner" class="fbtns"></span></div>
+    <div class="fgroup" role="group" aria-label="상태로 거르기"><span class="flabel">상태</span><span id="f-state" class="fbtns"></span></div>
+  </div>
+  <p class="caption" id="action-count" aria-live="polite"></p>
+  <div id="action-list" class="cards"></div>
+</section>
+
+<section id="gates" class="sheet">
+  <p class="eyebrow">결과 · 검토 시점</p>
+  <h2>언제 누가 확인하나요?</h2>
+  <p>네 개의 검토 칸에는 확인하는 때, 확인하는 대상, 지금 상태가 적혀 있습니다. 검토를 통과해야 다음 일이 진행됩니다.</p>
+  <ul class="gates" id="gate-list"></ul>
+</section>
+
+<section id="log" class="sheet">
+  <p class="eyebrow">결과 · 작업 기록</p>
+  <h2>무슨 일이 있었나요?</h2>
+  <p>검색창에 단어를 적거나 정렬 버튼을 누르면 기록이 거기에 맞게 바뀝니다. 처음에는 가장 최근 일이 위에 보입니다.</p>
+  <div class="filters">
+    <label class="fgroup"><span class="flabel">검색</span><input type="search" id="log-q" placeholder="예: 부품, 검토, 오케스트레이터" autocomplete="off"></label>
+    <div class="fgroup" role="group" aria-label="정렬"><span class="flabel">순서</span><span id="log-sort" class="fbtns"></span></div>
+  </div>
+  <p class="caption" id="log-count" aria-live="polite"></p>
+  <ol class="timeline" id="log-list"></ol>
+</section>
+
+<section id="detail" class="sheet">
+  <h2>자세히 보기</h2>
+  <details>
+    <summary>이 페이지는 어떻게 읽나요?</summary>
+    <ul>
+      <li><b>상태 표시</b>: ✔ 완료, ● 진행 중, ○ 대기. 색과 글자, 기호가 함께 쓰입니다.</li>
+      <li><b>단계와 할 일의 연결</b>: 할 일에 단계 정보가 따로 없으면 “지금 단계의 일”로 보여 줍니다. 검토 시점은 1차→부품 목록·견적, 2차→회로·배치, 3차→거버·발주 단계와 연결하고, 문서 검토는 모든 단계에 보여 줍니다.</li>
+      <li><b>용어</b>: 거버는 회로기판 공장에 보내는 제작용 파일, 견적은 공장이 알려 주는 예상 가격, LISN은 전원선에 실린 잡음을 재는 장치입니다.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>이 페이지의 데이터 출처</summary>
+    <p>같은 폴더의 <code>flow-data.js</code> 한 파일에서만 내용을 읽습니다. 그 파일을 고치면 이 페이지도 따라 바뀝니다. 아직 확인되지 않은 일정은 원문대로 “예정”이라고 표시되어 있습니다.</p>
+  </details>
+</section>
+</main>
+<script src="flow-data.js"></script>
+<script src="flow.js"></script>
+</body>
+</html>

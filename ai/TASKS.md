@@ -37,7 +37,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P3 | Panel re-split | – | `ai/work/P3.md` | GPT | in_progress |
 | P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT | in_progress |
 | P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT | todo |
-| D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5) | in_progress |
+| D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | GPT (assigned: Opus 5.5) | in_progress |
 | D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT | in_progress |
 | D4 | 3D usage guide | – | `doc/reports/emc-bench-guide-3d/` | GPT (assigned: Opus 5.5) | in_progress |
