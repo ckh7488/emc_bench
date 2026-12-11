@@ -28,10 +28,23 @@
   const countDeltaFormat = new Intl.NumberFormat("ko-KR", { signDisplay: "exceptZero" });
   const usd = amount => usdFormat.format(amount / DOLLAR_SCALE);
   const usdDelta = amount => usdDeltaFormat.format(amount / DOLLAR_SCALE);
-  const won = amount => `${(amount / 10000).toLocaleString("ko-KR")}만 원`;
+  const budgetAmount = amount => (amount / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+  const won = amount => `${budgetAmount(amount)}만 원`;
   const amountFromUsd = value => Math.round(Number(value) * DOLLAR_SCALE);
   const searchable = value => value.normalize("NFKC").toLowerCase();
   const groupCodes = Object.keys(GROUPS);
+  const comparisonFields = [
+    ["품번", row => row.mpn],
+    ["설명", row => row.description],
+    ["외형 규격", row => row.package],
+    ["실장 방식·판넬", row => row.assembly],
+    ["조달 기록", row => row.source_stock],
+    ["단가", row => row.price],
+    ["규격 수", row => Number(row.n_values)],
+    ["묶음별 배정", row => groupCodes.map(group => row.allocation[group] ?? 0).join("/")],
+    ["수량", row => row.quantity],
+    ["개당 수삽 핀", row => Number(row.tht_pins_per_unit)]
+  ];
 
   function groupAmounts(rows) {
     return Object.fromEntries(groupCodes.map(group => [
@@ -40,26 +53,40 @@
   }
 
   const versions = window.BOM_VERSIONS.map(version => {
-    const rows = version.rows.map(row => ({
-      ...row,
-      price: amountFromUsd(row.unit_usd),
-      quantity: Number(row.qty_total),
-      allocation: Object.fromEntries(row.qty_by_group.split(";").filter(Boolean).map(entry => {
-        const [group, count] = entry.split(":");
-        return [group, Number(count)];
-      })),
-      panel: row.assembly === "DNP-Loose" ? "loose" : row.assembly.split("-").at(-1),
-      searchText: searchable([row.id, row.mpn, row.nameKo, row.description, ...(row.notes ?? [])].join(" "))
-    }));
+    const rows = version.rows.map(row => {
+      const reviewNotes = row.notesKo ?? row.notes ?? [];
+      return {
+        ...row,
+        reviewNotes,
+        price: amountFromUsd(row.unit_usd),
+        quantity: Number(row.qty_total),
+        allocation: Object.fromEntries(row.qty_by_group.split(";").filter(Boolean).map(entry => {
+          const [group, count] = entry.split(":");
+          return [group, Number(count)];
+        })),
+        panel: row.assembly === "DNP-Loose" ? "loose" : row.assembly.split("-").at(-1),
+        searchText: searchable([row.id, row.mpn, row.nameKo, row.description, ...reviewNotes].join(" "))
+      };
+    });
+    const counts = { quantity: 0, total: 0, smt: 0, thtPins: 0, loose: 0 };
+    for (const row of rows) {
+      counts.quantity += row.quantity;
+      counts.total += row.price * row.quantity;
+      if (row.assembly.startsWith("SMT-")) counts.smt += row.quantity;
+      counts.thtPins += row.quantity * Number(row.tht_pins_per_unit);
+      if (row.panel === "loose") counts.loose += row.quantity;
+    }
+    const groupTotals = groupAmounts(rows);
     return {
       ...version,
       rows,
-      quantity: rows.reduce((sum, row) => sum + row.quantity, 0),
-      total: rows.reduce((sum, row) => sum + row.price * row.quantity, 0),
-      chartMax: Math.max(...Object.values(groupAmounts(rows)))
+      ...counts,
+      groupTotals,
+      chartMax: Math.max(...Object.values(groupTotals))
     };
   });
   let current = versions.at(-1);
+  let reference = versions.at(-2);
 
   const byId = id => document.getElementById(id);
   const versionSelect = byId("version-select");
@@ -95,6 +122,25 @@
     return statNode;
   }
 
+  function summaryRow(label, values, detail) {
+    const row = element("tr");
+    const heading = element("th", label);
+    heading.scope = "row";
+    if (detail) heading.append(element("span", detail, "scenario-detail"));
+    row.append(heading, ...values.map(value => element("td", value, "numeric")));
+    return row;
+  }
+
+  function renderBudget() {
+    const scenarios = current.budgetScenarios ?? [];
+    byId("budget").hidden = scenarios.length === 0;
+    byId("budget-link").hidden = scenarios.length === 0;
+    byId("budget-note").textContent = current.budgetNote ?? "";
+    byId("budget-rows").replaceChildren(...scenarios.map(({ name, detail, low, mid, high }) =>
+      summaryRow(name, [low, mid, high].map(budgetAmount), detail)
+    ));
+  }
+
   function renderEvidence(reported, difference) {
     const missing = current.missingItems ?? [];
     byId("missing-callout").hidden = missing.length === 0;
@@ -120,12 +166,71 @@
     byId("reconciliation-notes").replaceChildren(...(current.reconciliationNotes ?? []).map(note => element("li", note)));
   }
 
+  function changeList(entries) {
+    const list = element("ul", "", "change-list");
+    for (const { before, after, fields } of entries) {
+      const row = after ?? before;
+      const item = element("li");
+      const part = element("div");
+      part.append(element("span", row.id, "part-id"), element("strong", row.nameKo));
+      if (fields) part.append(element("p", fields.join(" · "), "change-note"));
+      const partNumber = before && after && before.mpn !== after.mpn ? `${before.mpn} → ${after.mpn}` : row.mpn;
+      part.append(element("p", partNumber, "change-note"));
+      const fromQty = before?.quantity ?? 0;
+      const toQty = after?.quantity ?? 0;
+      const amount = toQty * (after?.price ?? 0) - fromQty * (before?.price ?? 0);
+      const values = element("div", "", "change-values");
+      values.append(element("strong", usdDelta(amount)), element("span", `${fromQty} → ${toQty}개`));
+      item.append(part, values);
+      list.append(item);
+    }
+    return list;
+  }
+
   function renderComparison() {
-    const comparison = versions.find(version => version.version === compareSelect.value);
-    byId("comparison-result").textContent = comparison
-      ? `${comparison.version} 대비 ${current.version} · 품목 ${countDeltaFormat.format(current.rows.length - comparison.rows.length)}개`
-        + ` · 수량 ${countDeltaFormat.format(current.quantity - comparison.quantity)}개 · 부품값 ${usdDelta(current.total - comparison.total)}`
-      : "";
+    const result = byId("comparison-result");
+    byId("comparison-content").hidden = !reference;
+    if (!reference) {
+      result.textContent = "";
+      return;
+    }
+
+    const beforeRows = new Map(reference.rows.map(row => [row.id, row]));
+    const currentIds = new Set(current.rows.map(row => row.id));
+    const added = [];
+    const modified = [];
+    for (const after of current.rows) {
+      const before = beforeRows.get(after.id);
+      if (!before) {
+        added.push({ after });
+        continue;
+      }
+      const fields = comparisonFields.filter(([, value]) => value(before) !== value(after)).map(([label]) => label);
+      if (fields.length) modified.push({ before, after, fields });
+    }
+    const removed = reference.rows.filter(row => !currentIds.has(row.id)).map(before => ({ before }));
+    const changes = [["추가", added], ["제외", removed], ["변경", modified]];
+    const delta = usdDelta(current.total - reference.total);
+    const counts = changes.map(([label, entries]) => `${label} ${entries.length}행`).join(" · ");
+    result.replaceChildren(element("strong", `${reference.version} → ${current.version}`),
+      ` · ${counts} · 수량 ${countDeltaFormat.format(current.quantity - reference.quantity)}개 · 부품값 `,
+      element("strong", delta));
+
+    byId("comparison-from").textContent = reference.version;
+    byId("comparison-to").textContent = current.version;
+    byId("comparison-groups").replaceChildren(...groupCodes.map(group => {
+      const from = reference.groupTotals[group];
+      const to = current.groupTotals[group];
+      return summaryRow(GROUPS[group], [usd(from), usd(to), usdDelta(to - from)]);
+    }));
+    byId("comparison-total").replaceChildren(summaryRow("합계", [usd(reference.total), usd(current.total), delta]));
+
+    const changedCount = added.length + removed.length + modified.length;
+    byId("comparison-details").hidden = changedCount === 0;
+    byId("change-summary").textContent = `변경 품목 ${changedCount}행 보기`;
+    byId("change-lists").replaceChildren(...changes.flatMap(([label, entries]) =>
+      entries.length ? [element("h4", `${label} ${entries.length}행`), changeList(entries)] : []
+    ));
   }
 
   function renderVersion() {
@@ -140,26 +245,29 @@
 
     const reported = current.reportedTotalUsd == null ? null : amountFromUsd(current.reportedTotalUsd);
     const difference = reported === null ? 0 : current.total - reported;
-    const needsReconciliation = Math.round(difference / (DOLLAR_SCALE / 100)) !== 0;
     const stats = [
-      stat("목록 규모", `${current.rows.length}개 품목`, `수량 합계 ${current.quantity}개`),
-      stat("부품값 행별 합산", usd(current.total),
-        reported === null ? "단가 × 수량" : `기존 보고서 ${usd(reported)} · 차이 ${usdDelta(difference)}`,
-        needsReconciliation ? flag("check", "[확인 필요]") : null)
+      stat("목록 규모", `${current.rows.length}행 · ${current.quantity}개`,
+        `표면 실장 ${current.smt}점 · 수삽·고주파 단자 ${current.thtPins}핀 · 동봉 ${current.loose}개`),
+      stat("순부품가 (USD)", usd(current.total),
+        reported === null ? "단가 × 수량" : `기존 보고서 ${usd(reported)} · 차이 ${usdDelta(difference)}`)
     ];
-    if (current.estimateKrw) {
-      const { low, mid, high } = current.estimateKrw;
-      const range = `${(low / 10000).toLocaleString("ko-KR")}~${won(high)}`;
+    const estimate = current.budgetScenarios?.[0] ?? current.estimateKrw;
+    if (estimate) {
+      const { low, mid, high } = estimate;
+      const range = `${budgetAmount(low)}~${won(high)}`;
       stats.push(stat("부가세 포함 예상액", `약 ${won(mid)}`, range, flag("estimate")));
     }
     byId("version-stats").replaceChildren(...stats);
 
-    const priorComparison = compareSelect.value;
     const others = versions.filter(version => version !== current);
+    if (reference === current) reference = versions[versions.indexOf(current) - 1] ?? others[0];
     compareSelect.replaceChildren(new Option("비교 없음", ""), ...others.map(version => new Option(version.version, version.version)));
-    if (others.some(version => version.version === priorComparison)) compareSelect.value = priorComparison;
+    compareSelect.value = reference?.version ?? "";
     byId("comparison").hidden = others.length === 0;
+    byId("document-date").dateTime = current.date;
+    byId("document-date").textContent = current.date;
     renderComparison();
+    renderBudget();
     renderEvidence(reported, difference);
     renderParts();
   }
@@ -217,9 +325,9 @@
     const status = tr.insertCell();
     status.className = "row-status";
     status.append(flag(row.status));
-    if (row.notes?.length) {
+    if (row.reviewNotes.length) {
       const notes = element("div", "", "part-notes");
-      notes.append(...row.notes.map(note => element("p", note)));
+      notes.append(...row.reviewNotes.map(note => element("p", note)));
       status.append(notes);
     }
     for (const cell of tr.querySelectorAll("td")) cell.setAttribute("role", "cell");
@@ -263,15 +371,16 @@
   }
 
   versionSelect.replaceChildren(...versions.map(version => new Option(version.version, version.version)));
-  byId("document-date").dateTime = current.date;
-  byId("document-date").textContent = current.date;
   versionSelect.value = current.version;
   versionSelect.disabled = versions.length < 2;
   versionSelect.addEventListener("change", () => {
     current = versions.find(version => version.version === versionSelect.value);
     renderVersion();
   });
-  compareSelect.addEventListener("change", renderComparison);
+  compareSelect.addEventListener("change", () => {
+    reference = versions.find(version => version.version === compareSelect.value);
+    renderComparison();
+  });
   for (const filter of [groupFilter, statusFilter, panelFilter]) filter.addEventListener("change", renderParts);
   searchFilter.addEventListener("input", renderParts);
   resetFilters.addEventListener("click", () => {

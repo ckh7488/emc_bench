@@ -17,8 +17,9 @@
       <span class="review-tag">부품·견적</span>
       <nav aria-label="문서 목차">
         <a href="#versions">판본</a>
+        <a id="budget-link" href="#budget" hidden>예산</a>
         <a href="#parts">부품</a>
-        <a href="#evidence">누락·근거</a>
+        <a href="#evidence">근거</a>
       </nav>
     </div>
   </header>
@@ -27,7 +28,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="meta"><time id="document-date" datetime="2026-12-11">2026-12-11</time></p>
       <h1 id="page-title">부품 목록과 판본 이력</h1>
-      <p class="lead">부품 목록(BOM)에서 보드 묶음별 비용과 손봐야 할 품목을 확인합니다.</p>
+      <p class="lead">부품 목록(BOM)의 판본별 변경 내역과 제작비를 확인합니다.</p>
     </section>
     <noscript><p class="sheet">부품 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 
@@ -41,11 +42,54 @@
       <ol id="version-history" class="version-history" aria-label="판본 목록"></ol>
       <dl id="version-stats" class="version-stats"></dl>
       <div id="comparison" class="comparison" hidden>
-        <label class="version-field" for="compare-select">비교할 판본
-          <select id="compare-select"></select>
-        </label>
+        <div class="section-head">
+          <h3>판본 비교</h3>
+          <label class="version-field" for="compare-select">기준 판본
+            <select id="compare-select"></select>
+          </label>
+        </div>
         <p id="comparison-result" role="status"></p>
+        <div id="comparison-content" hidden>
+          <table class="summary-table comparison-table">
+            <caption>묶음별 부품값 (USD)</caption>
+            <thead>
+              <tr>
+                <th scope="col">보드 묶음</th>
+                <th scope="col" class="numeric" id="comparison-from"></th>
+                <th scope="col" class="numeric" id="comparison-to"></th>
+                <th scope="col" class="numeric">차이</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-groups"></tbody>
+            <tfoot id="comparison-total"></tfoot>
+          </table>
+          <details id="comparison-details">
+            <summary id="change-summary">변경 품목</summary>
+            <p>부품 번호를 기준으로 원본 목록의 품번, 설명, 단가, 수량, 배정 등을 대조했습니다.</p>
+            <div id="change-lists"></div>
+          </details>
+        </div>
       </div>
+    </section>
+
+    <section id="budget" class="sheet" aria-labelledby="budget-title" hidden>
+      <div class="section-head">
+        <h2 id="budget-title">예산 시나리오</h2>
+        <span class="flag flag--estimate"><span class="flag-symbol" aria-hidden="true">≈</span> [추정]</span>
+      </div>
+      <p class="reading-cue" id="budget-cue">부가세를 포함한 제작 총액입니다. 단위는 만 원입니다.</p>
+      <table class="summary-table budget-table" aria-labelledby="budget-title" aria-describedby="budget-cue">
+        <thead>
+          <tr>
+            <th scope="col">시나리오</th>
+            <th scope="col" class="numeric">저가</th>
+            <th scope="col" class="numeric">중간</th>
+            <th scope="col" class="numeric">고가</th>
+          </tr>
+        </thead>
+        <tbody id="budget-rows"></tbody>
+      </table>
+      <p class="caption" id="budget-note"></p>
     </section>
 
     <section id="parts" class="sheet" aria-labelledby="parts-title">
@@ -85,7 +129,7 @@
       </div>
       <div class="table-summary">
         <p id="filter-result" role="status"></p>
-        <p class="caption">‘정상’ 품목의 실물 시험 <span class="flag flag--check"><span class="flag-symbol" aria-hidden="true">?</span> [미검증]</span></p>
+        <p class="caption">상태는 부품 목록 기준입니다. 회로·실물 시험은 <span class="flag flag--check"><span class="flag-symbol" aria-hidden="true">?</span> [미검증]</span>입니다.</p>
       </div>
 
       <div id="table-frame" class="table-frame" role="region" aria-labelledby="table-title" tabindex="0">
@@ -115,7 +159,7 @@
     </section>
 
     <section id="evidence" class="sheet" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">누락 항목과 근거</h2>
+      <h2 id="evidence-title">계산 근거와 용어</h2>
       <div id="missing-callout" class="missing-callout" hidden>
         <h3 id="missing-title">이 판본에 빠진 항목</h3>
         <ul id="missing-list"></ul>
@@ -145,6 +189,8 @@
           <dd>측정 경로를 점검하려고 일정한 간격으로 빗살처럼 여러 주파수의 신호를 만드는 장치입니다.</dd>
           <dt>주입 키트·리미터</dt>
           <dd>주입 키트는 일부러 시험 신호를 넣는 부품 묶음입니다. 리미터는 큰 신호로부터 측정기를 보호하는 회로입니다.</dd>
+          <dt>표면 실장(SMT) / 수삽(THT)</dt>
+          <dd>표면 실장은 부품을 기판 표면에 붙이는 작업입니다. 수삽은 부품 핀을 기판 구멍에 끼워 납땜하는 작업입니다.</dd>
           <dt>0805 / 1206</dt>
           <dd>기판에 붙이는 부품의 크기입니다. 0805는 약 2.0 × 1.25 mm, 1206은 약 3.2 × 1.6 mm입니다.</dd>
           <dt>오차와 감쇠 단위</dt>

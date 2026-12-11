@@ -221,3 +221,4 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
     - **Option C** (SMT outsource + in-house THT/SMA soldering, full spec kept): $757.11, mid **3,406,918원** (−314,050원 vs turnkey).
   - Preamp USB Opt.1 vs Opt.2 Δ recalculated with 1206 choke/bead = **+$12.35 USD** (~24,268원 VAT incl).
   - **Gate R1 reached**: `P2` + `P3` complete. **Do NOT assign H1–H3 until 민서 approves R1.**
+- **D3 (v2)** (GPT 6.2 sol xhigh via CLI): Updated `doc/reports/emc-bench-bom/` to default to BOM v2 (81 rows, 516 pcs, $757.11, 56 ok / 25 check / 0 fix, 4 budget scenarios) while preserving v1 (68 rows, corrected $18.04 SMA reconciliation) and interactive v1→v2 diff (+17 / −4 / ~35, +$62.40). Verified via Python `Decimal`, `node --check`, and Chrome `file://` (0 console errors, 0 external requests, 6 viewport widths).
