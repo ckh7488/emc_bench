@@ -40,7 +40,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P2 | BOM v2.2 + RFQ (1 oz + EMC v2 + Claude DFM BOM-67 +3 & V-cut 금지) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (DFM rev6; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.2 1 oz + EMC v2 + DFM BOM-67 +3 sync: 492 pcs / $793.63) | P2-dfm | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (DFM rev5) |
+| D3 | BOM page (v2.2 1 oz + EMC v2 + DFM BOM-67 +3 sync: 492 pcs / $793.63) | P2-dfm | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (DFM rev5) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs → Gate R4; lisn.glb refresh after H1-emc-fix) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (Stage 1+2 complete; R4 ready) |
 | H1 | LISN schematic + layout (DFM: C12/C13 +5V_VBUS & J5 0.25 mm 완료 · 0 ERC/DRC) | R2 | `hw/lisn/` | GPT + Gemini | done (DFM 완료 · 0 ERC/DRC) |
 | H2 | Unified ISN_T8 (DFM C9 +5V_VBUS 완료 · 0 ERC/DRC) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (ISN_T8 DFM 완료 · 0 ERC/DRC) |

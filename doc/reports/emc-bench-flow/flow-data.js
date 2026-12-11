@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:25",
+  updatedAt: "2026-12-11 20:26",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:26",
+      title: "부품 목록 웹 페이지 Claude DFM 동기화 완료 (D3-dfm: 492개·793.63달러·V-cut 금지 반영)",
+      actor: "GPT 6.2 sol xhigh",
+      detail: "BOM-67 +5V_VBUS 디커플링 3개 추가분(85행 492개·793.63달러, 업체 실장 196개·164점, 1 oz 16개 예산 조합)과 V-cut 금지·밀링+탭(SMA 변 금지)·0.25 mm 견적 조건을 부품 목록 웹 페이지에 동기화하고 파이썬 정밀 대조 및 Chrome 6개 화면 폭 오프라인 검증(오류 0건·옵션 B 0건·2 oz 비교 0건)을 통과함."
+    },
     {
       time: "2026-12-11 20:25",
       title: "전원선 측정기(LISN_MAIN) DFM 보완 완료 (H1-dfm: C12/C13 100 nF 추가 · J5 외곽 0.25 mm · ERC/DRC 0건)",
