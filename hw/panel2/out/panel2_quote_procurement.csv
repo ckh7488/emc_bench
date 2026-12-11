@@ -1,0 +1,95 @@
+﻿id,mpn,description,board_usage,qty_total,vendor_asm_qty,loose_qty,smt_only_asm_qty,smt_only_loose_qty
+BOM-01,TT1-6-KK81+,1:1 RF Transf 4kHz-300MHz KK81 (drop-in for OOS T1-6T-KK81+),LISN_MAIN:2,2,2,0,2,0
+BOM-02,WBC2-1TLC,1:2 Balun 0.2-500MHz 50:100R (buy 6 screen 4; T2-1T+ [사급] opt),Balun2P:6,6,0,6,0,6
+BOM-03,1462051-2,TE HF3 SPDT 5 V RF relay (LISN x3 + Preamp bypass x2),LISN_MAIN:3;Preamp_GALI74:2,5,3,2,3,2
+BOM-04,G6K-2F-RF-DC5,Omron 5 V DPDT RF relay for LISN line routing and unified ISN data/shield switching,LISN_MAIN:2;ISN_T8:2,4,4,0,4,0
+BOM-05,G2RL-1-E DC5,"Omron G2RL high-capacity SPDT 5 V mode relay, 8 plated holes",LISN_MAIN:2,2,2,0,0,2
+BOM-06,SER2918H-153KL,Coilcraft 15uH 18A Isat 16MHz SRF (LISN 45uH +/- 3x2),LISN_MAIN:6,6,6,0,6,0
+BOM-07,744272222,Wurth WE-SL5 2.2 mH 750 mA common-mode choke,ISN_T8:8;BMS_ISN:1;VNA spare:2,11,9,2,9,2
+BOM-08,ACT1210-101-2P-TL00,TDK 100uH 80V 150mA CAN/isoSPI CM Choke,BMS_ISN:1,1,1,0,1,0
+BOM-11,744777924,Wurth WE-PD 470uH 290mA Bias-Tee LF Choke,Preamp_GALI74:1,1,0,1,0,1
+BOM-12,B82422A1103K100,TDK 10 uH 180 mA SRF 25 MHz (Preamp Bias-Tee),Preamp_GALI74:1,1,0,1,0,1
+BOM-13,1206CS-471XGRC,Coilcraft 470 nH 2% HF Bias-Tee inductor; SRF 550 MHz typ,Preamp_GALI74:1,1,0,1,0,1
+BOM-14,STM32F072CBT6,STM32F072 crystal-less USB FS and in-house DFU (CTRL x2 + Preamp + Comb + Panel 1 spares x2),CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:1;P1_spares:2,6,2,4,2,4
+BOM-15,TBD62003AFWG-EL,Toshiba 7-channel DMOS relay sink driver (CTRL x2 + Preamp),CTRL_1:1;CTRL_2:1;Preamp_GALI74:1,3,2,1,2,1
+BOM-16,AP2112K-3.3TRG1,3.3 V 600 mA LDO (CTRL x2 + Preamp x1 + Comb x2),CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:2,5,2,3,2,3
+BOM-17,USBLC6-2SC6,ST USB 2.0 low-capacitance ESD protection for four USB ports,CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:1,4,2,2,2,2
+BOM-18,USB4105-GF-A,GCT USB-C 2.0 SMT receptacle with 4 through-hole shell anchors,CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:1;P1_spares:2,6,2,4,0,6
+BOM-19,DLW31SN900SQ2L,Murata USB common-mode choke 90 ohm at 100 MHz,CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:1,4,2,2,2,2
+BOM-20,FBMH3216HM221NT,"Taiyo Yuden 220 ohm at 100 MHz ferrite bead, 4 A, 20 milliohm max",CTRL_1:2;CTRL_2:2;Preamp_GALI74:2;CombGen:3,9,4,5,4,5
+BOM-21,GALI-74+,Mini-Circuits InGaP HBT MMIC DC-1GHz 25dB +19dBm,Preamp_GALI74:1,1,0,1,0,1
+BOM-22,MIC5209YM,Microchip adjustable 500 mA post-boost LDO set to 9 V,Preamp_GALI74:1,1,0,1,0,1
+BOM-23,MC10EP16DG,onsemi LVPECL High-Speed Buffer 130ps tr/tf (Comb Gen),CombGen:1,1,0,1,0,1
+BOM-24,ASV-16.000MHZ-EJ-T,Abracon 16 MHz 3.3 V XO +/-20 ppm (Comb),CombGen:1,1,0,1,0,1
+BOM-25,SN74LV393AD,TI Dual 4-Bit Ripple Counter 75MHz@3.3V (Comb Gen),CombGen:1,1,0,1,0,1
+BOM-26,NC7SZ14M5X,onsemi Schmitt Trigger Inverter 1.65-5.5V (Comb Gen),CombGen:1,1,0,1,0,1
+BOM-27,36103305,Wurth WE-SHC 31x31x3mm RF Shield Frame (Comb Gen),CombGen:1,1,0,1,0,1
+BOM-28,36003300,Wurth WE-SHC 31x31mm RF Shield Cover (snap-on loose),CombGen:1,1,0,1,0,1
+BOM-30,LTC4359CMS8#PBF,ADI 4-80 V ideal diode controller; 100 V absolute maximum,LISN_MAIN:1,1,1,0,1,0
+BOM-31,IRFR4615TRLPBF,Infineon 150 V N-MOSFET for LISN reverse-polarity stage,LISN_MAIN:1,1,1,0,1,0
+BOM-32,SMCJ60CA,"Littelfuse bidirectional TVS; 60 V standoff, 96.8 V clamp at 15.5 A",LISN_MAIN:1,1,1,0,1,0
+BOM-33,0215005.MXP,Littelfuse 5A 250V Time-Lag Ceramic Fuse (LISN),LISN_MAIN:1,1,0,1,0,1
+BOM-34,01110501Z,Littelfuse 5x20mm PCB Fuse Clips (LISN x2),LISN_MAIN:2,2,2,0,0,2
+BOM-35,2053-09-SM-RPLF,Bourns 90V 0.5pF 3kA SMD GDT (Limiter2 x2),Limiter2_1:1;Limiter2_2:1,2,0,2,0,2
+BOM-36,CGA8R4C0G2E104J320KN,TDK 100 nF 5% 250 V C0G (Limiter2 x4 + IEC100 DC block x1),Limiter2_1:2;Limiter2_2:2;IEC100_Term:1,5,0,5,0,5
+BOM-37,BAV99-QR,Nexperia 100 V low-capacitance dual switching diode (LISN x2 and Limiter2 x2),LISN_MAIN:2;Limiter2_1:1;Limiter2_2:1,4,2,2,2,2
+BOM-38,BAS70-04-G3-08,Vishay 70V <=2pF Dual Schottky (Limiter2 x2),Limiter2_1:1;Limiter2_2:1,2,0,2,0,2
+BOM-39,NUP2114UCMR6T1G,onsemi 5V 0.8pF 12A RF ESD/TVS (Limiter2 x2),Limiter2_1:1;Limiter2_2:1,2,0,2,0,2
+BOM-40,RG3216P-4020-B-T1,Susumu 402 ohm 0.1% ISN network resistor (unified ISN x16 + BMS x4),ISN_T8:16;BMS_ISN:4,20,20,0,20,0
+BOM-41,RG3216P-1000-B-T1,Susumu 100 ohm 0.1% (SOLT loads x4 + CoilJig calibration load x2),SOLT_100R:4;CoilJig:2,6,0,6,0,6
+BOM-42,CRM2512-FX-2000ELF,Bourns 200 ohm 2 W shield coupling for unified ISN (two in parallel),ISN_T8:2,2,2,0,2,0
+BOM-43,CRM2512-FX-1R00ELF,Bourns 1.0R 2W (LISN Bulk Damper +/-),LISN_MAIN:2,2,2,0,2,0
+BOM-44,CRM2512-FX-4701ELF,Bourns 4.7 kohm 2 W LISN DC-bus bleeder,LISN_MAIN:1,1,1,0,1,0
+BOM-45,CRGP2512F100R,TE 100 ohm 2 W 500 V (IEC100 and 50 ohm load x4),IEC100_Term:4,4,0,4,0,4
+BOM-46,CRGP2512F150R,TE 150 ohm 2 W 500 V (L-pad:2 + Limiter:4 + 150 ohm load:4),Limiter2_1:2;Limiter2_2:2;150_50_LPad_x2:2;OSL_StarJig:4,10,0,10,0,10
+BOM-47,CRGP2512F47R,TE 47R 2W 500V (Limiter2:2 + Preamp Rbias:1),Limiter2_1:1;Limiter2_2:1;Preamp_GALI74:1,3,0,3,0,3
+BOM-48,CRGP2512F220R,TE 220R 2W 500V (Limiter2:4 + Preamp L1/L2 damp:2),Limiter2_1:2;Limiter2_2:2;Preamp_GALI74:2,6,0,6,0,6
+BOM-49,CRGP2512F68R,TE 68 ohm 2 W 500 V (Limiter x6),Limiter2_1:3;Limiter2_2:3,6,0,6,0,6
+BOM-50,CRGP2512F82R,TE 82 ohm 2 W 500 V (Limiter x2),Limiter2_1:1;Limiter2_2:1,2,0,2,0,2
+BOM-51,CRGP2512F(27R:2/680R:2/1M0:2),TE 2W 2512 Shared 3 values (Limiter2 + LPad),Limiter2_1:2;Limiter2_2:2;150_50_LPad_x2:2,6,0,6,0,6
+BOM-52,CRCW120675R0FKEAHP,Vishay 75R 0.75W Pulse (150<->50 L-Pad x2),150_50_LPad_x2:2,2,0,2,0,2
+BOM-53,GRM31C5C2A104JA01L,Murata 100 nF 100 V C0G (LISN x2 + unified ISN x8 + BMS x2),LISN_MAIN:2;ISN_T8:8;BMS_ISN:2,12,12,0,12,0
+BOM-54,GRM3195C2A103JA01D,Murata 10 nF 100 V C0G (Preamp:4 + Comb:1),Preamp_GALI74:4;CombGen:1,5,0,5,0,5
+BOM-56,GRM31CR72A105MA01L,Murata 1 uF 100 V X7R (Preamp x4 + BMS_ISN receiver DC block x1),BMS_ISN:1;Preamp_GALI74:4,5,1,4,1,4
+BOM-57,CC1206JRNPO0BN102,Yageo 1 nF 100 V C0G (Preamp:2 + Comb:3),Preamp_GALI74:2;CombGen:3,5,0,5,0,5
+BOM-58,YFF31AH2A105MT0Y0N,TDK 1.0uF 100V 6A 3-Term Feedthrough Cap (LISN +/-),LISN_MAIN:2,2,2,0,2,0
+BOM-59,885012214003,Wurth 4.7 uF 100 V X7R bulk MLCC (LISN x4),LISN_MAIN:4,4,4,0,4,0
+BOM-60,142-0701-851,Johnson 50 ohm 18 GHz edge-launch SMA for 1.6 mm PCB (42 total),LISN_MAIN:1;ISN_T8:1;BMS_ISN:1;Limiter2_1:2;Limiter2_2:2;150_50_LPad_x2:4;OSL_StarJig:6;IEC100_Term:8;CoilJig:2;Balun2P+SOLT_100R:4;Preamp_GALI74+H20-1+H10-1+H05-1+E-1+ProbeCalLine:10;CombGen:1,42,0,42,0,42
+BOM-61,RJHSE5380,Amphenol shielded 8P8C RJ45 (unified ISN x2 + Balun x2 + OSL x1),ISN_T8:2;OSL_StarJig:1;Balun2P:2,5,2,3,0,5
+BOM-62,1984633,Phoenix Contact 4-pos 3.5 mm screw terminal for unified ISN (two at each end),ISN_T8:4,4,4,0,0,4
+BOM-63,1729128,"Phoenix Contact 2-pos 5.08 mm screw terminal (LISN x2, ISN_T8 x2, BMS_ISN x2)",LISN_MAIN:2;ISN_T8:2;BMS_ISN:2,6,6,0,0,6
+BOM-64,1581-02,Pomona 1581-02 15 A red/black turret banana jack set (LISN x2 and OSL jig x1),LISN_MAIN:2;OSL_StarJig:1,3,2,1,0,3
+BOM-65,RC1206FR-07(0R/23R7/24R9/34R8/49R9/71R5/97R6/221R/330R/470R/1K/2K2/4K7/5K1/10K)L + RC1206JR-070RL,Yageo 1206 1% thick-film resistors and 0-ohm jumpers,LISN_MAIN:23;CTRL_1:16;ISN_T8:17;CTRL_2:16;150_50_LPad_x2:2;OSL_StarJig:7;IEC100_Term:1;Preamp_GALI74:12;CombGen:25,119,72,47,72,47
+BOM-66,RC1206FR-07(43R2/51R/95R3/120R/150R/0R)L,Yageo 1206 Comb RF matching and 4-layer calibration resistors (6 values),Balun2P+SOLT_100R:4;CombGen:12,16,0,16,0,16
+BOM-67,C1206C104K5RACTU + C1206C105K3RACTU + C1206C475K5RACAUTO + CL31B106KBHNNNE + LTST-C230KGKT + LTST-C230KSKT + C1206C(474) + CC1210(106),1206 low-voltage X7R MLCCs and LEDs for Panel 2 with Panel 1 loose cap/LED allowances,LISN_MAIN:4;CTRL_1:18;ISN_T8:1;CTRL_2:18;Preamp_GALI74:17;CombGen:18,76,41,35,41,35
+BOM-68,61300411121 + 61300611121 + 61300211121 + SPC02SYAN + Tactile,CTRL SWD and spare THT headers with legacy loose header/shunt/switch allowance,CTRL_1:2;CTRL_2:2;IEC100_Term:1;OSL_StarJig:5;Preamp_GALI74:4;CombGen:5,19,4,15,0,19
+BOM-69,MMSZ5231B-7-F,"Diodes Inc. 5.1 V 500 mW zener, LTC4359 D2",LISN_MAIN:1,1,1,0,1,0
+BOM-70,S1B-13-F,Diodes Inc. 100 V 1 A rectifier for LTC4359 D5 and local relay flybacks,LISN_MAIN:8;ISN_T8:1,9,9,0,9,0
+BOM-71,INA241A3IDR,"TI high-side current sense, gain 50 V/V, 110 V CM",LISN_MAIN:1,1,1,0,1,0
+BOM-72,WSL2512R0200FEA,Vishay 20 milliohm 1% 1 W current shunt,LISN_MAIN:1,1,1,0,1,0
+BOM-73,B57621C5103J062,TDK/EPCOS 10 kohm 5% NTC thermistor,LISN_MAIN:2,2,2,0,2,0
+BOM-74,TNPW1206200KBEEN,Vishay 200 kohm 0.1% resistor for LISN voltage divider,LISN_MAIN:1,1,1,0,1,0
+BOM-75,RT1206BRD0710KL,Yageo 10 kohm 0.1% resistor for voltage divider and NTC pullups,LISN_MAIN:4,4,4,0,4,0
+BOM-76,MCP1661T-E/OT,Microchip 500 kHz boost converter for Preamp 5 V USB to 10 V,Preamp_GALI74:1,1,0,1,0,1
+BOM-77,SRN4018-100M,Bourns semi-shielded 10 uH Preamp boost inductor,Preamp_GALI74:1,1,0,1,0,1
+BOM-78,B140-13-F,Diodes Inc. 40 V 1 A Schottky for Preamp boost,Preamp_GALI74:1,1,0,1,0,1
+BOM-79,PTS645SM43SMTR92 LFS,"C&K 6 mm SMT tactile button (CTRL DFU x2, Preamp DFU x1, Comb x4)",CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:4,7,2,5,2,5
+BOM-80,SN74CBTLV3251DR,TI 3.3 V 8:1 mux for Comb clock spacing,CombGen:1,1,0,1,0,1
+BOM-81,SN74LVC1G08DBVR,TI two-input AND for narrow pulse shaping,CombGen:1,1,0,1,0,1
+BOM-82,SN74LVC1G3157DBVR,TI SPDT analog switch for square or pulse selection,CombGen:1,1,0,1,0,1
+BOM-83,MC10EPT20DG,onsemi 3.3 V LVCMOS to differential LVPECL level shifter,CombGen:1,1,0,1,0,1
+BOM-84,CC1206JRNPO9BN101,Yageo 100 pF 50 V C0G for Comb RF circuit,CombGen:4,4,0,4,0,4
+BOM-85,RC1206FR-07100KL,Yageo 100 kohm 1% pulldown for Comb RF/ECL regulator EN,CombGen:1,1,0,1,0,1
+BOM-86,IM03GR,TE/Axicom 1-1462037-4 5 V DPDT signal relay for 4-pair/2-pair switching,ISN_T8:4,4,4,0,4,0
+BOM-87,CRGP2512F120R,"TE 120 ohm 1% 2 W, two parallel per shunt, four per 20 dB section",IEC100_Term:8,8,0,8,0,8
+BOM-88,CRGH2512F274R,TE Connectivity 274 ohm 1% 2 W 2512 thick-film series resistor for the IEC100 20 dB attenuator,IEC100_Term:2,2,0,2,0,2
+BOM-89,61201621621,"Würth Elektronik WR-BHD 2×8 (16-pin) 2.54 mm vertical keyed shrouded box header, gold finish",LISN_MAIN:1;ISN_T8:1;CTRL_1:1;CTRL_2:1,4,4,0,0,4
+BOM-90,BZG03C75-M3-08,Vishay 75 V Zener diode,LISN_MAIN:1,1,1,0,1,0
+BOM-91,C1206C473K2RACTU,KEMET 47 nF 200 V X7R ceramic capacitor,LISN_MAIN:1,1,1,0,1,0
+BOM-92,CRM2512-FX-2001ELF,Bourns 2.0 kohm 1% 2 W thick-film resistor,LISN_MAIN:1,1,1,0,1,0
+BOM-93,DDZ9699S-7,Diodes Inc. 12 V 200 mW +/-5% Zener diode,LISN_MAIN:1,1,1,0,1,0
+BOM-94,SMAT70A-13-F,Diodes Inc. 70 V 400 W unidirectional TVS,LISN_MAIN:1,1,1,0,1,0
+BOM-95,SMCJ85A,Littelfuse/Bourns 85 V 1500 W unidirectional TVS,LISN_MAIN:1,1,1,0,1,0
+BOM-96,CC1206DRNPO9BN6R8,Yageo 6.8 pF 50 V C0G +/-0.5 pF ceramic capacitor,LISN_MAIN:1,1,1,0,1,0
+BOM-97,AISC-1206-R12J-T,Abracon 120 nH 5% 1206 wirewound ceramic RF inductor (ISN_T8 L5 CM compensation; 110 nH design target),ISN_T8:1,1,1,0,1,0
+BOM-98,AISC-1206-R10J-T,Abracon 100 nH 5% 1206 wirewound RF inductor (ISN_T8 L6),ISN_T8:1,1,1,0,1,0
