@@ -1,0 +1,3083 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>D:\emc_bench\hw\isn\isn_t8\isn_t8.kicad_sch</source>
+    <date>2026-12-11T16:50:21</date>
+    <tool>Eeschema 10.0.0</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>ISN_T8 · 4-pair / 2-pair Ethernet ISN</title>
+        <company/>
+        <rev>1</rev>
+        <date>2026-12-11</date>
+        <source>isn_t8.kicad_sch</source>
+        <comment number="1" value="I1–I4 / I6 / U2 / U4 • 145 × 100 mm, 2 layers"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8bb0f19-c55f-5957-b9b7-f2308e8e0ce3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2a9ec3b-7ebf-5522-9655-753a92e97104</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0519c64e-8604-5163-be9e-fecef9a8ed3e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c69089bc-d4df-529c-ab35-420a26c7f377</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f03bd50a-9fdd-590d-ba84-4197cf28e351</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d4586168-2539-5e8a-881a-f4e48b639c3f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9f79c687-da00-5c3b-9e91-af1df5c369f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100 nF / 100 V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aad1a32b-50df-5d4a-939a-4a8fd75c35ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>S1B-13-F</value>
+      <footprint>Diode_SMD:D_SMA</footprint>
+      <fields>
+        <field name="MPN">S1B-13-F</field>
+        <field name="Footprint">Diode_SMD:D_SMA</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="MPN" value="S1B-13-F"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>478b1555-faef-5642-bc11-799b8ff708bc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>M3 / GND</value>
+      <footprint>isn_t8_local:M3_GND_3.2_6.5</footprint>
+      <fields>
+        <field name="Footprint">isn_t8_local:M3_GND_3.2_6.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="M3_GND_3.2_6.5" description="Bonded M3 mounting hole, 3.2 mm drill, 6.5 mm copper"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff027c31-09e0-5bd6-b006-4f90a6a1120d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3 / GND</value>
+      <footprint>isn_t8_local:M3_GND_3.2_6.5</footprint>
+      <fields>
+        <field name="Footprint">isn_t8_local:M3_GND_3.2_6.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="M3_GND_3.2_6.5" description="Bonded M3 mounting hole, 3.2 mm drill, 6.5 mm copper"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8be891b3-3ab4-5b14-8a60-5be5ef86af02</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3 / GND</value>
+      <footprint>isn_t8_local:M3_GND_3.2_6.5</footprint>
+      <fields>
+        <field name="Footprint">isn_t8_local:M3_GND_3.2_6.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="M3_GND_3.2_6.5" description="Bonded M3 mounting hole, 3.2 mm drill, 6.5 mm copper"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca225191-547f-5f5e-9acf-dbdbb4a5498e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3 / GND</value>
+      <footprint>isn_t8_local:M3_GND_3.2_6.5</footprint>
+      <fields>
+        <field name="Footprint">isn_t8_local:M3_GND_3.2_6.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="M3_GND_3.2_6.5" description="Bonded M3 mounting hole, 3.2 mm drill, 6.5 mm copper"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2507c3f5-8db2-528b-9dde-9fc718135c62</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>RJHSE5380</value>
+      <footprint>isn_t8_local:RJHSE5380</footprint>
+      <datasheet>https://www.amphenol-cs.com/product/rjhse5380.html</datasheet>
+      <fields>
+        <field name="MPN">RJHSE5380</field>
+        <field name="Footprint">isn_t8_local:RJHSE5380</field>
+        <field name="Datasheet">https://www.amphenol-cs.com/product/rjhse5380.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="RJHSE5380" description=""/>
+      <property name="MPN" value="RJHSE5380"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c5f0a13-9ca7-5af5-8b67-9bee07022449</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="SH"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>1984633</value>
+      <footprint>isn_t8_local:1984633</footprint>
+      <datasheet>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</datasheet>
+      <fields>
+        <field name="MPN">1984633</field>
+        <field name="Footprint">isn_t8_local:1984633</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="1984633" description=""/>
+      <property name="MPN" value="1984633"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a70758d1-b617-5a8d-9345-a15c1623645f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>1984633</value>
+      <footprint>isn_t8_local:1984633</footprint>
+      <datasheet>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</datasheet>
+      <fields>
+        <field name="MPN">1984633</field>
+        <field name="Footprint">isn_t8_local:1984633</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="1984633" description=""/>
+      <property name="MPN" value="1984633"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c26dc2b4-2e26-5ac7-8dca-3afd01f4fe5a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>1729128</value>
+      <footprint>isn_t8_local:1729128</footprint>
+      <datasheet>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-2-508-1729128</datasheet>
+      <fields>
+        <field name="MPN">1729128</field>
+        <field name="Footprint">isn_t8_local:1729128</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-2-508-1729128</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="1729128" description=""/>
+      <property name="MPN" value="1729128"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d4ae2b67-3d64-51a3-8c51-8bca1f86873a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>RJHSE5380</value>
+      <footprint>isn_t8_local:RJHSE5380</footprint>
+      <datasheet>https://www.amphenol-cs.com/product/rjhse5380.html</datasheet>
+      <fields>
+        <field name="MPN">RJHSE5380</field>
+        <field name="Footprint">isn_t8_local:RJHSE5380</field>
+        <field name="Datasheet">https://www.amphenol-cs.com/product/rjhse5380.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="RJHSE5380" description=""/>
+      <property name="MPN" value="RJHSE5380"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb9ce05d-6b14-5528-ae89-2afedc17730e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="SH"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>1984633</value>
+      <footprint>isn_t8_local:1984633</footprint>
+      <datasheet>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</datasheet>
+      <fields>
+        <field name="MPN">1984633</field>
+        <field name="Footprint">isn_t8_local:1984633</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="1984633" description=""/>
+      <property name="MPN" value="1984633"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>edca4f9d-4234-5200-bc2e-b3705117d14a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>1984633</value>
+      <footprint>isn_t8_local:1984633</footprint>
+      <datasheet>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</datasheet>
+      <fields>
+        <field name="MPN">1984633</field>
+        <field name="Footprint">isn_t8_local:1984633</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="1984633" description=""/>
+      <property name="MPN" value="1984633"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a6ea27d1-e0fc-5a67-848b-551896075b68</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>1729128</value>
+      <footprint>isn_t8_local:1729128</footprint>
+      <datasheet>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-2-508-1729128</datasheet>
+      <fields>
+        <field name="MPN">1729128</field>
+        <field name="Footprint">isn_t8_local:1729128</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-2-508-1729128</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="1729128" description=""/>
+      <property name="MPN" value="1729128"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63739242-c8ac-5829-9a51-ca86c6aa9d13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J9">
+      <value>J_CTRL</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="J_CTRL" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eec7c5ec-8138-514f-b52f-799e66b3823b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J10">
+      <value>142-0701-851</value>
+      <footprint>isn_t8_local:142-0701-851</footprint>
+      <datasheet>https://www.cinch.com/media/drawings/products/rf-microwave/connectors/dr-ccs-john-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="Footprint">isn_t8_local:142-0701-851</field>
+        <field name="Datasheet">https://www.cinch.com/media/drawings/products/rf-microwave/connectors/dr-ccs-john-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="isn_t8_local" part="142-0701-851" description=""/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c702ef6-0d6d-5275-8eaa-408d04196f53</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K1">
+      <value>IM03GR</value>
+      <footprint>Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</footprint>
+      <datasheet>https://www.te.com/en/product-1-1462037-4.html</datasheet>
+      <fields>
+        <field name="MPN">IM03GR</field>
+        <field name="Footprint">Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-1462037-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="IM03GR" description=""/>
+      <property name="MPN" value="IM03GR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67d2ca88-29b8-5d9d-b85d-0f459353427c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K2">
+      <value>IM03GR</value>
+      <footprint>Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</footprint>
+      <datasheet>https://www.te.com/en/product-1-1462037-4.html</datasheet>
+      <fields>
+        <field name="MPN">IM03GR</field>
+        <field name="Footprint">Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-1462037-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="IM03GR" description=""/>
+      <property name="MPN" value="IM03GR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>272e9435-333c-5aaf-9fa5-e920526ddd5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K3">
+      <value>IM03GR</value>
+      <footprint>Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</footprint>
+      <datasheet>https://www.te.com/en/product-1-1462037-4.html</datasheet>
+      <fields>
+        <field name="MPN">IM03GR</field>
+        <field name="Footprint">Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-1462037-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="IM03GR" description=""/>
+      <property name="MPN" value="IM03GR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6995312b-5182-5164-a992-994e5dc419de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K4">
+      <value>IM03GR</value>
+      <footprint>Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</footprint>
+      <datasheet>https://www.te.com/en/product-1-1462037-4.html</datasheet>
+      <fields>
+        <field name="MPN">IM03GR</field>
+        <field name="Footprint">Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-1462037-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="IM03GR" description=""/>
+      <property name="MPN" value="IM03GR"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a714730-0ae7-5697-9290-eaef004e931d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K5">
+      <value>G6K-2F-RF-DC5</value>
+      <footprint>isn_t8_local:G6K-2F-RF-DC5</footprint>
+      <datasheet>https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf</datasheet>
+      <fields>
+        <field name="MPN">G6K-2F-RF-DC5</field>
+        <field name="Footprint">isn_t8_local:G6K-2F-RF-DC5</field>
+        <field name="Datasheet">https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="G6K-2F-RF-DC5" description=""/>
+      <property name="MPN" value="G6K-2F-RF-DC5"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8dcba78a-4948-5e8d-9269-a782966e2288</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="SH"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="K6">
+      <value>G6K-2F-RF-DC5</value>
+      <footprint>isn_t8_local:G6K-2F-RF-DC5</footprint>
+      <datasheet>https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf</datasheet>
+      <fields>
+        <field name="MPN">G6K-2F-RF-DC5</field>
+        <field name="Footprint">isn_t8_local:G6K-2F-RF-DC5</field>
+        <field name="Datasheet">https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="G6K-2F-RF-DC5" description=""/>
+      <property name="MPN" value="G6K-2F-RF-DC5"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89ff31a0-952f-596f-98da-7143690e7286</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="SH"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>744272222</value>
+      <footprint>isn_t8_local:744272222</footprint>
+      <datasheet>https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</datasheet>
+      <fields>
+        <field name="MPN">744272222</field>
+        <field name="Footprint">isn_t8_local:744272222</field>
+        <field name="Datasheet">https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="744272222" description="WE-SL5 2.2 mH, 830 mA, Ls 130 nH"/>
+      <property name="MPN" value="744272222"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cde2107b-3ded-5366-bf74-08249a557b60</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L2">
+      <value>744272222</value>
+      <footprint>isn_t8_local:744272222</footprint>
+      <datasheet>https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</datasheet>
+      <fields>
+        <field name="MPN">744272222</field>
+        <field name="Footprint">isn_t8_local:744272222</field>
+        <field name="Datasheet">https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="744272222" description="WE-SL5 2.2 mH, 830 mA, Ls 130 nH"/>
+      <property name="MPN" value="744272222"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>451d0d4b-c829-5602-bfbd-e1bccea5e9cd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L3">
+      <value>744272222</value>
+      <footprint>isn_t8_local:744272222</footprint>
+      <datasheet>https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</datasheet>
+      <fields>
+        <field name="MPN">744272222</field>
+        <field name="Footprint">isn_t8_local:744272222</field>
+        <field name="Datasheet">https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="744272222" description="WE-SL5 2.2 mH, 830 mA, Ls 130 nH"/>
+      <property name="MPN" value="744272222"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bfbcefa-54b3-558f-be57-e09336a47f75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L4">
+      <value>744272222</value>
+      <footprint>isn_t8_local:744272222</footprint>
+      <datasheet>https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</datasheet>
+      <fields>
+        <field name="MPN">744272222</field>
+        <field name="Footprint">isn_t8_local:744272222</field>
+        <field name="Datasheet">https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="isn_t8_local" part="744272222" description="WE-SL5 2.2 mH, 830 mA, Ls 130 nH"/>
+      <property name="MPN" value="744272222"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7618a72-4a64-52b1-a0b5-7e31b3a7d26e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53b1551d-3d4e-582e-a9e1-91c1032ed730</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>639a896c-f202-534b-96ce-d2b7b1e9bad2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba218f05-d382-5855-b71c-3240dc4af0fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6342567-52b7-59f8-a44a-5ac8c063134e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5541bcdd-4ece-5106-a910-c6fd86d99a76</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c5ac00b-0b99-5f61-b26c-24fc239fc4b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c336729-2583-5fe3-9ac2-0a3fd7c710ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c5e60d9-ae59-510a-b338-cb58ab90b548</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a5fb2b03-0a16-5b5f-9173-abc2f21aa6fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf8e2ca6-c08f-5570-8984-3e9f27fadc83</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b02f621-5fea-59b1-af7d-a5cdc5b3152f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1a7ba5a1-400c-5a4a-b478-ddedd393e646</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c9cafe5-8020-5e65-84e0-75503b8f6ea1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cc388750-504d-5157-890f-bfbfb1b6aa48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80c1425d-f285-5ed9-a701-7781faf197de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R16">
+      <value>402 Ω 0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb6a4f0c-2422-5d2c-a523-99cd49c98396</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R17">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1b0a81a-bbe0-5941-9498-3f03f3bc0063</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>02241a05-bb99-584a-97b1-cb0a02fe50a5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d7fb9cc-ed54-5fa8-a3f1-6f38059adf72</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bbfdb752-cdae-5b6e-9eef-b572ea10d6a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R21">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c451f46-5cac-5153-b6bd-c20b2866a325</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R22">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bb089a86-2c8c-5b22-8417-85b7000641aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R23">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8cb3e1bb-0535-59fe-87a3-454c9bfac498</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R24">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d7657c0d-a70a-589e-9ca1-2a12f8161ed9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R25">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8df1039a-2798-5348-a95b-85f8fa3cb130</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R26">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69927bdb-e262-57ff-b652-938b62e33a87</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R27">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76ff7c58-c661-530a-afed-95b1586df41f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R28">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7eba0e2-fd0f-5c6f-8488-095a0be6a8cd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R29">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e396017-a0f3-5d4c-9873-dbef8765cb60</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a23a4f9e-192b-5789-9240-e56cae527cd2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50a6ed62-8851-53e7-b1bf-e497aa979996</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ee384e2-cf56-57fe-9710-814ffcc4a51e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d78e81fe-8b22-5ead-8497-e8aa92391a62</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R34">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74cbabc9-ee4d-55aa-a45c-1514d7f44c04</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R35">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1bcb6dc-4077-5f97-9169-4ba37c6a7b0b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R36">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81f86c1f-367b-5e95-a649-3a333df9befc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R37">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74396dc9-fefd-52f8-aad3-3c4b06aba45f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R38">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8f8aa787-739b-599f-b95f-6ee077c81c51</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R39">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25fdc62e-57ae-52be-9ca0-035a527865db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R40">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8168b1fa-0566-5211-bb95-06154da9dceb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R41">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6283343f-c998-5d73-9092-883ae740d60d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R42">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2dea89f3-d11d-5e06-9dcf-8b43418b26a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R43">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8fd93ffb-061e-5f2e-8dc1-cc16db828a39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R44">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44c0006b-2654-5163-9a42-0087c53b3071</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R45">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9895cbcc-0933-5a22-aa5a-8c5111084a34</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R46">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dabc00cd-4d94-5794-a144-1e26297b8877</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R47">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e66d0119-d01a-5853-9c20-8479a8895de5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R48">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8e1753c-b0d1-52f2-851c-f9f273073f49</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R49">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a60c98c-1c3d-5881-9b9c-17a6d3543eb7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R50">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6669c64-0aba-5421-9712-e5f6f87a1323</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R51">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>175f2373-bc89-5321-ac1d-49cc1fe52946</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R52">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79de2ead-c899-5d8b-a608-66edfa48f3ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R53">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f22661cd-2216-5862-89ac-184172518be7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R54">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a4c1aba-c8ef-57a6-9000-961c87dcd395</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R55">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6516d7b-1d18-593c-9794-effeac214445</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R56">
+      <value>0 Ω</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66a13cd5-e248-58ac-b2bd-1638f4f8efc4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R57">
+      <value>200 Ω / 2 W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRM2512-FX-2000ELF</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRM2512-FX-2000ELF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52dc75b0-b782-5a34-bb25-445d334e6785</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R58">
+      <value>200 Ω / 2 W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRM2512-FX-2000ELF</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRM2512-FX-2000ELF"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e4de101-ba37-57b7-b0f2-5821b5e1d1f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R59">
+      <value>49.9 Ω 1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b12310bb-1cca-53d7-8a10-2e81706a5f3b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="142-0701-851">
+      <docs>https://www.cinch.com/media/drawings/products/rf-microwave/connectors/dr-ccs-john-142-0701-851.pdf</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">142-0701-851</field>
+        <field name="Footprint">isn_t8_local:142-0701-851</field>
+        <field name="Datasheet">https://www.cinch.com/media/drawings/products/rf-microwave/connectors/dr-ccs-john-142-0701-851.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Center" type="passive"/>
+        <pin num="2" name="Shell" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="1729128">
+      <docs>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-2-508-1729128</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">1729128</field>
+        <field name="Footprint">isn_t8_local:1729128</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-2-508-1729128</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="Shield" type="passive"/>
+        <pin num="2" name="Return" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="1984633">
+      <docs>https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">1984633</field>
+        <field name="Footprint">isn_t8_local:1984633</field>
+        <field name="Datasheet">https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="744272222">
+      <description>WE-SL5 2.2 mH, 830 mA, Ls 130 nH</description>
+      <docs>https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</docs>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">744272222</field>
+        <field name="Footprint">isn_t8_local:744272222</field>
+        <field name="Datasheet">https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf</field>
+        <field name="Description">WE-SL5 2.2 mH, 830 mA, Ls 130 nH</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="G6K-2F-RF-DC5">
+      <docs>https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf</docs>
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">G6K-2F-RF-DC5</field>
+        <field name="Footprint">isn_t8_local:G6K-2F-RF-DC5</field>
+        <field name="Datasheet">https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="NC1" type="passive"/>
+        <pin num="3" name="COM1" type="passive"/>
+        <pin num="4" name="NO1" type="passive"/>
+        <pin num="5" name="NO2" type="passive"/>
+        <pin num="6" name="COM2" type="passive"/>
+        <pin num="7" name="NC2" type="passive"/>
+        <pin num="8" name="−" type="passive"/>
+        <pin num="SH" name="Shield" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="IM03GR">
+      <docs>https://www.te.com/en/product-1-1462037-4.html</docs>
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">IM03GR</field>
+        <field name="Footprint">Relay_SMD:Relay_2P2T_10x6mm_TE_IMxxG</field>
+        <field name="Datasheet">https://www.te.com/en/product-1-1462037-4.html</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="NC1" type="passive"/>
+        <pin num="3" name="COM1" type="passive"/>
+        <pin num="4" name="NO1" type="passive"/>
+        <pin num="5" name="NO2" type="passive"/>
+        <pin num="6" name="COM2" type="passive"/>
+        <pin num="7" name="NC2" type="passive"/>
+        <pin num="8" name="−" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="J_CTRL">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">J_CTRL</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+5V_VBUS" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="+3V3" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="RLY_1" type="passive"/>
+        <pin num="6" name="RLY_2" type="passive"/>
+        <pin num="7" name="RLY_3" type="passive"/>
+        <pin num="8" name="RLY_4" type="passive"/>
+        <pin num="9" name="NC" type="passive"/>
+        <pin num="10" name="NC" type="passive"/>
+        <pin num="11" name="NC" type="passive"/>
+        <pin num="12" name="NC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="M3_GND_3.2_6.5">
+      <description>Bonded M3 mounting hole, 3.2 mm drill, 6.5 mm copper</description>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M3_GND_3.2_6.5</field>
+        <field name="Footprint">isn_t8_local:M3_GND_3.2_6.5</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bonded M3 mounting hole, 3.2 mm drill, 6.5 mm copper</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="isn_t8_local" part="RJHSE5380">
+      <docs>https://www.amphenol-cs.com/product/rjhse5380.html</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">RJHSE5380</field>
+        <field name="Footprint">isn_t8_local:RJHSE5380</field>
+        <field name="Datasheet">https://www.amphenol-cs.com/product/rjhse5380.html</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="SH" name="Shield" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="isn_t8_local">
+      <uri>${KIPRJMOD}/isn_t8_local.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+5V_VBUS" class="Default">
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="J9" pin="1" pinfunction="+5V_VBUS_1" pintype="passive"/>
+      <node ref="K1" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="K2" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="K3" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="K4" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="K5" pin="1" pinfunction="+_1" pintype="passive"/>
+      <node ref="K6" pin="1" pinfunction="+_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/AC_P1+" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/AC_P1-" class="Default">
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/AC_P2+" class="Default">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/AC_P2-" class="Default">
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/AC_P3+" class="Default">
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="/AC_P3-" class="Default">
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/AC_P4+" class="Default">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="/AC_P4-" class="Default">
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/AE_P1+" class="Default">
+      <node ref="L1" pin="1" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="R41" pin="2" pintype="passive"/>
+      <node ref="R49" pin="2" pintype="passive"/>
+    </net>
+    <net code="11" name="/AE_P1-" class="Default">
+      <node ref="L1" pin="2" pintype="passive"/>
+      <node ref="R34" pin="2" pintype="passive"/>
+      <node ref="R42" pin="2" pintype="passive"/>
+      <node ref="R50" pin="2" pintype="passive"/>
+    </net>
+    <net code="12" name="/AE_P2+" class="Default">
+      <node ref="L2" pin="1" pintype="passive"/>
+      <node ref="R35" pin="2" pintype="passive"/>
+      <node ref="R43" pin="2" pintype="passive"/>
+      <node ref="R51" pin="2" pintype="passive"/>
+    </net>
+    <net code="13" name="/AE_P2-" class="Default">
+      <node ref="L2" pin="2" pintype="passive"/>
+      <node ref="R36" pin="2" pintype="passive"/>
+      <node ref="R44" pin="2" pintype="passive"/>
+      <node ref="R52" pin="2" pintype="passive"/>
+    </net>
+    <net code="14" name="/AE_P3+" class="Default">
+      <node ref="L3" pin="1" pintype="passive"/>
+      <node ref="R37" pin="2" pintype="passive"/>
+      <node ref="R45" pin="2" pintype="passive"/>
+      <node ref="R53" pin="2" pintype="passive"/>
+    </net>
+    <net code="15" name="/AE_P3-" class="Default">
+      <node ref="L3" pin="2" pintype="passive"/>
+      <node ref="R38" pin="2" pintype="passive"/>
+      <node ref="R46" pin="2" pintype="passive"/>
+      <node ref="R54" pin="2" pintype="passive"/>
+    </net>
+    <net code="16" name="/AE_P4+" class="Default">
+      <node ref="L4" pin="1" pintype="passive"/>
+      <node ref="R39" pin="2" pintype="passive"/>
+      <node ref="R47" pin="2" pintype="passive"/>
+      <node ref="R55" pin="2" pintype="passive"/>
+    </net>
+    <net code="17" name="/AE_P4-" class="Default">
+      <node ref="L4" pin="2" pintype="passive"/>
+      <node ref="R40" pin="2" pintype="passive"/>
+      <node ref="R48" pin="2" pintype="passive"/>
+      <node ref="R56" pin="2" pintype="passive"/>
+    </net>
+    <net code="18" name="/AE_RJ_P1+" class="Default">
+      <node ref="J5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+    </net>
+    <net code="19" name="/AE_RJ_P1-" class="Default">
+      <node ref="J5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R34" pin="1" pintype="passive"/>
+    </net>
+    <net code="20" name="/AE_RJ_P2+" class="Default">
+      <node ref="J5" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R35" pin="1" pintype="passive"/>
+    </net>
+    <net code="21" name="/AE_RJ_P2-" class="Default">
+      <node ref="J5" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="R36" pin="1" pintype="passive"/>
+    </net>
+    <net code="22" name="/AE_RJ_P3+" class="Default">
+      <node ref="J5" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R37" pin="1" pintype="passive"/>
+    </net>
+    <net code="23" name="/AE_RJ_P3-" class="Default">
+      <node ref="J5" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="R38" pin="1" pintype="passive"/>
+    </net>
+    <net code="24" name="/AE_RJ_P4+" class="Default">
+      <node ref="J5" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="R39" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="/AE_RJ_P4-" class="Default">
+      <node ref="J5" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R40" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="/AE_TB_P1+" class="Default">
+      <node ref="J6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R41" pin="1" pintype="passive"/>
+    </net>
+    <net code="27" name="/AE_TB_P1-" class="Default">
+      <node ref="J6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R42" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="/AE_TB_P2+" class="Default">
+      <node ref="J6" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R43" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="/AE_TB_P2-" class="Default">
+      <node ref="J6" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R44" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="/AE_TB_P3+" class="Default">
+      <node ref="J7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R45" pin="1" pintype="passive"/>
+    </net>
+    <net code="31" name="/AE_TB_P3-" class="Default">
+      <node ref="J7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R46" pin="1" pintype="passive"/>
+    </net>
+    <net code="32" name="/AE_TB_P4+" class="Default">
+      <node ref="J7" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R47" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="/AE_TB_P4-" class="Default">
+      <node ref="J7" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R48" pin="1" pintype="passive"/>
+    </net>
+    <net code="34" name="/A_P1+" class="Default">
+      <node ref="K1" pin="2" pinfunction="NC1_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="35" name="/A_P1-" class="Default">
+      <node ref="K1" pin="7" pinfunction="NC2_7" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="36" name="/A_P2+" class="Default">
+      <node ref="K2" pin="2" pinfunction="NC1_2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="37" name="/A_P2-" class="Default">
+      <node ref="K2" pin="7" pinfunction="NC2_7" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="38" name="/A_P3+" class="Default">
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="39" name="/A_P3-" class="Default">
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+    </net>
+    <net code="40" name="/A_P4+" class="Default">
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+    </net>
+    <net code="41" name="/A_P4-" class="Default">
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+    </net>
+    <net code="42" name="/B_P1+" class="Default">
+      <node ref="K1" pin="4" pinfunction="NO1_4" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+    </net>
+    <net code="43" name="/B_P1-" class="Default">
+      <node ref="K1" pin="5" pinfunction="NO2_5" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+    </net>
+    <net code="44" name="/B_P2+" class="Default">
+      <node ref="K2" pin="4" pinfunction="NO1_4" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="45" name="/B_P2-" class="Default">
+      <node ref="K2" pin="5" pinfunction="NO2_5" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="46" name="/B_P3+" class="Default">
+      <node ref="K3" pin="4" pinfunction="NO1_4" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+    </net>
+    <net code="47" name="/B_P3-" class="Default">
+      <node ref="K3" pin="5" pinfunction="NO2_5" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+    </net>
+    <net code="48" name="/B_P4+" class="Default">
+      <node ref="K4" pin="4" pinfunction="NO1_4" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+    </net>
+    <net code="49" name="/B_P4-" class="Default">
+      <node ref="K4" pin="5" pinfunction="NO2_5" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+    </net>
+    <net code="50" name="/CM_NODE" class="Default">
+      <node ref="K1" pin="3" pinfunction="COM1_3" pintype="passive"/>
+      <node ref="K1" pin="6" pinfunction="COM2_6" pintype="passive"/>
+      <node ref="K2" pin="3" pinfunction="COM1_3" pintype="passive"/>
+      <node ref="K2" pin="6" pinfunction="COM2_6" pintype="passive"/>
+      <node ref="K3" pin="3" pinfunction="COM1_3" pintype="passive"/>
+      <node ref="K3" pin="6" pinfunction="COM2_6" pintype="passive"/>
+      <node ref="K4" pin="3" pinfunction="COM1_3" pintype="passive"/>
+      <node ref="K4" pin="6" pinfunction="COM2_6" pintype="passive"/>
+      <node ref="K5" pin="2" pinfunction="NC1_2" pintype="passive"/>
+      <node ref="K6" pin="4" pinfunction="NO1_4" pintype="passive"/>
+    </net>
+    <net code="51" name="/EUT_RJ_P1+" class="Default">
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+    </net>
+    <net code="52" name="/EUT_RJ_P1-" class="Default">
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+    </net>
+    <net code="53" name="/EUT_RJ_P2+" class="Default">
+      <node ref="J1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+    </net>
+    <net code="54" name="/EUT_RJ_P2-" class="Default">
+      <node ref="J1" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+    </net>
+    <net code="55" name="/EUT_RJ_P3+" class="Default">
+      <node ref="J1" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+    </net>
+    <net code="56" name="/EUT_RJ_P3-" class="Default">
+      <node ref="J1" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
+    </net>
+    <net code="57" name="/EUT_RJ_P4+" class="Default">
+      <node ref="J1" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="R23" pin="1" pintype="passive"/>
+    </net>
+    <net code="58" name="/EUT_RJ_P4-" class="Default">
+      <node ref="J1" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="R24" pin="1" pintype="passive"/>
+    </net>
+    <net code="59" name="/EUT_TB_P1+" class="Default">
+      <node ref="J2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R25" pin="1" pintype="passive"/>
+    </net>
+    <net code="60" name="/EUT_TB_P1-" class="Default">
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R26" pin="1" pintype="passive"/>
+    </net>
+    <net code="61" name="/EUT_TB_P2+" class="Default">
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
+    </net>
+    <net code="62" name="/EUT_TB_P2-" class="Default">
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R28" pin="1" pintype="passive"/>
+    </net>
+    <net code="63" name="/EUT_TB_P3+" class="Default">
+      <node ref="J3" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+    </net>
+    <net code="64" name="/EUT_TB_P3-" class="Default">
+      <node ref="J3" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+    </net>
+    <net code="65" name="/EUT_TB_P4+" class="Default">
+      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+    </net>
+    <net code="66" name="/EUT_TB_P4-" class="Default">
+      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+    </net>
+    <net code="67" name="/GND" class="Default">
+      <node ref="H1" pin="1" pintype="passive"/>
+      <node ref="H2" pin="1" pintype="passive"/>
+      <node ref="H3" pin="1" pintype="passive"/>
+      <node ref="H4" pin="1" pintype="passive"/>
+      <node ref="J10" pin="2" pinfunction="Shell_2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Return_2" pintype="passive"/>
+      <node ref="J5" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
+      <node ref="J8" pin="1" pinfunction="Shield_1" pintype="passive"/>
+      <node ref="J8" pin="2" pinfunction="Return_2" pintype="passive"/>
+      <node ref="J9" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J9" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="K5" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
+      <node ref="K6" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
+      <node ref="R59" pin="2" pintype="passive"/>
+    </net>
+    <net code="68" name="/P1+" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="L1" pin="4" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="R49" pin="1" pintype="passive"/>
+    </net>
+    <net code="69" name="/P1-" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="L1" pin="3" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R50" pin="1" pintype="passive"/>
+    </net>
+    <net code="70" name="/P2+" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="L2" pin="4" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="R51" pin="1" pintype="passive"/>
+    </net>
+    <net code="71" name="/P2-" class="Default">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="L2" pin="3" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R28" pin="2" pintype="passive"/>
+      <node ref="R52" pin="1" pintype="passive"/>
+    </net>
+    <net code="72" name="/P3+" class="Default">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="L3" pin="4" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+      <node ref="R53" pin="1" pintype="passive"/>
+    </net>
+    <net code="73" name="/P3-" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="L3" pin="3" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R54" pin="1" pintype="passive"/>
+    </net>
+    <net code="74" name="/P4+" class="Default">
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="L4" pin="4" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="R55" pin="1" pintype="passive"/>
+    </net>
+    <net code="75" name="/P4-" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="L4" pin="3" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="R56" pin="1" pintype="passive"/>
+    </net>
+    <net code="76" name="/RLY_1" class="Default">
+      <node ref="J9" pin="5" pinfunction="RLY_1_5" pintype="passive"/>
+      <node ref="K5" pin="8" pinfunction="−_8" pintype="passive"/>
+    </net>
+    <net code="77" name="/RLY_2" class="Default">
+      <node ref="J9" pin="6" pinfunction="RLY_2_6" pintype="passive"/>
+      <node ref="K6" pin="8" pinfunction="−_8" pintype="passive"/>
+    </net>
+    <net code="78" name="/RLY_3" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J9" pin="7" pinfunction="RLY_3_7" pintype="passive"/>
+      <node ref="K1" pin="8" pinfunction="−_8" pintype="passive"/>
+      <node ref="K2" pin="8" pinfunction="−_8" pintype="passive"/>
+      <node ref="K3" pin="8" pinfunction="−_8" pintype="passive"/>
+      <node ref="K4" pin="8" pinfunction="−_8" pintype="passive"/>
+    </net>
+    <net code="79" name="/SH_EUT" class="Default">
+      <node ref="J1" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Shield_1" pintype="passive"/>
+      <node ref="R57" pin="1" pintype="passive"/>
+      <node ref="R58" pin="1" pintype="passive"/>
+    </net>
+    <net code="80" name="/SH_NODE" class="Default">
+      <node ref="K5" pin="4" pinfunction="NO1_4" pintype="passive"/>
+      <node ref="K6" pin="2" pinfunction="NC1_2" pintype="passive"/>
+      <node ref="R57" pin="2" pintype="passive"/>
+      <node ref="R58" pin="2" pintype="passive"/>
+    </net>
+    <net code="81" name="/SMA_OUT" class="Default">
+      <node ref="J10" pin="1" pinfunction="Center_1" pintype="passive"/>
+      <node ref="K5" pin="3" pinfunction="COM1_3" pintype="passive"/>
+    </net>
+    <net code="82" name="/TERM_49" class="Default">
+      <node ref="K6" pin="3" pinfunction="COM1_3" pintype="passive"/>
+      <node ref="R59" pin="1" pintype="passive"/>
+    </net>
+    <net code="83" name="unconnected-(J9-+3V3-Pad3)" class="Default">
+      <node ref="J9" pin="3" pinfunction="+3V3_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(J9-NC-Pad9)" class="Default">
+      <node ref="J9" pin="9" pinfunction="NC_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(J9-NC-Pad10)" class="Default">
+      <node ref="J9" pin="10" pinfunction="NC_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(J9-NC-Pad11)" class="Default">
+      <node ref="J9" pin="11" pinfunction="NC_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(J9-NC-Pad12)" class="Default">
+      <node ref="J9" pin="12" pinfunction="NC_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(J9-RLY_4-Pad8)" class="Default">
+      <node ref="J9" pin="8" pinfunction="RLY_4_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(K3-NC1-Pad2)" class="Default">
+      <node ref="K3" pin="2" pinfunction="NC1_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(K3-NC2-Pad7)" class="Default">
+      <node ref="K3" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(K4-NC1-Pad2)" class="Default">
+      <node ref="K4" pin="2" pinfunction="NC1_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(K4-NC2-Pad7)" class="Default">
+      <node ref="K4" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(K5-COM2-Pad6)" class="Default">
+      <node ref="K5" pin="6" pinfunction="COM2_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(K5-NC2-Pad7)" class="Default">
+      <node ref="K5" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(K5-NO2-Pad5)" class="Default">
+      <node ref="K5" pin="5" pinfunction="NO2_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(K6-COM2-Pad6)" class="Default">
+      <node ref="K6" pin="6" pinfunction="COM2_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(K6-NC2-Pad7)" class="Default">
+      <node ref="K6" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(K6-NO2-Pad5)" class="Default">
+      <node ref="K6" pin="5" pinfunction="NO2_5" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

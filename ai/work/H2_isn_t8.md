@@ -1,0 +1,42 @@
+STATUS: done
+
+## 결과 요약
+
+**→ 통합 `ISN_T8` Rev1 회로도와 145 × 100 mm, 2층 PCB를 작성했습니다.** Panel 2 업체 SMT·THT 실장용입니다. EUT·AE 맞은편 가장자리에 각 `RJHSE5380`, `1984633` 2개, `1729128` 1개를 배치했습니다. 모서리 4곳의 M3 접지 홀은 드릴 Ø3.2 mm, 동박 Ø6.5 mm입니다. 양쪽 `PoE 금지` 한글과 보드명을 F.SilkS 출력에서 확인했습니다. [회로도](../../hw/isn/isn_t8/isn_t8.kicad_sch), [PCB](../../hw/isn/isn_t8/isn_t8.kicad_pcb), [KiCad 프로젝트](../../hw/isn/isn_t8/isn_t8.kicad_pro), [XML 넷리스트](../../hw/isn/isn_t8/isn_t8.net.xml)
+
+**→ 최초 실장은 RJ45 링크 16개와 초크 4개입니다.** 단자대로 바꿀 때는 양쪽 RJ45 0 Ω 링크를 제거하고 대응하는 단자대 링크 16개를 실장합니다. 초크 우회 비교는 `L1–L4` 실장·`R49–R56` 미실장 상태와, `L1–L4` 제거·`R49–R56` 실장 상태를 비교합니다. RJ45 와이어 페어는 1/2, 3/6, 4/5, 7/8입니다. AE 실드는 GND에 본딩하고 EUT 실드는 결합 저항 쪽으로 분리했습니다.
+
+## 통합 ISN_T8 회로·릴레이 배치·VBUS 확인
+
+| `RLY_3` | 사용 접점과 분기 | 50 Ω 수신기 포함 공통모드 임피던스 |
+| --- | --- | --- |
+| OFF, 무전원 기본 2쌍 | K1·K2 NC → A, 4선 × 402 Ω. K3·K4 NC 개방 | 402/4 + 50 = **150.5 Ω** |
+| ON, 4쌍 | K1–K4 NO → B, 8선 × 804 Ω | 804/8 + 50 = **150.5 Ω** |
+
+**→ 각 선로는 100 nF·100 V C0G와 402 Ω·0.1% 2개를 거칩니다.** `IM03GR` 각 극의 COM은 `CM_NODE`에 연결했습니다. 수신 전압비는 두 모드 모두 **0.33223**, 분배계수는 **9.57 dB**입니다. `L1–L4`는 `744272222` 2.2 mH, 830 mA, 누설 인덕턴스 130 nH typ입니다. [Würth 데이터시트](https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf)
+
+**→ 릴레이 4개는 P3의 72 × 22 mm 영역에 놓았습니다.** 보드 로컬 중심은 (46, 58), (64, 58), (82, 58), (100, 58) mm이며 코트야드 간격은 9.50 mm입니다. 1.20 mm 폭·0.55 mm 간격의 차동 트렁크와 대칭 CM 분기를 사용했습니다. RJ45·단자대 분기의 쌍 내 중심선 길이 차는 각각 **0.01 mm 미만**이며 수직 비아 길이를 제외한 값입니다. B.Cu GND 면에 `CM_NODE` 버스의 로컬 포어 금지 영역을 뒀습니다. 스택업은 총 1.60 mm, 외층 2 oz 기준입니다. [G4](G4.md), [P3-rev](P3.md)
+
+**→ K5(`RLY_1`)는 SMA 입력을 고르고 K6(`RLY_2`)는 반대 경로를 49.9 Ω으로 종단합니다.** OFF/OFF는 데이터 측정·실드 종단, ON/ON은 실드 측정·데이터 종단입니다. RF 인가를 멈춘 상태에서 두 출력을 함께 전환합니다. 실드 결합은 `CRM2512-FX-2000ELF` 200 Ω·2 W 두 개 병렬로 100 Ω입니다. [Omron 데이터시트](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf)
+
+**→ `J_CTRL`은 J9이며 1~8번은 +5V_VBUS, GND, +3V3, GND, RLY_1, RLY_2, RLY_3, RLY_4 순서입니다.** +3V3와 예비 RLY_4는 헤더에서 이름을 유지하고 보드 내 부하는 두지 않았습니다. 9–12번은 NC입니다. K1–K4 코일은 1번·8번을 각각 +5V_VBUS·RLY_3에 4병렬로 연결했고, D1 `S1B-13-F`의 캐소드를 +5V_VBUS에 뒀습니다. K5·K6 환류는 CTRL_2 `TBD62003` COM의 +5V_VBUS 연결을 회로도에 명시했습니다.
+
+**→ CTRL_2 활성 VBUS는 공칭 188.9 mA, 최악 223.3 mA 계산값입니다.** 동시 여자, 5.25 V·코일 저항 −10% 조건에서 500 mA 대비 여유는 **276.7 mA**입니다. 열거 전 코일 OFF 기준은 34.4 mA 공칭, 43.0 mA 최대입니다. [G4 예산](G4.md)
+
+## KiCad 10.0 ERC/DRC 검증 결과
+
+- `temp/H2-A/verify_isn_t8_math.py` 실행 통과. KiCad XML을 읽어 분기·접점·종단·코일·VBUS와 두 모드 계산을 확인했습니다.
+- `sch export netlist --format kicadxml` 성공. `sch erc --format json --exit-code-violations`는 **오류 0, 경고 0**입니다.
+- `pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations`는 **오류 0, 경고 0, 미연결 0, 회로도 패리티 0**입니다. 채워진 구리면을 PCB에 저장했습니다.
+- 실행 증거는 로컬 `temp/H2-A/`의 `math.json`, `erc.json`, `drc.json`, `breakout_skew.json`, `ISN_T8_silk.svg`, `gerber/`에 있습니다.
+
+## STATE.md 반영 사항
+
+**→ §6·§8·§9 병합용.** H2-A 완료. 통합 2층 ISN_T8 Rev1 파일과 XML 넷리스트 생성. P3 릴레이 배치 및 무전원 2쌍·데이터 기본 적용. 명목 150.5 Ω·9.57 dB, CTRL_2 VBUS 188.9/223.3 mA. ERC·DRC·미연결·회로도 패리티 모두 0. 1 GbE 부품 등급과 1월 시제품 검증을 열린 항목으로 유지합니다.
+
+## 미검증 / 결정 필요 사항
+
+**→ [unverified] R2/R3 1 GbE 커넥터 등급.** Amphenol `RJHSE5380`의 공개 등급은 **100BASE-T**, Phoenix Contact `1984633`은 **100 Mbit/s**입니다. 1월에 **4쌍 1 GbE와 2쌍 100 Mb/s**를 각각 RJ45와 단자대에서 직결·삽입 비교해 양방향 협상 속도, CRC/FCS·프레임 손실·재협상을 기록합니다. R2/R3에서 1 GbE 보증이 필요하거나 링크가 기준을 벗어나면, **동일 랜드 패턴의 차폐 Cat5e/Cat6 RJ45**를 핀·앵커·실드 탭·케이스 치수까지 대조하고 R3 전에 교체 여부를 결정합니다. 단자대의 1 GbE 사용 범위는 별도로 판단합니다. [Amphenol RJHSE5380](https://www.amphenol-cs.com/product/rjhse5380.html), [Phoenix Contact 1984633](https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-pt-15-4-35-h-1984633?type=pdf#page=2)
+
+**→ [unverified] RF와 CTRL_2 통합 시험.** 양 모드 150 ± 20 Ω·분배·LCL·실드 격리, 초크 A/B와 차동 임피던스 100 Ω 목표를 실측합니다. 150 kHz–30 MHz와 9.5 ± 1.0 dB는 시험 후보입니다. SMA의 계산 기준은 외부 50 Ω 수신기입니다. 수신기 미접속 시 U4의 포트 S11 판정은 R2에서 확인합니다. CTRL_2의 RLY_3 병렬 싱크 구현과 4.5 V·50 °C 구동, 열거 전·USB 해제 기본 상태, RF 인가 중 전환 차단 및 PC 상태 일치도 함께 확인합니다. [승인 설계](../../design/design.md), [G4](G4.md)
+
