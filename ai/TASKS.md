@@ -42,7 +42,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page (v2.2 done; 1 oz cost update after P2-rev4) | P2-rev4 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.2; 1 oz update pending P2-rev4) |
 | D4 | 3D usage guide (Stage 1 KiCad GLB + status badges DONE → Stage 2 remaining products/scenes → R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | in_progress (Stage 1 done; Stage 2 starting) |
-| H1 | LISN schematic + layout (R2 rework: +2 G6K +1 HF3 L3 +/−, 16-pin J_CTRL, VBUS check) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 rework) |
+| H1 | LISN schematic + layout (R2 rework + 1 oz 35 µm: L3 5-mode, 16-pin J_CTRL, VBUS PASS) | R2 | `hw/lisn/` | GPT 6.2 + Gemini wrap | done (R2 재검토 대기) |
 | H2 | Unified ISN_T8 (16-pin J_CTRL done) + 2-wire BMS ISN (done) + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | Gemini (`H2-CTRL`) | in_progress (ISN_T8 & BMS_ISN done; CTRL_1/2 running) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
