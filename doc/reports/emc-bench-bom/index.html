@@ -180,10 +180,15 @@
         <dt>판넬 1 · 245 × 194 mm</dt>
         <dd>12월 말 제작 도면 발송. 4층 기판 4매는 전량 미실장입니다. 부품 1세트에 제어 칩 <code>STM32F072CBT6</code>와 USB-C 단자 <code>USB4105-GF-A</code> 여유분을 각 2개 포함합니다.</dd>
         <dt>옵션 A · 324 × 310 mm</dt>
-        <dd>주입 키트 3종 추가 견적입니다. 판넬 2 한 매의 왼쪽 5개 실장은 동일합니다. 오른쪽 지그 9개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 원판당 9매 계산이며 가로 가공 여유 2 mm는 업체에 확인합니다. 키트 부품 31개는 $48.57 추가 예상입니다.</dd>
+        <dd>주입 키트 3종 추가 견적입니다. 판넬 2 한 매의 왼쪽 5개 실장은 동일합니다. 오른쪽 지그 9개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 원판당 9매 계산이며 가로 가공 여유 2 mm는 업체에 확인합니다. <span id="option-a-parts"></span></dd>
         <dt>견적·결제·납품</dt>
-        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. 정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다.</dd>
+        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. 정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다. <span data-assembly-version="v2.2" hidden>판넬 1 금액 고정 조건은 민서가 문안을 정하면 견적 요청서에 넣습니다.</span></dd>
       </dl>
+      <details id="r2-changes" class="assembly-changes" data-assembly-version="v2.2" hidden>
+        <summary>R2 전원선 전환 회로와 16핀 제어 단자</summary>
+        <p>전원선 측정기에 <code>K_LINE</code>과 <code>K_PM</code>용 <code>G6K-2F-RF-DC5</code> 2개, <code>K_OUT</code>용 HF3 <code>1462051-2</code> 1개를 추가합니다. 선택하지 않은 선을 종단하는 49.9 Ω 저항과 릴레이 환류용 <code>S1B-13-F</code>를 각 2개 추가합니다.</p>
+        <p><code>J_CTRL</code>은 2 × 8(16핀), 2.54 mm 수직 핀 헤더 <code>61301621121</code>을 씁니다. <code>LISN_MAIN</code>, <code>ISN_T8</code>, <code>CTRL_1</code>, <code>CTRL_2</code>에 각 1개를 수삽합니다. 공용 견적에서 옮긴 4개이며 수삽 견적은 16핀 늘어 총 173핀입니다.</p>
+      </details>
       <details class="assembly-changes">
         <summary>통합 통신선 측정기와 수동 지그 변경</summary>
         <p>통신선 측정기 <code>ISN_T8</code> 한 장에서 이더넷 2쌍·4쌍 모드를 전환합니다. <code>IM03GR</code> 릴레이 4개와 보호 다이오드 <code>S1B-13-F</code> 1개를 실장합니다. 기존 <code>ISN_T4</code>와 제어 보드 <code>CTRL_3</code>는 삭제했습니다.</p>
@@ -192,9 +197,11 @@
       <div class="missing-callout reconciliation-callout">
         <h3>회로·제작 검토(R2·R3) 후 발주표 대조 <span class="flag flag--check">[미검증]</span></h3>
         <ul>
-          <li>전원선 측정기(LISN)의 <code>S1B-13-F</code>는 견적 1개, 회로 검토본 5개입니다. 추가 4개와 별도로 추가 표시(ADD)된 보호·고주파 부품 12개를 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
+          <li data-assembly-version="v2.1" hidden>전원선 측정기(LISN)의 <code>S1B-13-F</code>는 견적 1개, 회로 검토본 5개입니다. 추가 4개와 별도로 추가 표시(ADD)된 보호·고주파 부품 12개를 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
+          <li data-assembly-version="v2.2" hidden><code>S1B-13-F</code> 견적은 전원선 측정기 3개(D5와 R2 환류용 2개), 통합 통신선 측정기 1개입니다. R2 이전 환류 다이오드 4개(D8–D11)의 유지 여부와 추가 표시(ADD)된 보호·고주파 부품 12개를 최종 발주표와 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
           <li>통합 통신선 측정기의 랜선 단자 <code>RJHSE5380</code>와 나사 단자 <code>1984633</code>의 공개 등급은 각각 100BASE-T(100 Mbit/s급)와 초당 100메가비트입니다. 두 접속 방식에서 1 GbE(초당 1기가비트 이더넷) 등급과 연결을 확인합니다.</li>
-          <li>판넬 2는 동박 2 oz(약 70 µm)를 기본으로 하고 1 oz(약 35 µm) 비교 견적을 받습니다. 얇은 동박 적용은 실제 두께와 24 V·2.5 A에서 온도가 안정됐을 때의 발열을 확인한 뒤 결정합니다.</li>
+          <li data-assembly-version="v2.1" hidden>판넬 2는 동박 2 oz(약 70 µm)를 기본으로 하고 1 oz(약 35 µm) 비교 견적을 받습니다. 얇은 동박 적용은 실제 두께와 24 V·2.5 A에서 온도가 안정됐을 때의 발열을 확인한 뒤 결정합니다.</li>
+          <li data-assembly-version="v2.2" hidden>판넬 2 동박 2 oz / 1 oz는 견적 차이를 보고 민서가 확정합니다. 2.5 A 연속 조건에서 계산한 최대 온도 상승(ΔT)은 1 oz 약 11.06 °C, 2 oz 약 5.53 °C입니다. 1 oz도 적용할 수 있습니다.</li>
         </ul>
       </div>
     </section>
@@ -237,7 +244,7 @@
           <dt>오차와 감쇠 단위</dt>
           <dd>ppm은 100만분율로, ±20 ppm은 기준값에서 100만분의 20만큼 오르내리는 오차입니다. dB는 신호가 얼마나 커지거나 줄어드는지 나타내는 단위입니다.</dd>
           <dt>판넬</dt>
-          <dd>여러 보드를 한 번에 만드는 큰 기판입니다. 판넬 필터의 ‘양쪽’은 두 판넬에 쓰는 품목입니다. v2.1의 미실장 동봉은 업체가 부품을 기판에 붙이지 않고 함께 보내는 방식입니다.</dd>
+          <dd>여러 보드를 한 번에 만드는 큰 기판입니다. 판넬 필터의 ‘양쪽’은 두 판넬에 쓰는 품목입니다. v2.1부터 표시하는 미실장 동봉은 업체가 부품을 기판에 붙이지 않고 함께 보내는 방식입니다.</dd>
         </dl>
       </details>
     </section>

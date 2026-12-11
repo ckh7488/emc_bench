@@ -142,6 +142,8 @@
   const deliveryFilter = byId("delivery-filter");
   const searchFilter = byId("search-filter");
   const selectFilters = [groupFilter, statusFilter, panelFilter, deliveryFilter];
+  const assembly = byId("assembly");
+  const assemblyNotes = assembly.querySelectorAll("[data-assembly-version]");
   const resetFilters = byId("reset-filters");
   const tableFrame = byId("table-frame");
   const tableBody = byId("part-rows");
@@ -367,8 +369,17 @@
     byId("comparison").hidden = others.length === 0;
     byId("document-date").dateTime = current.date;
     byId("document-date").textContent = current.date;
-    byId("assembly").hidden = current.version !== "v2.1";
-    byId("assembly-link").hidden = byId("assembly").hidden;
+    assembly.hidden = !split;
+    byId("assembly-link").hidden = assembly.hidden;
+    for (const note of assemblyNotes) note.hidden = note.dataset.assemblyVersion !== current.version;
+    const optionA = current.optionA;
+    if (optionA) {
+      const addOn = amountFromUsd(optionA.addUsd);
+      byId("option-a-parts").textContent =
+        `키트 부품 ${optionA.qty}개 동봉분은 ${usdDelta(addOn)}입니다. 옵션 A 포함 예상 합계는 ${current.quantity + optionA.qty}개 · ${usd(current.total + addOn)}입니다.`;
+    } else {
+      byId("option-a-parts").textContent = "키트 부품 31개는 $48.57 추가 예상입니다.";
+    }
     byId("delivery-field").hidden = !split;
     byId("legacy-loose-option").hidden = split;
     if (!split) deliveryFilter.value = "";
