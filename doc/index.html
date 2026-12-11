@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMC 사전시험 벤치 문서 목록 | ATLAS</title>
+<link rel="stylesheet" href="assets/theme.v1.css">
+<link rel="icon" href="assets/favicon.svg">
+<style>
+body{margin:0;line-height:1.7;word-break:keep-all}
+.top{padding:15px max(22px,calc((100vw - var(--sc-width))/2 + 40px));border-bottom:1px solid var(--sc-line);display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;background:var(--sc-surface)}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.review-tag{font-size:11px;color:var(--sc-accent);background:var(--sc-accent-soft);border:1px solid var(--sc-line);border-radius:5px;padding:2px 7px;white-space:nowrap}
+main{max-width:var(--sc-width);margin:auto;padding:0 40px 40px}
+.intro{padding:44px 0 18px;max-width:860px}
+h1{font-size:36px;line-height:1.35;letter-spacing:-.03em;margin:0 0 12px}
+.lead{font-size:18px;margin:0 0 10px}
+.meta{font-size:13px;color:var(--sc-muted);margin:0}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:var(--sc-radius);padding:22px 24px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--sc-accent);transform:translateY(-1px)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--sc-muted)}
+.card h2{font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:0}
+.card p{margin:0;font-size:14px;color:var(--sc-muted)}
+.card-foot{margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--sc-accent)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid var(--sc-line)}
+.badge.wip{color:var(--sc-focus);background:#fdf3ea;border-color:#efd0b6}
+.badge.done{color:var(--sc-accent);background:var(--sc-accent-soft);border-color:#b7dcd3}
+.note{margin-top:24px;background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:var(--sc-radius);padding:18px 22px;font-size:14px;color:var(--sc-muted)}
+@media(max-width:700px){main{padding:0 22px 24px}.intro{padding-top:30px}h1{font-size:27px}.lead{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">EMC 사전시험 벤치</span>
+  <span class="review-tag">문서 모음 · 갱신 2026-12-11</span>
+</header>
+<main>
+  <section class="intro">
+    <h1>사내 EMC 사전시험 벤치 문서</h1>
+    <p class="lead">최상위 요구사항을 기준으로 진행 현황, 일정, 부품 목록, 3차원 사용 안내를 한곳에서 확인합니다.</p>
+    <p class="meta">기준 문서: spec/spec.md · 오프라인 파일 열기 전용 · 최신 갱신 2026-12-11</p>
+  </section>
+
+  <section aria-label="문서 목록" class="list">
+    <a class="card" href="reports/emc-bench-flow/index.html">
+      <div class="card-head">
+        <span>2026-12-11</span>
+        <span class="badge wip">● 작성 중</span>
+      </div>
+      <h2>진행 흐름과 다음 할 일</h2>
+      <p>6단계 전체 공정 중 현재 위치, 담당자별 다음 할 일, 검토 시점과 작업 기록을 한눈에 봅니다.</p>
+      <div class="card-foot">페이지 열기 →</div>
+    </a>
+
+    <a class="card" href="reports/emc-bench-schedule/index.html">
+      <div class="card-head">
+        <span>2026-12-11</span>
+        <span class="badge wip">● 작성 중</span>
+      </div>
+      <h2>일정표와 발송 계획</h2>
+      <p>12월 14일 가견적부터 12월 17일 핵심 거버 발송, 2027년 1월 검증까지의 날짜별 일정과 판넬 2 우선 발송 제안을 정리합니다.</p>
+      <div class="card-foot">페이지 열기 →</div>
+    </a>
+
+    <a class="card" href="reports/emc-bench-bom/index.html">
+      <div class="card-head">
+        <span>2026-12-11</span>
+        <span class="badge wip">● 작성 중</span>
+      </div>
+      <h2>부품 목록과 판본 이력</h2>
+      <p>보드 묶음별 부품 목록, 판본 변경 이력, 수정과 확인이 필요한 항목을 필터로 찾아봅니다.</p>
+      <div class="card-foot">페이지 열기 →</div>
+    </a>
+
+    <a class="card" href="reports/emc-bench-guide-3d/index.html">
+      <div class="card-head">
+        <span>2026-12-11</span>
+        <span class="badge wip">● 작성 중</span>
+      </div>
+      <h2>3차원 사용 안내</h2>
+      <p>전원선 노이즈 측정, 이더넷 통신선 측정, 근접장 프로브 스캔, 콤 제너레이터 자가 점검 구성을 3차원 화면으로 살펴봅니다.</p>
+      <div class="card-foot">페이지 열기 →</div>
+    </a>
+  </section>
+
+  <section class="note">
+    각 카드는 작업이 완료되면 상태가 <strong>완료</strong>로 바뀌고 바로 열어볼 수 있습니다. 모든 페이지는 인터넷 연결 없이 파일을 두 번 클릭해 열리도록 제작합니다.
+  </section>
+</main>
+</body>
+</html>

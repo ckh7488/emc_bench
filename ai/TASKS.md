@@ -30,17 +30,17 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 
 | ID | Task | Needs | Writes (exclusive) | Suggest | Status |
 |---|---|---|---|---|---|
-| G1 | Sourcing for LISN 60 V (CO-1 §1) | – | `ai/work/G1.md` | Gemini | todo |
-| G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | todo |
-| G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | todo |
-| P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT | todo |
-| P3 | Panel re-split | – | `ai/work/P3.md` | GPT | todo |
-| P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT | todo |
+| G1 | Sourcing for LISN 60 V (CO-1 §1) | – | `ai/work/G1.md` | Gemini | in_progress |
+| G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | in_progress |
+| G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | in_progress |
+| P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT | in_progress |
+| P3 | Panel re-split | – | `ai/work/P3.md` | GPT | in_progress |
+| P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT | in_progress |
 | P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT | todo |
-| D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT | todo |
-| D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | GPT | todo |
-| D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT | todo |
-| D4 | 3D usage guide | – | `doc/reports/emc-bench-guide-3d/` | GPT | todo |
+| D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5) | in_progress |
+| D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | GPT (assigned: Opus 5.5) | in_progress |
+| D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT | in_progress |
+| D4 | 3D usage guide | – | `doc/reports/emc-bench-guide-3d/` | GPT (assigned: Opus 5.5) | in_progress |
 | H1 | LISN schematic + layout | P4, R1 | `hw/lisn/` | GPT | todo |
 | H2 | ISN T4 + 2-wire ISN schematic + layout | P4, R1 | `hw/isn/` | GPT | todo |
 | H3 | Limiter, L-pads, OSL jig, IEC 100 Ω term, coil jig (Panel 2 fixtures) | P4, R1 | `hw/fixtures/` | GPT | todo |
