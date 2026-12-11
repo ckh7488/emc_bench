@@ -42,7 +42,7 @@
       }
       // The first range includes its lower bound. Adjacent reference ranges start above 30 MHz.
       const found = ranges.find(([start, end], index) => value <= end && (index ? value > start : value >= start));
-      const state = found?.[2] || "forbidden";
+      const state = item.id === "near-field" ? "reference" : found?.[2] || "forbidden";
       const hasMap = ranges.length > 0;
       const conditional = item.id === "receiver" ? "연결 어댑터 기준" : "교정 범위 확인";
       const label = !frequency.validity.valid || !Number.isFinite(value) ? "주파수 입력" : hasMap ? labels[state] : conditional;
