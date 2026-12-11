@@ -43,7 +43,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D3 | BOM page (v2.2 1 oz + EMC v2 + DFM BOM-67 +3 sync: 492 pcs / $793.63) | P2-dfm | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (DFM rev5) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs → Gate R4; lisn.glb refresh after H1-emc-fix) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (Stage 1+2 complete; R4 ready) |
 | H1 | LISN schematic + layout (DFM: +5V_VBUS 100nF×2 & J5 ≥0.25 mm) | R2 | `hw/lisn/` | GPT + Gemini | in_progress (DFM) |
-| H2 | Unified ISN_T8 (DFM: +5V_VBUS 100nF×1) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | in_progress (ISN_T8 DFM) |
+| H2 | Unified ISN_T8 (DFM C9 +5V_VBUS 완료 · 0 ERC/DRC) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (ISN_T8 DFM 완료 · 0 ERC/DRC) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 | V0 | Shared ngspice-45.2 CLI runner + standalone KiCad 10.0 PCB parasitic extractor | – | `tools/run_ngspice.py`, `tools/pcb_parasitics.py`, `ai/work/V0.md` | Gemini | done |

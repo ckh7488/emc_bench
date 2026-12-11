@@ -21,18 +21,21 @@ STATUS: done
 
 **→ `J_CTRL`은 J9이며 공통 16핀 `CTRL_2` 1:1 정합을 위해 2×8 (16핀) 헤더(`61301621121` / `Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical`)로 상향했습니다(R2 #2).** 1–12번은 기존과 100% 동일합니다(1:`+5V_VBUS`, 2:`GND`, 3:`+3V3` NC, 4:`GND`, 5:`RLY_1`, 6:`RLY_2`, 7:`RLY_3`, 8:`RLY_4` NC, 9–12:`NC`). 추가된 13–16번은 **13:`NC`**(LISN `RLY_5/LINE_MODE` 미사용), **14:`NC`**(LISN `RLY_6/PM_SEL` 미사용), **15:`GND`**(보드 `B.Cu` GND 면 직결), **16:`NC`**(예비 `RLY_7`)로 배선하고 모든 미사용 핀에 KiCad 무접속(no-connect) 플래그를 배치했습니다. K1–K4 코일은 1번·8번을 각각 `+5V_VBUS`·`RLY_3`에 4병렬로 연결했고, D1 `S1B-13-F`의 캐소드를 `+5V_VBUS`에 뒀습니다. K5·K6 환류는 CTRL_2 `TBD62003` COM의 `+5V_VBUS` 연결을 회로도에 명시했습니다.
 
+**→ R3 사전 구조 노이즈·DFM 보완(H2-A-dfm)으로 `+5V_VBUS` 로컬 디커플링 커패시터 `C9`를 추가하고 `J10` 동박-기판 외곽 간격을 재확인했습니다.** 기존 커패시터가 `C1`–`C8`임을 확인한 뒤, **`C9` (`100nF 50V X7R`, `BOM-67`, MPN `C1206C104K5RACTU`, `Capacitor_SMD:C_1206_3216Metric`)** 1개를 회로도와 PCB의 `/+5V_VBUS`–`/GND` 사이에 추가했습니다. 기존 배선 변경 없이 `J9` 1번 핀 `(151.0, 66.0) mm` 인접 `/+5V_VBUS` 비아 `(156.0, 71.0) mm`에 직결 탭(0.45 mm `F.Cu` 스터브 1.325 mm)으로 연결하고, **`C9` 중심 `(158.8, 71.0) mm` (보드 로컬 `(133.8, 41.0) mm`, 0°)** 에 배치했습니다. GND 패드(우측 가장자리 `x = 160.85 mm`) 옆 **`(161.55, 71.0) mm`에 전용 `0.3/0.6 mm` GND 비아**를 배치해 패드 가장자리–비아 중심 거리 **0.70 mm** (동박 가장자리 간 0.40 mm, 기준 `≤ 1.0 mm` 만족)로 `B.Cu` GND 면에 직결했습니다. `/SH_NODE`와 최소 1.48 mm, `/CM_NODE` 킵아웃과 25.47 mm, 차동 페어와 24.98 mm 이격해 침범 0건입니다. 또한 `J10` (`142-0701-851`, 중심 `(170.0, 89.9) mm`) 전 패드의 기판 외곽(`x = 170.0 mm`) 동박 이격이 최소 **0.250 mm** (`≥ 0.25 mm`)임을 확인했습니다.
+
 **→ CTRL_2 활성 VBUS는 공칭 188.9 mA, 최악 223.3 mA 계산값입니다.** 동시 여자, 5.25 V·코일 저항 −10% 조건에서 500 mA 대비 여유는 **276.7 mA**입니다. 열거 전 코일 OFF 기준은 34.4 mA 공칭, 43.0 mA 최대입니다. [G4 예산](G4.md)
 
 ## KiCad 10.0 ERC/DRC 검증 결과
 
-- `temp/H2-A/verify_isn_t8_math.py` 실행 통과. KiCad XML을 읽어 16핀 `J9`(`61301621121`, 1–12번 유지·15번 `GND`·13/14/16번 `NC`), 분기·접점·종단·코일·VBUS와 두 모드 계산을 재확인했습니다.
-- `sch export netlist --format kicadxml` 성공. `sch erc --format json --exit-code-violations`는 **오류 0, 경고 0**입니다.
-- `pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations`는 **오류 0, 경고 0, 미연결 0, 회로도 패리티 0**입니다. 채워진 구리면을 PCB에 저장했고 `J9` 핀 15가 `B.Cu` GND 면에 직결됨을 확인했습니다.
-- 실행 증거는 로컬 `temp/H2-A/`의 `math.json`, `erc.json`, `drc.json`, `breakout_skew.json`, `ISN_T8_silk.svg`, `gerber/`에 있습니다.
+- `temp/H2-A/verify_isn_t8_math.py` 실행 통과(EXIT 0). KiCad XML을 읽어 16핀 `J9`(`61301621121`, 1–12번 유지·15번 `GND`·13/14/16번 `NC`), 분기·접점·종단·코일·VBUS와 두 모드 계산을 재확인했습니다.
+- `temp/H2-A-dfm/audit_dfm.py` 실행 통과(EXIT 0). `C9` (`100nF 50V X7R`, `BOM-67`, `C1206C104K5RACTU`)의 `/+5V_VBUS`·`/GND` 접속, 중심 `(158.8, 71.0) mm`, 전용 `0.3/0.6 mm` GND 비아 `(161.55, 71.0) mm` (패드 가장자리–비아 중심 0.70 mm ≤ 1.0 mm), `J10` 동박–기판 외곽 이격 **0.250 mm** (≥ 0.25 mm), 기존 신호/RF/전원 배선 변경 0건, `.lck` 파일 0건을 검증했습니다.
+- `sch export netlist --format kicadxml` 성공(EXIT 0). `sch erc --format json --exit-code-violations`는 **오류 0, 경고 0** (EXIT 0)입니다.
+- `pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations`는 **오류 0, 경고 0, 미연결 0, 회로도 패리티 0** (EXIT 0)입니다. 채워진 구리면을 PCB에 저장했고 `J9` 핀 15 및 `C9` 전용 GND 비아가 `B.Cu` GND 면에 직결됨을 확인했습니다.
+- 실행 증거는 로컬 `temp/H2-A/` (`math.json`, `breakout_skew.json`, `ISN_T8_silk.svg`, `gerber/`) 및 `temp/H2-A-dfm/` (`erc.json`, `drc.json`, `audit_dfm.py`, `audit_dfm.json`, `sch_c9_crop.png`, `pcb_fcu_crop.png`)에 있습니다.
 
 ## STATE.md 반영 사항
 
-**→ §6·§8·§9 병합용.** H2-A / H2-A-hdr 완료. 통합 2층 ISN_T8 Rev1 파일과 XML 넷리스트 갱신(`J9` `J_CTRL` 헤더 2×6 → 2×8 16핀 `61301621121` 상향, 1–12번 100% 유지, 15번 `GND`, 13/14/16번 `NC`). P3 릴레이 배치 및 무전원 2쌍·데이터 기본 적용. 명목 150.5 Ω·9.57 dB, CTRL_2 VBUS 188.9/223.3 mA. 재검증 결과 ERC·DRC·미연결·회로도 패리티 모두 0. 1 GbE 부품 등급과 1월 시제품 검증을 열린 항목으로 유지합니다.
+**→ §6·§8·§9 병합용.** H2-A / H2-A-hdr / H2-A-dfm 완료. 통합 2층 ISN_T8 Rev1 파일과 XML 넷리스트 갱신(`J9` `J_CTRL` 헤더 2×6 → 2×8 16핀 `61301621121` 상향, 1–12번 100% 유지, 15번 `GND`, 13/14/16번 `NC`; R3 사전 DFM 보완으로 `J9` 1번 핀 인접 `+5V_VBUS` 디커플링 `C9` `100nF 50V X7R` 1206 `BOM-67`을 `(158.8, 71.0) mm`에 기존 배선 변경 없이 추가하고 전용 `0.3/0.6 mm` GND 비아를 패드 가장자리 0.70 mm 거리에 배치, `J10` 동박–기판 외곽 ≥ 0.25 mm 확인). P3 릴레이 배치 및 무전원 2쌍·데이터 기본 적용. 명목 150.5 Ω·9.57 dB, CTRL_2 VBUS 188.9/223.3 mA. 재검증 결과 ERC·DRC·미연결·회로도 패리티 모두 0. 1 GbE 부품 등급과 1월 시제품 검증을 열린 항목으로 유지합니다.
 
 ## 미검증 / 결정 필요 사항
 

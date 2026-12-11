@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:20",
+  updatedAt: "2026-12-11 20:22",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:22",
+      title: "통합 이더넷 측정기(ISN_T8) DFM 보완 완료 (H2-A-dfm: J9 옆 C9 100 nF 추가 · ERC/DRC 0건)",
+      actor: "Gemini 실행기 · 오케스트레이터",
+      detail: "통합 ISN_T8의 J9 핀 1 옆에 +5V_VBUS 100 nF/50 V 1206 X7R 디커플링(C9, BOM-67, 전용 0.3/0.6 mm 접지 비아 패드 끝 0.70 mm ≤1.0 mm, 기존 배선 변경 0건, J10 외곽 간격 0.250 mm 확인)을 반영해 KiCad ERC·DRC·미연결·패리티 0건과 verify_isn_t8_math.py 통과를 독립 검증함."
+    },
     {
       time: "2026-12-11 20:20",
       title: "부품 목록·견적 요청서(P2-dfm: 492개·793.63달러) 및 판넬 2 탭 금지 변 표(P3-dfm) 완료 · D3-dfm 착수",

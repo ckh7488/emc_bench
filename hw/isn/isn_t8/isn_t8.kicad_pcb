@@ -8047,6 +8047,166 @@
 			)
 		)
 	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
+		(uuid "6ba38d76-5c9b-5463-8f16-a62dd2a892d4")
+		(at 158.8 71)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C9"
+			(at 0 -1.75 0)
+			(layer "F.SilkS")
+			(uuid "6a036f24-7d1d-52e5-856e-cbffa0e0e252")
+			(effects
+				(font
+					(size 0.85 0.85)
+					(thickness 0.13)
+				)
+			)
+		)
+		(property "Value" "100nF 50V X7R"
+			(at 0 1.85 0)
+			(layer "F.Fab")
+			(uuid "a0d77338-4133-5bde-b644-3e417e9cef5d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f2345183-40cd-5c98-8544-282e36973f57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "BOM-67 +5V_VBUS decoupling at J9"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c3ab8f01-552c-5ea6-9c16-7df280239070")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6e392ea1-5b56-5920-b024-4843d4cdf155")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K5RACTU"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac39d888-b951-5d71-9f92-8cb680ea0ef3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/5424c367-3105-592e-9683-8e48c2ed21ab/c3fdaa4f-fa3c-5628-b316-2c3e2b648502")
+		(sheetfile "isn_t8.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "97738207-2466-50f5-81fb-7ed65dd65463")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ac172fc9-f8ed-511d-87a6-64920aaf41cf")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "a5cc3e57-cb42-5f6a-8681-7d80f7d597d3")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "c468a388-3aa5-5183-aa64-2e7e6dcd9e9e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "7951ef7d-2567-58ca-80ae-6353dcb03666")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "/+5V_VBUS")
+			(uuid "ffc573e3-bbe4-56bf-921f-1e7215ed5aaa")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "/GND")
+			(uuid "182be409-de5b-5123-a917-75f63010e215")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "isn_t8_local:744272222"
 		(layer "F.Cu")
 		(uuid "6dae0251-ecfa-4f90-acda-6fe6cf887ece")
@@ -18881,6 +19041,14 @@
 		(uuid "70a84db9-0718-45b1-8c65-e6b98624f9f1")
 	)
 	(segment
+		(start 156 71)
+		(end 157.325 71)
+		(width 0.45)
+		(layer "F.Cu")
+		(net "/+5V_VBUS")
+		(uuid "82c2ca27-7d26-52fd-81fd-f86889733890")
+	)
+	(segment
 		(start 163.8 86.8)
 		(end 163.2 87.4)
 		(width 0.43)
@@ -20609,6 +20777,14 @@
 		(uuid "7e5ca422-4c4a-48ff-a405-3628c5b91fc1")
 	)
 	(segment
+		(start 160.275 71)
+		(end 161.55 71)
+		(width 0.45)
+		(layer "F.Cu")
+		(net "/GND")
+		(uuid "c2ec9110-40d4-50c5-b319-cf9f3eebf2eb")
+	)
+	(segment
 		(start 167.65 86.45)
 		(end 167 86.45)
 		(width 0.45)
@@ -20639,6 +20815,14 @@
 		(layer "F.Cu")
 		(net "/GND")
 		(uuid "ef6af7a9-e630-4f3b-bab2-4859a845d827")
+	)
+	(via
+		(at 161.55 71)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "/GND")
+		(uuid "5abfeeab-7f4f-5076-ab36-20e38bbe3e48")
 	)
 	(via
 		(at 160.55 97.45)

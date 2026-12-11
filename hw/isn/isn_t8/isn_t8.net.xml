@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>d:\emc_bench\hw\isn\isn_t8\isn_t8.kicad_sch</source>
-    <date>2026-12-11T16:58:29</date>
+    <source>D:\emc_bench\hw\isn\isn_t8\isn_t8.kicad_sch</source>
+    <date>2026-12-11T20:20:30</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -223,6 +223,33 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>aad1a32b-50df-5d4a-939a-4a8fd75c35ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100nF 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>BOM-67 +5V_VBUS decoupling at J9</description>
+      <fields>
+        <field name="MPN">C1206C104K5RACTU</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">BOM-67 +5V_VBUS decoupling at J9</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="C1206C104K5RACTU"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="isn_t8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3fdaa4f-fa3c-5628-b316-2c3e2b648502</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2638,6 +2665,7 @@
   </libraries>
   <nets>
     <net code="1" name="/+5V_VBUS" class="Default">
+      <node ref="C9" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="J9" pin="1" pinfunction="+5V_VBUS_1" pintype="passive"/>
       <node ref="K1" pin="1" pinfunction="+_1" pintype="passive"/>
@@ -2936,6 +2964,7 @@
       <node ref="R32" pin="1" pintype="passive"/>
     </net>
     <net code="67" name="/GND" class="Default">
+      <node ref="C9" pin="2" pintype="passive"/>
       <node ref="H1" pin="1" pintype="passive"/>
       <node ref="H2" pin="1" pintype="passive"/>
       <node ref="H3" pin="1" pintype="passive"/>
