@@ -34,9 +34,9 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | done |
 | G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P3 | Panel re-split | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | in_progress |
+| P3 | Panel re-split | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | todo |
+| P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v1; v2 pending P2) |
