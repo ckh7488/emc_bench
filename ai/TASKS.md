@@ -60,15 +60,15 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet; V-cut 금지·밀링+탭) | – | `ai/work/P3.md` | GPT + Gemini | done (DFM 탭 금지 변) |
-| P4 | Design numbers table (approved 2026-12-11 + Claude DFM pass) | – | `design/design.md` | Gemini | done (DFM rev7) |
-| P2 | BOM v2.2 + RFQ (1 oz + EMC v2 + Claude DFM BOM-67 +3 & V-cut 금지) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (DFM rev6; 판넬 1 금액 고정 문안 대기) |
+| P4 | Design numbers table (approved 2026-12-11 + 첫 제작 기본 검사·40 dB 과도 규칙 반영) | – | `design/design.md` | Gemini | done (basic rev8) |
+| P2 | BOM v2.2 + RFQ (1 oz + EMC v2 + DFM + BOM-89 61201621621 박스 헤더 · $792.03) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (box rev7; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.2 1 oz + EMC v2 + DFM BOM-67 +3 sync: 492 pcs / $793.63) | P2-dfm | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (DFM rev5) |
-| D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs → Gate R4; lisn.glb refresh after H1-emc-fix) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (Stage 1+2 complete; R4 ready) |
-| H1 | LISN schematic + layout (DFM: C12/C13 +5V_VBUS & J5 0.25 mm 완료 · 0 ERC/DRC) | R2 | `hw/lisn/` | GPT + Gemini | done (DFM 완료 · 0 ERC/DRC) |
-| H2 | Unified ISN_T8 (DFM C9 +5V_VBUS 완료 · 0 ERC/DRC) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (ISN_T8 DFM 완료 · 0 ERC/DRC) |
-| H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
+| D3 | BOM page (v2.2 1 oz + BOM-89 61201621621 sync: 492 pcs / $792.03) | P2-box | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (box rev6) |
+| D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs refreshed → Gate R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (GLB 4종 재갱신 완료 · R4 ready) |
+| H1 | LISN schematic + layout (기본 검사 완료: 28/28 핀 일치·D4 DDZ9699S-7·61201621621·60 V 과도 해석 · 0 ERC/DRC) | R2 | `hw/lisn/`, `sim/lisn/lisn_transient_60v.cir` | GPT + Gemini | done (기본 검사 완료 · 0 ERC/DRC) |
+| H2 | Unified ISN_T8 (744272222 1-2/4-3 수정·J9 61201621621) + BMS_ISN (L2 744272222 수정) + CTRL_COMMON (J2 61201621621) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (기본 검사·핀 수정 완료 · 0 ERC/DRC) |
+| H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (C6 GND 통째 유지 확정) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · A1/A3/C6 기록 완료) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 | V0 | Shared ngspice-45.2 CLI runner + standalone KiCad 10.0 PCB parasitic extractor | – | `tools/run_ngspice.py`, `tools/pcb_parasitics.py`, `ai/work/V0.md` | Gemini | done |
 | V1 | LISN parasitic-extracted ngspice verification (5/50 µH, L3 4-mode, U4, min/max) | V0, H1 | `sim/lisn/`, `ai/work/V1.md` | GPT 6.2 sol xhigh (CLI) | done (위반 1건 확정: 5µH −선 DIRECT_BUS + 1건 조건부: 50µH +10% 150kHz) |

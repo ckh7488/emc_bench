@@ -15,7 +15,6 @@
   const PANEL_2_BOARDS = new Set([
     ...Object.keys(VENDOR_BOARDS), "Limiter2_1", "Limiter2_2", "150_50_LPad_x2", "OSL_StarJig", "IEC100_Term", "CoilJig"
   ]);
-  const V21_COPPER_NOTE = "판넬 2는 동박 2 oz(약 70 µm)를 기본으로 하고 1 oz(약 35 µm) 비교 견적을 받습니다. 얇은 동박 적용은 실제 두께와 24 V·2.5 A에서 온도가 안정됐을 때의 발열을 확인한 뒤 결정합니다.";
   const FLAGS = {
     fix: { symbol: "!", label: "반드시 수정" },
     check: { symbol: "?", label: "확인 필요" },
@@ -196,9 +195,6 @@
     summary.textContent = current.budgetSummary ?? "";
     summary.hidden = !summary.textContent;
     byId("budget-note").textContent = current.budgetNote ?? "";
-    const copperSavings = byId("budget-copper-savings");
-    copperSavings.textContent = current.budgetCopperSavings ?? "";
-    copperSavings.hidden = !copperSavings.textContent;
     byId("budget-more").hidden = moreScenarios.length === 0;
     const position = amount => `${100 * (amount - scale.min) / (scale.max - scale.min)}%`;
     if (scale) {
@@ -365,7 +361,7 @@
     const estimate = current.budgetScenarios?.[0] ?? current.estimateKrw;
     if (split) {
       const vendorNote = current.version === "v2.2"
-        ? `판넬 2 왼쪽 능동 보드 5개 · SMT ${current.smt}점`
+        ? `능동 보드 5개 · 표면 실장 ${current.smt}점 · 수삽·엣지 SMA ${current.vendorQty - current.smt}개`
         : "판넬 2 왼쪽 능동 보드 5개";
       stats.push(
         stat(DELIVERY.vendor, `${current.vendorQty}개 · ${usd(current.vendorTotal)}`, vendorNote),
@@ -388,7 +384,6 @@
     assembly.hidden = !split;
     byId("assembly-link").hidden = assembly.hidden;
     for (const note of assemblyNotes) note.hidden = note.dataset.assemblyVersion !== current.version;
-    byId("v21-copper-note").textContent = current.version === "v2.1" ? V21_COPPER_NOTE : "";
     const optionA = current.optionA;
     if (optionA) {
       const addOn = amountFromUsd(optionA.addUsd);
