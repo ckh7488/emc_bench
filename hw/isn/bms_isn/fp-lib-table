@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "bms_local")(type "KiCad")(uri "${KIPRJMOD}/../bms_local.pretty")(options "")(descr "H2-B BMS_ISN Local Footprints"))
+)

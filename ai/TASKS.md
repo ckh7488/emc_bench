@@ -43,7 +43,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (v2.1 rev) |
 | D4 | 3D usage guide (Addendum 3 + Update 2: LISN 2 scenes, unified ISN_T8, dual PC, public sensor switch) | – | `doc/reports/emc-bench-guide-3d/` | GPT + Gemini | done (sample rev2; rest after owner check) |
 | H1 | LISN schematic + layout (60 V/2.5 A + 2 oz vs 1 oz calc → R2) | P4, R1 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | blocked (R2 검토 필요: L3 +/−선 선택) |
-| H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | GPT (H2-A) + Gemini (H2-B) | in_progress (split H2-A/H2-B) |
+| H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | GPT (H2-A) + Gemini (H2-B) | in_progress (H2-B BMS_ISN done; H2-A ISN_T8 running) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 

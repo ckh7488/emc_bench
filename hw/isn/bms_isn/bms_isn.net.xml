@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>d:\emc_bench\hw\isn\bms_isn\bms_isn.kicad_sch</source>
+    <date>2026-12-11T16:45:59</date>
+    <tool>Eeschema 10.0.0</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>BMS_ISN 2-Wire CAN / RS-485 ISN (Rev 1.0)</title>
+        <company>emc_bench Panel 2 Active (H2-B)</company>
+        <rev>1.0</rev>
+        <date>2026-12-11</date>
+        <source>bms_isn.kicad_sch</source>
+        <comment number="1" value="Spec I4/I5 &amp; CO-1 Sec 2 | 80x55mm 2L | DC Bus 60R, CM 150R 9.5dB"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100nF_100V_C0G</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>Line H/A AC-Coupling Cap 100nF 100V C0G (DC Bus Isolation)</description>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="BOM_ID">BOM-53</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Line H/A AC-Coupling Cap 100nF 100V C0G (DC Bus Isolation)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="BOM_ID" value="BOM-53"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>03ebe545-de5a-5712-9777-48e1ec5ed1b9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100nF_100V_C0G</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>Line L/B AC-Coupling Cap 100nF 100V C0G (DC Bus Isolation)</description>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="BOM_ID">BOM-53</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Line L/B AC-Coupling Cap 100nF 100V C0G (DC Bus Isolation)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="BOM_ID" value="BOM-53"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4e52280b-a7e8-5b23-8818-ff9df5a69c63</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>1uF_100V_X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>CO-1 Sec 2 Receiver Series DC-Block Cap 1uF 100V X7R</description>
+      <fields>
+        <field name="MPN">GRM31CR72A105MA01L</field>
+        <field name="BOM_ID">BOM-56</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">CO-1 Sec 2 Receiver Series DC-Block Cap 1uF 100V X7R</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31CR72A105MA01L"/>
+      <property name="BOM_ID" value="BOM-56"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca6886c3-5a40-557e-a680-34e5bd830314</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>M3_GND</value>
+      <footprint>bms_local:MountingHole_3.2mm_M3_Pad6.5mm</footprint>
+      <description>Corner M3 Grounded Mounting Hole (Top-Left)</description>
+      <fields>
+        <field name="MPN">MECH-M3</field>
+        <field name="BOM_ID">MECH</field>
+        <field name="Footprint">bms_local:MountingHole_3.2mm_M3_Pad6.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Corner M3 Grounded Mounting Hole (Top-Left)</field>
+      </fields>
+      <libsource lib="bms_local" part="MountingHole_M3_GND" description="M3 Grounded Mounting Hole"/>
+      <property name="MPN" value="MECH-M3"/>
+      <property name="BOM_ID" value="MECH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>49840280-3c8e-51de-827e-96b81f91fe80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3_GND</value>
+      <footprint>bms_local:MountingHole_3.2mm_M3_Pad6.5mm</footprint>
+      <description>Corner M3 Grounded Mounting Hole (Top-Right)</description>
+      <fields>
+        <field name="MPN">MECH-M3</field>
+        <field name="BOM_ID">MECH</field>
+        <field name="Footprint">bms_local:MountingHole_3.2mm_M3_Pad6.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Corner M3 Grounded Mounting Hole (Top-Right)</field>
+      </fields>
+      <libsource lib="bms_local" part="MountingHole_M3_GND" description="M3 Grounded Mounting Hole"/>
+      <property name="MPN" value="MECH-M3"/>
+      <property name="BOM_ID" value="MECH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdbbec87-df14-5c8e-a4ec-cddd780475f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3_GND</value>
+      <footprint>bms_local:MountingHole_3.2mm_M3_Pad6.5mm</footprint>
+      <description>Corner M3 Grounded Mounting Hole (Bot-Left)</description>
+      <fields>
+        <field name="MPN">MECH-M3</field>
+        <field name="BOM_ID">MECH</field>
+        <field name="Footprint">bms_local:MountingHole_3.2mm_M3_Pad6.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Corner M3 Grounded Mounting Hole (Bot-Left)</field>
+      </fields>
+      <libsource lib="bms_local" part="MountingHole_M3_GND" description="M3 Grounded Mounting Hole"/>
+      <property name="MPN" value="MECH-M3"/>
+      <property name="BOM_ID" value="MECH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0b8072d-d4f9-5143-8fc9-b30af3087171</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3_GND</value>
+      <footprint>bms_local:MountingHole_3.2mm_M3_Pad6.5mm</footprint>
+      <description>Corner M3 Grounded Mounting Hole (Bot-Right)</description>
+      <fields>
+        <field name="MPN">MECH-M3</field>
+        <field name="BOM_ID">MECH</field>
+        <field name="Footprint">bms_local:MountingHole_3.2mm_M3_Pad6.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Corner M3 Grounded Mounting Hole (Bot-Right)</field>
+      </fields>
+      <libsource lib="bms_local" part="MountingHole_M3_GND" description="M3 Grounded Mounting Hole"/>
+      <property name="MPN" value="MECH-M3"/>
+      <property name="BOM_ID" value="MECH"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>da450945-e618-504e-bec9-4a249d3d45ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>1729128</value>
+      <footprint>bms_local:TB_Phoenix_1729128_1x02_P5.08mm</footprint>
+      <description>EUT 2P 5.08mm Screw Terminal Block (P1=CAN_H/A, P2=CAN_L/B)</description>
+      <fields>
+        <field name="MPN">1729128</field>
+        <field name="BOM_ID">BOM-63</field>
+        <field name="Footprint">bms_local:TB_Phoenix_1729128_1x02_P5.08mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">EUT 2P 5.08mm Screw Terminal Block (P1=CAN_H/A, P2=CAN_L/B)</field>
+      </fields>
+      <libsource lib="bms_local" part="TB_1x02_5.08mm" description="Phoenix 1729128 2P 5.08mm Screw Terminal Block"/>
+      <property name="MPN" value="1729128"/>
+      <property name="BOM_ID" value="BOM-63"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a98b94f-154b-55cc-9a48-55e160b946ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>1729128</value>
+      <footprint>bms_local:TB_Phoenix_1729128_1x02_P5.08mm</footprint>
+      <description>AE 2P 5.08mm Screw Terminal Block (P2=CAN_H/A top, P1=CAN_L/B bot)</description>
+      <fields>
+        <field name="MPN">1729128</field>
+        <field name="BOM_ID">BOM-63</field>
+        <field name="Footprint">bms_local:TB_Phoenix_1729128_1x02_P5.08mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">AE 2P 5.08mm Screw Terminal Block (P2=CAN_H/A top, P1=CAN_L/B bot)</field>
+      </fields>
+      <libsource lib="bms_local" part="TB_1x02_5.08mm" description="Phoenix 1729128 2P 5.08mm Screw Terminal Block"/>
+      <property name="MPN" value="1729128"/>
+      <property name="BOM_ID" value="BOM-63"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4857e25d-9138-5401-8b91-1c4b09056ffe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>142-0701-851</value>
+      <footprint>bms_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <description>50 ohm Edge-Launch SMA RF Measurement Port</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">bms_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet"/>
+        <field name="Description">50 ohm Edge-Launch SMA RF Measurement Port</field>
+      </fields>
+      <libsource lib="bms_local" part="SMA_Edge_142-0701-851" description="Johnson 142-0701-851 50 ohm Edge-Launch SMA"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>75471636-c919-5c20-9be7-804fa0f6994c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>ACT1210-101-2P-TL00</value>
+      <footprint>bms_local:CMC_TDK_ACT1210-101-2P-TL00</footprint>
+      <description>TDK 100uH 80V 150mA CAN/RS-485 HF CM Choke</description>
+      <fields>
+        <field name="MPN">ACT1210-101-2P-TL00</field>
+        <field name="BOM_ID">BOM-08</field>
+        <field name="Footprint">bms_local:CMC_TDK_ACT1210-101-2P-TL00</field>
+        <field name="Datasheet"/>
+        <field name="Description">TDK 100uH 80V 150mA CAN/RS-485 HF CM Choke</field>
+      </fields>
+      <libsource lib="bms_local" part="CMC_4Pin_14_23" description="2-Line Common-Mode Choke (Winding 1: 1-4, Winding 2: 2-3)"/>
+      <property name="MPN" value="ACT1210-101-2P-TL00"/>
+      <property name="BOM_ID" value="BOM-08"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7b7b928a-5635-5ae6-aed7-6ecbeab1b511</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L2">
+      <value>744272222</value>
+      <footprint>bms_local:CMC_Wuerth_WE-SL5_744272222</footprint>
+      <description>Wurth WE-SL5 2.2mH 80V 830mA LF CM Choke</description>
+      <fields>
+        <field name="MPN">744272222</field>
+        <field name="BOM_ID">BOM-07</field>
+        <field name="Footprint">bms_local:CMC_Wuerth_WE-SL5_744272222</field>
+        <field name="Datasheet"/>
+        <field name="Description">Wurth WE-SL5 2.2mH 80V 830mA LF CM Choke</field>
+      </fields>
+      <libsource lib="bms_local" part="CMC_4Pin_14_23" description="2-Line Common-Mode Choke (Winding 1: 1-4, Winding 2: 2-3)"/>
+      <property name="MPN" value="744272222"/>
+      <property name="BOM_ID" value="BOM-07"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9dbefb7-3bbd-5bc5-89d4-cf35c408e5ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>402R_0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>Line H/A CM Resistor 402 ohm 0.1% (|| R2 = 201 ohm)</description>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="BOM_ID">BOM-40</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Line H/A CM Resistor 402 ohm 0.1% (|| R2 = 201 ohm)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="BOM_ID" value="BOM-40"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9c22d8d-3095-55d8-992d-3fe42d92c5ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>402R_0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>Line H/A CM Resistor 402 ohm 0.1% (|| R1 = 201 ohm)</description>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="BOM_ID">BOM-40</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Line H/A CM Resistor 402 ohm 0.1% (|| R1 = 201 ohm)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="BOM_ID" value="BOM-40"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12e6e921-7bc7-53c0-b2c9-6c7e8a13d1a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>402R_0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>Line L/B CM Resistor 402 ohm 0.1% (|| R4 = 201 ohm)</description>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="BOM_ID">BOM-40</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Line L/B CM Resistor 402 ohm 0.1% (|| R4 = 201 ohm)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="BOM_ID" value="BOM-40"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ca8d32b-d6f3-5adb-9f02-cceecba2f6e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>402R_0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>Line L/B CM Resistor 402 ohm 0.1% (|| R3 = 201 ohm)</description>
+      <fields>
+        <field name="MPN">RG3216P-4020-B-T1</field>
+        <field name="BOM_ID">BOM-40</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Line L/B CM Resistor 402 ohm 0.1% (|| R3 = 201 ohm)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-4020-B-T1"/>
+      <property name="BOM_ID" value="BOM-40"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a72d344a-38b6-5388-9d68-98dacd381f87</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>0R_DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>DNP 0 ohm 1206 Bypass across L1 Winding 1 (H/A)</description>
+      <fields>
+        <field name="MPN">DNP</field>
+        <field name="BOM_ID">DNP-OPT</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">DNP 0 ohm 1206 Bypass across L1 Winding 1 (H/A)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="DNP"/>
+      <property name="BOM_ID" value="DNP-OPT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4fe3ea5-8540-56db-bc13-5d6d0d9cc58c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>0R_DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>DNP 0 ohm 1206 Bypass across L1 Winding 2 (L/B)</description>
+      <fields>
+        <field name="MPN">DNP</field>
+        <field name="BOM_ID">DNP-OPT</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">DNP 0 ohm 1206 Bypass across L1 Winding 2 (L/B)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="DNP"/>
+      <property name="BOM_ID" value="DNP-OPT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a0941039-4efe-5d2e-a744-e4177dcfbab7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>0R_DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>DNP 0 ohm 1206 Bypass across L2 Winding 1 (H/A)</description>
+      <fields>
+        <field name="MPN">DNP</field>
+        <field name="BOM_ID">DNP-OPT</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">DNP 0 ohm 1206 Bypass across L2 Winding 1 (H/A)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="DNP"/>
+      <property name="BOM_ID" value="DNP-OPT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74a75063-1c74-50d6-8cd0-29ff3f153bfa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>0R_DNP</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>DNP 0 ohm 1206 Bypass across L2 Winding 2 (L/B)</description>
+      <fields>
+        <field name="MPN">DNP</field>
+        <field name="BOM_ID">DNP-OPT</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">DNP 0 ohm 1206 Bypass across L2 Winding 2 (L/B)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="DNP"/>
+      <property name="BOM_ID" value="DNP-OPT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="bms_isn.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>173dde4a-4250-5c68-a55a-674acfa2d09d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bms_local" part="CMC_4Pin_14_23">
+      <description>2-Line Common-Mode Choke (Winding 1: 1-4, Winding 2: 2-3)</description>
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">CMC_4Pin_14_23</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">2-Line Common-Mode Choke (Winding 1: 1-4, Winding 2: 2-3)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bms_local" part="MountingHole_M3_GND">
+      <description>M3 Grounded Mounting Hole</description>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">M3_GND</field>
+        <field name="Footprint">bms_local:MountingHole_3.2mm_M3_Pad6.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">M3 Grounded Mounting Hole</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bms_local" part="SMA_Edge_142-0701-851">
+      <description>Johnson 142-0701-851 50 ohm Edge-Launch SMA</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">142-0701-851</field>
+        <field name="Footprint">bms_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet"/>
+        <field name="Description">Johnson 142-0701-851 50 ohm Edge-Launch SMA</field>
+      </fields>
+      <pins>
+        <pin num="1" name="RF" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="bms_local" part="TB_1x02_5.08mm">
+      <description>Phoenix 1729128 2P 5.08mm Screw Terminal Block</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">1729128</field>
+        <field name="Footprint">bms_local:TB_Phoenix_1729128_1x02_P5.08mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Phoenix 1729128 2P 5.08mm Screw Terminal Block</field>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="bms_local">
+      <uri>${KIPRJMOD}/bms_local.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/AE_H" class="Default">
+      <node ref="J2" pin="2" pinfunction="P2_2" pintype="passive"/>
+      <node ref="L2" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+    </net>
+    <net code="2" name="/AE_L" class="Default">
+      <node ref="J2" pin="1" pinfunction="P1_1" pintype="passive"/>
+      <node ref="L2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="3" name="/CM_NODE" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+    </net>
+    <net code="4" name="/EUT_H" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="P1_1" pintype="passive"/>
+      <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/EUT_L" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="P2_2" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="/MID_H" class="Default">
+      <node ref="L1" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="L2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="/MID_L" class="Default">
+      <node ref="L1" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="L2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/RF_OUT" class="Default">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="RF_1" pintype="passive"/>
+    </net>
+    <net code="9" name="/TAP_H" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/TAP_L" class="Default">
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="GND" class="Default">
+      <node ref="H1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="H2" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="H3" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="H4" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="GND_2" pintype="passive"/>
+    </net>
+  </nets>
+</export>
