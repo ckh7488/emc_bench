@@ -79,6 +79,7 @@
         <span class="flag flag--estimate"><span class="flag-symbol" aria-hidden="true">≈</span> [미검증]</span>
       </div>
       <p class="reading-cue" id="budget-cue"></p>
+      <p id="budget-summary" hidden></p>
       <div id="budget-scale" class="budget-scale" hidden>
         <ul class="budget-legend" aria-label="예산 막대 기준">
           <li><span class="budget-key budget-key--target" aria-hidden="true"></span><strong id="budget-target"></strong></li>
@@ -92,6 +93,11 @@
       </div>
       <ul id="budget-rows" class="budget-scenarios" aria-labelledby="budget-title" aria-describedby="budget-cue"></ul>
       <p class="caption" id="budget-note"></p>
+      <p class="caption" id="budget-copper-savings" hidden></p>
+      <details id="budget-more" hidden>
+        <summary id="budget-more-title">다른 셋업·실장 조합</summary>
+        <ul id="budget-more-rows" class="budget-scenarios" aria-labelledby="budget-more-title" aria-describedby="budget-cue"></ul>
+      </details>
     </section>
 
     <section id="parts" class="sheet" aria-labelledby="parts-title">
@@ -176,13 +182,22 @@
       <h2 id="assembly-title">②안 제작과 발주 조건</h2>
       <dl class="evidence-list">
         <dt>판넬 2 · 304 × 295 mm</dt>
-        <dd>12월 17일 제작 도면 발송. 총 4매 중 1매의 왼쪽 능동 보드 5개에만 부품을 표면 실장하고 수삽합니다. 오른쪽 수동 지그 6개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 나머지 3매는 기판만 받습니다. 전원선 측정기의 퓨즈 1개도 동봉합니다. 980 × 980 mm 가용 원판에 9매를 배치하는 계산으로 견적을 받습니다.</dd>
+        <dd><span data-assembly-version="v2.2" hidden><strong>판넬 2 양면 1 oz(35 µm) 확정</strong> (2026-12-11, 민서). 양면 FR-4 1.6 mm, 11개 윤곽·9종, 좌우 8 mm·상하 5 mm 레일입니다. </span>12월 17일 제작 도면 발송. 총 4매 중 1매의 왼쪽 능동 보드 5개에만 부품을 표면 실장하고 수삽합니다. 오른쪽 수동 지그 6개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 나머지 3매는 기판만 받습니다. 전원선 측정기의 퓨즈 1개도 동봉합니다. 980 × 980 mm 가용 원판에 9매를 배치하는 계산으로 견적을 받습니다.<span data-assembly-version="v2.2" hidden> 4매분 배분 청구와 원판 1장 청구 중 적용 기준도 확인합니다.</span></dd>
+        <dt data-assembly-version="v2.2" hidden>동박 1 oz 선정 근거</dt>
+        <dd data-assembly-version="v2.2" hidden>H1의 2.5 A 연속 계산에서 최고 온도 상승은 11.06 °C로 15 °C 기준 이내이며, 5 µH 모드에서 동박 왕복 전압 강하는 약 0.43 V입니다. H3의 <code>IEC100_Term</code> 20 dB 감쇠기는 주변 25 °C에서 2 W 연속 입력 시 저항 최고 온도가 약 76 °C로 디레이팅 정격 이내입니다. 1 oz는 <code>CTRL</code>의 LQFP-48·USB-C 미세 피치 가공에도 유리합니다.</dd>
         <dt>판넬 1 · 245 × 194 mm</dt>
-        <dd>12월 말 제작 도면 발송. 4층 기판 4매는 전량 미실장입니다. 부품 1세트에 제어 칩 <code>STM32F072CBT6</code>와 USB-C 단자 <code>USB4105-GF-A</code> 여유분을 각 2개 포함합니다.</dd>
+        <dd>12월 말 제작 도면 발송. 4층 기판 4매는 전량 미실장입니다.<span data-assembly-version="v2.2" hidden> FR-4 1.6 mm, 11개 윤곽·10종입니다. 외층은 1 oz이며, 내층 0.5 oz를 견적에 가정했습니다.</span> 부품 1세트에 제어 칩 <code>STM32F072CBT6</code>와 USB-C 단자 <code>USB4105-GF-A</code> 여유분을 각 2개 포함합니다.</dd>
         <dt>옵션 A · 324 × 310 mm</dt>
-        <dd>주입 키트 3종 추가 견적입니다. 판넬 2 한 매의 왼쪽 5개 실장은 동일합니다. 오른쪽 지그 9개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 원판당 9매 계산이며 가로 가공 여유 2 mm는 업체에 확인합니다. <span id="option-a-parts"></span></dd>
+        <dd>주입 키트 3종 추가 견적입니다.<span data-assembly-version="v2.2" hidden> 양면 1 oz(35 µm), 14개 윤곽·12종입니다.</span> 판넬 2 한 매의 왼쪽 5개 실장은 동일합니다. 오른쪽 지그 9개는 미실장 상태로 받고 부품 1세트를 동봉합니다.<span data-assembly-version="v2.2" hidden> 나머지 3매는 기판만 받습니다.</span> 원판당 9매 계산이며 가로 가공 여유 2 mm는 업체에 확인합니다. <span id="option-a-parts"></span></dd>
+        <dt data-assembly-version="v2.2" hidden id="rfq-options-title">별도 견적 2건</dt>
+        <dd data-assembly-version="v2.2" hidden>
+          <ol id="rfq-options" aria-labelledby="rfq-options-title">
+            <li>판넬 2 능동 보드 5개는 SMT만 맡기고 수삽(THT)·엣지 SMA 부품을 미실장 동봉할 때의 차액</li>
+            <li>옵션 A 주입 키트 3종(전원 CDN, DPI, 6 dB 2 W 패드) 추가</li>
+          </ol>
+        </dd>
         <dt>견적·결제·납품</dt>
-        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. 정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다. <span data-assembly-version="v2.2" hidden>판넬 1 금액 고정 조건은 민서가 문안을 정하면 견적 요청서에 넣습니다.</span></dd>
+        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. 정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다. <span data-assembly-version="v2.2" hidden>민서의 「판넬 1 금액 고정 조건」 문구를 받으면 견적 요청서에 원문 그대로 넣습니다.</span></dd>
       </dl>
       <details id="r2-changes" class="assembly-changes" data-assembly-version="v2.2" hidden>
         <summary>R2 전원선 전환 회로와 16핀 제어 단자</summary>
@@ -200,8 +215,7 @@
           <li data-assembly-version="v2.1" hidden>전원선 측정기(LISN)의 <code>S1B-13-F</code>는 견적 1개, 회로 검토본 5개입니다. 추가 4개와 별도로 추가 표시(ADD)된 보호·고주파 부품 12개를 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
           <li data-assembly-version="v2.2" hidden><code>S1B-13-F</code> 견적은 전원선 측정기 3개(D5와 R2 환류용 2개), 통합 통신선 측정기 1개입니다. R2 이전 환류 다이오드 4개(D8–D11)의 유지 여부와 추가 표시(ADD)된 보호·고주파 부품 12개를 최종 발주표와 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
           <li>통합 통신선 측정기의 랜선 단자 <code>RJHSE5380</code>와 나사 단자 <code>1984633</code>의 공개 등급은 각각 100BASE-T(100 Mbit/s급)와 초당 100메가비트입니다. 두 접속 방식에서 1 GbE(초당 1기가비트 이더넷) 등급과 연결을 확인합니다.</li>
-          <li data-assembly-version="v2.1" hidden>판넬 2는 동박 2 oz(약 70 µm)를 기본으로 하고 1 oz(약 35 µm) 비교 견적을 받습니다. 얇은 동박 적용은 실제 두께와 24 V·2.5 A에서 온도가 안정됐을 때의 발열을 확인한 뒤 결정합니다.</li>
-          <li data-assembly-version="v2.2" hidden>판넬 2 동박 2 oz / 1 oz는 견적 차이를 보고 민서가 확정합니다. 2.5 A 연속 조건에서 계산한 최대 온도 상승(ΔT)은 1 oz 약 11.06 °C, 2 oz 약 5.53 °C입니다. 1 oz도 적용할 수 있습니다.</li>
+          <li id="v21-copper-note" data-assembly-version="v2.1" hidden></li>
         </ul>
       </div>
     </section>

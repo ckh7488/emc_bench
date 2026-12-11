@@ -191,6 +191,7 @@ button:disabled, select:disabled { cursor: default; background: var(--sc-page); 
 .budget-mid { position: absolute; z-index: 2; top: 50%; left: var(--budget-mid); transform: translate(-50%, -50%); }
 .scenario-detail { margin: 6px 0 0; font-size: 14px; }
 #budget-note { margin-top: 8px; }
+#budget-more-rows { margin-top: 8px; }
 
 .reading-cue { font-size: 15px; }
 .board-chart { display: grid; gap: 5px; margin: 0 0 8px; padding: 0; list-style: none; }
@@ -321,6 +322,7 @@ details p { margin: 9px 0 0; font-size: 14px; }
 summary { cursor: pointer; font-weight: 700; }
 .evidence-list { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 5px 14px; margin-top: 10px; font-size: 14px; }
 .evidence-list dt { font-weight: 700; }
+#rfq-options { margin: 0; padding-inline-start: 1.25em; }
 
 @media (max-width: 900px) {
   .table-frame :is(table, tbody) { display: block; }

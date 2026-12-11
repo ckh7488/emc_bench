@@ -15,6 +15,7 @@
   const PANEL_2_BOARDS = new Set([
     ...Object.keys(VENDOR_BOARDS), "Limiter2_1", "Limiter2_2", "150_50_LPad_x2", "OSL_StarJig", "IEC100_Term", "CoilJig"
   ]);
+  const V21_COPPER_NOTE = "판넬 2는 동박 2 oz(약 70 µm)를 기본으로 하고 1 oz(약 35 µm) 비교 견적을 받습니다. 얇은 동박 적용은 실제 두께와 24 V·2.5 A에서 온도가 안정됐을 때의 발열을 확인한 뒤 결정합니다.";
   const FLAGS = {
     fix: { symbol: "!", label: "반드시 수정" },
     check: { symbol: "?", label: "확인 필요" },
@@ -182,24 +183,33 @@
 
   function renderBudget() {
     const scenarios = current.budgetScenarios ?? [];
+    const moreScenarios = current.budgetMoreScenarios ?? [];
     const scale = current.budgetScale;
-    byId("budget").hidden = scenarios.length === 0;
-    byId("budget-link").hidden = scenarios.length === 0;
+    const budget = byId("budget");
+    budget.hidden = scenarios.length === 0;
+    byId("budget-link").hidden = budget.hidden;
     byId("budget-scale").hidden = !scale;
     byId("budget-cue").textContent = scale
       ? "막대 양끝은 저가와 고가입니다. 제작 총액은 부가세 포함이며 단위는 원입니다."
       : "견적 전 제작 총액 추정치입니다. 부가세를 포함했으며 단위는 원입니다.";
+    const summary = byId("budget-summary");
+    summary.textContent = current.budgetSummary ?? "";
+    summary.hidden = !summary.textContent;
     byId("budget-note").textContent = current.budgetNote ?? "";
-    const list = byId("budget-rows");
+    const copperSavings = byId("budget-copper-savings");
+    copperSavings.textContent = current.budgetCopperSavings ?? "";
+    copperSavings.hidden = !copperSavings.textContent;
+    byId("budget-more").hidden = moreScenarios.length === 0;
     const position = amount => `${100 * (amount - scale.min) / (scale.max - scale.min)}%`;
     if (scale) {
       for (const key of ["min", "max"]) byId(`budget-${key}`).textContent = won(scale[key]);
       byId("budget-target").textContent = `${won(scale.target)} 목표`;
       byId("budget-limit").textContent = `${won(scale.limit)} 상한`;
-      list.style.setProperty("--budget-target", position(scale.target));
-      list.style.setProperty("--budget-limit", position(scale.limit));
+      budget.style.setProperty("--budget-target", position(scale.target));
+      budget.style.setProperty("--budget-limit", position(scale.limit));
     }
-    list.replaceChildren(...scenarios.map(({ name, detail, low, mid, high }) => {
+
+    function scenarioItem({ name, detail, low, mid, high }) {
       const item = element("li", "", "budget-scenario");
       const heading = element("div", "", "budget-heading");
       const values = element("dl", "", "budget-values");
@@ -223,7 +233,10 @@
       }
       if (detail) item.append(element("p", detail, "scenario-detail"));
       return item;
-    }));
+    }
+
+    byId("budget-rows").replaceChildren(...scenarios.map(scenarioItem));
+    byId("budget-more-rows").replaceChildren(...moreScenarios.map(scenarioItem));
   }
 
   function renderEvidence(reported, difference) {
@@ -372,6 +385,7 @@
     assembly.hidden = !split;
     byId("assembly-link").hidden = assembly.hidden;
     for (const note of assemblyNotes) note.hidden = note.dataset.assemblyVersion !== current.version;
+    byId("v21-copper-note").textContent = current.version === "v2.1" ? V21_COPPER_NOTE : "";
     const optionA = current.optionA;
     if (optionA) {
       const addOn = amountFromUsd(optionA.addUsd);
