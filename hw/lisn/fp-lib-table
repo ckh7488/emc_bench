@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "lisn_local")(type "KiCad")(uri "${KIPRJMOD}/lisn_local.pretty")(options "")(descr "LISN_MAIN local hardware"))
+)

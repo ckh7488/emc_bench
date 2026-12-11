@@ -1,0 +1,19 @@
+(version 1)
+
+# 60 V bench design rules. Keep the bare-board supply copper separated from
+# the RF reference and host circuitry. Package land exits use their own rule.
+(rule "60 V power to reference and signal copper"
+    (condition "A.hasNetclass('Bus60') != B.hasNetclass('Bus60')")
+    (constraint clearance (min 0.60mm))
+    (constraint creepage (min 0.60mm)))
+
+(rule "Manufacturer lands at supply-sense packages"
+    (layer "F.Cu")
+    (condition "((A.Type == 'Pad' && (A.memberOfFootprint('U1') || A.memberOfFootprint('U2') || A.memberOfFootprint('C7') || A.memberOfFootprint('C8'))) || (B.Type == 'Pad' && (B.memberOfFootprint('U1') || B.memberOfFootprint('U2') || B.memberOfFootprint('C7') || B.memberOfFootprint('C8')))) && (A.hasNetclass('Bus60') != B.hasNetclass('Bus60'))")
+    (constraint clearance (min 0.22mm))
+    (constraint creepage (min 0.22mm)))
+
+# The SMA lands stop immediately short of the milled edge by design.
+(rule "Face-mounted SMA contact lands"
+    (condition "A.Type == 'Pad' && A.memberOfFootprint('J5')")
+    (constraint edge_clearance (min 0.04mm)))
