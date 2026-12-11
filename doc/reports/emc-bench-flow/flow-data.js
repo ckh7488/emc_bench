@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 18:36",
+  updatedAt: "2026-12-11 18:39",
   currentStage: 2,
   stages: [
     {
@@ -203,11 +203,11 @@ window.FLOW = {
     },
     {
       task: "2차 검토 조건부 통과 후속: LISN EUT 단자→탭(≤5/10 mm) 및 탭→T1(≤2 mm) 대칭 수정",
-      owner: "GPT 6.2 + Gemini 병렬",
+      owner: "GPT 6.2 sol xhigh",
       due: "2026-12-15",
       state: "진행 중",
       stage: "layout",
-      detail: "가운데 마디 1.7 pF 미만·1 kΩ 댐핑·5모드·16핀 16/16 일치·1 oz 발열 통과 후, R3 거버 전 유일한 수정 1건(C10/C11을 J3 핀 ≤5 mm 배치, J4 ≤10 mm, EUT_NEG 우회 루프 삭제, RF_LINE_P/N·HYB_A/B 각 ≤2 mm 정합) 진행 중"
+      detail: "설계 수치표 정정(P4-rev6) 완료. R3 거버 전 유일한 기판 수정 1건(C10/C11을 J3 핀 ≤5 mm 배치, J4 ≤10 mm, EUT_NEG 우회 루프 삭제, RF_LINE_P/N·HYB_A/B 각 ≤2 mm 정합) 진행 중"
     },
     {
       task: "2차 검토 반영: 공통 2층 제어 보드(CTRL_1/2, 16핀 헤더) 신규 설계 및 통합 이더넷 16핀 정합",
@@ -304,6 +304,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 18:39",
+      title: "승인 설계 수치표 Claude R2 정정 규칙 반영 완료 (P4-rev6)",
+      actor: "Gemini 실행기",
+      detail: "승인 설계 수치표(design/design.md)의 기존 EUT 전체 길이 정합 문구를 Claude R2 정정 규칙(J3→C10/C11 각 5 mm 이하, J4→탭 10 mm 이하, 코일→단자 우회 루프 금지, RF_LINE_P/N·HYB_A/B 각 길이 차 2 mm 이하)으로 전량 교체하고 R2 통과 항목과 28개 요구사항 일치를 검증 완료함."
+    },
     {
       time: "2026-12-11 18:36",
       title: "Claude R2 조건부 통과 (가운데 마디 <1.7 pF·5모드·16핀·1 oz 통과) 및 EUT 탭 대칭 1건 착수",

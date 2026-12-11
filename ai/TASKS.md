@@ -36,7 +36,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done (Addendum 3 rev) |
-| P4 | Design numbers table (approved 2026-12-11 + R2 conditional pass EUT tap symmetry) | – | `design/design.md` | Gemini | in_progress (R2 EUT-tap rev6) |
+| P4 | Design numbers table (approved 2026-12-11 + R2 conditional pass EUT tap symmetry) | – | `design/design.md` | Gemini | done (R2 EUT-tap rev6) |
 | P2 | BOM v2.2 + RFQ (1 oz confirmed + EMC v2 +2× 1 kΩ 1206 on LISN) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (EMC v2 rev5; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
