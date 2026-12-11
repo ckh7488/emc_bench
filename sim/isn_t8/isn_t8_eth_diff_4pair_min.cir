@@ -1,8 +1,8 @@
 * ISN_T8 Unified 4-Pair/2-Pair ISN - 4pair Ethernet Differential Pass-Through (MIN)
 * Board PCB      : hw/isn/isn_t8/isn_t8.kicad_pcb (145.00 x 100.00 mm, 2-layer, KiCad 10.0)
-* PCB SHA256     : 13D98ED12CBAD37957C2DE992678E69E9D8AACA1BC15C4EC970B8BE6621B6032
+* PCB SHA256     : D9C95B18B5844D16F5EBC139FBE16F784EB1F0FF83A7B50356C1DC34D9075CD7
 * Mode / Corner  : 4pair 100 Ohm Differential Pass-Through (Pairs 1, 2, 4) / MIN parasitics
-* L5 (BOM-65)    : 0 Ohm populated (RC1206JR-070RL, Rev 1)
+* L5 (BOM-97)    : 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
 * Spec Target    : Spec I1 - Ethernet 100M/1G link integrity over 0.15-100 MHz (S_dd21, S_dd11, DM->CM LCL)
 * Sweep          : 150 kHz to 100 MHz (dec 100 150k 100Meg)
 *
@@ -42,9 +42,10 @@ R_m m1 n2 20m
 .ends res_0r
 
 .subckt l5_comp n1 n2
-* L5 (BOM-65, 1206 site): Rev 1 populated with 0 Ohm (RC1206JR-070RL)
-L_s n1 m1 0.6n
-R_m m1 n2 20m
+* L5 (BOM-97, 1206 site): 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
+R_s n1 m1 0.15
+L_m m1 n2 120.0n
+C_p n1 n2 0.10p
 .ends l5_comp
 
 .subckt res_200w n1 n2

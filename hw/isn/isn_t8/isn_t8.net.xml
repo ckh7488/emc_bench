@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\emc_bench\hw\isn\isn_t8\isn_t8.kicad_sch</source>
-    <date>2026-12-11T22:15:24</date>
+    <date>2026-12-11T23:08:51</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -960,19 +960,20 @@
       </units>
     </comp>
     <comp ref="L5">
-      <value>0R (110nH_TBD)</value>
+      <value>120nH 5% 1206</value>
       <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
-      <description>BOM-65 /CM_NODE series 1206 inductor site (Rev 1: 0R populated; 110nH_TBD candidate)</description>
+      <datasheet>https://abracon.com/Magnetics/new/AISC-1206.pdf</datasheet>
+      <description>BOM-97 /CM_NODE series 1206 RF wirewound ceramic inductor (120 nH +/-5%, DCR&lt;=0.30R, SRF&gt;=1.1GHz, Q&gt;=60@300MHz; Mouser 815-AISC-1206-R12J-T $0.71; alt 1206CS-121XGRC / AISC-1206-R10J-T DK 535-12417-1-ND)</description>
       <fields>
-        <field name="MPN">RC1206JR-070RL</field>
-        <field name="BOM_ID">BOM-65</field>
+        <field name="MPN">AISC-1206-R12J-T</field>
+        <field name="BOM_ID">BOM-97</field>
         <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description">BOM-65 /CM_NODE series 1206 inductor site (Rev 1: 0R populated; 110nH_TBD candidate)</field>
+        <field name="Datasheet">https://abracon.com/Magnetics/new/AISC-1206.pdf</field>
+        <field name="Description">BOM-97 /CM_NODE series 1206 RF wirewound ceramic inductor (120 nH +/-5%, DCR&lt;=0.30R, SRF&gt;=1.1GHz, Q&gt;=60@300MHz; Mouser 815-AISC-1206-R12J-T $0.71; alt 1206CS-121XGRC / AISC-1206-R10J-T DK 535-12417-1-ND)</field>
       </fields>
       <libsource lib="Device" part="L" description="Inductor"/>
-      <property name="MPN" value="RC1206JR-070RL"/>
-      <property name="BOM_ID" value="BOM-65"/>
+      <property name="MPN" value="AISC-1206-R12J-T"/>
+      <property name="BOM_ID" value="BOM-97"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="isn_t8.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>

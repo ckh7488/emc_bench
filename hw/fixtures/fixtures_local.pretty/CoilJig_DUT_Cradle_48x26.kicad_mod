@@ -6,7 +6,7 @@
 	(descr "48x26mm Air-Coil (D20mm bobbin, 30-43mm length) & Discrete DUT Cradle, 42mm/30mm taps + shunt GND")
 	(tags "CoilJig DUT Cradle AirCoil S2")
 	(property "Reference" "J?"
-		(at 0 -14.2 0)
+		(at 0 -8 0)
 		(layer "F.SilkS")
 		(uuid "aedd62b9-1ac9-575c-a1b4-f106b25a3639")
 		(effects (font (size 1 1) (thickness 0.15)))

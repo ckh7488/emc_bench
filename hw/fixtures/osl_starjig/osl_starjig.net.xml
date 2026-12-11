@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>D:\emc_bench\hw\fixtures\osl_starjig\osl_starjig.kicad_sch</source>
+    <date>2026-12-11T23:09:54</date>
+    <tool>Eeschema 10.0.0</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>50/150 Ohm OSL Calibration Jig + RJ45 CM + 17.4 Ohm Star Splitter</title>
+        <company>emc_bench Panel 2 Passive Fixtures (H3)</company>
+        <rev>1.0</rev>
+        <date>2026-12-11</date>
+        <source>osl_starjig.kicad_sch</source>
+        <comment number="1" value="Spec L2/I4/S3 | 90x55mm 2L | 3-Port Star -6.12 dB"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a5039950-7ab0-5d23-a5a2-49345d506bad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9fc321b-dad8-5fa3-9b47-a52c47de99a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2afe4aa8-2fab-5539-936b-db1fb95f1190</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9442369e-c074-503d-9260-fe6187e76947</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>1581-02_BANANA</value>
+      <footprint>fixtures_local:Banana_Pair_Pomona_1581_02</footprint>
+      <datasheet>https://www.pomonaelectronics.com/sites/default/files/d1581_100.pdf</datasheet>
+      <description>Pomona 1581-02 Banana Jack Pair</description>
+      <fields>
+        <field name="MPN">1581-02</field>
+        <field name="BOM_ID">BOM-64</field>
+        <field name="Footprint">fixtures_local:Banana_Pair_Pomona_1581_02</field>
+        <field name="Datasheet">https://www.pomonaelectronics.com/sites/default/files/d1581_100.pdf</field>
+        <field name="Description">Pomona 1581-02 Banana Jack Pair</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x02_Pin" description="Generic connector, single row, 01x02, script generated"/>
+      <property name="MPN" value="1581-02"/>
+      <property name="BOM_ID" value="BOM-64"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98b92ff1-d6ee-5a47-a82a-a67c6578aaec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>BAN_OSL_SMA</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>35a8c5f8-da36-5c1b-8aef-6a17db9e48b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>AUX_75R_150Rx2</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">61300211121</field>
+        <field name="BOM_ID">BOM-68</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x02_Pin" description="Generic connector, single row, 01x02, script generated"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="BOM_ID" value="BOM-68"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a877182f-35f9-59fa-bc2d-bf2191da0ee2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>RJHSE5380_CM</value>
+      <footprint>Connector_RJ:RJ45_Amphenol_RJHSE5380</footprint>
+      <fields>
+        <field name="MPN">RJHSE5380</field>
+        <field name="BOM_ID">BOM-61</field>
+        <field name="Footprint">Connector_RJ:RJ45_Amphenol_RJHSE5380</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="8P8C_Shielded" description="RJ connector, 8P8C (8 positions 8 connected), RJ31/RJ32/RJ33/RJ34/RJ35/RJ41/RJ45/RJ49/RJ61, Shielded"/>
+      <property name="MPN" value="RJHSE5380"/>
+      <property name="BOM_ID" value="BOM-61"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="8P8C RJ socket connector"/>
+      <property name="ki_fp_filters" value="8P8C* RJ31* RJ32* RJ33* RJ34* RJ35* RJ41* RJ45* RJ49* RJ61*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>289f4199-789c-56af-84f7-a6f7b517bcc9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SH"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>SH_GND_JMP</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">61300211121</field>
+        <field name="BOM_ID">BOM-68</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x02_Pin" description="Generic connector, single row, 01x02, script generated"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="BOM_ID" value="BOM-68"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0534706d-554b-50d5-bd01-0419b9c68cc0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>RJ45_CM_SMA</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a16d41e-b321-51e0-b8be-c75f8fe8d3e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>LOAD_150R_SMA</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d74f298a-b88f-5379-bfc8-60763bc70a75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>JMP_50R</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">61300211121</field>
+        <field name="BOM_ID">BOM-68</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x02_Pin" description="Generic connector, single row, 01x02, script generated"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="BOM_ID" value="BOM-68"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>194d77c9-0cf8-5689-9059-9faf2d60f15e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J9">
+      <value>JMP_150R</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">61300211121</field>
+        <field name="BOM_ID">BOM-68</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x02_Pin" description="Generic connector, single row, 01x02, script generated"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="BOM_ID" value="BOM-68"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>33ff6c96-a49b-5722-b7a3-023c3a62712f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J10">
+      <value>JMP_SHORT</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">61300211121</field>
+        <field name="BOM_ID">BOM-68</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="Conn_01x02_Pin" description="Generic connector, single row, 01x02, script generated"/>
+      <property name="MPN" value="61300211121"/>
+      <property name="BOM_ID" value="BOM-68"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a7218d63-1650-5287-af85-e1148366911a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J11">
+      <value>STAR_SUM</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0fb7c2a-f5b6-546f-a1f7-d4737a605e90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J12">
+      <value>STAR_OUT_A</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a8030053-d457-55a4-8616-5e7fc31e8a37</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J13">
+      <value>STAR_OUT_B</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7325ce58-3e1a-52ec-a3d2-a94703a656de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>150R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F150R</field>
+        <field name="BOM_ID">BOM-46</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F150R"/>
+      <property name="BOM_ID" value="BOM-46"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>01e87556-b855-51c5-b3b4-9e463d993a1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>150R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F150R</field>
+        <field name="BOM_ID">BOM-46</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F150R"/>
+      <property name="BOM_ID" value="BOM-46"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb520487-03fe-518b-9f8c-71a1dafd4db5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>150R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F150R</field>
+        <field name="BOM_ID">BOM-46</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F150R"/>
+      <property name="BOM_ID" value="BOM-46"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bcab8f58-0900-5453-a132-d6aeb637e5ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>150R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F150R</field>
+        <field name="BOM_ID">BOM-46</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F150R"/>
+      <property name="BOM_ID" value="BOM-46"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdcd8c89-f1ee-5824-b5b2-936e7adb8bbf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>49R9_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0749R9L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0749R9L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f8ebdd16-ed48-5d62-8955-ebeb3b93009f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>34R8_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0734R8L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0734R8L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e6a7fce3-771d-5ba2-8415-f7eccadecf60</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>34R8_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0734R8L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0734R8L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a880417-2f4a-5bbd-b950-4024b3244cdf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>34R8_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0734R8L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0734R8L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>14a4c565-fff5-5c69-a596-f66a356473fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>34R8_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0734R8L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0734R8L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8aa6cf06-19e4-5e92-87df-6f3b0e625f0d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>34R8_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0734R8L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0734R8L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>900900b7-3dcd-5456-ba00-30c6cf9660cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>34R8_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0734R8L</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0734R8L"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="osl_starjig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31c3864f-8bd3-5b9d-9681-ea2d2f899383</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="8P8C_Shielded">
+      <description>RJ connector, 8P8C (8 positions 8 connected), RJ31/RJ32/RJ33/RJ34/RJ35/RJ41/RJ45/RJ49/RJ61, Shielded</description>
+      <footprints>
+        <fp>8P8C*</fp>
+        <fp>RJ31*</fp>
+        <fp>RJ32*</fp>
+        <fp>RJ33*</fp>
+        <fp>RJ34*</fp>
+        <fp>RJ35*</fp>
+        <fp>RJ41*</fp>
+        <fp>RJ45*</fp>
+        <fp>RJ49*</fp>
+        <fp>RJ61*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">8P8C_Shielded</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">RJ connector, 8P8C (8 positions 8 connected), RJ31/RJ32/RJ33/RJ34/RJ35/RJ41/RJ45/RJ49/RJ61, Shielded</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="passive"/>
+        <pin num="6" name="" type="passive"/>
+        <pin num="7" name="" type="passive"/>
+        <pin num="8" name="" type="passive"/>
+        <pin num="SH" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="Conn_01x02_Pin">
+      <description>Generic connector, single row, 01x02, script generated</description>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02_Pin</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Generic connector, single row, 01x02, script generated</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="Conn_Coaxial">
+      <description>coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</description>
+      <footprints>
+        <fp>*BNC*</fp>
+        <fp>*SMA*</fp>
+        <fp>*SMB*</fp>
+        <fp>*SMC*</fp>
+        <fp>*Cinch*</fp>
+        <fp>*LEMO*</fp>
+        <fp>*UMRF*</fp>
+        <fp>*MCX*</fp>
+        <fp>*U.FL*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_Coaxial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="In" type="passive"/>
+        <pin num="2" name="Ext" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole_Pad">
+      <description>Mounting Hole with connection</description>
+      <footprints>
+        <fp>MountingHole*Pad*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole_Pad</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole with connection</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="input"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/AUX_150_BUS" class="Default">
+      <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/BAN_SIG" class="Default">
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J10" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="J8" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J9" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="3" name="/CAL_50_NODE" class="Default">
+      <node ref="J8" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/CAL_150_NODE" class="Default">
+      <node ref="J9" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="/RJ45_CM" class="Default">
+      <node ref="J4" pin="1" pintype="passive"/>
+      <node ref="J4" pin="2" pintype="passive"/>
+      <node ref="J4" pin="3" pintype="passive"/>
+      <node ref="J4" pin="4" pintype="passive"/>
+      <node ref="J4" pin="5" pintype="passive"/>
+      <node ref="J4" pin="6" pintype="passive"/>
+      <node ref="J4" pin="7" pintype="passive"/>
+      <node ref="J4" pin="8" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="In_1" pintype="passive"/>
+    </net>
+    <net code="6" name="/RJ45_SH" class="Default">
+      <node ref="J4" pin="SH" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="7" name="/SMA_150_LOAD" class="Default">
+      <node ref="J7" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/STAR_C" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="9" name="/STAR_P1" class="Default">
+      <node ref="J11" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="/STAR_P2" class="Default">
+      <node ref="J12" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/STAR_P3" class="Default">
+      <node ref="J13" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="12" name="GND" class="Default">
+      <node ref="H1" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H4" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J10" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J11" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J12" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J13" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J6" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

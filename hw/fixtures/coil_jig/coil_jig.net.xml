@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\emc_bench\hw\fixtures\coil_jig\coil_jig.kicad_sch</source>
-    <date>2026-12-11T22:17:22</date>
+    <date>2026-12-11T23:10:00</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -139,12 +139,14 @@
     <comp ref="J1">
       <value>PORT1_SMA</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -167,12 +169,14 @@
     <comp ref="J2">
       <value>PORT2_SMA</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -195,12 +199,13 @@
     <comp ref="J3">
       <value>DUT_CRADLE_48x26</value>
       <footprint>fixtures_local:CoilJig_DUT_Cradle_48x26</footprint>
+      <description>48x26mm DUT cradle for LISN 2.5uH air coil and discrete parts</description>
       <fields>
         <field name="MPN"/>
         <field name="BOM_ID"/>
         <field name="Footprint">fixtures_local:CoilJig_DUT_Cradle_48x26</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">48x26mm DUT cradle for LISN 2.5uH air coil and discrete parts</field>
       </fields>
       <libsource lib="fixtures_local" part="CoilJig_DUT_Cradle" description="48x26mm Air-Coil &amp; Discrete Part DUT Cradle"/>
       <property name="MPN" value=""/>
@@ -281,12 +286,13 @@
     <comp ref="TP5">
       <value>CAL_OPEN</value>
       <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
       <fields>
         <field name="MPN"/>
         <field name="BOM_ID"/>
         <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
       </fields>
       <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
       <property name="MPN" value=""/>
@@ -306,12 +312,13 @@
     <comp ref="TP6">
       <value>CAL_SHORT</value>
       <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
       <fields>
         <field name="MPN"/>
         <field name="BOM_ID"/>
         <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
       </fields>
       <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
       <property name="MPN" value=""/>
@@ -331,12 +338,13 @@
     <comp ref="TP7">
       <value>CAL_LOAD_50R</value>
       <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
       <fields>
         <field name="MPN"/>
         <field name="BOM_ID"/>
         <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
       </fields>
       <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
       <property name="MPN" value=""/>
@@ -356,12 +364,13 @@
     <comp ref="TP8">
       <value>CAL_THRU_1</value>
       <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
       <fields>
         <field name="MPN"/>
         <field name="BOM_ID"/>
         <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
       </fields>
       <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
       <property name="MPN" value=""/>
@@ -381,12 +390,13 @@
     <comp ref="TP9">
       <value>CAL_THRU_2</value>
       <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
       <fields>
         <field name="MPN"/>
         <field name="BOM_ID"/>
         <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
       </fields>
       <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
       <property name="MPN" value=""/>

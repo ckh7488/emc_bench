@@ -1,16 +1,17 @@
-# PCB 자동 V-Check 보고서 (6대 검증 항목)
+# PCB 자동 V-Check 보고서 (7대 검증 항목)
 
-- 생성 도구: `tools/vcheck.py` (기준: `tools/vcheck_boards.json`, `tools/pcb_parasitics.py`, `tools/laplace_3d.py`)
-- 커밋 게이트: `python -B tools/vcheck.py --check-signoff <this_file.md>` (항목 6 전 보드 `PASS` 및 항목 1–5 모든 표시 행에 `TODO` 없는 1줄 근거 필수)
+- 생성 도구: `tools/vcheck.py` (기준: `tools/vcheck_boards.json`, `tools/pcb_parasitics.py`, `tools/laplace_3d.py`, `tools/gen_pinmap.py`)
+- 커밋 게이트: `python -B tools/vcheck.py --check-signoff <this_file.md>` (항목 6·항목 7 전 보드 `PASS` 및 항목 1–5 모든 표시 행에 `TODO` 없는 1줄 근거 필수)
 
 ---
 
 ## Board: `limiter2` — Limiter2 (9 dB External RF Limiter)
 
-- **PCB**: `D:\emc_bench\hw\fixtures\limiter2\limiter2.kicad_pcb` (`sha256: dfb959c42922...`, `38.00 x 55.00 mm`)
+- **PCB**: `D:\emc_bench\hw\fixtures\limiter2\limiter2.kicad_pcb` (`sha256: 4e09c4517e02...`, `38.00 x 55.00 mm`)
 - **Spec IDs**: `S1, L5` | **측정 대역**: `0.15–500.0 MHz`
 - **환경 모델**: `h_sub=1.5 mm`, `t_cu=0.035 mm`, `eps_r=4.2`, `plate=10.0 mm`, `3D Laplace=ON (h=1.0mm)`
 - **항목 6 판정:** PASS (`HARD GATE — FAIL 시 커밋 금지`)
+- **항목 7 판정:** PASS (`HARD GATE — 커넥터 핀맵 불일치 시 커밋 금지`)
 - **항목 1–5 표시 건수:** `8`건 (`1:5`, `2:3`, `3:0`, `4a:0`, `4b:0`, `5:0`)
 
 ### 항목 1 — 주요 마디 숨은 L·C (`> 10%` 임피던스 기준 → `계산 대상`)
@@ -70,14 +71,23 @@
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 0.250 mm | >= 0.25 mm | **PASS** | F.Cu J1.1(/RF_IN) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: bottom:['J2'], top:['J1'] | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: ['left', 'right'] |
 
+### 항목 7: 커넥터 핀맵 일치 검사 — **PASS**
+
+| ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |
+|---|---|---|---|---|---|
+| 7a | 보드 간 16핀 리본(J_CTRL) 일치 | 해당 없음 (독립 보드) | J_CTRL 사용 보드만 적용 | **PASS** | 수동/독립 보드로 보드 간 리본 커넥터 없음 |
+| 7b | 회로도(.net.xml) ↔ 기판(.kicad_pcb) 커넥터 핀 일치 | 커넥터 2종 / 4핀 대조, 불일치 0건 | 불일치 0건 | **PASS** | hw/fixtures/limiter2/limiter2.net.xml ↔ hw/fixtures/limiter2/limiter2.kicad_pcb 100% 일치 |
+| 7c | 외부 커넥터 극성·쌍·실드 무결성 (USB-C/RJ45/전원/SMA) | 2/2 통과 | 전 외부 커넥터 100% 통과 | **PASS** | J1:PASS, J2:PASS |
+
 ---
 
 ## Board: `iec100_term` — IEC100_Term (20 dB x2 2W Attenuator + 50R/100R Load + 250V DC-Block)
 
-- **PCB**: `D:\emc_bench\hw\fixtures\iec100_term\iec100_term.kicad_pcb` (`sha256: 8d24ceb10f55...`, `65.00 x 100.00 mm`)
+- **PCB**: `D:\emc_bench\hw\fixtures\iec100_term\iec100_term.kicad_pcb` (`sha256: 4b8731e92f43...`, `65.00 x 100.00 mm`)
 - **Spec IDs**: `S1, I4, S3` | **측정 대역**: `0.15–500.0 MHz`
 - **환경 모델**: `h_sub=1.5 mm`, `t_cu=0.035 mm`, `eps_r=4.2`, `plate=10.0 mm`, `3D Laplace=ON (h=1.0mm)`
 - **항목 6 판정:** PASS (`HARD GATE — FAIL 시 커밋 금지`)
+- **항목 7 판정:** PASS (`HARD GATE — 커넥터 핀맵 불일치 시 커밋 금지`)
 - **항목 1–5 표시 건수:** `10`건 (`1:8`, `2:1`, `3:1`, `4a:0`, `4b:0`, `5:0`)
 
 ### 항목 1 — 주요 마디 숨은 L·C (`> 10%` 임피던스 기준 → `계산 대상`)
@@ -143,6 +153,14 @@
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 0.250 mm | >= 0.25 mm | **PASS** | F.Cu J5.1(/LOAD_50R) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: left:['J1', 'J3', 'J5', 'J7'], right:['J2', 'J4', 'J6', 'J8'] | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: ['bottom', 'top'] |
 
+### 항목 7: 커넥터 핀맵 일치 검사 — **PASS**
+
+| ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |
+|---|---|---|---|---|---|
+| 7a | 보드 간 16핀 리본(J_CTRL) 일치 | 해당 없음 (독립 보드) | J_CTRL 사용 보드만 적용 | **PASS** | 수동/독립 보드로 보드 간 리본 커넥터 없음 |
+| 7b | 회로도(.net.xml) ↔ 기판(.kicad_pcb) 커넥터 핀 일치 | 커넥터 9종 / 18핀 대조, 불일치 0건 | 불일치 0건 | **PASS** | hw/fixtures/iec100_term/iec100_term.net.xml ↔ hw/fixtures/iec100_term/iec100_term.kicad_pcb 100% 일치 |
+| 7c | 외부 커넥터 극성·쌍·실드 무결성 (USB-C/RJ45/전원/SMA) | 8/8 통과 | 전 외부 커넥터 100% 통과 | **PASS** | J1:PASS, J2:PASS, J3:PASS, J4:PASS, J5:PASS, J6:PASS, J7:PASS, J8:PASS |
+
 ---
 
 ## Board: `lpad_150_50` — 150_50_LPad_x2 (Dual 150 Ohm <-> 50 Ohm Minimum-Loss Pad)
@@ -151,6 +169,7 @@
 - **Spec IDs**: `I4, S3` | **측정 대역**: `0.15–108.0 MHz`
 - **환경 모델**: `h_sub=1.5 mm`, `t_cu=0.035 mm`, `eps_r=4.2`, `plate=10.0 mm`, `3D Laplace=ON (h=1.0mm)`
 - **항목 6 판정:** PASS (`HARD GATE — FAIL 시 커밋 금지`)
+- **항목 7 판정:** PASS (`HARD GATE — 커넥터 핀맵 불일치 시 커밋 금지`)
 - **항목 1–5 표시 건수:** `4`건 (`1:4`, `2:0`, `3:0`, `4a:0`, `4b:0`, `5:0`)
 
 ### 항목 1 — 주요 마디 숨은 L·C (`> 10%` 임피던스 기준 → `계산 대상`)
@@ -205,14 +224,23 @@
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 0.250 mm | >= 0.25 mm | **PASS** | F.Cu J1.1(/A_150) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: left:['J1', 'J3'], right:['J2', 'J4'] | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: ['bottom', 'top'] |
 
+### 항목 7: 커넥터 핀맵 일치 검사 — **PASS**
+
+| ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |
+|---|---|---|---|---|---|
+| 7a | 보드 간 16핀 리본(J_CTRL) 일치 | 해당 없음 (독립 보드) | J_CTRL 사용 보드만 적용 | **PASS** | 수동/독립 보드로 보드 간 리본 커넥터 없음 |
+| 7b | 회로도(.net.xml) ↔ 기판(.kicad_pcb) 커넥터 핀 일치 | 커넥터 4종 / 8핀 대조, 불일치 0건 | 불일치 0건 | **PASS** | hw/fixtures/lpad_150_50/lpad_150_50.net.xml ↔ hw/fixtures/lpad_150_50/lpad_150_50.kicad_pcb 100% 일치 |
+| 7c | 외부 커넥터 극성·쌍·실드 무결성 (USB-C/RJ45/전원/SMA) | 4/4 통과 | 전 외부 커넥터 100% 통과 | **PASS** | J1:PASS, J2:PASS, J3:PASS, J4:PASS |
+
 ---
 
 ## Board: `osl_starjig` — OSL_StarJig (50/150 Ohm OSL + 17.4 Ohm Star Splitter)
 
-- **PCB**: `D:\emc_bench\hw\fixtures\osl_starjig\osl_starjig.kicad_pcb` (`sha256: 2c2a6561868e...`, `90.00 x 55.00 mm`)
+- **PCB**: `D:\emc_bench\hw\fixtures\osl_starjig\osl_starjig.kicad_pcb` (`sha256: 7673ecc0fcf9...`, `90.00 x 55.00 mm`)
 - **Spec IDs**: `L2, L3, I4, S3` | **측정 대역**: `0.15–108.0 MHz`
 - **환경 모델**: `h_sub=1.5 mm`, `t_cu=0.035 mm`, `eps_r=4.2`, `plate=10.0 mm`, `3D Laplace=ON (h=1.0mm)`
 - **항목 6 판정:** PASS (`HARD GATE — FAIL 시 커밋 금지`)
+- **항목 7 판정:** PASS (`HARD GATE — 커넥터 핀맵 불일치 시 커밋 금지`)
 - **항목 1–5 표시 건수:** `12`건 (`1:8`, `2:0`, `3:4`, `4a:0`, `4b:0`, `5:0`)
 
 ### 항목 1 — 주요 마디 숨은 L·C (`> 10%` 임피던스 기준 → `계산 대상`)
@@ -275,22 +303,31 @@
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 0.250 mm | >= 0.25 mm | **PASS** | F.Cu J6.1(/RJ45_CM) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: bottom:['J13'], left:['J2', 'J6'], right:['J11'], top:['J12', 'J7'] | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: [], 조건부 구간: {'top': [[10.0, 40.0]], 'bottom': [[35.0, 61.0]]} |
 
+### 항목 7: 커넥터 핀맵 일치 검사 — **PASS**
+
+| ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |
+|---|---|---|---|---|---|
+| 7a | 보드 간 16핀 리본(J_CTRL) 일치 | 해당 없음 (독립 보드) | J_CTRL 사용 보드만 적용 | **PASS** | 수동/독립 보드로 보드 간 리본 커넥터 없음 |
+| 7b | 회로도(.net.xml) ↔ 기판(.kicad_pcb) 커넥터 핀 일치 | 커넥터 13종 / 33핀 대조, 불일치 0건 | 불일치 0건 | **PASS** | hw/fixtures/osl_starjig/osl_starjig.net.xml ↔ hw/fixtures/osl_starjig/osl_starjig.kicad_pcb 100% 일치 |
+| 7c | 외부 커넥터 극성·쌍·실드 무결성 (USB-C/RJ45/전원/SMA) | 5/5 통과 | 전 외부 커넥터 100% 통과 | **PASS** | J2:PASS, J7:PASS, J11:PASS, J12:PASS, J13:PASS |
+
 ---
 
 ## Board: `coil_jig` — CoilJig (2.5 uH Air-Coil & Component Measurement Jig)
 
-- **PCB**: `D:\emc_bench\hw\fixtures\coil_jig\coil_jig.kicad_pcb` (`sha256: f846baa0d297...`, `75.00 x 40.00 mm`)
+- **PCB**: `D:\emc_bench\hw\fixtures\coil_jig\coil_jig.kicad_pcb` (`sha256: c7bc98372f52...`, `75.00 x 40.00 mm`)
 - **Spec IDs**: `S2` | **측정 대역**: `0.15–300.0 MHz`
 - **환경 모델**: `h_sub=1.5 mm`, `t_cu=0.035 mm`, `eps_r=4.2`, `plate=10.0 mm`, `3D Laplace=ON (h=1.0mm)`
 - **항목 6 판정:** PASS (`HARD GATE — FAIL 시 커밋 금지`)
+- **항목 7 판정:** PASS (`HARD GATE — 커넥터 핀맵 불일치 시 커밋 금지`)
 - **항목 1–5 표시 건수:** `10`건 (`1:4`, `2:2`, `3:4`, `4a:0`, `4b:0`, `5:0`)
 
 ### 3D 정전 해석 결과 (`tools/laplace_3d.py`)
 
 | Net | C_eff (pF) | Grid (mm) | Unknowns | Iters | Rel Residual | Runtime (s) |
 |---|---:|---:|---:|---:|---:|---:|
-| `/DUT_P1` | **2.176** | 1.00 | 620,850 | 11 | `5.44e-07` | 2.69 |
-| `/DUT_P2` | **2.176** | 1.00 | 620,850 | 11 | `5.41e-07` | 2.59 |
+| `/DUT_P1` | **2.176** | 1.00 | 620,850 | 11 | `5.44e-07` | 2.36 |
+| `/DUT_P2` | **2.176** | 1.00 | 620,850 | 11 | `5.41e-07` | 2.66 |
 
 ### 항목 1 — 주요 마디 숨은 L·C (`> 10%` 임피던스 기준 → `계산 대상`)
 
@@ -344,12 +381,20 @@
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 0.250 mm | >= 0.25 mm | **PASS** | F.Cu J2.1(/DUT_P2) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: left:['J1'], right:['J2'] | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: ['bottom', 'top'] |
 
+### 항목 7: 커넥터 핀맵 일치 검사 — **PASS**
+
+| ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |
+|---|---|---|---|---|---|
+| 7a | 보드 간 16핀 리본(J_CTRL) 일치 | 해당 없음 (독립 보드) | J_CTRL 사용 보드만 적용 | **PASS** | 수동/독립 보드로 보드 간 리본 커넥터 없음 |
+| 7b | 회로도(.net.xml) ↔ 기판(.kicad_pcb) 커넥터 핀 일치 | 커넥터 3종 / 10핀 대조, 불일치 0건 | 불일치 0건 | **PASS** | hw/fixtures/coil_jig/coil_jig.net.xml ↔ hw/fixtures/coil_jig/coil_jig.kicad_pcb 100% 일치 |
+| 7c | 외부 커넥터 극성·쌍·실드 무결성 (USB-C/RJ45/전원/SMA) | 2/2 통과 | 전 외부 커넥터 100% 통과 | **PASS** | J1:PASS, J2:PASS |
+
 ---
 
 ## 첫 제작 기본 검사
 
-- **기준**: `[Claude 추가 지시 — 2026-12-11]` 항목 A1(능동·극성 부품 핀 배치 대조), A3(`spec` 필수 실크 문구 확인), C6(지그 5종 GND 패드 연결 민서 확정 기록), 및 `[Claude 최종 지시 — 2026-12-11]` §1e(`IEC100_Term` `R3/R8` `249→274 Ω`), §1f(`CoilJig` `J3` 아래 양면 GND 컷아웃), §4(전수 검증·정리).
-- **자동 파싱 검증 근거**: `temp/H3-basic/audit_h3_basic.py`, `temp/H3-basic/check_d3_pcb.py`, `temp/H3-basic/audit_results.json`, `kicad-cli` 10.0.0 신규 추출 넷리스트(`hw/fixtures/iec100_term/iec100_term.net.xml`, `hw/fixtures/coil_jig/coil_jig.net.xml` 및 `temp/H3-basic/*.net.xml`), 공식 데이터시트(`Nexperia BAV99-Q / BAV99_SER`, `Vishay BAS70-04-G3-08` Doc 86403, `onsemi NUP2114/D` Rev. 4 PDF 실물 확인 `temp/H3-basic/nup2114_onsemi.pdf`).
+- **기준**: `[Claude 추가 지시 — 2026-12-11]` 항목 A1(능동·극성 부품 핀 배치 대조), A3(`spec` 필수 실크 문구 확인), C6(지그 5종 GND 패드 연결 민서 확정 기록), `[Claude 최종 지시 — 2026-12-11]` §1e(`IEC100_Term` `R3/R8` `249→274 Ω`), §1f(`CoilJig` `J3` 아래 양면 GND 컷아웃), 및 `[Claude R3 검토]` §4 거버 전 최종 정리(`NUP2114UCMR6T1G` Pin 4/6 기호명 교정 + 지그 5종 실크 겹침/마스크 클리핑·스키매틱 패리티 경고 전량 0건 해소, 동박 무변경).
+- **자동 파싱 검증 근거**: `temp/H3-silk/run_full_verify.py`, `temp/H3-silk/verify_copper_invariance.py`, `temp/H3-silk/final_verification.json`, `kicad-cli` 10.0.0 전 보드 재추출 넷리스트(`hw/fixtures/{limiter2,iec100_term,lpad_150_50,osl_starjig,coil_jig}/*.net.xml`), 공식 데이터시트(`Nexperia BAV99-Q / BAV99_SER`, `Vishay BAS70-04-G3-08` Doc 86403, `onsemi NUP2114/D` Rev. 4 PDF 실물 확인 `temp/H3-basic/nup2114_onsemi.pdf`).
 
 ### A1. 능동·극성 부품 핀 배치 대조 (`Limiter2` 전수 + 타 4종 수동 전용 확인)
 
@@ -363,33 +408,33 @@
 | `D2` (`BAS70-04-G3-08`, BOM-38, Vishay, SOT-23) | 1 | `fixtures_local:BAS70_04_Dual_Schottky` Pin 1 (`A1`, 네트 `GND`) | `Package_TO_SOT_SMD:SOT-23` Pad 1 `(-0.9375, -0.95)` @180°, 보드 `(25.438, 29.45)`, 네트 `GND` | `A1` (Diode 1 Anode, Dual Series SOT-23 Pin 1) | **일치 (PASS)** |
 | `D2` (`BAS70-04-G3-08`, BOM-38, Vishay, SOT-23) | 2 | `fixtures_local:BAS70_04_Dual_Schottky` Pin 2 (`K2`, 네트 `GND`) | `Package_TO_SOT_SMD:SOT-23` Pad 2 `(-0.9375, +0.95)` @180°, 보드 `(25.438, 27.55)`, 네트 `GND` | `K2` (Diode 2 Cathode, Dual Series SOT-23 Pin 2) | **일치 (PASS)** |
 | `D2` (`BAS70-04-G3-08`, BOM-38, Vishay, SOT-23) | 3 | `fixtures_local:BAS70_04_Dual_Schottky` Pin 3 (`COM`, 네트 `/RF_CLAMP`) | `Package_TO_SOT_SMD:SOT-23` Pad 3 `(+0.9375, 0.00)` @180°, 보드 `(23.562, 28.50)`, 네트 `/RF_CLAMP` | `K1, A2` (Common Cathode 1 / Anode 2, Dual Series SOT-23 Pin 3) | **일치 (PASS)** |
-| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 1 | `fixtures_local:NUP2114UCMR6T1G` Pin 1 (`IO1`, 네트 `/RF_CLAMP`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 1 `(-1.1375, -0.95)`, 보드 `(17.863, 28.05)`, 네트 `/RF_CLAMP` | `I/O` (Data Line 1, onsemi `NUP2114/D` Rev. 4 p.1 TSOP-6) | **일치 (PASS)** |
-| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 2 | `fixtures_local:NUP2114UCMR6T1G` Pin 2 (`VN`, 네트 `GND`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 2 `(-1.1375, 0.00)`, 보드 `(17.863, 29.00)`, 네트 `GND` | `VN` (Negative Rail / GND, `NUP2114/D` p.1 TSOP-6) | **일치 (PASS)** |
-| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 3 | `fixtures_local:NUP2114UCMR6T1G` Pin 3 (`NC`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 3 `(-1.1375, +0.95)`, 보드 `(17.863, 29.95)`, 미연결 | `NC` (No Connection, `NUP2114/D` p.1 TSOP-6) | **일치 (PASS)** |
-| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 4 | `fixtures_local:NUP2114UCMR6T1G` Pin 4 (`IO2`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 4 `(+1.1375, +0.95)`, 보드 `(20.137, 29.95)`, 미연결 | `NC` (No Connection, `NUP2114/D` p.1 TSOP-6) | **기호명 스왑 주의 (PCB 동박 무영향)**: 기호 `IO2` vs 데이터시트 `NC`이나 PCB Pad 4·6 모두 미연결(open)로 전기·거버 오류 0건 |
-| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 5 | `fixtures_local:NUP2114UCMR6T1G` Pin 5 (`VP`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 5 `(+1.1375, 0.00)`, 보드 `(20.137, 29.00)`, 미연결 | `VP` (Positive Rail / 내부 Zener 캐소드, 미연결 양방향 클램프 허용) | **일치 (PASS)** |
-| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 6 | `fixtures_local:NUP2114UCMR6T1G` Pin 6 (`NC`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 6 `(+1.1375, -0.95)`, 보드 `(20.137, 28.05)`, 미연결 | `I/O` (Data Line 2, `NUP2114/D` p.1 TSOP-6) | **기호명 스왑 주의 (PCB 동박 무영향)**: 기호 `NC` vs 데이터시트 `I/O`이나 미사용 2번 채널·PCB Pad 6 미연결(open)로 전기·거버 오류 0건 |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 1 | `fixtures_local:NUP2114UCMR6T1G` Pin 1 (`IO1`, 네트 `/RF_CLAMP`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 1 `(-1.1375, -0.95)`, 보드 `(17.863, 28.05)`, 네트 `/RF_CLAMP` | `I/O` (Data Line 1, onsemi `NUP2114/D` Rev. 4 p.1 TSOP-6) | **100% 일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 2 | `fixtures_local:NUP2114UCMR6T1G` Pin 2 (`VN`, 네트 `GND`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 2 `(-1.1375, 0.00)`, 보드 `(17.863, 29.00)`, 네트 `GND` | `VN` (Negative Rail / GND, `NUP2114/D` p.1 TSOP-6) | **100% 일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 3 | `fixtures_local:NUP2114UCMR6T1G` Pin 3 (`NC`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 3 `(-1.1375, +0.95)`, 보드 `(17.863, 29.95)`, 미연결 | `NC` (No Connection, `NUP2114/D` p.1 TSOP-6) | **100% 일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 4 | `fixtures_local:NUP2114UCMR6T1G` Pin 4 (`NC`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 4 `(+1.1375, +0.95)`, 보드 `(20.137, 29.95)`, 미연결 | `NC` (No Connection, `NUP2114/D` p.1 TSOP-6) | **100% 일치 (PASS)** *(R3 §4 기호명 `IO2→NC` 교정 완료, 동박 무변경)* |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 5 | `fixtures_local:NUP2114UCMR6T1G` Pin 5 (`VP`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 5 `(+1.1375, 0.00)`, 보드 `(20.137, 29.00)`, 미연결 | `VP` (Positive Rail / 내부 Zener 캐소드, 미연결 양방향 클램프 허용) | **100% 일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 6 | `fixtures_local:NUP2114UCMR6T1G` Pin 6 (`I/O`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 6 `(+1.1375, -0.95)`, 보드 `(20.137, 28.05)`, 미연결 | `I/O` (Data Line 2, `NUP2114/D` p.1 TSOP-6) | **100% 일치 (PASS)** *(R3 §4 기호명 `NC→I/O` 교정 완료, 미사용 2번 채널·동박 무변경)* |
 
 - **`Limiter2` 나머지 20개 부품**: 모두 수동·무극성 확인 — `GDT1`(`2053-09-SM-RPLF` 양방향 SMD GDT), `C1`/`C2`(`0.1 µF 250 V C0G` 무극성 MLCC 1812), `R1`–`R11`(2512 2 W 저항), `J1`/`J2`(엣지 SMA), `H1`–`H4`(M3 GND 마운팅홀). 또한 `D1`/`D2`/`D3` 모두 `F.SilkS` Pin 1 삼각 마커 및 `F.Fab` Pin 1 챔퍼가 Pad 1에 정합함.
 - **타 Panel 2 지그 4종 수동·무극성 전용 확인 (능동·극성 부품 0건)**:
-  - `iec100_term` (29부품): 2512 저항 ×14 (`R3/R8` `274R_2W` `CRGH2512F274R` 이번 판 반영), 1206 저항 ×1(`R15`), 무극성 1812 C0G 캡 ×1(`C1`), 엣지 SMA ×8(`J1`–`J8`), 1×2 핀헤더 ×1(`J9`), M3 마운팅홀 ×4(`H1`–`H4`).
+  - `iec100_term` (29부품): 2512 저항 ×14 (`R3/R8` `274R_2W` `CRGH2512F274R`), 1206 저항 ×1(`R15`), 무극성 1812 C0G 캡 ×1(`C1`), 엣지 SMA ×8(`J1`–`J8`), 1×2 핀헤더 ×1(`J9`), M3 마운팅홀 ×4(`H1`–`H4`).
   - `lpad_150_50` (16부품): 2512 저항 ×4, 1206 저항 ×4, 엣지 SMA ×4(`J1`–`J4`), M3 마운팅홀 ×4(`H1`–`H4`).
   - `osl_starjig` (28부품): 2512 저항 ×4, 1206 저항 ×7, 엣지 SMA ×6, 실드 RJ45 ×1(`J4`), 바나나 잭 페어 ×1(`J1`), 1×2 핀헤더 ×5, M3 마운팅홀 ×4(`H1`–`H4`).
-  - `coil_jig` (14부품): 1206 0.1% 저항 ×2(`R1`, `R2`), 엣지 SMA ×2(`J1`, `J2`), DUT 크래들 ×1(`J3`, 양면 GND 컷아웃 이번 판 반영), 1포트 교정 패드 ×5(`TP5`–`TP9`), M3 마운팅홀 ×4(`H1`–`H4`).
+  - `coil_jig` (14부품): 1206 0.1% 저항 ×2(`R1`, `R2`), 엣지 SMA ×2(`J1`, `J2`), DUT 크래들 ×1(`J3`, 양면 GND 컷아웃 반영), 1포트 교정 패드 ×5(`TP5`–`TP9`), M3 마운팅홀 ×4(`H1`–`H4`).
 
-### A3. `spec` 필수 실크 문구 확인 (지그 5종 전수)
+### A3. `spec` 필수 실크 문구 확인 (지그 5종 전수 · R3 §4 실크 겹침/클리핑 0건 정리 완료)
 
-- **`Limiter2` 필수 경고 실크 (`hw/fixtures/limiter2/limiter2.kicad_pcb`) — PASS**:
+- **`Limiter2` 필수 경고 실크 (`hw/fixtures/limiter2/limiter2.kicad_pcb`) — PASS (실크 경고 0건)**:
   - `F.SilkS`: `"증폭기 직결 금지"` — 좌표 `(19.0, 4.2)` mm, 회전 `0°`, 크기 `1.3 × 1.3 mm`, 선폭 `0.26 mm`, bold (`temp/H3/limiter2_top.svg` 벡터 렌더링 확인).
   - `B.SilkS`: `"증폭기 직결 금지"` — 좌표 `(19.0, 5.5)` mm, 회전 `0°`, 크기 `1.6 × 1.6 mm`, 선폭 `0.32 mm`, bold, mirror.
-  - 병기 안전·사용 경고: `F.SilkS` `"NO DIRECT AMP"` `(19.0, 51.2)` mm (`1.1 × 1.1 mm`), `F.SilkS` `"IN v"` `(11.0, 2.2)` / `"OUT v"` `(11.0, 52.8)`, `B.SilkS` `"9dB + CLAMP | USE 40dB FIRST"` `(19.0, 32.0)` mm (`0.95 × 0.95 mm`, mirror).
-- **타 4종 지그 안전·정격·사용 실크 확인**:
-  - `iec100_term`: `F.SilkS` `"ATTEN-A 20dB 2W (S1: CASCADE A+B = 40dB)"` `(32.5, 7.0)`, `"ATTEN-B 20dB 2W (EITHER CAN GO FIRST)"` `(32.5, 36.2)`, `"SHIELD WALL (>40dB ISOLATION)"` `(32.5, 32.5)`, `"50R 4W DUMMY"` `(14.0, 64.2)`, `"DC BLOCK 250V C0G (0.1uF)"` `(32.5, 84.2)`; `B.SilkS` `"2x120R|| / 274R / 2x120R|| | Max 2W CW"` `(32.5, 50.0)` (§1e 갱신).
-  - `lpad_150_50`: `F.SilkS` `"150R"` `(7.5, 14.0 / 36.0)`, `"50R"` `(38.0, 14.0 / 36.0)`, `"PAD-A | IL 9.98dB"` `(22.5, 8.2)`, `"PAD-B | IL 9.98dB"` `(22.5, 32.5)`.
-  - `osl_starjig`: `F.SilkS` `"LISN BANANA OSL"` `(23.0, 5.8)`, `"50R  150R  SHRT"` `(24.0, 33.0)`, `"ISN RJ45 CM (8P SHORT)"` `(23.0, 38.5)`, `"STAR 17.4R (-6.1dB)"` `(73.0, 8.0)`, `"SUM"` / `"OUT_A"` / `"OUT_B"`.
-  - `coil_jig`: `F.SilkS` `"CoilJig Rev1 75x40 (S2: 2.5uH +-10%, SRF>=120MHz)"` `(37.5, 2.2)`, `"OPEN"` / `"SHRT"` / `"50R(0.1%)"` / `"THRU (50R)"`, `"30mm"` `(37.5, 16.5)`.
+  - 병기 안전·사용 경고: `F.SilkS` `"NO DIRECT AMP"` `(9.5, 45.2)` mm (`0.9 × 0.9 mm`, 선폭 `0.16 mm` — `J2` 패드/실크 회피 이동), `F.SilkS` `"IN v"` `(11.0, 2.2)` / `"OUT v"` `(11.0, 52.8)`, `B.SilkS` `"9dB + CLAMP | USE 40dB FIRST"` `(19.0, 32.0)` mm (`0.95 × 0.95 mm`, mirror).
+- **타 4종 지그 안전·정격·사용 실크 확인 (전 보드 실크 경고 0건)**:
+  - `iec100_term`: `F.SilkS` `"ATTEN-A 20dB 2W (S1: CASCADE A+B = 40dB)"` `(32.5, 7.0)`, `"ATTEN-B 20dB 2W (EITHER CAN GO FIRST)"` `(32.5, 36.2)`, `"SHIELD WALL (>40dB ISOLATION)"` `(32.5, 32.5)` (구분선 `x=3..18.5 / 46.5..62` 분할), `"50R 4W DUMMY"` `(23.0, 70.0)`, `"AUX 100R"` `(32.5, 63.1)`, `"DC BLOCK 250V C0G (0.1uF)"` `(32.5, 95.5)`; `B.SilkS` `"2x120R|| / 274R / 2x120R|| | Max 2W CW"` `(32.5, 50.0)`.
+  - `lpad_150_50`: `F.SilkS` `"150R"` `(7.5, 14.0 / 36.0)`, `"50R"` `(38.0, 14.0 / 36.0)`, `"PAD-A | IL 9.98dB"` `(22.5, 8.2)`, `"PAD-B | IL 9.98dB"` `(22.5, 32.5)` (실크 경고 0건 유지).
+  - `osl_starjig`: `F.SilkS` `"LISN BANANA OSL"` `(23.0, 5.8)`, `"50R 150R SHRT"` `(24.0, 33.0)`, `"ISN RJ45 CM (8P SHORT)"` `(23.5, 35.4)`, `"STAR 17.4R (-6.1dB)"` `(73.0, 8.0)`, `"SUM"` `(83.5, 23.0)` / `"OUT_A"` `(61.5, 3.5)` / `"OUT_B"` `(61.5, 51.5)`; `B.SilkS` `"50/150R OSL + RJ45 CM + 17.4R Star (2x34.8R||)"` `(45.0, 36.5)`.
+  - `coil_jig`: `F.SilkS` `"CoilJig Rev1 75x40 (S2: 2.5uH +-10%, SRF>=120MHz)"` `(37.5, 2.2)` (`J3` RefDes `(37.5, 8.5)` 이동), `"OPEN"` / `"SHRT"` / `"50R(0.1%)"` / `"THRU (50R)"`, `"30mm"` `(37.5, 16.5)`.
 
 ### C6. 지그 5종 GND 패드 연결 (민서 확정 기록)
 
 - **확정 사항**: 지그 5종(Limiter2, IEC100_Term, LPad, OSL_StarJig, CoilJig) GND 패드 연결은 현행 유지(전부 통째 연결, 스포크 변경 없음). 민서가 열풍기 예열로 L-패드 지그부터 직접 손납땜.
-- **PCB 자동 확인 결과**: 5종 보드 전량 `F.Cu` (`connect_pads yes`, clearance `0.3 mm`) 및 `B.Cu` (`connect_pads yes`, clearance `0.25 mm`) GND 존 모두 통째(solid) 연결 유지 중이며 `IEC100_Term` 동박 무변경 및 `CoilJig` 양면 GND 컷아웃 반영 후에도 전 보드 통째 연결 유지 확인.
+- **PCB 자동 확인 결과**: 5종 보드 전량 `F.Cu` (`connect_pads yes`, clearance `0.3 mm`) 및 `B.Cu` (`connect_pads yes`, clearance `0.25 mm`) GND 존 모두 통째(solid) 연결 유지 중이며 R3 §4 실크 정리 후에도 5종 전 보드 동박 해시 100% 동일 및 통째 연결 유지 확인.

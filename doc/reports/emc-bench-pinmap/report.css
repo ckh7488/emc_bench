@@ -1,0 +1,149 @@
+/* ATLAS Connector Pinmap page styles. Uses only --sc-* tokens from ../../assets/theme.v1.css. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;line-height:1.7;word-break:keep-all;overflow-x:hidden}
+h1{font-size:36px;line-height:1.35;letter-spacing:-.03em;margin:0 0 14px}
+h2{font-size:24px;line-height:1.4;letter-spacing:-.03em;margin:0 0 10px}
+h3{font-size:17px;line-height:1.4;margin:0 0 6px}
+p{margin:0 0 12px}
+
+.top{padding:15px max(22px,calc((100vw - var(--sc-width))/2 + 40px));border-bottom:1px solid var(--sc-line);display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;background:var(--sc-surface)}
+.top>a{font-weight:800;text-decoration:none;color:inherit}
+.top nav{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto}
+.top nav a{text-decoration:none;font-size:14px;color:inherit}
+.review-tag{font-size:11px;font-weight:700;color:var(--sc-accent);background:var(--sc-accent-soft);border:1px solid var(--sc-line);border-radius:5px;padding:2px 8px;white-space:nowrap}
+.review-tag.tag-fail{color:var(--sc-focus);background:var(--sc-surface);border-color:var(--sc-focus)}
+
+main{max-width:var(--sc-width);margin:auto;padding:0 40px 28px}
+.intro{padding:40px 0 14px;max-width:880px}
+.lead{font-size:18px;margin-bottom:10px}
+.meta{font-size:13px;color:var(--sc-muted)}
+.sheet{background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:var(--sc-radius);padding:26px 28px;margin:20px 0}
+.sheet>:last-child{margin-bottom:0}
+.eyebrow{font-size:11px;color:var(--sc-muted);letter-spacing:.04em;margin-bottom:6px;font-weight:700}
+.caption{font-size:13px;color:var(--sc-muted);margin:10px 0}
+.reading-cue{font-size:14px;background:var(--sc-page);border-left:4px solid var(--sc-accent);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0 14px}
+
+code{background:var(--sc-page);border:1px solid var(--sc-line);border-radius:4px;padding:0 4px;font-size:.92em;word-break:break-all}
+button{cursor:pointer;color:var(--sc-ink);background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.4}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--sc-accent-soft);border-color:var(--sc-accent);color:var(--sc-accent);font-weight:700}
+input[type=search]{border:1px solid var(--sc-line);border-radius:8px;padding:6px 10px;min-width:210px;max-width:100%;color:var(--sc-ink);background:var(--sc-surface);font-size:14px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+details{border-top:1px solid var(--sc-line);padding:4px 0}
+details ul{margin:4px 0 10px;padding-left:20px}
+details li{margin:4px 0;font-size:14px}
+
+/* Status badges (color + symbol + text) */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid var(--sc-line);white-space:nowrap}
+.st-pass{color:var(--sc-accent);background:var(--sc-accent-soft);border-color:var(--sc-accent)}
+.st-fail{color:var(--sc-focus);background:var(--sc-surface);border:2px solid var(--sc-focus)}
+.st-pcb{color:var(--sc-phy);background:var(--sc-page);border-style:dashed;border-color:var(--sc-phy)}
+
+/* Signal category pills (color + symbol + text, using --sc-* palette) */
+.sig-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;border:1px solid var(--sc-line);white-space:nowrap}
+.sig-power{background:var(--sc-surface);border-color:var(--sc-focus);border-width:2px;color:var(--sc-focus)}
+.sig-gnd{background:var(--sc-page);border-color:var(--sc-ink);color:var(--sc-ink)}
+.sig-relay{background:var(--sc-accent-soft);border-color:var(--sc-accent);color:var(--sc-accent)}
+.sig-adc{background:var(--sc-surface);border-color:var(--sc-rx);border-width:2px;color:var(--sc-ink)}
+.sig-rf{background:var(--sc-page);border-color:var(--sc-phy);border-width:2px;color:var(--sc-phy)}
+.sig-eth,.sig-bus,.sig-usb{background:var(--sc-accent-soft);border-color:var(--sc-tx);color:var(--sc-ink)}
+.sig-shield{background:var(--sc-page);border-color:var(--sc-ground);border-width:2px;color:var(--sc-ink)}
+.sig-debug{background:var(--sc-page);border-color:var(--sc-muted);color:var(--sc-ink)}
+.sig-nc{background:var(--sc-page);border-style:dashed;border-color:var(--sc-muted);color:var(--sc-muted)}
+
+/* KPI Summary Grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 14px}
+.kpi-card{border:1px solid var(--sc-line);border-top:4px solid var(--sc-accent);border-radius:var(--sc-radius);padding:14px 16px;background:var(--sc-surface);display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi-card.kpi-fail{border-top-color:var(--sc-focus)}
+.kpi-label{font-size:12px;color:var(--sc-muted);font-weight:700}
+.kpi-val{font-size:24px;font-weight:800;line-height:1.25;color:var(--sc-ink)}
+.kpi-sub{font-size:12px;color:var(--sc-muted)}
+.parity-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:var(--sc-page);border:1px solid var(--sc-line);border-radius:10px;font-size:13px}
+
+/* Filter bar */
+.filters{display:flex;flex-wrap:wrap;gap:10px 24px;margin:12px 0 10px;align-items:center}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+.flabel{font-size:12px;color:var(--sc-muted);font-weight:700;white-space:nowrap}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px}
+.legend-inline{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Dual SVG view grid */
+.dual-svg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.svg-card{margin:0;border:1px solid var(--sc-line);border-radius:var(--sc-radius);background:var(--sc-page);padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.svg-card figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+.view-badge{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px}
+.view-board{background:var(--sc-accent);color:var(--sc-surface)}
+.view-cable{background:var(--sc-ink);color:var(--sc-surface)}
+.view-sub{font-size:12px;color:var(--sc-muted)}
+.svg-wrap{background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:8px;padding:8px;overflow:hidden}
+.svg-wrap svg{width:100%;height:auto;display:block}
+.svg-pin-btn{cursor:pointer}
+.svg-pin-btn:focus-visible{outline:none}
+
+/* Interactive callout & board strip */
+.callout{background:var(--sc-accent-soft);border:1px solid var(--sc-accent);border-radius:10px;padding:12px 16px;margin:10px 0 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.jctrl-board-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.jctrl-bcard{border:1px solid var(--sc-line);border-radius:10px;padding:10px 12px;background:var(--sc-page);font-size:13px;min-width:0}
+.jctrl-bcard strong{display:block;font-size:14px;margin-bottom:2px}
+.jctrl-bcard .bmeta{font-size:12px;color:var(--sc-muted)}
+
+/* Tables */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--sc-line);border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;min-width:560px}
+th{font-size:12px;color:var(--sc-muted);background:var(--sc-page);font-weight:700;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--sc-line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.row-sel{background:var(--sc-accent-soft)}
+tbody tr.row-nc{color:var(--sc-muted)}
+tbody tr.row-click{cursor:pointer}
+tbody tr.row-click:hover{background:var(--sc-page)}
+.pin-num{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pad-sq{display:inline-block;width:11px;height:11px;border:2px solid var(--sc-focus);background:var(--sc-accent-soft);vertical-align:-1px;margin-right:4px}
+.pad-rd{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--sc-phy);background:var(--sc-surface);vertical-align:-1px;margin-right:4px}
+
+/* Board selector tabs */
+.board-tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin:14px 0 12px}
+.btab{text-align:left;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.btab .bname{font-weight:800;font-size:14px;line-height:1.3}
+.btab .bsub{font-size:12px;color:var(--sc-muted)}
+.btab[aria-selected=true] .bsub{color:var(--sc-accent)}
+
+.board-summary{background:var(--sc-page);border:1px solid var(--sc-line);border-radius:10px;padding:14px 16px;margin:10px 0 8px}
+.board-summary-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px}
+.board-summary-head h3{margin:0;font-size:18px}
+.board-summary p{margin:0;font-size:14px}
+
+/* Connector cards */
+.conn-list{display:flex;flex-direction:column;gap:16px;margin-top:10px}
+.conn-card{border:1px solid var(--sc-line);border-radius:var(--sc-radius);padding:18px 20px;background:var(--sc-surface);min-width:0}
+.conn-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.conn-ref{font-size:15px;font-weight:800;background:var(--sc-ink);color:var(--sc-surface);border-radius:6px;padding:2px 9px}
+.conn-title{font-size:17px;font-weight:800;margin:0}
+.conn-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sc-muted);margin-bottom:8px}
+.conn-caution{font-size:13px;background:var(--sc-page);border-left:4px solid var(--sc-focus);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0 12px}
+.empty{padding:20px;border:1px dashed var(--sc-line);border-radius:10px;color:var(--sc-muted);font-size:14px;text-align:center}
+
+@media(max-width:1024px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jctrl-board-strip{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  main{padding:0 20px 20px}
+  .sheet{padding:18px 16px;margin:16px 0}
+  .intro{padding-top:26px}
+  h1{font-size:26px}
+  h2{font-size:20px}
+  .lead{font-size:16px}
+  .top{padding:12px 18px}
+  .top nav{margin-left:0;gap:12px}
+  .dual-svg-grid{grid-template-columns:1fr}
+  .board-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .conn-card{padding:14px 12px}
+  input[type=search]{min-width:0;width:100%}
+}
+@media(max-width:480px){
+  main{padding:0 14px 18px}
+  .sheet{padding:15px 13px}
+  .kpi-grid{grid-template-columns:1fr}
+  .board-tabs{grid-template-columns:1fr}
+  .kpi-val{font-size:21px}
+}

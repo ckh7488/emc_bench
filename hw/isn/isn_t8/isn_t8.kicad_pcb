@@ -3945,7 +3945,7 @@
 				)
 			)
 		)
-		(property "Value" "0R (110nH_TBD)"
+		(property "Value" "120nH 5% 1206"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(uuid "79e64d05-3230-54d4-9653-0e36c7dbb9e7")
@@ -3956,7 +3956,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://abracon.com/Magnetics/new/AISC-1206.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3967,7 +3967,7 @@
 				)
 			)
 		)
-		(property "Description" "BOM-65 /CM_NODE series 1206 inductor site (Rev 1: 0R populated; 110nH_TBD candidate)"
+		(property "Description" "BOM-97 /CM_NODE series 1206 RF wirewound ceramic inductor (120 nH +/-5%, DCR<=0.30R, SRF>=1.1GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T $0.71; alt 1206CS-121XGRC / AISC-1206-R10J-T DK 535-12417-1-ND)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3978,7 +3978,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC1206JR-070RL"
+		(property "MPN" "AISC-1206-R12J-T"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3990,7 +3990,7 @@
 				)
 			)
 		)
-		(property "BOM_ID" "BOM-65"
+		(property "BOM_ID" "BOM-97"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -21128,6 +21128,38 @@
 		(uuid "81db6b11-6143-4f14-9ea7-4c206d3ddab4")
 	)
 	(segment
+		(start 152.2125 91.6)
+		(end 161.4 91.6)
+		(width 0.42)
+		(layer "F.Cu")
+		(net "/CM_NODE_RF")
+		(uuid "40601760-1de4-5736-b976-b4deaa387ee2")
+	)
+	(segment
+		(start 162.4 90.6)
+		(end 162.3 90.6)
+		(width 0.42)
+		(layer "F.Cu")
+		(net "/CM_NODE_RF")
+		(uuid "7d5d16b2-b1d0-5de8-9d0c-f28a9aae99d2")
+	)
+	(segment
+		(start 152.15 91.5375)
+		(end 152.2125 91.6)
+		(width 0.42)
+		(layer "F.Cu")
+		(net "/CM_NODE_RF")
+		(uuid "a26f712c-d1ff-5fb5-9cbe-79a65a218e52")
+	)
+	(segment
+		(start 161.4 91.6)
+		(end 162.4 90.6)
+		(width 0.42)
+		(layer "F.Cu")
+		(net "/CM_NODE_RF")
+		(uuid "c6c22629-7329-5797-9674-d028a7304de9")
+	)
+	(segment
 		(start 113.5 82.4625)
 		(end 113.5 85.5375)
 		(width 0.3)
@@ -23926,38 +23958,6 @@
 		(layer "F.Cu")
 		(net "/AC_P1+")
 		(uuid "2e02cea1-ac6a-4b25-8ded-9f1a8ef07951")
-	)
-	(segment
-		(start 152.2125 91.6)
-		(end 161.4 91.6)
-		(width 0.42)
-		(layer "F.Cu")
-		(net "/CM_NODE_RF")
-		(uuid "40601760-1de4-5736-b976-b4deaa387ee2")
-	)
-	(segment
-		(start 162.4 90.6)
-		(end 162.3 90.6)
-		(width 0.42)
-		(layer "F.Cu")
-		(net "/CM_NODE_RF")
-		(uuid "7d5d16b2-b1d0-5de8-9d0c-f28a9aae99d2")
-	)
-	(segment
-		(start 152.15 91.5375)
-		(end 152.2125 91.6)
-		(width 0.42)
-		(layer "F.Cu")
-		(net "/CM_NODE_RF")
-		(uuid "a26f712c-d1ff-5fb5-9cbe-79a65a218e52")
-	)
-	(segment
-		(start 161.4 91.6)
-		(end 162.4 90.6)
-		(width 0.42)
-		(layer "F.Cu")
-		(net "/CM_NODE_RF")
-		(uuid "c6c22629-7329-5797-9674-d028a7304de9")
 	)
 	(segment
 		(start 82.5 77.475)

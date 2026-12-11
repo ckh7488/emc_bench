@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\emc_bench\hw\fixtures\iec100_term\iec100_term.kicad_sch</source>
-    <date>2026-12-11T22:17:16</date>
+    <date>2026-12-11T23:09:43</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -167,12 +167,14 @@
     <comp ref="J1">
       <value>ATT_A_IN</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -195,12 +197,14 @@
     <comp ref="J2">
       <value>ATT_A_OUT</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -223,12 +227,14 @@
     <comp ref="J3">
       <value>ATT_B_IN</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -251,12 +257,14 @@
     <comp ref="J4">
       <value>ATT_B_OUT</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -279,12 +287,14 @@
     <comp ref="J5">
       <value>DUMMY_50R_4W</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -307,12 +317,14 @@
     <comp ref="J6">
       <value>IEC_100R_TERM</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -335,12 +347,14 @@
     <comp ref="J7">
       <value>DCBLK_IN</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>
@@ -363,12 +377,14 @@
     <comp ref="J8">
       <value>DCBLK_OUT</value>
       <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
       <fields>
         <field name="MPN">142-0701-851</field>
         <field name="BOM_ID">BOM-60</field>
         <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
       </fields>
       <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
       <property name="MPN" value="142-0701-851"/>

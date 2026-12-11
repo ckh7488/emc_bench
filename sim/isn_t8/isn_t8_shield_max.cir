@@ -1,8 +1,8 @@
 * ISN_T8 Unified 4-Pair/2-Pair ISN - Shield Mode & Data-to-Shield Isolation (MAX)
 * Board PCB      : hw/isn/isn_t8/isn_t8.kicad_pcb (145.00 x 100.00 mm, 2-layer, KiCad 10.0)
-* PCB SHA256     : 13D98ED12CBAD37957C2DE992678E69E9D8AACA1BC15C4EC970B8BE6621B6032
+* PCB SHA256     : D9C95B18B5844D16F5EBC139FBE16F784EB1F0FF83A7B50356C1DC34D9075CD7
 * Mode / Corner  : Shield Mode (RLY_1=ON, RLY_2=ON, RLY_3=OFF; J4.1 TB drive, J1.SH RJ45 drive, Data->Shield isolation) / MAX parasitics
-* L5 (BOM-65)    : 0 Ohm populated (RC1206JR-070RL, Rev 1)
+* L5 (BOM-97)    : 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
 * Spec Target    : Spec I3/I4 - |Z_SH(f)| in [130, 170] Ohm, V_SMA/V_SH ~ 1/3 (9.54 dB), Data<->Shield isolation
 * Sweep          : 150 kHz to 30 MHz (dec 100 150k 30Meg)
 *
@@ -42,9 +42,10 @@ R_m m1 n2 50m
 .ends res_0r
 
 .subckt l5_comp n1 n2
-* L5 (BOM-65, 1206 site): Rev 1 populated with 0 Ohm (RC1206JR-070RL)
-L_s n1 m1 1.2n
-R_m m1 n2 50m
+* L5 (BOM-97, 1206 site): 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
+R_s n1 m1 0.30
+L_m m1 n2 120.0n
+C_p n1 n2 0.18p
 .ends l5_comp
 
 .subckt res_200w n1 n2

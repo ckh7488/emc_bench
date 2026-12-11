@@ -406,7 +406,7 @@
 		(descr "Resistor SMD 2512 (6332 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R7"
-			(at 0 -2.63 0)
+			(at 0 2.63 0)
 			(layer "F.SilkS")
 			(uuid "234b3e47-62ff-4226-b81f-efc56d320941")
 			(effects
@@ -4369,7 +4369,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(D3-IO2-Pad4)")
+			(net "unconnected-(D3-NC-Pad4)")
 			(uuid "11da8720-ce6c-4850-8684-ebc515772e24")
 		)
 		(pad "5" smd roundrect
@@ -4385,7 +4385,7 @@
 			(size 1.325 0.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(D3-NC-Pad6)")
+			(net "unconnected-(D3-I{slash}O-Pad6)")
 			(uuid "eddcc938-0593-4515-abe8-3408ab731963")
 		)
 		(embedded_fonts no)
@@ -4408,7 +4408,7 @@
 		(descr "Resistor SMD 2512 (6332 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R6"
-			(at 0 -2.63 180)
+			(at 0 2.63 180)
 			(layer "F.SilkS")
 			(uuid "427f5fd2-7520-4e13-aaa9-7c3bb140b548")
 			(effects
@@ -5005,6 +5005,17 @@
 		(layer "Edge.Cuts")
 		(uuid "8cc024a1-4547-4faf-969a-ca8257205431")
 	)
+	(gr_text "NO DIRECT AMP"
+		(at 9.5 45.2 0)
+		(layer "F.SilkS")
+		(uuid "ddec77b7-71f5-4385-b15f-3e5a8646c688")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.16)
+			)
+		)
+	)
 	(gr_text "IN v"
 		(at 11 2.2 0)
 		(layer "F.SilkS")
@@ -5024,17 +5035,6 @@
 			(font
 				(size 1 1)
 				(thickness 0.16)
-			)
-		)
-	)
-	(gr_text "NO DIRECT AMP"
-		(at 19 51.2 0)
-		(layer "F.SilkS")
-		(uuid "ddec77b7-71f5-4385-b15f-3e5a8646c688")
-		(effects
-			(font
-				(size 1.1 1.1)
-				(thickness 0.18)
 			)
 		)
 	)

@@ -1,5 +1,23 @@
 STATUS: done
 
+## `[Claude R3 검토]` §1·§2 완료 — `744272222` 보류 해제 및 `L5` (`BOM-97`, `120 nH`) 확정 (2026-12-11, `H2-ISN-L5`)
+
+**→ `[Claude R3 검토]` §1(`744272222` `KiCad #2711` 확인 완료로 Gerber 보류 해제)과 §2(`L5`를 `BOM-97` Abracon `AISC-1206-R12J-T` `120 nH ±5%` 1206 세라믹 와이어와운드 RF 인덕터로 확정, PCB 동박 0건 변경)를 완료하고 KiCad 10 ERC 0/0, DRC 0/0/0/0, `sim/isn_t8/*.cir` 12/12 EXIT 0, `vcheck.py --check-signoff` EXIT 0을 달성했습니다.** 상세 비교표 및 전체 수치는 [V2 보고서](V2.md)와 [V-Check 보고서](H2_isn_t8_vcheck.md)에 수록했습니다.
+
+1. **§1 — `744272222` Gerber 보류 해제 (`KiCad #2711` 확정):**
+   - `L1–L4` (`744272222`, Würth `WE-SL5` 2.2 mH) 권선 핀아웃 `1(•)–2 / 4(•)–3`, `rot=0.0°`, 1번 핀 실크 L마크 `-Y`, 차동 스큐 `ΔL = 0.000 mm`가 KiCad `#2711` / MR `!4446` / 공식 데이터시트와 일치함을 확정하고 기존 Gerber 보류를 공식 해제했습니다.
+2. **§2 — `L5` 1206 RF 인덕터 확정 (`BOM-97`, Abracon `AISC-1206-R12J-T`, 0 PCB 동박 변경):**
+   - **재고 검증 및 선정:** 1206 세라믹 와이어와운드 RF 인덕터는 표준 E12 계열(`100 nH → 120 nH`)로 정확한 `110 nH` 1206 실재고가 없음을 확인하고, `100 nH`/`110 nH`(설계 목표)/`120 nH`(및 `±5%`) ngspice 비교를 수행해 **Abracon `AISC-1206-R12J-T`** (`120 nH ±5%`, `DCR ≤ 0.30 Ω`, `SRF ≥ 1100 MHz`, `Q ≥ 60 @ 300 MHz`, `I_r = 800 mA`, **Mouser `815-AISC-1206-R12J-T` 실재고 ~1,947개, `$0.71 USD`/1개**; DigiKey `535-12418-1-ND`)를 `BOM-97`로 최종 확정했습니다(검증 대체품: Coilcraft `1206CS-121XGRC` 120 nH ±2% Mouser `994-1206CS-121XGRC` ~1,008개 `$1.55`, Abracon `AISC-1206-R10J-T` 100 nH ±5% DigiKey `535-12417-1-ND` 2,667개 `$0.59`).
+   - **회로도 · PCB 갱신 (동박 0 변경):** `hw/isn/isn_t8/isn_t8.kicad_sch`·`isn_t8.kicad_pcb`의 `L5` `(152.15, 93.0, rot=90°)` 속성만 `Value = "120nH 5% 1206"`, `MPN = "AISC-1206-R12J-T"`, `BOM_ID = "BOM-97"`, `Datasheet`/`Description`으로 갱신했습니다(`tools/pcb_parasitics.py` 101개 전 넷 기생값 변동 `0.000000`, 최종 PCB SHA256 `D9C95B18B5844D16F5EBC139FBE16F784EB1F0FF83A7B50356C1DC34D9075CD7`).
+3. **전 12종 `sim/isn_t8/*.cir` 갱신 · 재시뮬 (`12/12 EXIT 0`) 및 검증 결과:**
+   - **2쌍 `I4` (`0.15–30 MHz`, `130–170 Ω`) — 4/4 전 코너 PASS:** `MIN SH` **`145.35–158.76 Ω`** (`VDF 9.59–9.65 dB`), `MIN OP` **`148.17–160.69 Ω`** (`VDF 9.59–9.66 dB`), `MAX SH` **`141.00–142.49 Ω`** (`VDF 9.54–9.60 dB`), `MAX OP` **`147.99–151.42 Ω`** (`VDF 9.56–9.60 dB`). `±5%` 공차 극값(`114–126 nH`) 포함 시에도 **`140.10–161.56 Ω`** (`VDF 9.54–9.67 dB`) 4/4 PASS.
+   - **실드 `I4` (`0.15–30 MHz`) — 4/4 전 코너 PASS:** `MIN TB 149.31–150.13 Ω` (`VDF 9.55 dB`), `MIN RJ 150.21–152.37 Ω` (`VDF 9.56–9.62 dB`), `MAX TB 141.39–150.18 Ω` (`VDF 9.54–9.55 dB`), `MAX RJ 146.22–150.27 Ω` (`VDF 9.56–9.59 dB`); `I3` 격리 **`−80.17..−26.07 dB`** (열화 0 PASS).
+   - **4쌍 `I4` (`0.15–30 MHz`, 4× `744272222` 유지):** `MIN SH/OP` **`136.46–142.24 Ω` / `140.06–150.78 Ω`** (`VDF 9.58–9.59 dB`) **2/2 PASS**; **`MAX SH/OP` `98.14–134.73 Ω` / `112.24–150.98 Ω`** (`VDF 9.45–9.60 dB`) — **`1월 실측 확인 항목`** 으로 투명 기록.
+   - **이더넷 100 MHz `I1`:** 4쌍 `62.5 MHz S_dd21 = −0.61..−0.90 dB`, `100 MHz −1.02..−1.40 dB`, LCL `≥ 58.9–71.0 dB` (2쌍 `≥ 59.1–85.6 dB`) — **열화 0 PASS**.
+   - **KiCad 10 & V-Check:** `sch export netlist` EXIT 0, `sch erc` **0/0 (EXIT 0)**, `pcb drc --refill-zones --save-board --schematic-parity` **0/0/0/0 (EXIT 0)**, `vcheck.py` Item 6 **PASS** · Item 7 **PASS** · `45/45` 서명 · `--check-signoff` **EXIT 0**, `*.lck` **0건**.
+
+---
+
 ## 최종 §1c·§1d·§4 반영 및 재검증 완료 (2026-12-11, `H2-ISN-final`)
 
 **→ `[Claude 최종 지시 — 2026-12-11]` §1c(`ISN_T8 I4` EUT `B.Cu` GND 킵아웃, `/SH_EUT` 단축·킵아웃 `C=1.990 pF ≤ 5.2 pF`, `/CM_NODE` 직렬 `1206` 인덕터 사이트 `L5` `BOM-65` `0R` 실장), §1d(`U4` 하드웨어 무변경·무전원 2쌍 기본 유지, `spec U4` ISN 예외 문구 민서 직접 수정), §4(`H2_isn_t8_vcheck.md` 정리·재검증)를 완료하고 KiCad 10 ERC 0/0, DRC 0/0/0/0, `sim/isn_t8/*.cir` 12/12 EXIT 0, `vcheck.py --check-signoff` EXIT 0을 달성했습니다.** 상세 수정 전·후 시뮬표는 [V2 보고서](V2.md)와 [V-Check 보고서](H2_isn_t8_vcheck.md)에 수록했습니다.

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커넥터 핀맵과 리본 케이블 연결도 | ATLAS</title>
+<link rel="stylesheet" href="../../assets/theme.v1.css">
+<link rel="stylesheet" href="report.css">
+<link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a href="../../index.html" aria-label="목록으로 돌아가기">← EMC 벤치</a>
+  <span class="review-tag" id="top-tag">EMC 벤치 · 항목 7 검증 불러오는 중</span>
+  <nav aria-label="문서 목차">
+    <a href="#summary">검증 요약</a>
+    <a href="#jctrl">16핀 리본</a>
+    <a href="#boards">보드별 커넥터</a>
+    <a href="#detail">읽는 법</a>
+  </nav>
+</header>
+
+<main>
+<section class="intro">
+  <h1>커넥터 핀맵과 리본 케이블 연결도</h1>
+  <p class="lead">전자파 시험 장비(EMC 벤치) 9종 기판의 모든 외부 단자와 보드 간 16핀 리본 케이블의 핀 배치를 기판 파일에서 직접 추출해 자동 검증하고, 조립할 때 헷갈리지 않도록 두 방향 그림으로 정리했습니다.</p>
+  <p class="meta" id="page-meta">데이터를 불러오는 중입니다.</p>
+  <noscript><p class="note unverified">이 페이지는 자바스크립트가 켜져 있어야 커넥터 그림과 표가 보입니다.</p></noscript>
+</section>
+
+<section id="summary" class="sheet">
+  <p class="eyebrow">자동 검증 요약 · V-check 항목 7 (커넥터 핀맵 일치 검사)</p>
+  <h2>회로도와 기판, 보드 간 연결이 모두 일치하나요?</h2>
+  <p>아래 네 칸은 <code>tools/gen_pinmap.py --check-item7</code>가 9종 기판의 설계 파일을 직접 읽어 자동으로 대조한 결과입니다. 한 핀이라도 어긋나면 즉시 실패(FAIL) 처리되어 커밋이 차단됩니다.</p>
+  <div id="kpi-grid" class="kpi-grid" aria-live="polite"></div>
+  <div id="parity-strip" class="parity-strip"></div>
+</section>
+
+<section id="jctrl" class="sheet">
+  <p class="eyebrow">핵심 그림 · 보드 간 16핀 키 달린 리본 케이블 (J_CTRL)</p>
+  <h2>제어 보드와 측정 보드를 잇는 16핀 리본 케이블</h2>
+  <p>세 보드(제어 보드 <code>J2</code>, 전원선 측정기 <code>J_CTRL1</code>, 이더넷 측정기 <code>J9</code>) 모두 같은 2×8 키 홈 박스 헤더(<code>61201621621</code>)를 사용합니다. 아래 버튼을 눌러 연결할 보드 조합을 고르거나 그림·표의 핀을 누르면 양쪽 방향에서 해당 핀 위치가 동시에 강조됩니다.</p>
+
+  <div class="filters">
+    <div class="fgroup" role="group" aria-label="리본 케이블 연결 조합 선택">
+      <span class="flabel">연결 조합</span>
+      <span id="jctrl-mode-btns" class="fbtns"></span>
+    </div>
+    <div class="fgroup" role="group" aria-label="신호 분류 범례">
+      <span class="flabel">표시</span>
+      <span class="legend-inline">
+        <span class="sig-pill sig-power">⚡ 전원</span>
+        <span class="sig-pill sig-gnd">⏚ 접지</span>
+        <span class="sig-pill sig-relay">⇄ 릴레이</span>
+        <span class="sig-pill sig-adc">∿ 센서</span>
+        <span class="sig-pill sig-nc">○ 미연결</span>
+      </span>
+    </div>
+  </div>
+
+  <p class="reading-cue"><strong>보는 법:</strong> 왼쪽 그림은 기판을 정면으로 내려다본 모습(키 홈이 왼쪽·홀수 핀 쪽)이고, 오른쪽 그림은 손에 쥔 리본 암커넥터 구멍을 정면으로 들여다본 모습(키 돌기와 빨간 1번 선이 오른쪽으로 좌우 반전)입니다.</p>
+
+  <div class="dual-svg-grid" id="jctrl-svgs">
+    <figure class="svg-card">
+      <figcaption>
+        <span class="view-badge view-board">보드 위에서 본 방향</span>
+        <span class="view-sub">기판 정면 실물 기준 · 1번 사각 패드 · 왼쪽(홀수 핀) 키 홈</span>
+      </figcaption>
+      <div class="svg-wrap" id="jctrl-svg-board"></div>
+    </figure>
+    <figure class="svg-card">
+      <figcaption>
+        <span class="view-badge view-cable">케이블 커넥터 쪽에서 본 방향</span>
+        <span class="view-sub">리본 암커넥터 꽂는 면 정면 · 좌우 반전 · 빨간 1번 선</span>
+      </figcaption>
+      <div class="svg-wrap" id="jctrl-svg-cable"></div>
+    </figure>
+  </div>
+
+  <div id="jctrl-pin-callout" class="callout" aria-live="polite"></div>
+
+  <div class="jctrl-board-strip" id="jctrl-board-strip"></div>
+
+  <div class="table-wrap">
+    <table class="pin-table" id="jctrl-table">
+      <thead>
+        <tr>
+          <th>핀 번호</th>
+          <th>기능 분류</th>
+          <th>제어 보드 (J2)</th>
+          <th>전원선 측정기 (J_CTRL1)</th>
+          <th>통합 이더넷 측정기 (J9)</th>
+          <th>일치</th>
+          <th>설명</th>
+        </tr>
+      </thead>
+      <tbody id="jctrl-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="boards" class="sheet">
+  <p class="eyebrow">결과 · 전체 9종 보드별 외부 연결 커넥터</p>
+  <h2>보드별 단자 배치와 핀별 신호표</h2>
+  <p>아래 보드 버튼을 누르면 선택한 기판의 모든 외부 단자가 열립니다. 각 단자마다 보드 위에서 본 방향과 케이블·플러그 쪽에서 본 방향 그림이 함께 표시됩니다.</p>
+
+  <div class="board-tabs" id="board-tabs" role="tablist" aria-label="9종 보드 선택"></div>
+
+  <div class="filters">
+    <div class="fgroup" role="group" aria-label="커넥터 종류로 거르기">
+      <span class="flabel">단자 종류</span>
+      <span id="cat-filter-btns" class="fbtns"></span>
+    </div>
+    <label class="fgroup">
+      <span class="flabel">신호·번호 검색</span>
+      <input type="search" id="conn-search" placeholder="예: J1, USB, SMA, 5V, CAN" autocomplete="off">
+    </label>
+  </div>
+
+  <div id="board-summary-box" class="board-summary" aria-live="polite"></div>
+  <p class="caption" id="conn-count" aria-live="polite"></p>
+  <div id="conn-list" class="conn-list"></div>
+</section>
+
+<section id="detail" class="sheet">
+  <h2>자세히 보기</h2>
+  <details>
+    <summary>두 방향 그림(보드 위 vs 케이블 쪽)이 좌우 반전되는 이유</summary>
+    <ul>
+      <li><b>보드 위에서 본 방향</b>: 회로기판 부품면을 정면으로 내려다봤을 때 보이는 수커넥터(핀·패드) 배열입니다. 기판 위 실크 인쇄(1번 삼각 표시, 사각 패드)와 그대로 대조할 수 있습니다.</li>
+      <li><b>케이블·플러그 쪽에서 본 방향</b>: 보드에 꽂으려는 케이블 암커넥터나 전선 단자 입구를 내 눈 쪽으로 돌려 정면에서 봤을 때의 배열입니다. 보드와 마주 보고 꽂히기 때문에 좌우가 거울처럼 반전됩니다.</li>
+      <li><b>16핀 리본 케이블 조립 요령</b>: 빨간 1번 선과 커넥터 몸체의 키 돌기(홀수 핀 쪽)가 일치하도록 양쪽 암커넥터를 같은 방향으로 압착하면, 세 보드 모두 1:1 직결로 꽂히며 거꾸로 꽂히는 사고를 원천 차단합니다.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>이 페이지에 나오는 용어 풀이</summary>
+    <ul>
+      <li><b>LISN (전원선 잡음 측정기)</b>: 전원 공급기와 시험 대상 제품 사이에 끼워 직류 전원선에 실린 고주파 잡음을 표준 임피던스(5 µH / 50 µH)로 재는 장치입니다.</li>
+      <li><b>ISN_T8 (통합 이더넷 잡음 측정기)</b>: 이더넷 통신선(100 Mbps 2쌍·1 Gbps 4쌍)과 케이블 차폐 피복(실드)의 공통모드 잡음을 통신을 유지한 채 재는 장치입니다.</li>
+      <li><b>BMS_ISN (2선 통신 잡음 측정기)</b>: 배터리 관리 장치(BMS)에 쓰이는 CAN·RS-485 2선 차동 통신선용 잡음 측정기입니다.</li>
+      <li><b>EUT / AE</b>: EUT는 시험 대상 기기(측정하려는 제품), AE는 시험 대상 기기와 통신하거나 동작을 돕는 보조 장비입니다.</li>
+      <li><b>SMA</b>: 50 Ω 고주파 동축 케이블을 돌려 끼우는 금속 커넥터로, 가운데 핀(1번)이 측정 신호, 바깥 금속 나사부(2번)가 접지입니다.</li>
+      <li><b>GND / NC</b>: GND는 회로의 기준 접지(0 V), NC는 의도적으로 아무것도 연결하지 않은 빈 핀입니다.</li>
+      <li><b>회로도–기판 일치 검증(.net.xml ↔ .kicad_pcb)</b>: KiCad 회로도에서 뽑은 연결 목록(.net.xml)과 실제 기판 파일(.kicad_pcb)의 모든 커넥터 핀이 한 핀도 틀리지 않고 같은지 자동 대조한 결과입니다. 회로도 연결 목록이 함께 있는 보드는 “회로도·기판 일치”, 아직 생성되지 않은 보드는 “기판 단독 추출”로 구분해 투명하게 표시합니다.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>데이터 출처와 자동 검증 기준</summary>
+    <p>이 페이지는 인터넷 요청 없이 같은 폴더의 <code>pinmap-data.js</code> 파일만 읽습니다. <code>C:\Python312\python.exe -B tools/gen_pinmap.py --check-item7</code>를 실행하면 9종 기판의 KiCad 파일에서 커넥터 좌표·패드 모양·키 홈·신호명을 다시 추출하고, V-check 항목 7(보드 간 16핀 리본 일치, 회로도–기판 일치, 외부 단자 극성·실드 검사)을 통과해야만 종료 코드 0을 반환합니다.</p>
+  </details>
+</section>
+</main>
+
+<script src="pinmap-data.js"></script>
+<script src="pinmap.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone automated 6-item PCB V-check & DFM commit gate for Panel 2 boards.
+"""Standalone automated 7-item PCB V-check & DFM/Pinmap commit gate for Panel 2 boards.
 
-Implements all 6 mandatory automatic checks (worst-case [min, max] + 10 mm metal
+Implements all 7 mandatory automatic checks (worst-case [min, max] + 10 mm metal
 reference plate & test cable environment):
   1. Key-node hidden L/C (> 10% impedance ratio at f_max -> "계산 대상")
   2. Hidden L-C resonance inside measurement band [f_min, f_max] -> "표시"
@@ -13,9 +13,12 @@ reference plate & test cable environment):
   6. Manufacturing DFM hard gate (min track >= 0.15 mm, min same-layer diff-net
      clearance >= 0.15 mm, min non-zone copper to Edge.Cuts >= 0.25 mm,
      panel depaneling vs edge connector conflict -> HARD FAIL, commit forbidden)
+  7. Connector pinmap parity & alignment hard gate (inter-board J_CTRL 16-pin
+     ribbon 16/16 + key-notch match, .net.xml <-> .kicad_pcb parity, external
+     connector polarity/pair/shield sanity -> HARD FAIL, commit forbidden)
 
 Zero imports from temp/; uses only Python 3.12 stdlib, numpy, shapely,
-tools.pcb_parasitics, and tools.laplace_3d.
+tools.pcb_parasitics, tools.laplace_3d, and tools.gen_pinmap.
 
 CLI usage:
   Run check (single board):
@@ -52,6 +55,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from tools import gen_pinmap
 from tools import laplace_3d as l3d
 from tools import pcb_parasitics as pp
 
@@ -991,6 +995,12 @@ def run_board_vcheck(
     item4a, item4b = _run_item4_external_lines(profile, board)
     item5 = _run_item5_paired_symmetry(profile, parasitics, c3d_map)
     item6 = _run_item6_dfm_hard_gate(profile, pcb_path, board)
+    item7_report = gen_pinmap.check_connector_pinmaps(
+        board_ids=[board_id],
+        repo_root=_REPO_ROOT,
+        pcb_overrides={board_id: pcb_path},
+    )
+    item7 = item7_report["per_board_item7"][board_id]
 
     so = signoffs or {}
 
@@ -1041,8 +1051,10 @@ def run_board_vcheck(
         "item4b_coupling": item4b,
         "item5_paired_symmetry": item5,
         "item6_dfm": item6,
+        "item7_pinmap": item7,
         "summary": {
             "item6_verdict": item6["overall"],
+            "item7_verdict": item7["overall"],
             "flagged_counts": flagged_counts,
             "total_flagged_1_to_5": sum(flagged_counts.values()),
         },
@@ -1064,6 +1076,7 @@ def format_board_markdown(res: dict[str, Any]) -> str:
         f"- **Spec IDs**: `{', '.join(res['spec_ids'])}` | **측정 대역**: `{p['f_min_mhz']}–{p['f_max_mhz']} MHz`",
         f"- **환경 모델**: `h_sub={p['h_sub_mm']} mm`, `t_cu={p['t_cu_mm']} mm`, `eps_r={p['eps_r']}`, `plate={p['plate_mm']} mm`, `3D Laplace={'ON (h=' + str(p['grid_mm']) + 'mm)' if p['run_3d'] else 'OFF'}`",
         f"- **항목 6 판정:** {s['item6_verdict']} (`HARD GATE — FAIL 시 커밋 금지`)",
+        f"- **항목 7 판정:** {s['item7_verdict']} (`HARD GATE — 커넥터 핀맵 불일치 시 커밋 금지`)",
         f"- **항목 1–5 표시 건수:** `{s['total_flagged_1_to_5']}`건 (`1:{s['flagged_counts']['item1']}`, `2:{s['flagged_counts']['item2']}`, `3:{s['flagged_counts']['item3']}`, `4a:{s['flagged_counts']['item4a']}`, `4b:{s['flagged_counts']['item4b']}`, `5:{s['flagged_counts']['item5']}`)",
     ]
 
@@ -1197,6 +1210,21 @@ def format_board_markdown(res: dict[str, Any]) -> str:
             f"**{c['status']}** | {_md_esc(c['detail'])} |"
         )
 
+    # Item 7
+    item7 = res["item7_pinmap"]
+    lines.extend([
+        "",
+        f"### 항목 7: 커넥터 핀맵 일치 검사 — **{item7['overall']}**",
+        "",
+        "| ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |",
+        "|---|---|---|---|---|---|",
+    ])
+    for c in item7["checks"]:
+        lines.append(
+            f"| {c['id']} | {_md_esc(c['name'])} | {_md_esc(c['measured'])} | {_md_esc(c['limit'])} | "
+            f"**{c['status']}** | {_md_esc(c['detail'])} |"
+        )
+
     lines.append("")
     return "\n".join(lines)
 
@@ -1216,8 +1244,18 @@ def _is_valid_justification(text: str) -> bool:
     return len(cleaned) >= 3
 
 
-def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, Any]]:
-    """Verify commit gate on a vcheck markdown file.
+def _extract_board_id_from_header(board_header: str) -> str | None:
+    """Extract canonical board_id from a '## Board: `lisn_main` — ...' header."""
+    m = re.match(r"^`?([a-z0-9_]+)`?\b", board_header.strip(), re.IGNORECASE)
+    return m.group(1) if m else None
+
+
+def check_signoff_markdown(
+    md_path: Path,
+    repo_root: Path | None = None,
+    pcb_overrides: dict[str, Path] | None = None,
+) -> tuple[bool, list[str], dict[str, Any]]:
+    """Verify commit gate on a vcheck markdown file (Items 1-6 + live Item 7 pinmap check).
 
     Returns (passed, error_messages, stats).
     """
@@ -1226,7 +1264,9 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
 
     errors: list[str] = []
     boards_seen: list[str] = []
+    board_ids_seen: list[str] = []
     item6_seen: dict[str, str] = {}
+    item7_md_seen: dict[str, str] = {}
     current_board = "(unknown)"
     current_section = ""
     flagged_total = 0
@@ -1243,6 +1283,9 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
         if m_board:
             current_board = m_board.group(1).strip()
             boards_seen.append(current_board)
+            bid = _extract_board_id_from_header(current_board)
+            if bid and bid not in board_ids_seen:
+                board_ids_seen.append(bid)
             current_section = ""
             in_table = False
             continue
@@ -1260,6 +1303,13 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
                     item6_seen[current_board] = verdict
                 if verdict != "PASS":
                     errors.append(f"L{lineno} [{current_board}] Item 6 DFM HARD FAIL (커밋 금지)")
+            m_i7_hdr = re.search(r"항목\s*7.*?(PASS|FAIL)", current_section)
+            if m_i7_hdr:
+                verdict = m_i7_hdr.group(1)
+                if item7_md_seen.get(current_board) != "FAIL":
+                    item7_md_seen[current_board] = verdict
+                if verdict != "PASS":
+                    errors.append(f"L{lineno} [{current_board}] Item 7 Pinmap HARD FAIL (커밋 금지)")
             continue
 
         m_i6_bullet = re.match(r"^-\s+\*\*항목\s*6\s*판정:\*\*\s*(PASS|FAIL)\b", line)
@@ -1269,6 +1319,15 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
                 item6_seen[current_board] = verdict
             if verdict != "PASS":
                 errors.append(f"L{lineno} [{current_board}] Item 6 DFM HARD FAIL (커밋 금지)")
+            continue
+
+        m_i7_bullet = re.match(r"^-\s+\*\*항목\s*7\s*판정:\*\*\s*(PASS|FAIL)\b", line)
+        if m_i7_bullet:
+            verdict = m_i7_bullet.group(1)
+            if item7_md_seen.get(current_board) != "FAIL":
+                item7_md_seen[current_board] = verdict
+            if verdict != "PASS":
+                errors.append(f"L{lineno} [{current_board}] Item 7 Pinmap HARD FAIL (커밋 금지)")
             continue
 
         if line.startswith("|") and line.endswith("|"):
@@ -1295,6 +1354,13 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
                     errors.append(f"L{lineno} [{current_board}] Item 6 sub-check FAIL: {cells[0]} {cells[1]}")
                 continue
 
+            # Check Item 7 sub-table rows if present in markdown
+            if "항목 7" in current_section and status_col >= 0 and status_col < len(cells):
+                st_clean = cells[status_col].strip("*` ")
+                if st_clean == "FAIL":
+                    errors.append(f"L{lineno} [{current_board}] Item 7 sub-check FAIL: {cells[0]} {cells[1]}")
+                continue
+
             # Check Items 1-5 flagged rows
             if status_col >= 0 and just_col >= 0 and max(status_col, just_col) < len(cells):
                 st_clean = cells[status_col].strip("*` ")
@@ -1317,12 +1383,30 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
         if b not in item6_seen:
             errors.append(f"[{b}] Missing Item 6 DFM verdict")
 
+    # Live Item 7 verification for all recognized boards in the markdown file
+    # (includes inter-board J_CTRL 3-way check whenever lisn_main, isn_t8, or ctrl_common is present)
+    item7_live_verdicts: dict[str, str] = {}
+    if board_ids_seen:
+        root = Path(repo_root) if repo_root else _REPO_ROOT
+        live_i7 = gen_pinmap.check_connector_pinmaps(
+            board_ids=board_ids_seen,
+            repo_root=root,
+            pcb_overrides=pcb_overrides,
+        )
+        for bid, b_res in live_i7["per_board_item7"].items():
+            item7_live_verdicts[bid] = b_res["overall"]
+        if live_i7["overall"] != "PASS":
+            for e in live_i7["errors"]:
+                errors.append(f"[Live Item 7 HARD FAIL] {e}")
+
     # Deduplicate errors preserving order
     dedup_errors = list(dict.fromkeys(errors))
     passed = len(dedup_errors) == 0
     stats = {
         "boards_checked": len(boards_seen),
         "item6_verdicts": item6_seen,
+        "item7_verdicts": item7_live_verdicts,
+        "item7_md_verdicts": item7_md_seen,
         "flagged_items_1_to_5": flagged_total,
         "signed_off": signed_total,
         "missing_signoffs": flagged_total - signed_total,
@@ -1336,7 +1420,7 @@ def check_signoff_markdown(md_path: Path) -> tuple[bool, list[str], dict[str, An
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Automated 6-item PCB V-check and DFM commit gate."
+        description="Automated 7-item PCB V-check, DFM, and connector pinmap commit gate."
     )
     parser.add_argument("pcb", nargs="?", help="Path to KiCad .kicad_pcb file (single-board mode)")
     parser.add_argument("--board", help="Board profile ID from vcheck_boards.json (single-board mode)")
@@ -1353,19 +1437,32 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--t-cu-mm", type=float, default=0.035, help="Copper thickness [mm] (default: 0.035)")
     parser.add_argument("--signoff-json", help="Optional JSON file with 1-line signoff justifications")
     parser.add_argument("--check-signoff", help="Verify commit gate on an existing vcheck markdown report (EXIT 0/1)")
+    parser.add_argument(
+        "--pcb-override",
+        action="append",
+        default=[],
+        help="Optional board_id=path override for live Item 7 verification (repeatable)",
+    )
     args = parser.parse_args(argv)
+
+    pcb_overrides: dict[str, Path] = {}
+    for item in args.pcb_override:
+        if "=" not in item:
+            parser.error(f"Invalid --pcb-override {item!r}; expected board_id=path")
+        k, v = item.split("=", 1)
+        pcb_overrides[k.strip()] = Path(v.strip())
 
     if args.check_signoff:
         md_path = Path(args.check_signoff)
         if not md_path.exists():
             print(f"[SIGNOFF FAIL] File not found: {md_path}", file=sys.stderr)
             return 1
-        passed, errs, st = check_signoff_markdown(md_path)
+        passed, errs, st = check_signoff_markdown(md_path, pcb_overrides=pcb_overrides or None)
         verdict = "PASS" if passed else "FAIL"
         print(
             f"[SIGNOFF {verdict}] {md_path}: boards={st['boards_checked']}, "
             f"flagged(1-5)={st['flagged_items_1_to_5']}, signed={st['signed_off']}, "
-            f"item6={st['item6_verdicts']}"
+            f"item6={st['item6_verdicts']}, item7={st['item7_verdicts']}"
         )
         for e in errs:
             print(f"  - {e}", file=sys.stderr)
@@ -1413,7 +1510,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         md_sections.append(format_board_markdown(res))
         s = res["summary"]
         print(
-            f"[VCHECK] {bid:12s} | Item6={s['item6_verdict']:4s} | "
+            f"[VCHECK] {bid:12s} | Item6={s['item6_verdict']:4s} | Item7={s['item7_verdict']:4s} | "
             f"flagged(1-5)={s['total_flagged_1_to_5']:2d} "
             f"(1:{s['flagged_counts']['item1']}, 2:{s['flagged_counts']['item2']}, "
             f"3:{s['flagged_counts']['item3']}, 4a:{s['flagged_counts']['item4a']}, "
@@ -1430,10 +1527,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             out_p.write_text(prev.rstrip() + sep + body, encoding="utf-8")
         else:
             header = (
-                "# PCB 자동 V-Check 보고서 (6대 검증 항목)\n\n"
-                "- 생성 도구: `tools/vcheck.py` (기준: `tools/vcheck_boards.json`, `tools/pcb_parasitics.py`, `tools/laplace_3d.py`)\n"
+                "# PCB 자동 V-Check 보고서 (7대 검증 항목)\n\n"
+                "- 생성 도구: `tools/vcheck.py` (기준: `tools/vcheck_boards.json`, `tools/pcb_parasitics.py`, `tools/laplace_3d.py`, `tools/gen_pinmap.py`)\n"
                 "- 커밋 게이트: `python -B tools/vcheck.py --check-signoff <this_file.md>` "
-                "(항목 6 전 보드 `PASS` 및 항목 1–5 모든 표시 행에 `TODO` 없는 1줄 근거 필수)\n\n"
+                "(항목 6·항목 7 전 보드 `PASS` 및 항목 1–5 모든 표시 행에 `TODO` 없는 1줄 근거 필수)\n\n"
                 "---\n\n"
             )
             out_p.write_text(header + body, encoding="utf-8")
@@ -1444,8 +1541,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         payload = results[0] if len(results) == 1 else {"boards": results}
         oj.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Return non-zero if any board failed Item 6 hard gate
-    any_hard_fail = any(r["summary"]["item6_verdict"] != "PASS" for r in results)
+    # Return non-zero if any board failed Item 6 DFM or Item 7 pinmap hard gate
+    any_hard_fail = any(
+        (r["summary"]["item6_verdict"] != "PASS") or (r["summary"]["item7_verdict"] != "PASS")
+        for r in results
+    )
     return 1 if any_hard_fail else 0
 
 

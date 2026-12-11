@@ -3971,7 +3971,7 @@
 		(descr "Shielded, https://www.amphenolcanada.com/ProductSearch/drawings/AC/RJHSE538X.pdf")
 		(tags "RJ45 8p8c ethernet cat5")
 		(property "Reference" "J4"
-			(at 3.56 -9.5 0)
+			(at -8 -3 0)
 			(layer "F.SilkS")
 			(uuid "a5d7113e-371b-47a8-9c13-c85f974371f5")
 			(effects
@@ -4605,7 +4605,7 @@
 		(descr "Pomona 1581-02 15A Turret Banana Jack Pair (Red/Black, 19.05mm pitch, 9.55mm NPTH + 2.2mm turret PTH)")
 		(tags "Banana Jack Pomona 1581-02 19.05mm")
 		(property "Reference" "J1"
-			(at 0 -8.5 0)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "e7001fc8-7948-40fb-b587-d6b58dd8f04d")
 			(effects
@@ -4680,7 +4680,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center -9.525 0)
-			(end -2.525 0)
+			(end -4.475 0)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -4691,7 +4691,7 @@
 		)
 		(fp_circle
 			(center 9.525 0)
-			(end 16.525 0)
+			(end 14.575 0)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6181,6 +6181,17 @@
 		(layer "Edge.Cuts")
 		(uuid "7cd48b1c-5358-4712-b10a-ecbd08cf6be1")
 	)
+	(gr_text "ISN RJ45 CM (8P SHORT)"
+		(at 23.5 35.4 0)
+		(layer "F.SilkS")
+		(uuid "5e46c45c-76b0-474d-9db0-e88810f11c88")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.14)
+			)
+		)
+	)
 	(gr_text "50R  150R  SHRT"
 		(at 24 33 0)
 		(layer "F.SilkS")
@@ -6193,7 +6204,7 @@
 		)
 	)
 	(gr_text "OUT_A"
-		(at 77.5 4.2 0)
+		(at 61.5 3.5 0)
 		(layer "F.SilkS")
 		(uuid "749e6812-1b59-41f5-96e1-895514bd67ce")
 		(effects
@@ -6204,7 +6215,7 @@
 		)
 	)
 	(gr_text "OUT_B"
-		(at 77.5 50.8 0)
+		(at 61.5 51.5 0)
 		(layer "F.SilkS")
 		(uuid "367512c2-ef56-41ea-b312-7984ce9c323e")
 		(effects
@@ -6236,17 +6247,6 @@
 			)
 		)
 	)
-	(gr_text "ISN RJ45 CM (8P SHORT)"
-		(at 23 38.5 0)
-		(layer "F.SilkS")
-		(uuid "5e46c45c-76b0-474d-9db0-e88810f11c88")
-		(effects
-			(font
-				(size 0.85 0.85)
-				(thickness 0.14)
-			)
-		)
-	)
 	(gr_text "STAR 17.4R (-6.1dB)"
 		(at 73 8 0)
 		(layer "F.SilkS")
@@ -6270,7 +6270,7 @@
 		)
 	)
 	(gr_text "50/150R OSL + RJ45 CM + 17.4R Star (2x34.8R||)"
-		(at 45 27.5 0)
+		(at 45 36.5 0)
 		(layer "B.SilkS")
 		(uuid "279adc22-3aff-4185-b31f-30dc10135b6d")
 		(effects
