@@ -1,0 +1,416 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "description": "Panel 2 (9 boards) automatic V-check profiles aligned with spec/spec.md, design/design.md, ai/work/P3.md, and V1-V4.",
+    "default_plate_mm": 10.0,
+    "default_eps_r": 4.2,
+    "default_h_sub_mm": 1.5,
+    "default_t_cu_mm": 0.035
+  },
+  "boards": {
+    "lisn_main": {
+      "title": "LISN_MAIN (60 V / 2.5 A, 5/50 uH, CM/DM/+/-)",
+      "default_pcb": "hw/lisn/lisn_main.kicad_pcb",
+      "spec_ids": ["L1", "L2", "L3", "L4", "L5", "L6", "U4"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 108.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": ["bottom"],
+      "tab_edges_local": ["top", "left", "right"],
+      "tab_intervals_local": {},
+      "laplace_3d": {
+        "/POS_2U5": {
+          "coils": [
+            {"ref": "L7", "p0_net": "/POS_45U", "p1_net": "/POS_2U5", "radius_mm": 10.7, "wire_mm": 1.4, "axis_z_mm": 13.0, "v0": 0.0, "v1": 1.0},
+            {"ref": "L8", "p0_net": "/EUT_POS", "p1_net": "/POS_2U5", "radius_mm": 10.7, "wire_mm": 1.4, "axis_z_mm": 13.0, "v0": 0.0, "v1": 1.0}
+          ]
+        },
+        "/NEG_2U5": {
+          "coils": [
+            {"ref": "L9", "p0_net": "/NEG_45U", "p1_net": "/NEG_2U5", "radius_mm": 10.7, "wire_mm": 1.4, "axis_z_mm": 13.0, "v0": 0.0, "v1": 1.0},
+            {"ref": "L10", "p0_net": "/EUT_NEG", "p1_net": "/NEG_2U5", "radius_mm": 10.7, "wire_mm": 1.4, "axis_z_mm": 13.0, "v0": 0.0, "v1": 1.0}
+          ]
+        }
+      },
+      "key_nets": [
+        {"net": "/POS_2U5", "z_local_ohm": 1700.0, "f_max_mhz": 108.0, "C_extra_min_pF": 0.43, "C_extra_max_pF": 2.13, "C_extra_3d_max_pF": 0.0, "use_3d": true, "note": "5 uH air-coil mid-node (+line), L7/L8 body C"},
+        {"net": "/NEG_2U5", "z_local_ohm": 1700.0, "f_max_mhz": 108.0, "C_extra_min_pF": 0.43, "C_extra_max_pF": 2.13, "C_extra_3d_max_pF": 0.0, "use_3d": true, "note": "5 uH air-coil mid-node (-line), L9/L10 body C"},
+        {"net": "/POS_45U", "z_local_ohm": 942.0, "f_max_mhz": 30.0, "C_extra_min_pF": 7.6, "C_extra_max_pF": 12.6, "note": "50 uH bank junction (K1 + L1-L3 bank C)"},
+        {"net": "/NEG_45U", "z_local_ohm": 942.0, "f_max_mhz": 30.0, "C_extra_min_pF": 7.6, "C_extra_max_pF": 12.6, "note": "50 uH bank junction (K2 + L4-L6 bank C)"},
+        {"net": "/EUT_POS", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.8, "C_extra_max_pF": 2.5, "note": "EUT + banana/screw tap"},
+        {"net": "/EUT_NEG", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.8, "C_extra_max_pF": 2.5, "note": "EUT - banana/screw tap"},
+        {"net": "/RF_LINE_P", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/RF_LINE_N", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/HYB_A", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/HYB_B", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/P", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/N", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/DIRECT_BUS", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 3.0, "L_extra_max_nH": 5.0, "C_extra_min_pF": 0.8, "C_extra_max_pF": 2.0},
+        {"net": "/HYB_BUS", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 3.0, "L_extra_max_nH": 5.0, "C_extra_min_pF": 0.8, "C_extra_max_pF": 2.0},
+        {"net": "/RF_CM", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/RF_DM", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/RF_BUS", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.4, "C_extra_max_pF": 1.0},
+        {"net": "/RF_PAD_IN", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.4, "L_extra_max_nH": 0.8, "C_extra_min_pF": 2.0, "C_extra_max_pF": 3.0, "note": "BAV99 limiter node"},
+        {"net": "/RF_OUT", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5, "note": "J5 SMA output"}
+      ],
+      "lc_pairs": [
+        {"name": "L7||L8 (1.25 uH) x /POS_2U5 mid-node", "L_min_nH": 1125.0, "L_max_nH": 1375.0, "C_net": "/POS_2U5", "C_min_pF": 0.43, "C_max_pF": 2.13, "C_3d_extra_min_pF": 0.0, "C_3d_extra_max_pF": 0.0, "f_min_mhz": 0.15, "f_max_mhz": 108.0},
+        {"name": "L9||L10 (1.25 uH) x /NEG_2U5 mid-node", "L_min_nH": 1125.0, "L_max_nH": 1375.0, "C_net": "/NEG_2U5", "C_min_pF": 0.43, "C_max_pF": 2.13, "C_3d_extra_min_pF": 0.0, "C_3d_extra_max_pF": 0.0, "f_min_mhz": 0.15, "f_max_mhz": 108.0},
+        {"name": "L7+L8 (5 uH) x /POS_45U bank node (50 uH mode)", "L_min_nH": 4500.0, "L_max_nH": 5500.0, "C_net": "/POS_45U", "C_min_pF": 7.6, "C_max_pF": 12.6, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "L9+L10 (5 uH) x /NEG_45U bank node (50 uH mode)", "L_min_nH": 4500.0, "L_max_nH": 5500.0, "C_net": "/NEG_45U", "C_min_pF": 7.6, "C_max_pF": 12.6, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "C10 (100 nF) x ESL + /RF_LINE_P", "L_net": "/RF_LINE_P", "L_min_nH": 1.0, "L_max_nH": 1.2, "C_min_pF": 95000.0, "C_max_pF": 105000.0, "f_min_mhz": 0.15, "f_max_mhz": 108.0},
+        {"name": "C11 (100 nF) x ESL + /RF_LINE_N", "L_net": "/RF_LINE_N", "L_min_nH": 1.0, "L_max_nH": 1.2, "C_min_pF": 95000.0, "C_max_pF": 105000.0, "f_min_mhz": 0.15, "f_max_mhz": 108.0}
+      ],
+      "rf_meas_nets": [
+        "/RF_LINE_P", "/RF_LINE_N", "/HYB_A", "/HYB_B", "/P", "/N",
+        "/DIRECT_BUS", "/HYB_BUS", "/RF_CM", "/RF_DM", "/RF_CM_100", "/RF_DM_100",
+        "/RF_CM_CT", "/RF_BUS", "/RF_PAD_IN", "/RF_OUT",
+        "/RF_TERM_P", "/RF_TERM_N", "/RF_TERM_CM", "/RF_TERM_DM"
+      ],
+      "external_entry_pins": [
+        {"ref": "J_CTRL1", "pin": "1", "net": "/+5V_VBUS", "note": "J_CTRL +5V_VBUS entry"},
+        {"ref": "J_CTRL1", "pin": "3", "net": "/+3V3", "note": "J_CTRL +3V3 sensor rail"},
+        {"ref": "J1", "pin": "1", "net": "/SUP_POS", "note": "Banana PSU+ input"},
+        {"ref": "J1", "pin": "2", "net": "/SUP_NEG", "note": "Banana PSU- input"},
+        {"ref": "J2", "pin": "1", "net": "/SUP_POS", "note": "Screw terminal PSU+ input"},
+        {"ref": "J2", "pin": "2", "net": "/SUP_NEG", "note": "Screw terminal PSU- input"}
+      ],
+      "aggressor_nets": [
+        "/+5V_VBUS", "/+3V3", "/RLY_1", "/RLY_2", "/RLY_3", "/RLY_4", "/RLY_5", "/RLY_6", "/RLY_7",
+        "/ADC_V", "/ADC_I", "/ADC_T1", "/ADC_T2", "/SUP_POS", "/SUP_NEG", "/FUSED", "/PROT_POS",
+        "/FIL_POS", "/FIL_NEG", "/GATE_DRV"
+      ],
+      "paired_nets": [
+        {"name": "RF_LINE_P / RF_LINE_N", "net_a": "/RF_LINE_P", "net_b": "/RF_LINE_N"},
+        {"name": "HYB_A / HYB_B", "net_a": "/HYB_A", "net_b": "/HYB_B"},
+        {"name": "P / N", "net_a": "/P", "net_b": "/N"},
+        {"name": "EUT tap J3->C10 vs J3->C11", "net_a": "/EUT_POS", "net_b": "/EUT_NEG", "branch_a": ["J3.1", "C10.1"], "branch_b": ["J3.2", "C11.1"]},
+        {"name": "POS_2U5 / NEG_2U5", "net_a": "/POS_2U5", "net_b": "/NEG_2U5"},
+        {"name": "POS_45U / NEG_45U", "net_a": "/POS_45U", "net_b": "/NEG_45U"}
+      ]
+    },
+    "isn_t8": {
+      "title": "Unified ISN_T8 (4-pair 1GbE / 2-pair 100M / Shield)",
+      "default_pcb": "hw/isn/isn_t8/isn_t8.kicad_pcb",
+      "spec_ids": ["I1", "I2", "I3", "I4", "I6", "U4"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 30.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 90,
+      "sma_edges_local": ["right"],
+      "tab_edges_local": ["top", "bottom", "left"],
+      "tab_intervals_local": {},
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/CM_NODE", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 3.0, "L_extra_max_nH": 5.0, "C_extra_min_pF": 2.4, "C_extra_max_pF": 5.0, "note": "8-wire CM combining spine"},
+        {"net": "/SH_EUT", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 4.0, "L_extra_max_nH": 8.0, "C_extra_min_pF": 4.5, "C_extra_max_pF": 11.5, "note": "Shield EUT node (J1.SH + J4.1)"},
+        {"net": "/SH_NODE", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 1.5, "L_extra_max_nH": 2.5, "C_extra_min_pF": 0.8, "C_extra_max_pF": 2.0},
+        {"net": "/SMA_OUT", "z_local_ohm": 50.0, "f_max_mhz": 30.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/P1+", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P1-", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P2+", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P2-", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P3+", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P3-", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P4+", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25},
+        {"net": "/P4-", "z_local_ohm": 50.0, "f_max_mhz": 100.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.25}
+      ],
+      "lc_pairs": [
+        {"name": "L1-L4 (2.2 mH || 4 = 550 uH) x EUT 8-wire CM C", "L_min_nH": 330000.0, "L_max_nH": 770000.0, "C_nets": ["/P1+", "/P1-", "/P2+", "/P2-", "/P3+", "/P3-", "/P4+", "/P4-", "/EUT_RJ_P1+", "/EUT_RJ_P1-", "/EUT_RJ_P2+", "/EUT_RJ_P2-", "/EUT_RJ_P3+", "/EUT_RJ_P3-", "/EUT_RJ_P4+", "/EUT_RJ_P4-"], "C_min_pF": 10.0, "C_max_pF": 30.0, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "C1-C8 (100 nF) x ESL", "L_min_nH": 1.0, "L_max_nH": 1.2, "C_min_pF": 95000.0, "C_max_pF": 105000.0, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "L1-L4 L_leak x C_diff (100 MHz Eth)", "L_min_nH": 100.0, "L_max_nH": 250.0, "C_min_pF": 5.0, "C_max_pF": 25.0, "f_min_mhz": 0.15, "f_max_mhz": 100.0}
+      ],
+      "rf_meas_nets": [
+        "/CM_NODE", "/SH_EUT", "/SH_NODE", "/SMA_OUT", "/TERM_49",
+        "/P1+", "/P1-", "/P2+", "/P2-", "/P3+", "/P3-", "/P4+", "/P4-",
+        "/EUT_RJ_P1+", "/EUT_RJ_P1-", "/EUT_RJ_P2+", "/EUT_RJ_P2-", "/EUT_RJ_P3+", "/EUT_RJ_P3-", "/EUT_RJ_P4+", "/EUT_RJ_P4-",
+        "/AE_RJ_P1+", "/AE_RJ_P1-", "/AE_RJ_P2+", "/AE_RJ_P2-", "/AE_RJ_P3+", "/AE_RJ_P3-", "/AE_RJ_P4+", "/AE_RJ_P4-"
+      ],
+      "external_entry_pins": [
+        {"ref": "J9", "pin": "1", "net": "/+5V_VBUS", "note": "J_CTRL +5V_VBUS entry"}
+      ],
+      "aggressor_nets": [
+        "/+5V_VBUS", "/RLY_1", "/RLY_2", "/RLY_3"
+      ],
+      "paired_nets": [
+        {"name": "P1+ / P1-", "net_a": "/P1+", "net_b": "/P1-"},
+        {"name": "P2+ / P2-", "net_a": "/P2+", "net_b": "/P2-"},
+        {"name": "P3+ / P3-", "net_a": "/P3+", "net_b": "/P3-"},
+        {"name": "P4+ / P4-", "net_a": "/P4+", "net_b": "/P4-"},
+        {"name": "EUT_RJ_P1+ / P1-", "net_a": "/EUT_RJ_P1+", "net_b": "/EUT_RJ_P1-"},
+        {"name": "EUT_RJ_P2+ / P2-", "net_a": "/EUT_RJ_P2+", "net_b": "/EUT_RJ_P2-"},
+        {"name": "EUT_RJ_P3+ / P3-", "net_a": "/EUT_RJ_P3+", "net_b": "/EUT_RJ_P3-"},
+        {"name": "EUT_RJ_P4+ / P4-", "net_a": "/EUT_RJ_P4+", "net_b": "/EUT_RJ_P4-"},
+        {"name": "AE_RJ_P1+ / P1-", "net_a": "/AE_RJ_P1+", "net_b": "/AE_RJ_P1-"},
+        {"name": "AE_RJ_P2+ / P2-", "net_a": "/AE_RJ_P2+", "net_b": "/AE_RJ_P2-"},
+        {"name": "AE_RJ_P3+ / P3-", "net_a": "/AE_RJ_P3+", "net_b": "/AE_RJ_P3-"},
+        {"name": "AE_RJ_P4+ / P4-", "net_a": "/AE_RJ_P4+", "net_b": "/AE_RJ_P4-"}
+      ]
+    },
+    "bms_isn": {
+      "title": "BMS_ISN (2-wire CAN / RS-422 / RS-485)",
+      "default_pcb": "hw/isn/bms_isn/bms_isn.kicad_pcb",
+      "spec_ids": ["I4", "I5"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 30.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": ["bottom"],
+      "tab_edges_local": ["top", "left", "right"],
+      "tab_intervals_local": {},
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/EUT_H", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 4.0, "L_extra_max_nH": 8.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.5},
+        {"net": "/EUT_L", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 4.0, "L_extra_max_nH": 8.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.5},
+        {"net": "/MID_H", "z_local_ohm": 300.0, "f_max_mhz": 30.0, "C_extra_min_pF": 0.6, "C_extra_max_pF": 1.75},
+        {"net": "/MID_L", "z_local_ohm": 300.0, "f_max_mhz": 30.0, "C_extra_min_pF": 0.6, "C_extra_max_pF": 1.75},
+        {"net": "/AE_H", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 4.0, "L_extra_max_nH": 8.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.5},
+        {"net": "/AE_L", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 4.0, "L_extra_max_nH": 8.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.5},
+        {"net": "/TAP_H", "z_local_ohm": 201.0, "f_max_mhz": 30.0, "L_extra_min_nH": 1.0, "L_extra_max_nH": 1.2},
+        {"net": "/TAP_L", "z_local_ohm": 201.0, "f_max_mhz": 30.0, "L_extra_min_nH": 1.0, "L_extra_max_nH": 1.2},
+        {"net": "/CM_NODE", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 1.0, "L_extra_max_nH": 1.2},
+        {"net": "/RF_OUT", "z_local_ohm": 50.0, "f_max_mhz": 30.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5}
+      ],
+      "lc_pairs": [
+        {"name": "L1 (100 uH) x /MID_H+/MID_L + L2 C_w", "L_min_nH": 70000.0, "L_max_nH": 150000.0, "C_nets": ["/MID_H", "/MID_L"], "C_min_pF": 1.5, "C_max_pF": 5.0, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "L1 (100 uH) x L1 C_w_cm SRF", "L_min_nH": 70000.0, "L_max_nH": 150000.0, "C_min_pF": 1.2, "C_max_pF": 3.5, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "L2 (2.2 mH) x L2 C_w_cm SRF", "L_min_nH": 1320000.0, "L_max_nH": 3080000.0, "C_min_pF": 1.5, "C_max_pF": 5.0, "f_min_mhz": 0.15, "f_max_mhz": 30.0},
+        {"name": "C3 (1 uF) x ESL", "L_min_nH": 1.0, "L_max_nH": 1.2, "C_min_pF": 800000.0, "C_max_pF": 1000000.0, "f_min_mhz": 0.15, "f_max_mhz": 30.0}
+      ],
+      "rf_meas_nets": [
+        "/EUT_H", "/EUT_L", "/MID_H", "/MID_L", "/AE_H", "/AE_L", "/TAP_H", "/TAP_L", "/CM_NODE", "/RF_OUT"
+      ],
+      "external_entry_pins": [],
+      "aggressor_nets": [],
+      "paired_nets": [
+        {"name": "EUT_H / EUT_L", "net_a": "/EUT_H", "net_b": "/EUT_L"},
+        {"name": "MID_H / MID_L", "net_a": "/MID_H", "net_b": "/MID_L"},
+        {"name": "AE_H / AE_L", "net_a": "/AE_H", "net_b": "/AE_L"},
+        {"name": "TAP_H / TAP_L", "net_a": "/TAP_H", "net_b": "/TAP_L"}
+      ]
+    },
+    "ctrl_common": {
+      "title": "CTRL_COMMON (CTRL_1 LISN / CTRL_2 ISN_T8 USB Controller)",
+      "default_pcb": "hw/ctrl/ctrl_common/ctrl_common.kicad_pcb",
+      "spec_ids": ["U1", "U2", "U3", "U4"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 108.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": [],
+      "tab_edges_local": ["top", "bottom", "left", "right"],
+      "tab_intervals_local": {},
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/USB_DP", "z_local_ohm": 45.0, "f_max_mhz": 108.0, "C_extra_min_pF": 2.0, "C_extra_max_pF": 5.0, "note": "STM32 USB FS D+"},
+        {"net": "/USB_DM", "z_local_ohm": 45.0, "f_max_mhz": 108.0, "C_extra_min_pF": 2.0, "C_extra_max_pF": 5.0, "note": "STM32 USB FS D-"},
+        {"net": "/USB_DP_CON", "z_local_ohm": 45.0, "f_max_mhz": 108.0, "C_extra_min_pF": 1.0, "C_extra_max_pF": 3.0, "note": "USB-C to USBLC6 D+"},
+        {"net": "/USB_DM_CON", "z_local_ohm": 45.0, "f_max_mhz": 108.0, "C_extra_min_pF": 1.0, "C_extra_max_pF": 3.0, "note": "USB-C to USBLC6 D-"},
+        {"net": "/ADC_V", "z_local_ohm": 1000.0, "f_max_mhz": 10.0, "note": "LISN voltage sense ADC"},
+        {"net": "/ADC_I", "z_local_ohm": 1000.0, "f_max_mhz": 10.0, "note": "LISN current sense ADC"},
+        {"net": "/ADC_T1", "z_local_ohm": 1000.0, "f_max_mhz": 10.0, "note": "LISN NTC1 sense ADC"},
+        {"net": "/ADC_T2", "z_local_ohm": 1000.0, "f_max_mhz": 10.0, "note": "LISN NTC2 sense ADC"},
+        {"net": "/+5V_VBUS", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "note": "Filtered VBUS distribution"},
+        {"net": "/+3V3", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "note": "MCU 3.3V rail"}
+      ],
+      "lc_pairs": [
+        {"name": "C1 (10 uF) x ESL on /+5V_VBUS", "L_min_nH": 1.0, "L_max_nH": 1.5, "C_min_pF": 8000000.0, "C_max_pF": 10000000.0, "f_min_mhz": 0.15, "f_max_mhz": 108.0},
+        {"name": "C12-C15 (100 nF) x ESL on ADC inputs", "L_min_nH": 1.0, "L_max_nH": 1.2, "C_min_pF": 95000.0, "C_max_pF": 105000.0, "f_min_mhz": 0.15, "f_max_mhz": 108.0}
+      ],
+      "rf_meas_nets": [
+        "/USB_DP", "/USB_DM", "/USB_DP_CON", "/USB_DM_CON",
+        "/ADC_V", "/ADC_I", "/ADC_T1", "/ADC_T2", "/+3V3_A"
+      ],
+      "external_entry_pins": [
+        {"ref": "J1", "pin": ["A4", "A9", "B4", "B9"], "net": "/VBUS_RAW", "note": "USB-C VBUS raw entry (before FB1)"},
+        {"ref": "J2", "pin": "1", "net": "/+5V_VBUS", "note": "J_CTRL +5V_VBUS ribbon exit"},
+        {"ref": "J2", "pin": "3", "net": "/+3V3", "note": "J_CTRL +3V3 ribbon exit"},
+        {"ref": "J3", "pin": "1", "net": "/+3V3", "note": "J_SWD +3V3 header"},
+        {"ref": "J4", "pin": "1", "net": "/+3V3", "note": "J_SPARE +3V3 header"}
+      ],
+      "aggressor_nets": [
+        "/VBUS_RAW", "/+5V_VBUS", "/RLY_1", "/RLY_2", "/RLY_3", "/RLY_4", "/RLY_5", "/RLY_6", "/RLY_7",
+        "/DRV_IN1", "/DRV_IN2", "/DRV_IN3", "/DRV_IN4", "/DRV_IN5", "/DRV_IN6", "/DRV_IN7",
+        "/SWCLK", "/SWDIO"
+      ],
+      "paired_nets": [
+        {"name": "USB_DP / USB_DM (L1->U1)", "net_a": "/USB_DP", "net_b": "/USB_DM"},
+        {"name": "USB_DP_CON / USB_DM_CON (J1->L1)", "net_a": "/USB_DP_CON", "net_b": "/USB_DM_CON"}
+      ]
+    },
+    "limiter2": {
+      "title": "Limiter2 (9 dB External RF Limiter)",
+      "default_pcb": "hw/fixtures/limiter2/limiter2.kicad_pcb",
+      "spec_ids": ["S1", "L5"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 500.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": ["top", "bottom"],
+      "tab_edges_local": ["left", "right"],
+      "tab_intervals_local": {},
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/RF_IN", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.6, "C_extra_max_pF": 1.3},
+        {"net": "/RF_PAD6_IN", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 1.4, "L_extra_max_nH": 1.8},
+        {"net": "/RF_CLAMP", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.8, "L_extra_max_nH": 1.5, "C_extra_min_pF": 4.4, "C_extra_max_pF": 8.0, "note": "BAV99 + BAS70 + NUP2114 clamp bus"},
+        {"net": "/RF_PAD3_OUT", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 1.4, "L_extra_max_nH": 1.8},
+        {"net": "/RF_OUT", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5}
+      ],
+      "lc_pairs": [
+        {"name": "C1/C2 (100 nF 1812) x ESL", "L_min_nH": 1.4, "L_max_nH": 1.8, "C_min_pF": 95000.0, "C_max_pF": 105000.0, "f_min_mhz": 0.15, "f_max_mhz": 500.0},
+        {"name": "/RF_CLAMP trace L x clamp diode+PCB C", "L_net": "/RF_CLAMP", "L_min_nH": 0.8, "L_max_nH": 1.5, "C_net": "/RF_CLAMP", "C_min_pF": 4.4, "C_max_pF": 8.0, "f_min_mhz": 0.15, "f_max_mhz": 500.0}
+      ],
+      "rf_meas_nets": [
+        "/RF_IN", "/RF_PAD6_IN", "/RF_CLAMP", "/RF_PAD3_OUT", "/RF_OUT", "/MID_SH1", "/MID_SH2"
+      ],
+      "external_entry_pins": [],
+      "aggressor_nets": [],
+      "paired_nets": [
+        {"name": "MID_SH1 / MID_SH2", "net_a": "/MID_SH1", "net_b": "/MID_SH2"}
+      ]
+    },
+    "iec100_term": {
+      "title": "IEC100_Term (20 dB x2 2W Attenuator + 50R/100R Load + 250V DC-Block)",
+      "default_pcb": "hw/fixtures/iec100_term/iec100_term.kicad_pcb",
+      "spec_ids": ["S1", "I4", "S3"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 500.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": ["left", "right"],
+      "tab_edges_local": ["top", "bottom"],
+      "tab_intervals_local": {},
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/ATT1_IN", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/ATT1_OUT", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/ATT2_IN", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/ATT2_OUT", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/LOAD_50R", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/TERM_100R", "z_local_ohm": 100.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/DCBLK_IN", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/DCBLK_OUT", "z_local_ohm": 50.0, "f_max_mhz": 500.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5}
+      ],
+      "lc_pairs": [
+        {"name": "C1 (100 nF 1812) x ESL + DCBLK traces", "L_net": "/DCBLK_IN", "L_min_nH": 1.4, "L_max_nH": 1.8, "C_min_pF": 95000.0, "C_max_pF": 105000.0, "f_min_mhz": 0.15, "f_max_mhz": 500.0}
+      ],
+      "rf_meas_nets": [
+        "/ATT1_IN", "/ATT1_OUT", "/ATT2_IN", "/ATT2_OUT",
+        "/LOAD_50R", "/TERM_100R", "/AUX_100R", "/DCBLK_IN", "/DCBLK_OUT"
+      ],
+      "external_entry_pins": [],
+      "aggressor_nets": [],
+      "paired_nets": [
+        {"name": "ATT1_IN / ATT2_IN", "net_a": "/ATT1_IN", "net_b": "/ATT2_IN"},
+        {"name": "ATT1_OUT / ATT2_OUT", "net_a": "/ATT1_OUT", "net_b": "/ATT2_OUT"},
+        {"name": "ATT1_IN / ATT1_OUT", "net_a": "/ATT1_IN", "net_b": "/ATT1_OUT"},
+        {"name": "ATT2_IN / ATT2_OUT", "net_a": "/ATT2_IN", "net_b": "/ATT2_OUT"}
+      ]
+    },
+    "lpad_150_50": {
+      "title": "150_50_LPad_x2 (Dual 150 Ohm <-> 50 Ohm Minimum-Loss Pad)",
+      "default_pcb": "hw/fixtures/lpad_150_50/lpad_150_50.kicad_pcb",
+      "spec_ids": ["I4", "S3"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 108.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": ["left", "right"],
+      "tab_edges_local": ["top", "bottom"],
+      "tab_intervals_local": {},
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/A_150", "z_local_ohm": 150.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/B_150", "z_local_ohm": 150.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/A_50", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/B_50", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5}
+      ],
+      "lc_pairs": [],
+      "rf_meas_nets": ["/A_150", "/B_150", "/A_50", "/B_50"],
+      "external_entry_pins": [],
+      "aggressor_nets": [],
+      "paired_nets": [
+        {"name": "Ch1/Ch2 150 Ohm (A_150 / B_150)", "net_a": "/A_150", "net_b": "/B_150"},
+        {"name": "Ch1/Ch2 50 Ohm (A_50 / B_50)", "net_a": "/A_50", "net_b": "/B_50"}
+      ]
+    },
+    "osl_starjig": {
+      "title": "OSL_StarJig (50/150 Ohm OSL + 17.4 Ohm Star Splitter)",
+      "default_pcb": "hw/fixtures/osl_starjig/osl_starjig.kicad_pcb",
+      "spec_ids": ["L2", "L3", "I4", "S3"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 108.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 0,
+      "sma_edges_local": ["left", "right", "top", "bottom"],
+      "tab_edges_local": [],
+      "tab_intervals_local": {
+        "top": [[10.0, 40.0]],
+        "bottom": [[35.0, 61.0]]
+      },
+      "laplace_3d": {},
+      "key_nets": [
+        {"net": "/STAR_P1", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/STAR_P2", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/STAR_P3", "z_local_ohm": 50.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5},
+        {"net": "/STAR_C", "z_local_ohm": 50.0, "f_max_mhz": 108.0},
+        {"net": "/BAN_SIG", "z_local_ohm": 150.0, "f_max_mhz": 108.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 0.5, "C_extra_max_pF": 1.5},
+        {"net": "/RJ45_CM", "z_local_ohm": 150.0, "f_max_mhz": 30.0, "L_extra_min_nH": 5.0, "L_extra_max_nH": 10.0, "C_extra_min_pF": 1.0, "C_extra_max_pF": 2.5},
+        {"net": "/RJ45_SH", "z_local_ohm": 150.0, "f_max_mhz": 30.0},
+        {"net": "/SMA_150_LOAD", "z_local_ohm": 150.0, "f_max_mhz": 108.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 0.2, "C_extra_max_pF": 0.5}
+      ],
+      "lc_pairs": [],
+      "rf_meas_nets": [
+        "/STAR_P1", "/STAR_P2", "/STAR_P3", "/STAR_C",
+        "/BAN_SIG", "/RJ45_CM", "/RJ45_SH", "/AUX_150_BUS", "/SMA_150_LOAD"
+      ],
+      "external_entry_pins": [],
+      "aggressor_nets": [],
+      "paired_nets": [
+        {"name": "Star arms (STAR_P2 / STAR_P3)", "net_a": "/STAR_P2", "net_b": "/STAR_P3"}
+      ]
+    },
+    "coil_jig": {
+      "title": "CoilJig (2.5 uH Air-Coil & Component Measurement Jig)",
+      "default_pcb": "hw/fixtures/coil_jig/coil_jig.kicad_pcb",
+      "spec_ids": ["S2"],
+      "f_min_mhz": 0.15,
+      "f_max_mhz": 300.0,
+      "panel_depanel_mode": "milling+mousebite",
+      "panel_rotation_deg": 90,
+      "sma_edges_local": ["left", "right"],
+      "tab_edges_local": ["top", "bottom"],
+      "tab_intervals_local": {},
+      "laplace_3d": {
+        "/DUT_P1": {
+          "coils": [
+            {"p0_pad": "J3.2", "p1_pad": "J3.1", "radius_mm": 10.7, "wire_mm": 1.4, "axis_z_mm": 13.0, "v0": 0.0, "v1": 1.0}
+          ]
+        },
+        "/DUT_P2": {
+          "coils": [
+            {"p0_pad": "J3.1", "p1_pad": "J3.2", "radius_mm": 10.7, "wire_mm": 1.4, "axis_z_mm": 13.0, "v0": 0.0, "v1": 1.0}
+          ]
+        }
+      },
+      "key_nets": [
+        {"net": "/DUT_P1", "z_local_ohm": 50.0, "f_max_mhz": 300.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 1.5, "C_extra_max_pF": 4.5, "C_extra_3d_max_pF": 0.0, "use_3d": true, "note": "DUT cradle port 1"},
+        {"net": "/DUT_P2", "z_local_ohm": 50.0, "f_max_mhz": 300.0, "L_extra_min_nH": 0.5, "L_extra_max_nH": 1.0, "C_extra_min_pF": 1.5, "C_extra_max_pF": 4.5, "C_extra_3d_max_pF": 0.0, "use_3d": true, "note": "DUT cradle port 2"},
+        {"net": "/CAL_THRU", "z_local_ohm": 50.0, "f_max_mhz": 300.0},
+        {"net": "/CAL_50R", "z_local_ohm": 50.0, "f_max_mhz": 300.0}
+      ],
+      "lc_pairs": [
+        {"name": "2.5 uH DUT coil x /DUT_P1 pad+coil C (1-port S11)", "L_min_nH": 2250.0, "L_max_nH": 2750.0, "C_net": "/DUT_P1", "C_min_pF": 1.5, "C_max_pF": 4.5, "C_3d_extra_min_pF": 0.0, "C_3d_extra_max_pF": 0.0, "f_min_mhz": 0.15, "f_max_mhz": 300.0},
+        {"name": "2.5 uH DUT coil x /DUT_P2 pad+coil C (2-port)", "L_min_nH": 2250.0, "L_max_nH": 2750.0, "C_net": "/DUT_P2", "C_min_pF": 1.5, "C_max_pF": 4.5, "C_3d_extra_min_pF": 0.0, "C_3d_extra_max_pF": 0.0, "f_min_mhz": 0.15, "f_max_mhz": 300.0}
+      ],
+      "rf_meas_nets": ["/DUT_P1", "/DUT_P2", "/CAL_THRU", "/CAL_50R"],
+      "external_entry_pins": [],
+      "aggressor_nets": [],
+      "paired_nets": [
+        {"name": "DUT_P1 / DUT_P2", "net_a": "/DUT_P1", "net_b": "/DUT_P2"}
+      ]
+    }
+  }
+}

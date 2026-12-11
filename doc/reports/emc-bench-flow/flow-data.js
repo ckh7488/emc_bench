@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:28",
+  updatedAt: "2026-12-11 20:45",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:45",
+      title: "V-check 자동 검증 관문 규칙(TASKS.md)·3D 정전 용량 솔버(laplace_3d.py)·vcheck.py 구축 완료 (VC0)",
+      actor: "Gemini 실행기 · 오케스트레이터",
+      detail: "temp/claude_emc/laplace.py를 순수 NumPy 다중격자 폴백 포함 독립 3D 솔버(tools/laplace_3d.py, LISN POS_2U5 1.673 pF·NEG_2U5 1.540 pF 확인)로 이관하고, 6개 자동 검사 항목과 커밋 차단기(--check-signoff)를 구현한 tools/vcheck.py를 완성함(판넬 2 9개 보드 전량 항목 6 DFM 통과 확인). ai/TASKS.md에 모든 hw/ 보드 완료 조건으로 V-check 통과(ERC/DRC 동급)와 Claude R 관문 표시 항목 전용 검토 규칙을 반영함."
+    },
     {
       time: "2026-12-11 20:28",
       title: "3차원 사용 안내 LISN·ISN_T8 실물 GLB 재내보내기 및 오프라인 검증 완료 — R3 착수 최종 결정 대기",

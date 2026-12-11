@@ -26,6 +26,24 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
    - Mark unverified facts `[unverified]`.
 7. **When to stop.** Stop and report in `ai/work/<ID>.md` only if the spec contradicts itself or the task cannot proceed.
 
+## V-check completion gate (mandatory for all `hw/` board tasks `H*`)
+
+모든 `hw/` 보드 작업(`H*`)의 완료 조건에 **`V-check 통과`**를 **`ERC = 0` · `DRC = 0` (`--schematic-parity`)과 같은 급**의 필수 조건으로 적용한다.
+
+- **실행 도구**: `tools/vcheck.py` (`tools/pcb_parasitics.py` + `tools/laplace_3d.py` 3D 정전 용량 + `tools/vcheck_boards.json`)로 보드마다 자동 실행해 `ai/work/<ID>_vcheck.md`를 생성하고, `python -B tools/vcheck.py --check-signoff ai/work/<ID>_vcheck.md` 종료 코드 `0`을 통과해야 커밋할 수 있다.
+- **자동 검사 6항목 (스크립트 자동 판정)**:
+  1. **주요 마디 숨은 L·C**: 최고 주파수에서 `ωL` 또는 `1/(ωC)`(션트 결합 `ωC·Z_local`)가 그 자리 임피던스의 **10% 초과** → **`계산 대상`**으로 표시.
+  2. **대역 내 공진**: 숨은 L·C 공진 주파수가 측정 대역 안 → 표시.
+  3. **RF·측정 선 아래 GND 면 끊김** → 표시.
+  4. **외부 유입선(USB, 리본, 전원)**: 커넥터 입구 **5 mm 이내 커패시터 유무**, 측정 경로와 **1 mm 이내로 5 mm 이상 병행** → 표시.
+  5. **짝 선(`+/−`, `P/N`, `H/L`) 대칭**: 길이 차 **> 2 mm** 또는 용량 차 **> 0.5 pF** → 표시.
+  6. **제작(DFM) 자동 실패**: 선폭·간격 **< 0.15 mm**, 판 가장자리 **< 0.25 mm**, 판넬 분리 방식과 엣지 커넥터 충돌 → **실패**.
+- **판정·커밋 규칙**:
+  - **6번 실패 시 커밋 금지** (`--check-signoff` 비정상 종료).
+  - **1~5번 표시 항목**은 빠짐없이 `"spec 합격 조건 대입 결과"` 또는 `"영향 없음 근거 한 줄"` 중 하나를 `ai/work/<ID>_vcheck.md`에 적어야 커밋 가능(`TODO`/공란 잔존 시 `--check-signoff` 실패).
+  - 불확실한 값은 **`[min, max]` 범위**로 넣고 **최악값**으로 판정하며, 시험 환경(**아래 10 mm 금속 기준판, 케이블**)을 모델에 포함한다.
+- **Claude R 관문 규칙**: **Claude는 R 관문(R2·R3)에서 `ai/work/<ID>_vcheck.md`의 표시(flagged) 항목만 검토한다.**
+
 ## Tasks
 
 | ID | Task | Needs | Writes (exclusive) | Suggest | Status |
@@ -51,6 +69,10 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | V2 | Unified ISN_T8 parasitic-extracted ngspice verification (4P/2P CM, Shield, 100 MHz Eth, U4, min/max) | V0, H2 | `sim/isn_t8/`, `ai/work/V2.md` | Opus xhigh + Gemini | done (위반 4건: I4 4P/2P/실드·U4 무전원 50Ω) |
 | V3 | 2-wire BMS_ISN parasitic-extracted ngspice verification (CM 30 MHz, Diff CAN/RS-485, min/max) | V0, H2 | `sim/bms_isn/`, `ai/work/V3.md` | Gemini | done (위반 0건) |
 | V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100, Limiter2, LPad, OSL/Star, CoilJig, min/max) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | done (위반 2건: CoilJig S2·IEC100 500M S1) |
+| VC0 | Migrate `laplace.py` 3D solver + build `tools/vcheck.py` 6-rule gate & `vcheck_boards.json` | V0 | `tools/laplace_3d.py`, `tools/vcheck.py`, `tools/vcheck_boards.json`, `ai/work/VC0.md` | Gemini | done |
+| VC1 | Run V-check (`--run-3d`) & signoff for `H1` (`LISN_MAIN`) | VC0, H1, V1 | `ai/work/H1_vcheck.md` | Gemini | pending |
+| VC2 | Run V-check & signoff for `H2` (`ISN_T8`, `BMS_ISN`, `CTRL_COMMON`) | VC0, H2, V2, V3 | `ai/work/H2_isn_t8_vcheck.md`, `ai/work/H2_bms_vcheck.md`, `ai/work/H2_ctrl_vcheck.md` | Gemini | pending |
+| VC3 | Run V-check (`--run-3d` CoilJig) & signoff for `H3` (Panel 2 fixtures 5종) | VC0, H3, V4 | `ai/work/H3_vcheck.md` | Gemini | pending |
 
 ## Task details
 
@@ -107,9 +129,11 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
 
 ## Claude review gates (the owner calls Claude)
 
+> **V-check 검토 규칙:** Claude는 `R2`·`R3` 관문에서 `ai/work/<ID>_vcheck.md`의 **표시(flagged) 항목만 검토**한다.
+
 | Gate | When | What Claude checks |
 |---|---|---|
 | R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget — **PASSED (conditional) 2026-12-11** |
-| R2 | H1 done | LISN schematic & layout vs spec/EMC — **PASSED (conditional) 2026-12-11; pre-R3 EUT tap & RF symmetry fix COMPLETE & verified (ready for final confirmation + CTRL EMC check)** |
-| R3 | before the 12/17 send | Panel 2 gerbers and BOM, DRC, spec coverage |
+| R2 | H1 done (ERC=0, DRC=0, V-check pass) | LISN `ai/work/H1_vcheck.md` flagged items vs spec/EMC — **PASSED (conditional) 2026-12-11; pre-R3 EUT tap + DFM complete** |
+| R3 | before the 12/17 send (all P2 ERC=0, DRC=0, V-check pass) | Panel 2 gerbers, BOM, and `ai/work/*_vcheck.md` flagged items vs spec |
 | R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |
