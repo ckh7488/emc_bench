@@ -33,7 +33,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G1 | Sourcing for LISN 60 V (CO-1 §1) | – | `ai/work/G1.md` | Gemini | done |
 | G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | done |
 | G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | done |
-| G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | in_progress |
+| G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrink P2 after deleting ISN_T4 & CTRL_3) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | in_progress (Addendum 3 rev) |
 | P4 | Design numbers table (approved 2026-12-11 + Addendum 3 unified ISN_T8) | – | `design/design.md` | Gemini | done |
@@ -43,7 +43,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2; v2.1 pending P2-rev2) |
 | D4 | 3D usage guide (Addendum 3 fix: LISN 2 scenes + unified ISN 2-pair) | – | `doc/reports/emc-bench-guide-3d/` | GPT + Gemini | in_progress (Addendum 3 fix) |
 | H1 | LISN schematic + layout (60 V/2.5 A + 2 oz vs 1 oz calc → R2) | P4, R1 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress |
-| H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | Opus xhigh (CLI) | todo (waiting G4) |
+| H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | Opus xhigh (CLI) | in_progress |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | in_progress |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 
