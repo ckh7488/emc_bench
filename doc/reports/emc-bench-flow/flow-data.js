@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 17:55",
+  updatedAt: "2026-12-11 17:58",
   currentStage: 2,
   stages: [
     {
@@ -304,6 +304,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 17:58",
+      title: "승인 설계 수치표 EMC v2 반영 완료 (P4-rev5)",
+      actor: "Gemini 실행기",
+      detail: "승인 설계 수치표(design/design.md)에 L7·L9 1 kΩ 병렬 댐핑 저항, L7~L10 +10 mm 양면 구리 금지, EUT_POS/EUT_NEG 대칭 배선, 1월 30~108 MHz 집중 확인 및 ISN_T8·BMS_ISN·수동 지그 5종 EMC 검토 통과를 반영 완료함(28개 요구사항 일치 확인)."
+    },
     {
       time: "2026-12-11 17:55",
       title: "Claude EMC 검토 v2 반영 착수 (L7/L9 1 kΩ 병렬 댐핑·+10 mm 구리 금지·EUT 대칭 배선)",
