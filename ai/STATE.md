@@ -295,3 +295,4 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
   3. Panel 2 copper `2 oz / 1 oz`: owner chooses after seeing vendor quote difference (`1 oz` also acceptable at ΔT ≈ `11.06 °C` @ 2.5 A).
   4. Deferred `[보류]`: 60 VDC fuse interrupt rating (until 60 V test) and SMA launch CPWG (until vendor stackup reply).
   5. Update BOM (`ai/bom_v2.csv`) & Mon 12/14 RFQ (`ai/work/P2_rfq.txt`) with `+2 G6K-2F-RF-DC5`, `+1 HF3`, `16-pin headers` (≈ `+13만 원`), then refresh `D3` BOM web page.
+- **P4-rev3 (`design/design.md`, `ai/work/P4.md`)** (Gemini): Updated approved `design/design.md` with R2 conditional-pass decisions (L3 `K_LINE`/`K_PM` G6K ×2 + `K_OUT` HF3 ×1 + 49.9 Ω unselected termination + U4 unpowered 49.87 Ω SMA, 2×8 16-pin `J_CTRL`, `[보류]` 60 VDC fuse interrupt & SMA CPWG, 2 oz/1 oz quote-based owner choice; verified 28/28 spec IDs intact, `spec/spec.md` untouched).
