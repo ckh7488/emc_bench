@@ -35,12 +35,12 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | done |
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet; V-cut 금지·밀링+탭) | – | `ai/work/P3.md` | GPT + Gemini | in_progress (DFM 탭 금지 변) |
+| P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet; V-cut 금지·밀링+탭) | – | `ai/work/P3.md` | GPT + Gemini | done (DFM 탭 금지 변) |
 | P4 | Design numbers table (approved 2026-12-11 + Claude DFM pass) | – | `design/design.md` | Gemini | done (DFM rev7) |
-| P2 | BOM v2.2 + RFQ (1 oz + EMC v2 + Claude DFM BOM-67 +3 & V-cut 금지) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress (DFM rev6) |
+| P2 | BOM v2.2 + RFQ (1 oz + EMC v2 + Claude DFM BOM-67 +3 & V-cut 금지) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (DFM rev6; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.2 1 oz + EMC v2 +2× 1 kΩ sync: 489 pcs / $792.58) | P2-rev5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.2 1 oz + EMC v2) |
+| D3 | BOM page (v2.2 1 oz + EMC v2 + DFM BOM-67 +3 sync: 492 pcs / $793.63) | P2-dfm | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (DFM rev5) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs → Gate R4; lisn.glb refresh after H1-emc-fix) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (Stage 1+2 complete; R4 ready) |
 | H1 | LISN schematic + layout (DFM: +5V_VBUS 100nF×2 & J5 ≥0.25 mm) | R2 | `hw/lisn/` | GPT + Gemini | in_progress (DFM) |
 | H2 | Unified ISN_T8 (DFM: +5V_VBUS 100nF×1) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | in_progress (ISN_T8 DFM) |
