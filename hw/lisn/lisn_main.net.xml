@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\emc_bench\hw\lisn\lisn_main.kicad_sch</source>
-    <date>2026-12-11T17:19:26</date>
+    <date>2026-12-11T18:17:14</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -2632,6 +2632,72 @@
         </unit>
       </units>
     </comp>
+    <comp ref="R32">
+      <value>1K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="BOM ID">BOM-65</field>
+        <field name="Tolerance">1%</field>
+        <field name="Function">RF damping across the supply-side air coil</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="BOM ID" value="BOM-65"/>
+      <property name="Tolerance" value="1%"/>
+      <property name="Function" value="RF damping across the supply-side air coil"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="lisn_main.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a1042f2-0c5a-584e-a6a3-c381a7166973</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R33">
+      <value>1K</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="BOM ID">BOM-65</field>
+        <field name="Tolerance">1%</field>
+        <field name="Function">RF damping across the supply-side air coil</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="BOM ID" value="BOM-65"/>
+      <property name="Tolerance" value="1%"/>
+      <property name="Function" value="RF damping across the supply-side air coil"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="lisn_main.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9cae58c4-4fc9-518b-942e-9069e8906e0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="T1">
       <value>TT1-6-KK81+</value>
       <footprint>lisn_local:TT1-6-KK81+</footprint>
@@ -3615,6 +3681,7 @@
     <net code="24" name="/NEG_2U5" class="Default">
       <node ref="L10" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="L9" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
     </net>
     <net code="25" name="/NEG_15U" class="Default">
       <node ref="L4" pin="2" pintype="passive"/>
@@ -3633,6 +3700,7 @@
       <node ref="L6" pin="2" pintype="passive"/>
       <node ref="L9" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
     </net>
     <net code="28" name="/OUT_SENSE" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
@@ -3647,6 +3715,7 @@
     <net code="30" name="/POS_2U5" class="Default">
       <node ref="L7" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
     </net>
     <net code="31" name="/POS_15U" class="Default">
       <node ref="L1" pin="2" pintype="passive"/>
@@ -3665,6 +3734,7 @@
       <node ref="L3" pin="2" pintype="passive"/>
       <node ref="L7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
     </net>
     <net code="34" name="/PROT_POS" class="Default">
       <node ref="D6" pin="1" pinfunction="K_1" pintype="passive"/>

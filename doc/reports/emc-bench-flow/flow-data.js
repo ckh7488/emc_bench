@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 18:05",
+  updatedAt: "2026-12-11 18:20",
   currentStage: 2,
   stages: [
     {
@@ -203,11 +203,11 @@ window.FLOW = {
     },
     {
       task: "2차 검토 반영: 전원선 측정기 EMC v2 보완 (L7/L9 1 kΩ 병렬 댐핑·+10 mm 구리 금지·EUT 대칭 배선)",
-      owner: "GPT 6.2 sol xhigh",
+      owner: "GPT 6.2 + Gemini 마무리",
       due: "2026-12-15",
-      state: "진행 중",
+      state: "완료 (R2/EMC 최종 확인 대기)",
       stage: "layout",
-      detail: "Claude 3D 정전 계산 기반 EMC v2 지시 반영 중: 전원측 공심 코일(L7/L9) 각 1 kΩ 병렬 댐핑 저항 추가(마디 인접 배치), L7~L10 +10 mm 양면 구리 금지·마디 패드 인접·TH1/R11 별도 접지, EUT_POS/EUT_NEG 동일 층·동일 길이 대칭 배선(5 µH 108 MHz까지 −5% 이내 목표)"
+      detail: "R32/R33 1 kΩ 마디 인접 배치(4.08/3.85 mm), L7~L10 +10.05 mm 양면 구리 금지, 마디 단축(24.7→5.28 mm / 52.3→7.71 mm), EUT_POS/NEG 대칭(ΔL=0.012 mm, DM→CM −80.68 dB), KiCad ERC·DRC·미연결·패리티 0건 및 1 oz 발열 11.06 °C 검증 완료"
     },
     {
       task: "2차 검토 반영: 공통 2층 제어 보드(CTRL_1/2, 16핀 헤더) 신규 설계 및 통합 이더넷 16핀 정합",
@@ -285,9 +285,9 @@ window.FLOW = {
     {
       id: "2차 검토",
       when: "전원선 노이즈 측정기 회로 완료 뒤",
-      status: "EMC v2 보완 중 (L7/L9 1 kΩ·+10 mm 구리금지·EUT 대칭)",
+      status: "최종 확인 요청됨 (LISN EMC v2 + CTRL_COMMON)",
       stage: "layout",
-      target: "전원선 측정기 EMC v2 3대 조치 및 공통 제어 보드(CTRL_1/2) 경로·대칭·접지 최종 확인"
+      target: "전원선 측정기 EMC v2 3대 조치(1 kΩ 댐핑·+10 mm 구리금지·EUT 대칭) 및 공통 제어 보드(CTRL_1/2) 최종 확인"
     },
     {
       id: "3차 검토",
@@ -304,6 +304,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 18:20",
+      title: "전원선 측정기 EMC v2 보완 완료(H1) — LISN + CTRL_COMMON 최종 검토 요청 준비",
+      actor: "GPT 6.2 + Gemini 실행기",
+      detail: "L7·L9 1 kΩ 댐핑 저항(마디 스터브 4.08/3.85 mm), L7~L10 +10.05 mm 양면 구리 금지, 마디 패턴 단축(5.28/7.71 mm), TH1/R11 별도 접지, EUT_POS/EUT_NEG 대칭(ΔL=0.012 mm, DM→CM −80.68 dB)을 반영해 KiCad ERC·DRC·미연결·패리티 0건과 1 oz 발열 11.06 °C, L3 5모드·USB 311.2 mA를 모두 독립 검증함."
+    },
     {
       time: "2026-12-11 18:05",
       title: "부품 목록 웹 페이지 EMC v2 동기화 완료 (D3-rev4: 489개·792.58달러)",
