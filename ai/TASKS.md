@@ -70,9 +70,9 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | V3 | 2-wire BMS_ISN parasitic-extracted ngspice verification (CM 30 MHz, Diff CAN/RS-485, min/max) | V0, H2 | `sim/bms_isn/`, `ai/work/V3.md` | Gemini | done (위반 0건) |
 | V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100, Limiter2, LPad, OSL/Star, CoilJig, min/max) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | done (위반 2건: CoilJig S2·IEC100 500M S1) |
 | VC0 | Migrate `laplace.py` 3D solver + build `tools/vcheck.py` 6-rule gate & `vcheck_boards.json` | V0 | `tools/laplace_3d.py`, `tools/vcheck.py`, `tools/vcheck_boards.json`, `ai/work/VC0.md` | Gemini | done |
-| VC1 | Run V-check (`--run-3d`) & signoff for `H1` (`LISN_MAIN`) | VC0, H1, V1 | `ai/work/H1_vcheck.md` | Gemini | pending |
-| VC2 | Run V-check & signoff for `H2` (`ISN_T8`, `BMS_ISN`, `CTRL_COMMON`) | VC0, H2, V2, V3 | `ai/work/H2_isn_t8_vcheck.md`, `ai/work/H2_bms_vcheck.md`, `ai/work/H2_ctrl_vcheck.md` | Gemini | pending |
-| VC3 | Run V-check (`--run-3d` CoilJig) & signoff for `H3` (Panel 2 fixtures 5종) | VC0, H3, V4 | `ai/work/H3_vcheck.md` | Gemini | pending |
+| VC1 | Run V-check (`--run-3d`) & signoff for `H1` (`LISN_MAIN`) | VC0, H1, V1 | `ai/work/H1_vcheck.md` | Gemini | done (Item6 PASS · 46/46 signed · L2 수정 대기) |
+| VC2 | Run V-check & signoff for `H2` (`ISN_T8`, `BMS_ISN`, `CTRL_COMMON`) | VC0, H2, V2, V3 | `ai/work/H2_isn_t8_vcheck.md`, `ai/work/H2_bms_vcheck.md`, `ai/work/H2_ctrl_vcheck.md` | Gemini | done (3/3 Item6 PASS · 83/83 signed · ISN_T8 수정 대기) |
+| VC3 | Run V-check (`--run-3d` CoilJig) & signoff for `H3` (Panel 2 fixtures 5종) | VC0, H3, V4 | `ai/work/H3_vcheck.md` | Gemini | done (5/5 Item6 PASS · 44/44 signed · CoilJig/IEC100 수정 대기) |
 
 ## Task details
 

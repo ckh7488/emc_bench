@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:45",
+  updatedAt: "2026-12-11 20:50",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:50",
+      title: "판넬 2 전 9개 보드 V-check 보고서 생성 및 --check-signoff 5/5 통과 완료 (VC1~VC3)",
+      actor: "Gemini 실행기 · 오케스트레이터",
+      detail: "판넬 2 전 9개 보드(H1_vcheck, H2_isn_t8/bms/ctrl_vcheck, H3_vcheck)에 대해 6개 자동 검사와 3D 정전 계산(LISN 1.673/1.540 pF, CoilJig 5.210 pF)을 실행하고, 항목 6 DFM 9/9 통과 및 항목 1~5 표시 173/173건 전체 근거 기재(--check-signoff 5/5 EXIT 0)를 독립 검증함. 기존 숨은 부품 검증 위반 항목(LISN L2, ISN_T8 I4/U4, CoilJig S2, IEC100 500M S1)은 각 vcheck.md에 수정 대기로 명시함."
+    },
     {
       time: "2026-12-11 20:45",
       title: "V-check 자동 검증 관문 규칙(TASKS.md)·3D 정전 용량 솔버(laplace_3d.py)·vcheck.py 구축 완료 (VC0)",
