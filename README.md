@@ -12,6 +12,7 @@ In-house EMC pre-compliance bench, built entirely as PCBs. Measuring instrument:
 | `ai/bom_v1.csv` | BOM draft, pre-CO-1 | reference |
 | `ai/TASKS.md` | task board for the orchestrator: tasks, exclusive write paths, review gates | reference |
 | `ai/work/` | one handoff file per task (`<ID>.md`), merged into STATE by the orchestrator | reference |
+| `ai/ref/` | reference materials (git-ignored, read-only, confidential) | none |
 | `doc/` | owner-facing pages in ATLAS style; rules in `doc/STYLE.md` | reference |
 | `temp/` | AI scratch space; git-ignored, owner deletes it at any time | none |
 | `hw/{lisn,isn,probe,comb,fixtures}` | schematics and layouts | output |
@@ -30,6 +31,7 @@ In-house EMC pre-compliance bench, built entirely as PCBs. Measuring instrument:
 7. `temp/`: put all scratch work here (logs, test scripts, downloads, half-done files). Create it if missing.
    - Nothing outside `temp/` may depend on it; the owner will delete the whole folder.
    - Never leave scratch files anywhere else.
+8. `ai/ref/`: read-only confidential reference folder (git-ignored). Nobody edits it, commits it, or copies its numbers, tables, or prose into repository or `doc/` files.
 
 ## Schedule
 
