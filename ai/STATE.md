@@ -150,7 +150,7 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 5. S1: the limiter is a 9 dB design.
 6. The injection kit is in the BOM but outside the spec scope.
 7. Panel vs dates: CTRL_1/2/3 and Balun/SOLT are due 12/17 but share P1 with probes and comb, which are due late Dec.
-8. BOM-66 uses 0805 parts; confirm they are acceptable under the package rule.
+8. BOM-66 (and BOM-13, 19, 20, 57) used 0805 parts → **resolved by G3**: all 5 rows replaceable with 1206 (zero 0805 exceptions, Δ +$5.20–$5.38 USD).
 
 ## 7. Open questions for owner
 
@@ -194,3 +194,9 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
   - Preamp bias from USB 5 V: `MCP1661T-E/OT` (SOT-23-5, 10 V) + `SRN4018-100M` + `B140-13-F` + π-LC → `MIC5209YM` (SOIC-8, 9.0 V low-noise LDO, 75 dB PSRR, saves ~45 mA VBUS vs `L78M09`; note `MIC5209` Vin max 16 V if 24 V external option is ever needed).
   - Preamp bypass: 2× TE HF3 `1462051-2` ($17.72 ea, 28.1 mA/ea, unpowered = NC-COM bypass; total BOM-03 qty 2 → 4). Active Preamp VBUS ~302 mA typ / ~325 mA @ 4.5 V (PASS <500 mA).
   - Comb USB/Mux/ECL: add `STM32F072CBT6`, USB CM choke, **2nd `AP2112K-3.3TRG1`** dedicated to RF/ECL with pulled-down `EN` (hardware-guaranteed Output OFF at power-up), 4× `PTS645SM43SMTR92 LFS` buttons, remove manual DIP `219-4LPST` (−$0.86); 8:1 spacing mux `SN74CBTLV3251DR` (1st) or `CD74AC151M96` (2nd, rejected slow `SN74LV4051A`); narrow pulse `SN74LVC1G08DBVR` + existing `NC7SZ14M5X` + 2:1 waveform switch `SN74LVC1G3157DBVR`; reviewer-missing **`MC10EPT20DG`** ($10.76, backup `MC100EPT20DG` $7.63); **BOM-24 XO fix** `ASV-16.000MHZ-E-T` (±100 ppm) → drop-in **`ASV-16.000MHZ-EJ-T`** (±20 ppm, Δ $0.00). Active Comb VBUS ~177 mA typ / ~25 mA standby (flag DNP power-bank keep-alive option for H4).
+- **G3** (Gemini): Completed 0805→1206 replacements (`ai/work/G3.md`, **all 5 rows replaced with 1206, zero 0805 exceptions, Δ +$5.20–$5.38 USD**, also eliminates TDK NRND):
+  - `BOM-13` → Coilcraft `1206CS-471XGRC` (Mouser $0.99, SRF 550 MHz typ, 490 mA, DCR 1.30 Ω; DK 1008 backup `744762247A`).
+  - `BOM-19` (`ACM2012-900-2P-T002` is **NRND**) → Murata `DLW31SN900SQ2L` (Active 1206 4P, DK 76k+, $0.95 @1 / $0.781 @10; backup Würth `744232090`).
+  - `BOM-20` → Taiyo Yuden `FBMH3216HM221NT` (1206, 220 Ω @ 100 MHz, 4.0 A, 20 mΩ DCR, DK $0.223 @10; backup `BLM31PG391SN1L`).
+  - `BOM-57` → Yageo `CC1206JRNPO0BN102` (Active 1206 1 nF 100 V C0G, DK $0.31 @1 / $0.183 @10; avoid NRND `GRM3195C2A102JA01D`).
+  - `BOM-66` → Yageo `RC1206FR-07(43R2/51R/95R3/120R/150R/0R)L` + Yageo `CC1206JRNPO9BN101` (1206 100 pF 50 V C0G, DK 36k+, $0.29 @1). **H4 layout rule**: place L2 GND antipad cutout under Panel 1 1206 RF resistors (RL 26.8–29.7 dB, |ΔAtten| ≤ 0.12 dB @ 1 GHz).
