@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:22",
+  updatedAt: "2026-12-11 20:25",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:25",
+      title: "전원선 측정기(LISN_MAIN) DFM 보완 완료 (H1-dfm: C12/C13 100 nF 추가 · J5 외곽 0.25 mm · ERC/DRC 0건)",
+      actor: "Gemini 실행기 · 오케스트레이터",
+      detail: "LISN_MAIN의 J_CTRL1 핀 1 옆(C12)과 K3/K4/K_OUT1 릴레이 무리 옆(C13)에 +5V_VBUS 100 nF 1206 X7R 디커플링 2개(BOM-67, 전용 접지 비아 각 0.700 mm ≤1.0 mm, 기존 전원·RF 배선 무변경)를 추가하고, J5 SMA 패드 5개 전체를 외곽 0.250 mm 이상으로 후퇴(lisn_main.kicad_dru 규칙 포함)함. KiCad ERC·DRC·미연결·패리티 0건과 26개 DFM 감사(34/34 대칭·5모드·USB 전류 포함) 통과를 독립 검증함."
+    },
     {
       time: "2026-12-11 20:22",
       title: "통합 이더넷 측정기(ISN_T8) DFM 보완 완료 (H2-A-dfm: J9 옆 C9 100 nF 추가 · ERC/DRC 0건)",

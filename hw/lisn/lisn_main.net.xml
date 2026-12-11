@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\emc_bench\hw\lisn\lisn_main.kicad_sch</source>
-    <date>2026-12-11T18:17:14</date>
+    <date>2026-12-11T20:21:51</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -334,6 +334,64 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>35341b67-c36e-582e-829a-7ba18cd1dacc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100nF 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="MPN">C1206C104K5RACTU</field>
+        <field name="BOM ID">BOM-67</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="C1206C104K5RACTU"/>
+      <property name="BOM ID" value="BOM-67"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="lisn_main.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36346dd2-498b-5574-b894-0e1d99fd34f0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>100nF 50V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="MPN">C1206C104K5RACTU</field>
+        <field name="BOM ID">BOM-67</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="C1206C104K5RACTU"/>
+      <property name="BOM ID" value="BOM-67"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="lisn_main.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c39c4600-09a7-5ce3-b97f-cab3413ba959</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3476,6 +3534,8 @@
       <node ref="U2" pin="6" pinfunction="V+_6" pintype="power_in"/>
     </net>
     <net code="2" name="/+5V_VBUS" class="Default">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
       <node ref="D10" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D11" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D14" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -3578,6 +3638,8 @@
       <node ref="U1" pin="1" pinfunction="GATE_1" pintype="output"/>
     </net>
     <net code="18" name="/GND" class="Default">
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>

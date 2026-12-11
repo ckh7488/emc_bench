@@ -13,7 +13,7 @@
     (constraint clearance (min 0.22mm))
     (constraint creepage (min 0.22mm)))
 
-# The SMA lands stop immediately short of the milled edge by design.
+# Edge-launch SMA lands are pulled back >= 0.25 mm from the milled board edge.
 (rule "Face-mounted SMA contact lands"
     (condition "A.Type == 'Pad' && A.memberOfFootprint('J5')")
-    (constraint edge_clearance (min 0.04mm)))
+    (constraint edge_clearance (min 0.25mm)))
