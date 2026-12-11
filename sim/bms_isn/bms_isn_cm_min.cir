@@ -1,0 +1,208 @@
+* BMS_ISN 2-Wire CAN/RS-485 ISN - Common-Mode Impedance & VDF Verification (MIN Parasitic Corner)
+* Board PCB      : hw/isn/bms_isn/bms_isn.kicad_pcb
+* PCB SHA256     : 6D426845C7021B42857556F456F1C0594B6B5694D5CF7A3A1A1B4ABDE2701316
+* Mode / Corner  : Common-Mode (AE CM-short 0 Ohm & AE CM-open 1G in parallel) / MIN parasitics
+* Spec Target    : Spec I4 - |Z_CM(f)| in [130, 170] Ohm (150 +- 20 Ohm), V_SMA/V_CM ~ 1/3 (9.54 dB)
+* Sweep          : 150 kHz to 30 MHz (dec 100 150k 30Meg)
+*
+* Parasitic Sources:
+*   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
+*   L1 (ACT1210-101-2P-TL00): L_CM=100uH, DCR=1.0 Ohm, L_leak=0.10uH (k=0.99950),
+*                  C_w_cm=1.2pF (0.60pF/w, SRF~14.5MHz), R_p_cm=6.0k (12k/w), C_diff=1.0pF
+*   L2 (744272222 WE-SL5)   : L_CM=2.2mH, DCR=0.20 Ohm, L_leak=100nH (k=0.999977),
+*                  C_w_cm=1.5pF (0.75pF/w, SRF~2.8MHz), R_p_cm=10.0k (20k/w), C_diff=5.0pF
+*   C1, C2 (GRM31C5C2A104JA01L): 100nF C0G, ESL=1.0nH, ESR=15mOhm (datasheet)
+*   C3 (GRM31CR72A105MA01L)    : 1.0uF X7R (0V DC bias), ESL=1.0nH, ESR=15mOhm (datasheet)
+*   R1..R4 (RG3216P-4020-B-T1) : 402 Ohm 0.1%, C_p=0.05pF, L_s=0.6nH (est min)
+*   J1, J2 (1729128)           : L_pin=4.0nH, C_gnd=0.5pF, C_diff=0.3pF (est min)
+*   J3 (142-0701-851 SMA)      : L_pin=0.5nH, C_launch=0.2pF (est min)
+*
+* Re-run commands:
+*   python -B tools/run_ngspice.py sim/bms_isn/bms_isn_cm_min.cir
+*   ngspice -b sim/bms_isn/bms_isn_cm_min.cir
+
+.subckt cap_1206 n1 n2 cval=100n esr=15m esl=1.0n
+R_esr n1 m1 {esr}
+L_esl m1 m2 {esl}
+C_main m2 n2 {cval}
+.ends cap_1206
+
+.subckt res_1206 n1 n2 rval=402 ls=0.6n cp=0.05p
+L_ser n1 m1 {ls}
+R_main m1 n2 {rval}
+C_par n1 n2 {cp}
+.ends res_1206
+
+.subckt bms_isn_core eut_h_ext eut_l_ext ae_h_ext ae_l_ext rf_ext mid_h_l1 mid_l_l1 cm_sum gnd
+* --- J1 EUT 5.08mm Screw Terminal (MIN: L_pin=4nH, C_gnd=0.5pF, C_diff=0.3pF) ---
+L_j1h eut_h_ext eut_h_j1 4.0n
+L_j1l eut_l_ext eut_l_j1 4.0n
+C_j1h eut_h_j1 gnd 0.5p
+C_j1l eut_l_j1 gnd 0.5p
+C_j1d eut_h_j1 eut_l_j1 0.3p
+
+* --- /EUT_H & /EUT_L PCB traces (J1->C1/C2: 15.94mm 10.15nH; C1/C2->L1: 27.36mm 18.48nH) ---
+* PCB C_total: /EUT_H = 3.592pF (1.00 + 1.30 + 1.292), /EUT_L = 3.493pF (0.95 + 1.25 + 1.293)
+C_euth_1 eut_h_j1 gnd 1.000p
+R_euth_1 eut_h_j1 eut_h_t1 0.0137
+L_euth_1 eut_h_t1 eut_h_tap 10.15n
+C_euth_2 eut_h_tap gnd 1.300p
+R_euth_2 eut_h_tap eut_h_t2 0.0231
+L_euth_2 eut_h_t2 eut_h_l1 18.48n
+C_euth_3 eut_h_l1 gnd 1.292p
+
+C_eutl_1 eut_l_j1 gnd 0.950p
+R_eutl_1 eut_l_j1 eut_l_t1 0.0137
+L_eutl_1 eut_l_t1 eut_l_tap 10.15n
+C_eutl_2 eut_l_tap gnd 1.250p
+R_eutl_2 eut_l_tap eut_l_t2 0.0231
+L_eutl_2 eut_l_t2 eut_l_l1 18.48n
+C_eutl_3 eut_l_l1 gnd 1.293p
+
+* --- C1, C2 (100nF 100V C0G 1206) ---
+X_c1 eut_h_tap tap_h_c1 cap_1206 cval=100n esr=15m esl=1.0n
+X_c2 eut_l_tap tap_l_c2 cap_1206 cval=100n esr=15m esl=1.0n
+
+* --- /TAP_H & /TAP_L PCB traces (C->R2/R3: 7.56mm 4.69nH; R2->R1 / R3->R4: 3.50mm 2.17nH) ---
+* PCB C_total: /TAP_H = 0.928pF, /TAP_L = 0.928pF
+R_taph_1 tap_h_c1 tap_h_m1 0.0074
+L_taph_1 tap_h_m1 tap_h_r2 4.69n
+C_taph_1 tap_h_r2 gnd 0.464p
+R_taph_2 tap_h_r2 tap_h_m2 0.0034
+L_taph_2 tap_h_m2 tap_h_r1 2.17n
+C_taph_2 tap_h_r1 gnd 0.464p
+
+R_tapl_1 tap_l_c2 tap_l_m1 0.0074
+L_tapl_1 tap_l_m1 tap_l_r3 4.69n
+C_tapl_1 tap_l_r3 gnd 0.464p
+R_tapl_2 tap_l_r3 tap_l_m2 0.0034
+L_tapl_2 tap_l_m2 tap_l_r4 2.17n
+C_tapl_2 tap_l_r4 gnd 0.464p
+
+* --- R1..R4 (402 Ohm 0.1% 1206 thin-film) ---
+X_r1 tap_h_r1 cm_r1 res_1206 rval=402 ls=0.6n cp=0.05p
+X_r2 tap_h_r2 cm_r2 res_1206 rval=402 ls=0.6n cp=0.05p
+X_r3 tap_l_r3 cm_r3 res_1206 rval=402 ls=0.6n cp=0.05p
+X_r4 tap_l_r4 cm_r4 res_1206 rval=402 ls=0.6n cp=0.05p
+
+* --- /CM_NODE PCB traces over B.Cu GND keepout (10mm plate, total C=1.907pF, L_tot=47.78nH) ---
+* R1.2/R2.2 stubs (1.75mm, 1.86nH each) -> cm_h_mid -> 29.54mm+2vias (33.62nH) -> cm_sum
+* R3.2/R4.2 stubs (1.75mm, 1.86nH each) -> cm_l_mid -> 2.04mm (2.17nH) -> cm_sum -> 4.28mm (4.55nH) -> C3.1
+R_cm_r1 cm_r1 cm_r1m 0.0019
+L_cm_r1 cm_r1m cm_h_mid 1.86n
+R_cm_r2 cm_r2 cm_r2m 0.0019
+L_cm_r2 cm_r2m cm_h_mid 1.86n
+C_cm_h cm_h_mid gnd 0.300p
+
+R_cm_br cm_h_mid cm_brm 0.0360
+L_cm_br cm_brm cm_sum 33.62n
+
+R_cm_r3 cm_r3 cm_r3m 0.0019
+L_cm_r3 cm_r3m cm_l_mid 1.86n
+R_cm_r4 cm_r4 cm_r4m 0.0019
+L_cm_r4 cm_r4m cm_l_mid 1.86n
+R_cm_l cm_l_mid cm_lm 0.0022
+L_cm_l cm_lm cm_sum 2.17n
+C_cm_sum cm_sum gnd 1.200p
+
+R_cm_c3 cm_sum cm_c3m 0.0047
+L_cm_c3 cm_c3m cm_c3 4.55n
+C_cm_c3 cm_c3 gnd 0.407p
+
+* DC convergence bleed on floating AC-coupled CM_NODE (isolated by C1, C2, C3)
+R_dc_cm cm_sum gnd 1G
+
+* --- C3 (1uF 100V X7R 1206, 0V DC bias) ---
+X_c3 cm_c3 rf_c3 cap_1206 cval=1.0u esr=15m esl=1.0n
+
+* --- /RF_OUT PCB trace (5.03mm W=1.50mm, L=2.09nH, C_total=0.730pF) + J3 SMA ---
+C_rf_1 rf_c3 gnd 0.365p
+R_rf_tr rf_c3 rf_m1 0.00165
+L_rf_tr rf_m1 rf_j3 2.09n
+C_rf_2 rf_j3 gnd 0.365p
+C_j3_l rf_j3 gnd 0.20p
+L_j3_p rf_j3 rf_ext 0.50n
+
+* --- L1: TDK ACT1210-101-2P-TL00 (100uH CM choke, MIN corner) ---
+* L_CM=100uH, DCR=1.0 Ohm/w, L_leak=0.10uH -> k=0.99950
+* C_w_cm=1.2pF (0.60pF/w), R_p_cm=6.0k (12k/w), C_diff=1.0pF (0.5pF each end)
+R_l1h_dc eut_h_l1 l1h_i 1.0
+L_l1h l1h_i mid_h_l1 100u
+R_l1l_dc eut_l_l1 l1l_i 1.0
+L_l1l l1l_i mid_l_l1 100u
+K_l1 L_l1h L_l1l 0.99950
+C_l1h_w eut_h_l1 mid_h_l1 0.60p
+C_l1l_w eut_l_l1 mid_l_l1 0.60p
+R_l1h_p eut_h_l1 mid_h_l1 12k
+R_l1l_p eut_l_l1 mid_l_l1 12k
+C_l1_d1 eut_h_l1 eut_l_l1 0.50p
+C_l1_d2 mid_h_l1 mid_l_l1 0.50p
+
+* --- /MID_H & /MID_L PCB traces (L1->L2: 14.80mm 8.67nH; total 36.48mm incl DNP stubs) ---
+* PCB C_total: /MID_H = 2.639pF, /MID_L = 2.639pF (5.278pF total CM!)
+C_midh_1 mid_h_l1 gnd 1.320p
+R_midh mid_h_l1 mid_h_m 0.0121
+L_midh mid_h_m mid_h_l2 8.67n
+C_midh_2 mid_h_l2 gnd 1.319p
+
+C_midl_1 mid_l_l1 gnd 1.320p
+R_midl mid_l_l1 mid_l_m 0.0121
+L_midl mid_l_m mid_l_l2 8.67n
+C_midl_2 mid_l_l2 gnd 1.319p
+
+* --- L2: Wurth WE-SL5 744272222 (2.2mH CM choke, MIN corner) ---
+* L_CM=2.2mH, DCR=0.20 Ohm/w, L_leak=100nH -> k=0.999977
+* C_w_cm=1.5pF (0.75pF/w), R_p_cm=10.0k (20k/w), C_diff=5.0pF (2.5pF each end)
+R_l2h_dc mid_h_l2 l2h_i 0.20
+L_l2h l2h_i ae_h_l2 2.2m
+R_l2l_dc mid_l_l2 l2l_i 0.20
+L_l2l l2l_i ae_l_l2 2.2m
+K_l2 L_l2h L_l2l 0.999977
+C_l2h_w mid_h_l2 ae_h_l2 0.75p
+C_l2l_w mid_l_l2 ae_l_l2 0.75p
+R_l2h_p mid_h_l2 ae_h_l2 20k
+R_l2l_p mid_l_l2 ae_l_l2 20k
+C_l2_d1 mid_h_l2 mid_l_l2 2.50p
+C_l2_d2 ae_h_l2 ae_l_l2 2.50p
+
+* --- /AE_H & /AE_L PCB traces (L2->J2: 15.37mm 9.68nH; total 28.61mm incl DNP stub) ---
+* PCB C_total: /AE_H = 2.829pF, /AE_L = 2.927pF
+C_aeh_1 ae_h_l2 gnd 1.429p
+R_aeh ae_h_l2 ae_h_m 0.0126
+L_aeh ae_h_m ae_h_j2 9.68n
+C_aeh_2 ae_h_j2 gnd 1.400p
+
+C_ael_1 ae_l_l2 gnd 1.427p
+R_ael ae_l_l2 ae_l_m 0.0126
+L_ael ae_l_m ae_l_j2 9.68n
+C_ael_2 ae_l_j2 gnd 1.500p
+
+* --- J2 AE 5.08mm Screw Terminal (MIN: L_pin=4nH, C_gnd=0.5pF, C_diff=0.3pF) ---
+C_j2h ae_h_j2 gnd 0.5p
+C_j2l ae_l_j2 gnd 0.5p
+C_j2d ae_h_j2 ae_l_j2 0.3p
+L_j2h ae_h_j2 ae_h_ext 4.0n
+L_j2l ae_l_j2 ae_l_ext 4.0n
+.ends bms_isn_core
+
+* ============================================================================
+* TESTBENCH 1: AE CM-SHORT (Worst-case AE shorted to GND = 0 Ohm)
+* ============================================================================
+Vcm_sh eut_cm_sh 0 dc 0 ac 1
+X_sh eut_cm_sh eut_cm_sh ae_h_sh ae_l_sh rf_out_sh mid_h_sh mid_l_sh cm_sum_sh 0 bms_isn_core
+R_ae_sh_h ae_h_sh 0 1u
+R_ae_sh_l ae_l_sh 0 1u
+R_rx_sh rf_out_sh 0 50
+
+* ============================================================================
+* TESTBENCH 2: AE CM-OPEN (Worst-case AE floating = 1G to GND)
+* ============================================================================
+Vcm_op eut_cm_op 0 dc 0 ac 1
+X_op eut_cm_op eut_cm_op ae_h_op ae_l_op rf_out_op mid_h_op mid_l_op cm_sum_op 0 bms_isn_core
+R_ae_op_h ae_h_op 0 1G
+R_ae_op_l ae_l_op 0 1G
+R_rx_op rf_out_op 0 50
+
+.save v(eut_cm_sh) v(rf_out_sh) v(ae_h_sh) v(mid_h_sh) v(cm_sum_sh) i(vcm_sh) v(eut_cm_op) v(rf_out_op) v(ae_h_op) v(mid_h_op) v(cm_sum_op) i(vcm_op)
+.ac dec 100 150k 30Meg
+.end

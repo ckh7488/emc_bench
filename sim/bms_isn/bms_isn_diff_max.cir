@@ -1,0 +1,207 @@
+* BMS_ISN 2-Wire CAN/RS-485 ISN - Differential Bus Pass-Through & Load Verification (MAX Corner)
+* Board PCB      : hw/isn/bms_isn/bms_isn.kicad_pcb
+* PCB SHA256     : 6D426845C7021B42857556F456F1C0594B6B5694D5CF7A3A1A1B4ABDE2701316
+* Mode / Corner  : Differential 120 Ohm bus (60 Ohm terminated) / MAX parasitics
+* Spec Target    : Spec I5 - DC voltage preserved (0 V shift), DC bus load >= 54 Ohm (RS-485)
+*                  & >= 45 Ohm (CAN), flat differential pass-through S_dd21 / S_dd11
+* Sweep          : 1 kHz to 100 MHz (dec 100 1k 100Meg)
+*
+* Testbench Math (Z0_diff = 120 Ohm):
+*   Balanced source V_oc_diff = V(src_h) - V(src_l) = 2.0 V AC through 60 + 60 = 120 Ohm.
+*   Far-end AE load = 120 Ohm (60 + 60 Ohm balanced, 1G DC convergence to GND).
+*   S_dd21 = (V(ae_h) - V(ae_l)) / 1.0 V
+*   S_dd11 = (V(eut_h) - V(eut_l)) - 1.0 V
+*   Z_in_diff = 120 * (1 + S_dd11) / (1 - S_dd11)
+*   Z_bus_tot = 120 || Z_in_diff (total bus load seen by driver with EUT-end 120 Ohm terminator)
+*   DM->CM leakage to 50 Ohm SMA: V(rf_out) / (V(eut_h) - V(eut_l))
+*
+* Parasitic Sources:
+*   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
+*   L1 (ACT1210-101-2P-TL00): L_CM=100uH, DCR=1.5 Ohm, L_leak=0.25uH (k=0.99875),
+*                  C_w_cm=3.5pF (1.75pF/w), R_p_cm=3.0k (6k/w), C_diff=4.0pF
+*   L2 (744272222 WE-SL5)   : L_CM=2.2mH, DCR=0.30 Ohm, L_leak=250nH (k=0.999943),
+*                  C_w_cm=5.0pF (2.50pF/w), R_p_cm=5.0k (10k/w), C_diff=25.0pF
+*   C1, C2 (GRM31C5C2A104JA01L): 100nF C0G, ESL=1.2nH, ESR=30mOhm (datasheet)
+*   C3 (GRM31CR72A105MA01L)    : 0.8uF (-20% tol, 0V DC bias), ESL=1.2nH, ESR=30mOhm (datasheet)
+*   R1..R4 (RG3216P-4020-B-T1) : 402 Ohm 0.1%, C_p=0.12pF, L_s=1.2nH (est max)
+*   J1, J2 (1729128)           : L_pin=8.0nH, C_gnd=1.5pF, C_diff=1.0pF (est max)
+*   J3 (142-0701-851 SMA)      : L_pin=1.0nH, C_launch=0.5pF (est max)
+*
+* Re-run commands:
+*   python -B tools/run_ngspice.py sim/bms_isn/bms_isn_diff_max.cir
+*   ngspice -b sim/bms_isn/bms_isn_diff_max.cir
+
+.subckt cap_1206 n1 n2 cval=100n esr=30m esl=1.2n
+R_esr n1 m1 {esr}
+L_esl m1 m2 {esl}
+C_main m2 n2 {cval}
+.ends cap_1206
+
+.subckt res_1206 n1 n2 rval=402 ls=1.2n cp=0.12p
+L_ser n1 m1 {ls}
+R_main m1 n2 {rval}
+C_par n1 n2 {cp}
+.ends res_1206
+
+.subckt bms_isn_core eut_h_ext eut_l_ext ae_h_ext ae_l_ext rf_ext mid_h_l1 mid_l_l1 cm_sum gnd
+* --- J1 EUT 5.08mm Screw Terminal (MAX) ---
+L_j1h eut_h_ext eut_h_j1 8.0n
+L_j1l eut_l_ext eut_l_j1 8.0n
+C_j1h eut_h_j1 gnd 1.5p
+C_j1l eut_l_j1 gnd 1.5p
+C_j1d eut_h_j1 eut_l_j1 1.0p
+
+* --- /EUT_H & /EUT_L PCB traces ---
+C_euth_1 eut_h_j1 gnd 1.000p
+R_euth_1 eut_h_j1 eut_h_t1 0.0137
+L_euth_1 eut_h_t1 eut_h_tap 10.15n
+C_euth_2 eut_h_tap gnd 1.300p
+R_euth_2 eut_h_tap eut_h_t2 0.0231
+L_euth_2 eut_h_t2 eut_h_l1 18.48n
+C_euth_3 eut_h_l1 gnd 1.292p
+
+C_eutl_1 eut_l_j1 gnd 0.950p
+R_eutl_1 eut_l_j1 eut_l_t1 0.0137
+L_eutl_1 eut_l_t1 eut_l_tap 10.15n
+C_eutl_2 eut_l_tap gnd 1.250p
+R_eutl_2 eut_l_tap eut_l_t2 0.0231
+L_eutl_2 eut_l_t2 eut_l_l1 18.48n
+C_eutl_3 eut_l_l1 gnd 1.293p
+
+* --- C1, C2 (100nF 100V C0G 1206) ---
+X_c1 eut_h_tap tap_h_c1 cap_1206 cval=100n esr=30m esl=1.2n
+X_c2 eut_l_tap tap_l_c2 cap_1206 cval=100n esr=30m esl=1.2n
+
+* --- /TAP_H & /TAP_L PCB traces ---
+R_taph_1 tap_h_c1 tap_h_m1 0.0074
+L_taph_1 tap_h_m1 tap_h_r2 4.69n
+C_taph_1 tap_h_r2 gnd 0.464p
+R_taph_2 tap_h_r2 tap_h_m2 0.0034
+L_taph_2 tap_h_m2 tap_h_r1 2.17n
+C_taph_2 tap_h_r1 gnd 0.464p
+
+R_tapl_1 tap_l_c2 tap_l_m1 0.0074
+L_tapl_1 tap_l_m1 tap_l_r3 4.69n
+C_tapl_1 tap_l_r3 gnd 0.464p
+R_tapl_2 tap_l_r3 tap_l_m2 0.0034
+L_tapl_2 tap_l_m2 tap_l_r4 2.17n
+C_tapl_2 tap_l_r4 gnd 0.464p
+
+* --- R1..R4 (402 Ohm 0.1% 1206) ---
+X_r1 tap_h_r1 cm_r1 res_1206 rval=402 ls=1.2n cp=0.12p
+X_r2 tap_h_r2 cm_r2 res_1206 rval=402 ls=1.2n cp=0.12p
+X_r3 tap_l_r3 cm_r3 res_1206 rval=402 ls=1.2n cp=0.12p
+X_r4 tap_l_r4 cm_r4 res_1206 rval=402 ls=1.2n cp=0.12p
+
+* --- /CM_NODE PCB traces over B.Cu keepout ---
+R_cm_r1 cm_r1 cm_r1m 0.0019
+L_cm_r1 cm_r1m cm_h_mid 1.86n
+R_cm_r2 cm_r2 cm_r2m 0.0019
+L_cm_r2 cm_r2m cm_h_mid 1.86n
+C_cm_h cm_h_mid gnd 0.300p
+
+R_cm_br cm_h_mid cm_brm 0.0360
+L_cm_br cm_brm cm_sum 33.62n
+
+R_cm_r3 cm_r3 cm_r3m 0.0019
+L_cm_r3 cm_r3m cm_l_mid 1.86n
+R_cm_r4 cm_r4 cm_r4m 0.0019
+L_cm_r4 cm_r4m cm_l_mid 1.86n
+R_cm_l cm_l_mid cm_lm 0.0022
+L_cm_l cm_lm cm_sum 2.17n
+C_cm_sum cm_sum gnd 1.200p
+
+R_cm_c3 cm_sum cm_c3m 0.0047
+L_cm_c3 cm_c3m cm_c3 4.55n
+C_cm_c3 cm_c3 gnd 0.407p
+
+R_dc_cm cm_sum gnd 1G
+
+* --- C3 (0.8uF -20% tol 100V X7R 1206) ---
+X_c3 cm_c3 rf_c3 cap_1206 cval=0.8u esr=30m esl=1.2n
+
+* --- /RF_OUT PCB trace + J3 SMA ---
+C_rf_1 rf_c3 gnd 0.365p
+R_rf_tr rf_c3 rf_m1 0.00165
+L_rf_tr rf_m1 rf_j3 2.09n
+C_rf_2 rf_j3 gnd 0.365p
+C_j3_l rf_j3 gnd 0.50p
+L_j3_p rf_j3 rf_ext 1.00n
+
+* --- L1: TDK ACT1210-101-2P-TL00 (MAX) ---
+R_l1h_dc eut_h_l1 l1h_i 1.5
+L_l1h l1h_i mid_h_l1 100u
+R_l1l_dc eut_l_l1 l1l_i 1.5
+L_l1l l1l_i mid_l_l1 100u
+K_l1 L_l1h L_l1l 0.99875
+C_l1h_w eut_h_l1 mid_h_l1 1.75p
+C_l1l_w eut_l_l1 mid_l_l1 1.75p
+R_l1h_p eut_h_l1 mid_h_l1 6k
+R_l1l_p eut_l_l1 mid_l_l1 6k
+C_l1_d1 eut_h_l1 eut_l_l1 2.00p
+C_l1_d2 mid_h_l1 mid_l_l1 2.00p
+
+* --- /MID_H & /MID_L PCB traces ---
+C_midh_1 mid_h_l1 gnd 1.320p
+R_midh mid_h_l1 mid_h_m 0.0121
+L_midh mid_h_m mid_h_l2 8.67n
+C_midh_2 mid_h_l2 gnd 1.319p
+
+C_midl_1 mid_l_l1 gnd 1.320p
+R_midl mid_l_l1 mid_l_m 0.0121
+L_midl mid_l_m mid_l_l2 8.67n
+C_midl_2 mid_l_l2 gnd 1.319p
+
+* --- L2: Wurth WE-SL5 744272222 (MAX) ---
+R_l2h_dc mid_h_l2 l2h_i 0.30
+L_l2h l2h_i ae_h_l2 2.2m
+R_l2l_dc mid_l_l2 l2l_i 0.30
+L_l2l l2l_i ae_l_l2 2.2m
+K_l2 L_l2h L_l2l 0.999943
+C_l2h_w mid_h_l2 ae_h_l2 2.50p
+C_l2l_w mid_l_l2 ae_l_l2 2.50p
+R_l2h_p mid_h_l2 ae_h_l2 10k
+R_l2l_p mid_l_l2 ae_l_l2 10k
+C_l2_d1 mid_h_l2 mid_l_l2 12.50p
+C_l2_d2 ae_h_l2 ae_l_l2 12.50p
+
+* --- /AE_H & /AE_L PCB traces ---
+C_aeh_1 ae_h_l2 gnd 1.429p
+R_aeh ae_h_l2 ae_h_m 0.0126
+L_aeh ae_h_m ae_h_j2 9.68n
+C_aeh_2 ae_h_j2 gnd 1.400p
+
+C_ael_1 ae_l_l2 gnd 1.427p
+R_ael ae_l_l2 ae_l_m 0.0126
+L_ael ae_l_m ae_l_j2 9.68n
+C_ael_2 ae_l_j2 gnd 1.500p
+
+* --- J2 AE 5.08mm Screw Terminal (MAX) ---
+C_j2h ae_h_j2 gnd 1.5p
+C_j2l ae_l_j2 gnd 1.5p
+C_j2d ae_h_j2 ae_l_j2 1.0p
+L_j2h ae_h_j2 ae_h_ext 8.0n
+L_j2l ae_l_j2 ae_l_ext 8.0n
+.ends bms_isn_core
+
+* ============================================================================
+* DIFFERENTIAL 120-OHM BUS TESTBENCH (EUT -> BMS_ISN -> AE 120 Ohm termination)
+* ============================================================================
+V_diff_h src_h 0 dc 2.5 ac 1.0 0
+V_diff_l src_l 0 dc 2.5 ac 1.0 180
+R_src_h src_h eut_h 60
+R_src_l src_l eut_l 60
+
+X_dut eut_h eut_l ae_h ae_l rf_out mid_h mid_l cm_sum 0 bms_isn_core
+
+* Far-end 120 Ohm balanced bus termination (split 60+60 with 1G DC convergence ref)
+R_ae_h ae_h ae_mid 60
+R_ae_l ae_l ae_mid 60
+R_ae_dc ae_mid 0 1G
+
+* 50 Ohm RF receiver termination on SMA port
+R_rx rf_out 0 50
+
+.save v(src_h) v(src_l) v(eut_h) v(eut_l) v(ae_h) v(ae_l) v(rf_out) v(mid_h) v(mid_l) v(cm_sum) i(v_diff_h) i(v_diff_l)
+.ac dec 100 1k 100Meg
+.end
