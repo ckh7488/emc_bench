@@ -31,7 +31,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | ID | Task | Needs | Writes (exclusive) | Suggest | Status |
 |---|---|---|---|---|---|
 | G1 | Sourcing for LISN 60 V (CO-1 §1) | – | `ai/work/G1.md` | Gemini | done |
-| G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | in_progress |
+| G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | done |
 | G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | in_progress |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT | in_progress |
 | P3 | Panel re-split | – | `ai/work/P3.md` | GPT | in_progress |
