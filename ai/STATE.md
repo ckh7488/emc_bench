@@ -129,12 +129,16 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - The leader reported $676.67 net. Recomputing unit × qty from the rows gives $694.71, so recheck.
 - The leader's `consolidated_bom.csv` never reached this repo.
 
-**Panels & Assembly (R1 ②안 confirmed 2026-12-11)**
-- P2 (12/17 send, 2L 2 oz — 1 oz option pending H1 thermal calc, `339×310 mm`, 13 outlines / 10 models):
-  - **Vendor-assembled (SMT + THT, 7 active units)**: `LISN_MAIN`, `ISN_T4`, `ISN_T8` (confirmed included), `BMS_ISN`, `CTRL_1`, `CTRL_2`, `CTRL_3`.
+**Panels & Assembly (R1 ②안 + Addendum 3 unified ISN confirmed 2026-12-11)**
+- P2 (12/17 send, 2L 2 oz — 1 oz option pending H1 thermal calc, shrinking from `339×310 mm` via `P3-rev`, 11 outlines / 9 unique models):
+  - **Vendor-assembled (SMT + THT, 5 active units)**: `LISN_MAIN`, **unified `ISN_T8` (145×100 mm, PC-switched 4-pair/2-pair mode; `ISN_T4` and `CTRL_3` DELETED!)**, `BMS_ISN`, `CTRL_1` (LISN), `CTRL_2` (unified ISN).
   - **Bare PCB + loose parts (owner self-solders, 6 passive jig units)**: `150_50_LPad_x2`, `OSL_StarJig`, `IEC100_Term` (with baseline 20 dB ×2 attenuators for S1, 2512 2 W resistors), `Limiter2_1`, `Limiter2_2`, `CoilJig`.
 - P1 (late-Dec send, 4L 1 oz, `245×194 mm`, 11 outlines / 10 models): **Bare PCB + loose parts (owner self-solders)**; Preamp Option 1 confirmed; add `+2` spare `STM32F072CBT6` and `+2` spare `USB4105-GF-A`.
 - Each panel: 4 boards total (P2: 1 active-assembled + 3 bare; P1: 4 bare + 1 set loose parts + spares).
+- **Unified `ISN_T8` pair-mode architecture (Addendum 3)**:
+  - 4-pair mode (1G): 8 lines × `402 Ω × 2` series (`804 Ω/line`), all 8 to common node (`150.5 Ω`, ~9.5 dB).
+  - 2-pair mode (100M, crane, **unpowered/pre-enum default**): Pairs 1&2 bypass 2nd `402 Ω` (`402 Ω/line` → `150.5 Ω`, ~9.5 dB); Pairs 3&4 disconnected from common node.
+  - Switching: 4× small 5 V DPDT signal relays (8 symmetric poles, 1 per wire, on the **common-node side** after 1st `402 Ω` so RF relays are not needed; PhotoMOS ≤2 pF / linear / ≤2% impact allowed as evaluated alt; NO general MOSFETs/analog switches). All 4 coils driven by 1 `TBD62003` channel (`J_CTRL` Pin 7 `RLY_3`). Verify `CTRL_2` total VBUS < 500 mA. Retain 2× `G6K-2F-RF` data/shield RF relays on unified board. Jan tests verify CM 150 Ω, ~9.5 dB, LCL, and comm errors in BOTH modes.
 
 **Setup-fee caution & RFQ targets (R1 2026-12-11)**
 - Earlier setup-fee estimate may be low: public price tables quote **~70만 원** for single-side setup (<70 unique parts / <300 placements). Final budget decision uses actual vendor quotes.
@@ -142,8 +146,8 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - Injection kit remains **Option A quote only** (owner decides after quote).
 - Target vendors (owner sends Mon 12/14): **KMT (1st)**, **디바이스마트**, **아이씨뱅큐**. Quote options: (1) P2 active THT loose-parts delta, (2) P2 2 oz vs 1 oz copper prices, (3) Option A injection kit; separate line items for model-count fee, setup fee, and stencil.
 
-**Frozen 2×6 (12-pin, 2.54 mm) `J_CTRL` interface contract (`H1`, `H2`, `CTRL_1/2/3`)**
-- `1: +5V_VBUS` · `2: GND` · `3: +3V3` · `4: GND` · `5: RLY_1` (LISN G2RL 5/50 µH; ISN G6K shield) · `6: RLY_2` (LISN HF3_A CM/DM; ISN G6K_2/spare) · `7: RLY_3` (LISN HF3_B +/-; ISN spare) · `8: RLY_4` (spare) · `9: ADC_V` (LISN 0–70 V) · `10: ADC_I` (LISN INA241A3) · `11: ADC_T1` (LISN NTC1) · `12: ADC_T2` (LISN NTC2). Relay coils wire `+5V_VBUS → RLY_n` (`TBD62003` open-drain sink), so unpowered/unplugged = all coils OFF.
+**Frozen 2×6 (12-pin, 2.54 mm) `J_CTRL` interface contract (`H1`, `H2`, `CTRL_1/2`)**
+- `1: +5V_VBUS` · `2: GND` · `3: +3V3` · `4: GND` · `5: RLY_1` (LISN G2RL 5/50 µH; ISN G6K_1 data/shield) · `6: RLY_2` (LISN HF3_A CM/DM; ISN G6K_2 data/shield) · `7: RLY_3` (LISN HF3_B +/-; **ISN 4-pair/2-pair mode — 4× DPDT coils parallel, OFF=2-pair**) · `8: RLY_4` (spare) · `9: ADC_V` (LISN 0–70 V) · `10: ADC_I` (LISN INA241A3) · `11: ADC_T1` (LISN NTC1) · `12: ADC_T2` (LISN NTC2). Relay coils wire `+5V_VBUS → RLY_n` (`TBD62003` open-drain sink), so unpowered/unplugged = all coils OFF.
 
 **Cost estimate (pre-CO-1)**
 - VAT-incl: 2.63–4.38M, mid ≈ 3.50M.
@@ -163,10 +167,11 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 7. Panel vs dates: CTRL_1/2/3 and Balun/SOLT are due 12/17 but share P1 with probes and comb, which are due late Dec.
 8. BOM-66 (and BOM-13, 19, 20, 57) used 0805 parts → **resolved by G3**: all 5 rows replaceable with 1206 (zero 0805 exceptions, Δ +$5.20–$5.38 USD).
 
-## 7. Open questions for owner (updated after R1 2026-12-11)
+## 7. Open questions for owner (updated after R1 + Addendum 3, 2026-12-11)
 
 1. Is the crane cable shielded? (Hardware supports both either way.)
-2. **Answered (2026-12-11)**:
+2. **Crane test noise-source direction (new open question)**: In the January crane test, is the suspected noise source the **PC / SMPS side** or the **crane sensor side**? This determines ISN orientation (EUT vs AE side) and the exact first live test setup.
+3. **Answered (2026-12-11)**:
    - In-house cables/adapters confirmed: **LibreVNA SMA cables, SMA M-M adapters, USB-C data cables** (excluded from BOM).
    - In-house attenuators: **none** → `IEC100_Term` 20 dB ×2 attenuators (40 dB total, 2512 2 W Pi-pads) added to baseline for S1.
    - In-house PSU: **24 V (`LRS-24-350`)** used for Jan acceptance; 60 V continuous LISN load tests deferred (`보류(전원 구매 시)`), while LISN hardware stays 60 V / 2.5 A rated.
@@ -238,5 +243,6 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
   - **Gate R1 reached**: `P2` + `P3` complete. **Do NOT assign H1–H3 until 민서 approves R1.**
 - **R1 Conditional Pass (2026-12-11, Claude R1 + 민서)**: `design/design.md` approved (minus USB-loss relay hw circuit; Jan acceptance at 24 V, 60 V load test deferred), Assembly ②안 confirmed, T8 confirmed (Option B deleted), `IEC100_Term` 20 dB ×2 attenuators (2512 2 W) added to baseline, +2 STM32/+2 USB-C Panel 1 spares added, RFQ targets KMT/디바이스마트/아이씨뱅큐 (Mon 12/14). Cleared to revise `design.md`/`P2`/`D3` and launch `H1`, `H2`, `H3` → next gate **R2** (LISN schematic).
 - **P4-rev** (Gemini): Approved binding `design/design.md` (`승인됨 · 2026-12-11 · 민서`, `DRAFT` removed; USB-loss relay hw circuit deleted with 0.14 mJ commutation rationale; L1/L5 60 V load tests marked `보류(전원 구매 시)` with Jan 24 V acceptance; S1 `IEC100_Term` 20 dB ×2 2512-2W Pi-pads baseline; T8 & Preamp Option 1 & Assembly ②안 & 12-pin `J_CTRL` header recorded).
+- **Addendum 3 (2026-12-11, 민서 + Claude)**: Unified `ISN_T4` and `ISN_T8` into one PC-switched 4-pair/2-pair `ISN_T8` (`145×100 mm`, 4× small 5 V DPDT signal relays on common-node side, default unpowered = 2-pair, `ISN_T4` & `CTRL_3` deleted, Panel 2 active boards `7 → 5`); fix `D4` LISN scene (split into one-time 40 dB safety check vs direct routine measurement — NO external `Limiter2` stacked on LISN!) and update `D4` ISN to unified board in 2-pair crane mode.
 - **D3 (v2)** (GPT 6.2 sol xhigh via CLI): Updated `doc/reports/emc-bench-bom/` to default to BOM v2 (81 rows, 516 pcs, $757.11, 56 ok / 25 check / 0 fix, 4 budget scenarios) while preserving v1 (68 rows, corrected $18.04 SMA reconciliation) and interactive v1→v2 diff (+17 / −4 / ~35, +$62.40). Verified via Python `Decimal`, `node --check`, and Chrome `file://` (0 console errors, 0 external requests, 6 viewport widths).
 - **D4 (initial sample)** (Claude Opus `D4-A` + GPT 6.2 sol `D4-B` + Gemini `D4-C` in parallel): Built & Chrome-verified offline `file://` expanded 3D guide in `doc/reports/emc-bench-guide-3d/` (`index.html`, `report.css`, `parts-lib.js`, `sample-lisn.js`, `sample-isn.js`, `app.js`, vendored `three@0.147.0`). Includes top banner `"형태 예시입니다. 최종 설계 아님"`, KiCad 3D `.glb` swap registry, 2/8 ready products (`LISN` 175×125 mm + `ISN T4` 145×100 mm with frameless bottom ground, M3 standoffs, edge connectors, 8 clickable functional block SVG schematics), and 2/6 ready 5-step scenes (Step 1 = `"시험 대상을 끈 채로 바탕 노이즈 측정"`). Awaiting owner inspection before expanding remaining 6 products + 4 scenes.
