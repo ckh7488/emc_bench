@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부품 목록과 판본 이력 | ATLAS</title>
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="report.css">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <script src="bom-data.js" defer></script>
+  <script src="bom.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="back" href="../../index.html">← EMC 벤치</a>
+      <span class="review-tag">부품·견적</span>
+      <nav aria-label="문서 목차">
+        <a href="#versions">판본</a>
+        <a href="#parts">부품</a>
+        <a href="#evidence">누락·근거</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="meta"><time id="document-date" datetime="2026-12-11">2026-12-11</time></p>
+      <h1 id="page-title">부품 목록과 판본 이력</h1>
+      <p class="lead">부품 목록(BOM)에서 보드 묶음별 비용과 손봐야 할 품목을 확인합니다.</p>
+    </section>
+    <noscript><p class="sheet">부품 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+    <section id="versions" class="sheet" aria-labelledby="versions-title">
+      <div class="section-head">
+        <h2 id="versions-title">판본 이력</h2>
+        <label class="version-field" for="version-select">볼 판본
+          <select id="version-select" disabled></select>
+        </label>
+      </div>
+      <ol id="version-history" class="version-history" aria-label="판본 목록"></ol>
+      <dl id="version-stats" class="version-stats"></dl>
+      <div id="comparison" class="comparison" hidden>
+        <label class="version-field" for="compare-select">비교할 판본
+          <select id="compare-select"></select>
+        </label>
+        <p id="comparison-result" role="status"></p>
+      </div>
+    </section>
+
+    <section id="parts" class="sheet" aria-labelledby="parts-title">
+      <h2 id="parts-title">보드 묶음별 부품값</h2>
+      <p class="reading-cue" id="chart-cue">막대가 길수록 부품값이 크고, 막대를 누르면 아래 표에서 해당 묶음의 품목을 볼 수 있습니다.</p>
+      <ul id="board-chart" class="board-chart" aria-label="보드 묶음별 부품값" aria-describedby="chart-cue"></ul>
+      <p class="caption">공용 부품값은 묶음별 배정 수량에 따라 나눴습니다.</p>
+
+      <div class="parts-heading">
+        <h3 id="table-title">부품 표</h3>
+        <button id="reset-filters" class="reset" type="button" disabled>필터 초기화</button>
+      </div>
+      <div class="filters" role="group" aria-label="부품 표 필터">
+        <label for="group-filter">보드 묶음
+          <select id="group-filter"><option value="">전체</option></select>
+        </label>
+        <label for="status-filter">상태
+          <select id="status-filter">
+            <option value="">전체</option>
+            <option value="fix">반드시 수정</option>
+            <option value="check">확인 필요</option>
+            <option value="ok">정상</option>
+          </select>
+        </label>
+        <label for="panel-filter">판넬
+          <select id="panel-filter">
+            <option value="">전체</option>
+            <option value="P1">판넬 1</option>
+            <option value="P2">판넬 2</option>
+            <option value="BOTH">양쪽</option>
+            <option value="loose">별도 구매·미실장</option>
+          </select>
+        </label>
+        <label for="search-filter">검색
+          <input id="search-filter" type="search" placeholder="품번, 설명, 부품번호" autocomplete="off">
+        </label>
+      </div>
+      <div class="table-summary">
+        <p id="filter-result" role="status"></p>
+        <p class="caption">‘정상’ 품목의 실물 시험 <span class="flag flag--check"><span class="flag-symbol" aria-hidden="true">?</span> [미검증]</span></p>
+      </div>
+
+      <div id="table-frame" class="table-frame" role="region" aria-labelledby="table-title" tabindex="0">
+        <table role="table" aria-labelledby="table-title">
+          <colgroup>
+            <col class="part-column">
+            <col class="usage-column">
+            <col class="quantity-column">
+            <col class="price-column">
+            <col class="price-column">
+            <col class="status-column">
+          </colgroup>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">품목</th>
+              <th scope="col" role="columnheader">사용처 · 판넬</th>
+              <th class="numeric" scope="col" role="columnheader">수량</th>
+              <th class="numeric" scope="col" role="columnheader">단가</th>
+              <th class="numeric" id="amount-heading" scope="col" role="columnheader">행 합계</th>
+              <th scope="col" role="columnheader">상태 · 조치</th>
+            </tr>
+          </thead>
+          <tbody id="part-rows" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <p id="empty-result" class="empty" hidden>조건에 맞는 품목이 없습니다. 검색어를 줄이거나 필터를 초기화해 보세요.</p>
+    </section>
+
+    <section id="evidence" class="sheet" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">누락 항목과 근거</h2>
+      <div id="missing-callout" class="missing-callout" hidden>
+        <h3 id="missing-title">이 판본에 빠진 항목</h3>
+        <ul id="missing-list"></ul>
+      </div>
+
+      <details>
+        <summary>원본 합계와 계산 근거</summary>
+        <p id="reconciliation-source"></p>
+        <dl id="reconciliation-values" class="evidence-list"></dl>
+        <p>각 행의 단가에 전체 수량을 곱해 더합니다. 한 행에 규격이 여러 개면 전체 수량에 이미 반영돼 있습니다.</p>
+        <ul id="reconciliation-notes"></ul>
+      </details>
+      <details>
+        <summary>용어와 판넬 기준</summary>
+        <dl class="evidence-list glossary">
+          <dt>EMC 사전시험</dt>
+          <dd>장비가 전기 잡음을 얼마나 내고 견디는지 정식 시험 전에 확인하는 작업입니다.</dd>
+          <dt>전원선 측정기(LISN)</dt>
+          <dd>전원선에 실린 전기 잡음을 일정한 조건에서 재는 장치입니다.</dd>
+          <dt>통신선 측정기(ISN)</dt>
+          <dd>통신을 유지하면서 통신선에 실린 잡음을 재는 장치입니다.</dd>
+          <dt>발룬·교정·패드</dt>
+          <dd>발룬은 단자 한 곳의 신호를 두 선이 주고받는 신호로 바꿉니다. 이 묶음에는 측정 기준을 맞추는 교정 보드와 신호를 줄이는 패드도 들어갑니다.</dd>
+          <dt>프로브·프리앰프</dt>
+          <dd>프로브는 보드 가까이에서 잡음을 찾는 탐침이고, 프리앰프는 약한 신호를 먼저 키우는 증폭기입니다.</dd>
+          <dt>콤 제너레이터</dt>
+          <dd>측정 경로를 점검하려고 일정한 간격으로 빗살처럼 여러 주파수의 신호를 만드는 장치입니다.</dd>
+          <dt>주입 키트·리미터</dt>
+          <dd>주입 키트는 일부러 시험 신호를 넣는 부품 묶음입니다. 리미터는 큰 신호로부터 측정기를 보호하는 회로입니다.</dd>
+          <dt>0805 / 1206</dt>
+          <dd>기판에 붙이는 부품의 크기입니다. 0805는 약 2.0 × 1.25 mm, 1206은 약 3.2 × 1.6 mm입니다.</dd>
+          <dt>오차와 감쇠 단위</dt>
+          <dd>ppm은 100만분율로, ±20 ppm은 기준값에서 100만분의 20만큼 오르내리는 오차입니다. dB는 신호가 얼마나 커지거나 줄어드는지 나타내는 단위입니다.</dd>
+          <dt>판넬</dt>
+          <dd>여러 보드를 함께 제작하기 위한 큰 기판입니다. ‘판넬 1’과 ‘판넬 2’는 한쪽에만 붙이는 품목, ‘양쪽’은 두 판넬에 붙이는 품목입니다. 별도 공급하거나 기판에 붙이지 않는 부품은 ‘별도 구매·미실장’에 표시됩니다.</dd>
+        </dl>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
