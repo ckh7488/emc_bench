@@ -620,7 +620,7 @@
 				)
 			)
 		)
-		(property "Value" "249R_2W"
+		(property "Value" "274R_2W"
 			(at 0 2.63 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -643,7 +643,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TE Connectivity 274R 1% 2W 2512 (backup: RMCP2512FT274R / CRM2512-FX-2740ELF)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -666,7 +666,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRM2512-FX-2490ELF"
+		(property "MPN" "CRGH2512F274R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -678,7 +678,7 @@
 				)
 			)
 		)
-		(property "BOM_ID" "BOM-H3-249R"
+		(property "BOM_ID" "BOM-88"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4877,7 +4877,7 @@
 				)
 			)
 		)
-		(property "Value" "249R_2W"
+		(property "Value" "274R_2W"
 			(at 0 2.63 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4900,7 +4900,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TE Connectivity 274R 1% 2W 2512 (backup: RMCP2512FT274R / CRM2512-FX-2740ELF)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4923,7 +4923,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRM2512-FX-2490ELF"
+		(property "MPN" "CRGH2512F274R"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4935,7 +4935,7 @@
 				)
 			)
 		)
-		(property "BOM_ID" "BOM-H3-249R"
+		(property "BOM_ID" "BOM-88"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6066,7 +6066,7 @@
 			)
 		)
 	)
-	(gr_text "2x120R|| / 249R (or 240R) / 2x120R|| | Max 2W CW"
+	(gr_text "2x120R|| / 274R / 2x120R|| | Max 2W CW"
 		(at 32.5 50 0)
 		(layer "B.SilkS")
 		(uuid "e3600d62-387c-420d-b67b-a77654e3786f")

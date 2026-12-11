@@ -1,20 +1,21 @@
-* CoilJig Panel 2 Fixture Parasitic Verification (MIN corner)
+* CoilJig Panel 2 Fixture Parasitic Verification (MIN corner, Post-Keepout Rev)
 * Board: hw/fixtures/coil_jig/coil_jig.kicad_pcb
-* PCB SHA256: eea7f6cacbe57b17eb03b8f6c9a927d2beb7da190ff9680e11ce43b6f6af93fc
+* PCB SHA256: f846baa0d297a670d36313f87ecddb0b4549e475bafef10591c696c8c0b3363d
 * Spec S2: Measured L = 2.5 uH +/- 10% (2.25-2.75 uH), apparent SRF >= 120 MHz
+* Geometry: 2-layer (F.Cu + B.Cu) GND keepout under J3 DUT cradle (x=8..67mm, y=0.2..30mm)
 * Modes:
 *   1) Cal Strip: Open (TP5), Short (TP6), 50 Ohm Load (TP7), Thru (TP8-TP9)
 *   2) Empty DUT Cradle: 1-Port Open/Short & 2-Port Open/Thru (baseline for de-embedding)
 *   3) Ideal Reference 2.5 uH Coil (SRF=150 MHz, Cw=0.4503 pF) mounted on DUT Cradle:
-*      - 1-Port S11 Shunt-to-GND (J3.1 -> J3.5 GND), PCB cradle parasitics only
+*      - 1-Port S11 Shunt-to-GND (J3.1 -> J3.5 GND), PCB cradle parasitics only (non-metallic stand)
 *      - 2-Port Series-Thru (J3.1 -> J3.2), PCB cradle parasitics only
-*      - 1-Port S11 & 2-Port Series-Thru WITH coil-body coupling to solid F.Cu GND pour
-*        (Neumann image dL = -3.12%, C_coil_gnd = 2.65 pF)
+*      - 1-Port S11 & 2-Port Series-Thru WITH coil-body coupling to 15mm metal reference plate
+*        (2-layer PCB GND cutout; h_gap=16.6mm -> Neumann image dL = -0.62%, C_coil_plate = 1.22 pF)
 *   4) Boundary 2.5 uH Coil (SRF=120 MHz, Cw=0.7036 pF): 1-Port & 2-Port checks
-* Corner: min (1206 Cp=0.05pF Ls=0.6nH; SMA C=0.2pF L=0.5nH)
-* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0)
-*   /DUT_P1: C_tot=5.575pF (opp=1.398, same=3.032, pl10=0.332, via=0.813), L=11.11nH (15mm=7.02nH + 6mm stub=4.09nH)
-*   /DUT_P2: C_tot=5.585pF (opp=1.398, same=3.042, pl10=0.332, via=0.813), L=11.11nH (15mm=7.02nH + 6mm stub=4.09nH)
+* Corner: min (1206 Cp=0.05pF Ls=0.6nH; SMA C=0.2pF L=0.5nH; 15mm standoff plate)
+* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0) & tools/laplace_3d.py (3D C_eff=2.176pF)
+*   /DUT_P1: C_tot=1.491pF (opp=0.721, same=0.325, pl10=0.445, via=0.000), L=14.38nH (15mm=9.52nH + 6mm stub=4.86nH)
+*   /DUT_P2: C_tot=1.491pF (opp=0.721, same=0.325, pl10=0.445, via=0.000), L=14.38nH (15mm=9.52nH + 6mm stub=4.86nH)
 *   /CAL_50R: C_tot=2.371pF, L=5.13nH; /CAL_THRU: C_tot=4.169pF, L=5.87nH; TP5 Open: C_tot=1.765pF
 * Re-run: python -B tools/run_ngspice.py sim/fixtures/coil_jig_min.cir
 
@@ -47,29 +48,29 @@ Clnch pcb 0 0.2p
 .ends SMA_EDGE
 
 * DUT Cradle Port 1 Fixture Arm (J1 SMA -> 15mm trace -> J3.1 42mm pad + 6mm stub -> J3.3 30mm pad)
-* Total PCB C = 1.050 + 2.750 + 1.775 = 5.575 pF; Total PCB L = 7.02 + 4.09 = 11.11 nH
+* Total PCB C = 0.523 + 0.798 + 0.170 = 1.491 pF; Total PCB L = 9.52 + 4.86 = 14.38 nH
 .subckt CRADLE_ARM_P1 sma_ext p42 p30
 Xj1 sma_ext p_s1 SMA_EDGE
-C_s1 p_s1 0 1.050p
-L_feed p_s1 p_s2 7.02n
+C_s1 p_s1 0 0.523p
+L_feed p_s1 p_s2 9.52n
 R_feed p_s2 p42 0.0046
-C_p42 p42 0 2.750p
-L_stub p42 p_st1 4.09n
+C_p42 p42 0 0.798p
+L_stub p42 p_st1 4.86n
 R_stub p_st1 p30 0.0018
-C_p30 p30 0 1.775p
+C_p30 p30 0 0.170p
 .ends CRADLE_ARM_P1
 
 * DUT Cradle Port 2 Fixture Arm (J2 SMA -> 15mm trace -> J3.2 42mm pad + 6mm stub -> J3.4 30mm pad)
-* Total PCB C = 1.050 + 2.755 + 1.780 = 5.585 pF; Total PCB L = 7.02 + 4.09 = 11.11 nH
+* Total PCB C = 0.523 + 0.798 + 0.170 = 1.491 pF; Total PCB L = 9.52 + 4.86 = 14.38 nH
 .subckt CRADLE_ARM_P2 sma_ext p42 p30
 Xj2 sma_ext p_s1 SMA_EDGE
-C_s1 p_s1 0 1.050p
-L_feed p_s1 p_s2 7.02n
+C_s1 p_s1 0 0.523p
+L_feed p_s1 p_s2 9.52n
 R_feed p_s2 p42 0.0046
-C_p42 p42 0 2.755p
-L_stub p42 p_st1 4.09n
+C_p42 p42 0 0.798p
+L_stub p42 p_st1 4.86n
 R_stub p_st1 p30 0.0018
-C_p30 p30 0 1.780p
+C_p30 p30 0 0.170p
 .ends CRADLE_ARM_P2
 
 * Ideal Free-Space 2.5 uH Air Coil (SRF = 150 MHz, Cw = 0.450316 pF)
@@ -88,79 +89,79 @@ Cw a b 0.703619p
 Rp a b 100k
 .ends COIL_2U5_120M
 
-* 8-Section Distributed 2.5 uH Air Coil over Solid F.Cu GND Pour (SRF_free = 150 MHz)
+* 8-Section Distributed 2.5 uH Air Coil over 15mm Reference Plate (2-Layer GND Cutout, SRF_free = 150 MHz)
 .subckt COIL_2U5_150M_OVER_GND n0 n8
-L1 n0 m0 0.302750u
+L1 n0 m0 0.310563u
 R1 m0 n1 0.00625
 Cw1 n0 n1 3.602531p
-L2 n1 m1 0.302750u
+L2 n1 m1 0.310563u
 R2 m1 n2 0.00625
 Cw2 n1 n2 3.602531p
-L3 n2 m2 0.302750u
+L3 n2 m2 0.310563u
 R3 m2 n3 0.00625
 Cw3 n2 n3 3.602531p
-L4 n3 m3 0.302750u
+L4 n3 m3 0.310563u
 R4 m3 n4 0.00625
 Cw4 n3 n4 3.602531p
-L5 n4 m4 0.302750u
+L5 n4 m4 0.310563u
 R5 m4 n5 0.00625
 Cw5 n4 n5 3.602531p
-L6 n5 m5 0.302750u
+L6 n5 m5 0.310563u
 R6 m5 n6 0.00625
 Cw6 n5 n6 3.602531p
-L7 n6 m6 0.302750u
+L7 n6 m6 0.310563u
 R7 m6 n7 0.00625
 Cw7 n6 n7 3.602531p
-L8 n7 m7 0.302750u
+L8 n7 m7 0.310563u
 R8 m7 n8 0.00625
 Cw8 n7 n8 3.602531p
-Cg0 n0 0 0.165625p
-Cg1 n1 0 0.331250p
-Cg2 n2 0 0.331250p
-Cg3 n3 0 0.331250p
-Cg4 n4 0 0.331250p
-Cg5 n5 0 0.331250p
-Cg6 n6 0 0.331250p
-Cg7 n7 0 0.331250p
-Cg8 n8 0 0.165625p
+Cg0 n0 0 0.076250p
+Cg1 n1 0 0.152500p
+Cg2 n2 0 0.152500p
+Cg3 n3 0 0.152500p
+Cg4 n4 0 0.152500p
+Cg5 n5 0 0.152500p
+Cg6 n6 0 0.152500p
+Cg7 n7 0 0.152500p
+Cg8 n8 0 0.076250p
 Rp n0 n8 100k
 .ends COIL_2U5_150M_OVER_GND
 
-* 8-Section Distributed 2.5 uH Air Coil over Solid F.Cu GND Pour (SRF_free = 120 MHz)
+* 8-Section Distributed 2.5 uH Air Coil over 15mm Reference Plate (2-Layer GND Cutout, SRF_free = 120 MHz)
 .subckt COIL_2U5_120M_OVER_GND n0 n8
-L1 n0 m0 0.302750u
+L1 n0 m0 0.310563u
 R1 m0 n1 0.00625
 Cw1 n0 n1 5.628955p
-L2 n1 m1 0.302750u
+L2 n1 m1 0.310563u
 R2 m1 n2 0.00625
 Cw2 n1 n2 5.628955p
-L3 n2 m2 0.302750u
+L3 n2 m2 0.310563u
 R3 m2 n3 0.00625
 Cw3 n2 n3 5.628955p
-L4 n3 m3 0.302750u
+L4 n3 m3 0.310563u
 R4 m3 n4 0.00625
 Cw4 n3 n4 5.628955p
-L5 n4 m4 0.302750u
+L5 n4 m4 0.310563u
 R5 m4 n5 0.00625
 Cw5 n4 n5 5.628955p
-L6 n5 m5 0.302750u
+L6 n5 m5 0.310563u
 R6 m5 n6 0.00625
 Cw6 n5 n6 5.628955p
-L7 n6 m6 0.302750u
+L7 n6 m6 0.310563u
 R7 m6 n7 0.00625
 Cw7 n6 n7 5.628955p
-L8 n7 m7 0.302750u
+L8 n7 m7 0.310563u
 R8 m7 n8 0.00625
 Cw8 n7 n8 5.628955p
-Cg0 n0 0 0.165625p
-Cg1 n1 0 0.331250p
-Cg2 n2 0 0.331250p
-Cg3 n3 0 0.331250p
-Cg4 n4 0 0.331250p
-Cg5 n5 0 0.331250p
-Cg6 n6 0 0.331250p
-Cg7 n7 0 0.331250p
-Cg8 n8 0 0.165625p
+Cg0 n0 0 0.076250p
+Cg1 n1 0 0.152500p
+Cg2 n2 0 0.152500p
+Cg3 n3 0 0.152500p
+Cg4 n4 0 0.152500p
+Cg5 n5 0 0.152500p
+Cg6 n6 0 0.152500p
+Cg7 n7 0 0.152500p
+Cg8 n8 0 0.076250p
 Rp n0 n8 100k
 .ends COIL_2U5_120M_OVER_GND
 

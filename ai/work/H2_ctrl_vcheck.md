@@ -7,11 +7,11 @@
 
 ## Board: `ctrl_common` — CTRL_COMMON (CTRL_1 LISN / CTRL_2 ISN_T8 USB Controller)
 
-- **PCB**: `hw\ctrl\ctrl_common\ctrl_common.kicad_pcb` (`sha256: a4c3c8594e13...`, `60.00 x 45.00 mm`)
+- **PCB**: `hw\ctrl\ctrl_common\ctrl_common.kicad_pcb` (`sha256: edfb4f6286b3...`, `60.00 x 45.00 mm`)
 - **Spec IDs**: `U1, U2, U3, U4` | **측정 대역**: `0.15–108.0 MHz`
 - **환경 모델**: `h_sub=1.5 mm`, `t_cu=0.035 mm`, `eps_r=4.2`, `plate=10.0 mm`, `3D Laplace=OFF`
 - **항목 6 판정:** PASS (`HARD GATE — FAIL 시 커밋 금지`)
-- **항목 1–5 표시 건수:** `23`건 (`1:10`, `2:3`, `3:7`, `4a:3`, `4b:0`, `5:0`)
+- **항목 1–5 표시 건수:** `22`건 (`1:10`, `2:3`, `3:7`, `4a:2`, `4b:0`, `5:0`)
 
 ### 항목 1 — 주요 마디 숨은 L·C (`> 10%` 임피던스 기준 → `계산 대상`)
 
@@ -19,22 +19,22 @@
 |---|---:|---:|---:|---:|---:|---:|---|---|---|
 | `/USB_DP` | 108.00 | 45.0 | 4.07 | 5.31 | 6.1% | 16.2% | PCB (0.31)+5.00 | 계산 대상 | USB 2.0 FS 12 Mbps(f_fund=6 MHz, t_r=4–20 ns; 108 MHz는 보수적 플래그): L1→U1 5.085 mm(Δ=0.244 mm, 비아 0, 100% GND, C_PCB=0.31 pF) + USBLC6+DLW31SN900SQ2L로 U1 신호 무결성 충분 |
 | `/USB_DM` | 108.00 | 45.0 | 4.26 | 5.31 | 6.4% | 16.2% | PCB (0.31)+5.00 | 계산 대상 | USB 2.0 FS 12 Mbps(f_fund=6 MHz, t_r=4–20 ns; 108 MHz는 보수적 플래그): L1→U1 5.329 mm(Δ=0.244 mm, 비아 0, 100% GND, C_PCB=0.31 pF) + USBLC6+DLW31SN900SQ2L로 U1 신호 무결성 충분 |
-| `/USB_DP_CON` | 108.00 | 45.0 | 9.95 | 3.63 | 15.0% | 11.1% | PCB (0.63)+3.00 | 계산 대상 | USB 2.0 FS 12 Mbps J1→U3→L1 구간 11.39 mm(총합 16.64 mm, Δ=0.271 mm, C_PCB=0.63 pF, L=9.95 nH): 12 Mbps 기준 λ/100 미만 초단구간이며 USBLC6+DLW31SN으로 U1 충족 |
+| `/USB_DP_CON` | 108.00 | 45.0 | 9.95 | 3.61 | 15.0% | 11.0% | PCB (0.61)+3.00 | 계산 대상 | USB 2.0 FS 12 Mbps J1→U3→L1 구간 11.39 mm(총합 16.64 mm, Δ=0.271 mm, C_PCB=0.61 pF, L=9.95 nH): 12 Mbps 기준 λ/100 미만 초단구간이며 USBLC6+DLW31SN으로 U1 충족 |
 | `/USB_DM_CON` | 108.00 | 45.0 | 8.87 | 3.57 | 13.4% | 10.9% | PCB (0.57)+3.00 | 계산 대상 | USB 2.0 FS 12 Mbps J1→U3→L1 구간 10.09 mm(총합 16.37 mm, Δ=0.271 mm, C_PCB=0.57 pF, L=8.87 nH): 12 Mbps 기준 λ/100 미만 초단구간이며 USBLC6+DLW31SN으로 U1 충족 |
 | `/ADC_V` | 10.00 | 1000.0 | 41.53 | 2.25 | 0.3% | 14.1% | PCB (2.25) | 계산 대상 | 정적/저속 DC(<10 Hz) LISN 전압 계측선: MCU 입력 C12(100 nF 1206) RC 필터 장착으로 C_PCB=2.25 pF는 100 nF 대비 0.002% 수준, L4/U2 계측 영향 없음 |
 | `/ADC_I` | 10.00 | 1000.0 | 45.61 | 2.22 | 0.3% | 13.9% | PCB (2.22) | 계산 대상 | 정적/저속 DC(<10 Hz) LISN INA241A3 전류 계측선: MCU 입력 C13(100 nF 1206) RC 필터 장착으로 C_PCB=2.22 pF는 100 nF 대비 0.002% 수준, L4/U2 계측 영향 없음 |
 | `/ADC_T1` | 10.00 | 1000.0 | 56.35 | 3.92 | 0.3% | 24.6% | PCB (3.92) | 계산 대상 | 정적/저속 DC(<10 Hz) LISN NTC1 온도 계측선: MCU 입력 C14(100 nF 1206) RC 필터 장착으로 C_PCB=3.92 pF는 100 nF 대비 0.004% 수준, L4/U2 계측 영향 없음 |
 | `/ADC_T2` | 10.00 | 1000.0 | 57.11 | 3.24 | 0.4% | 20.3% | PCB (3.24) | 계산 대상 | 정적/저속 DC(<10 Hz) LISN NTC2 온도 계측선: MCU 입력 C15(100 nF 1206) RC 필터 장착으로 C_PCB=3.24 pF는 100 nF 대비 0.003% 수준, L4/U2 계측 영향 없음 |
-| `/+5V_VBUS` | 108.00 | 50.0 | 66.01 | 6.70 | 89.6% | 22.7% | PCB (6.70) | 계산 대상 | DC 전원 레일(최악 CTRL_1 304.7 mA / CTRL_2 212.3 mA < 500 mA, 7ch TBD62003+10 kΩ 풀다운 U4 보장): FB1(FBMH3216HM221NT)+C1(10 µF)+C3(1 µF)+C2(100 nF, J2.1 4.35 mm) 다단 디커플링으로 안정 |
-| `/+3V3` | 108.00 | 50.0 | 146.71 | 16.20 | 199.1% | 55.0% | PCB (16.20) | 계산 대상 | AP2112K-3.3 DC 로직 레일: C4(10 µF)+C9(4.7 µF)+C5/C6/C7(100 nF ×3) 분산 디커플링 및 FB2+C8/C10 아날로그 분리 적용(단, J2.3 리본 출구 로컬 캡 부재는 항목 4a에 별도 기록) |
+| `/+5V_VBUS` | 108.00 | 50.0 | 66.01 | 6.70 | 89.6% | 22.7% | PCB (6.70) | 계산 대상 | DC 전원 레일(최악 CTRL_1 304.7 mA / CTRL_2 212.3 mA < 500 mA, 7ch TBD62003+10 kΩ 풀다운 U4 보장): C16(100 nF, /VBUS_RAW, J1 2.31 mm)+FB1(FBMH3216HM221NT)+C1(10 µF)+C3(1 µF)+C2(100 nF, J2.1 4.35 mm) 다단 디커플링으로 안정 |
+| `/+3V3` | 108.00 | 50.0 | 146.71 | 16.20 | 199.1% | 55.0% | PCB (16.20) | 계산 대상 | AP2112K-3.3 DC 로직 레일: C4(10 µF)+C9(4.7 µF)+C5/C6/C7(100 nF ×3) 분산 디커플링 및 FB2+C8/C10 아날로그 분리 적용(J2.3 리본 출구는 수신측 LISN U2 인접 100 nF 존재·정적 DC 2.8–4.0 mA로 조치 불필요) |
 
 ### 항목 2 — 숨은 L·C 공진 주파수가 측정 대역 안 (`[f_res_min, f_res_max]` ∩ `[f_min, f_max]`)
 
 | 대상 LC 쌍 | L 범위 (nH) | C 범위 (pF) | 공진 범위 (MHz) | 대역 (MHz) | 판정 | 판정 근거 (spec 대입 결과 또는 영향 없음 근거 1줄) |
 |---|---|---|---|---|---|---|
-| C1 (10 uF) x ESL on /+5V_VBUS | 1.00–1.50 | 8000000.00–10000000.00 | 1.30–1.78 | 0.15–108.00 | 표시 | 10 µF 1206 MLCC 고유 SRF(1.30–1.78 MHz)이나 병렬 C3(1 µF)·C2(100 nF) 및 FB1(220 Ω@100 MHz) 댐핑이 고주파 임피던스를 보완하며 RF 측정선과 무관한 DC 전원 레일로 영향 없음 |
+| C1 (10 uF) x ESL on /+5V_VBUS | 1.00–1.50 | 8000000.00–10000000.00 | 1.30–1.78 | 0.15–108.00 | 표시 | 10 µF 1206 MLCC 고유 SRF(1.30–1.78 MHz)이나 병렬 C3(1 µF)·C2(100 nF), 입구 C16(100 nF) 및 FB1(220 Ω@100 MHz) 댐핑이 고주파 임피던스를 보완하며 RF 측정선과 무관한 DC 전원 레일로 영향 없음 |
 | C12-C15 (100 nF) x ESL on ADC inputs | 1.00–1.20 | 95000.00–105000.00 | 14.18–16.33 | 0.15–108.00 | 표시 | 100 nF 1206 필터 캡 고유 SRF(14.18–16.33 MHz)이나 대상 신호가 <10 Hz 정적 DC(V/I/NTC)이고 LISN 직렬 소스 저항으로 댐핑돼 L4/U2 계측 영향 없음 |
-| self-LC /+3V3 | 132.04–161.38 | 14.58–17.82 | 93.85–114.70 | 0.15–108.00 | 표시 | 무부하 배선 총 L·C 단순 공진(93.85–114.70 MHz)이나 실회로에서 C4(10 µF)·C9(4.7 µF)·C5/C6/C7(100 nF ×3) 분산 디커플링과 37개 GND 비아·B.Cu 솔리드 접지면이 댐핑해 공진 미발생 |
+| self-LC /+3V3 | 132.04–161.38 | 14.58–17.82 | 93.85–114.70 | 0.15–108.00 | 표시 | 무부하 배선 총 L·C 단순 공진(93.85–114.70 MHz)이나 실회로에서 C4(10 µF)·C9(4.7 µF)·C5/C6/C7(100 nF ×3) 분산 디커플링과 38개 GND 비아·B.Cu 솔리드 접지면이 댐핑해 공진 미발생 |
 
 ### 항목 3 — RF·측정 선 아래 GND 면 끊김 (`over_gnd < 99%` & 비차폐 `> 0.5 mm`)
 
@@ -54,9 +54,9 @@
 
 | 유입 핀 (네트) | 최근접 캡 | 패드 끝 거리 (mm) | 중심 거리 (mm) | 판정 | 판정 근거 (spec 대입 결과 또는 영향 없음 근거 1줄) |
 |---|---|---:|---:|---|---|
-| J1.A4,A9,B4,B9 (/VBUS_RAW) | `없음` | — | — | 표시 | [디커플링 공백 기록] J1 입구 5 mm 내 /VBUS_RAW 전용 캡 없음(U3.5 USBLC6 ESD 4.30 mm, FB1 7.80 mm 후단 C1 10 µF·C3 1 µF 배치); FB1+C1이 주필터 역할이나 1월 EMC 시험에서 USB 케이블 HF 유입 시 차기 리비전 J1–FB1 사이 100 nF 1206 추가 권장 |
+| J1.A4,A9,B4,B9 (/VBUS_RAW) | `C16.1` | 2.31 | 3.69 | 통과 | 자동 통과 |
 | J2.1 (/+5V_VBUS) | `C2.1` | 4.35 | 6.10 | 통과 | 자동 통과 |
-| J2.3 (/+3V3) | `C6.1` | 24.12 | 25.66 | 표시 | [디커플링 공백 기록] J2.1(/+5V_VBUS)은 C2(100 nF) 4.35 mm 통과이나 J2.3(/+3V3) 출구 5 mm 내 로컬 캡 부재(최근접 C6 24.12 mm); CTRL_2 미사용(NC)·CTRL_1 LISN INA241A3+NTC 2.8–4.0 mA 정적 DC(수신측 디커플링 존재)이나 차기 리비전 J2.3 인접 100 nF 1206 추가 권장 |
+| J2.3 (/+3V3) | `C6.1` | 24.12 | 25.66 | 표시 | 조치 불필요(수신측 LISN U2 인접 100 nF 존재, CTRL_2 미사용 NC, 정적 DC 2.8–4.0 mA) |
 | J3.1 (/+3V3) | `C7.1` | 11.29 | 13.31 | 표시 | J3(J_SWD)는 펌웨어 디버그 전용 헤더로 정상 EMC 측정 시 케이블 미접속(개방) 상태이므로 외부 유입 경로 없음(최근접 C7 11.29 mm, U1–U4 영향 없음) |
 | J4.1 (/+3V3) | `C4.1` | 4.36 | 6.49 | 통과 | 자동 통과 |
 
@@ -71,14 +71,14 @@
 | 짝 선 | L_A / L_B (mm) | ΔL (mm) | C_A / C_B (pF) | ΔC (pF) | 판정 | 판정 근거 (spec 대입 결과 또는 영향 없음 근거 1줄) |
 |---|---|---:|---|---:|---|---|
 | USB_DP / USB_DM (L1->U1) | 5.08 / 5.33 | 0.24 | 0.306 / 0.312 | 0.006 | 통과 | 자동 통과 |
-| USB_DP_CON / USB_DM_CON (J1->L1) | 11.39 / 10.09 | 1.30 | 0.634 / 0.569 | 0.065 | 통과 | 자동 통과 |
+| USB_DP_CON / USB_DM_CON (J1->L1) | 11.39 / 10.09 | 1.30 | 0.613 / 0.569 | 0.044 | 통과 | 자동 통과 |
 
 ### 항목 6 — 제작(DFM) 자동 실패 판정: **PASS**
 
 | ID | 검사 항목 | 실측치 | 기준 | 판정 | 상세 |
 |---|---|---|---|---|---|
 | 6a | 최소 선폭 (>= 0.15 mm) | 0.180 mm | >= 0.15 mm | **PASS** |  |
-| 6b | 동층 이종네트 최소 간격 (>= 0.15 mm) | 0.200 mm | >= 0.15 mm | **PASS** | F.Cu J1.A1(GND) <-> J1.A4(/VBUS_RAW) |
+| 6b | 동층 이종네트 최소 간격 (>= 0.15 mm) | 0.200 mm | >= 0.15 mm | **PASS** | F.Cu J1.A1(GND) <-> J1.B9(/VBUS_RAW) |
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 1.050 mm | >= 0.25 mm | **PASS** | F.Cu trk(/+5V_VBUS) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: 없음 | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: ['bottom', 'left', 'right', 'top'] |
 
@@ -86,13 +86,13 @@
 
 ## 첫 제작 기본 검사
 
-- 검사 기준: `[Claude 추가 지시 — 2026-12-11]` 항목 A1(전 IC/커넥터/극성 부품 3중 핀-아웃 교차 검증) + 항목 A2(`J2` 키잉 박스 헤더 `61201621621` 교체 및 3-보드 16/16핀 교차 검증)
-- 자동 검증 스크립트: `temp/H2-CTRL-basic/audit_a1.py`, `temp/H2-CTRL-basic/inspect_a2.py` | KiCad 10.0.0 ERC `0/0`, DRC `--refill-zones --save-board --schematic-parity` `0/0/0/0`
+- 검사 기준: `[Claude 추가 지시 — 2026-12-11]` 항목 A1(전 IC/커넥터/극성 부품 3중 핀-아웃 교차 검증) + 항목 A2(`J2` 키잉 박스 헤더 `61201621621` 교체 및 3-보드 16/16핀 교차 검증) + `[Claude 최종 지시 — 2026-12-11]` §2(`U3` `USBLC6-2SC6` 핀 5 `/VBUS_RAW` 인접 **`C16` 100 nF 1206 추가 반영**) 및 §4(전 항목 재검증)
+- 자동 검증 스크립트: `temp/H2-CTRL-basic/audit_a1.py`, `temp/H2-CTRL-basic/inspect_a2.py`, `temp/H2-CTRL-final/verify_c16.py` | KiCad 10.0.0 ERC `0/0`, DRC `--refill-zones --save-board --schematic-parity` `0/0/0/0`
 
 ### 항목 A1 — 핀-아웃 3중 교차 검증표 (회로도 기호 ↔ PCB 풋프린트 패드·좌표 ↔ 제조사 데이터시트)
 
-- **결과 요약:** `U1`(48/48), `U2`(16/16, `I1↔O1`..`I7↔O7` 역순 대칭 확인), `J1`(16핀 + 4 THT 실드, `CC1`/`CC2` 독립 5.1 kΩ 풀다운 `R1`/`R2`, KiCad 10 스톡 `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` 패드 좌표 100% 일치), `U4`(5/5), `U3`(6/6), `D1`/`D2`(패드 1=K 캐소드 실크 C-브래킷/Fab 모따기, 패드 2=A 애노드), `L1`(4/4 CM 초크 장축 1↔4 / 2↔3), `SW1`(SPST-NO DFU 버튼) **전 핀 100% 일치 (불일치 0건, 블로커 0건)**.
-- 참고: `CTRL_COMMON`은 별도 `BOARD_ID` 하드웨어 핀 없이 STM32 96-bit UID로 `CTRL_1`/`CTRL_2`를 식별하며, 예비 `PA4–PA7`은 `J4`(`J_SPARE`)로 인출된다. 기타 수동소자(`R1–R16`, `C1–C15` MLCC, `FB1–FB2`)는 모두 무극성 1206 패키지이다.
+- **결과 요약:** `U1`(48/48), `U2`(16/16, `I1↔O1`..`I7↔O7` 역순 대칭 확인), `J1`(16핀 + 4 THT 실드, `CC1`/`CC2` 독립 5.1 kΩ 풀다운 `R1`/`R2`, KiCad 10 스톡 `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` 패드 좌표 100% 일치), `U4`(5/5), `U3`(6/6, 핀 5 `/VBUS_RAW` 인접 `C16` 100 nF 추가 반영), `D1`/`D2`(패드 1=K 캐소드 실크 C-브래킷/Fab 모따기, 패드 2=A 애노드), `L1`(4/4 CM 초크 장축 1↔4 / 2↔3), `SW1`(SPST-NO DFU 버튼) **전 핀 100% 일치 (불일치 0건, 블로커 0건)**.
+- 참고: `CTRL_COMMON`은 별도 `BOARD_ID` 하드웨어 핀 없이 STM32 96-bit UID로 `CTRL_1`/`CTRL_2`를 식별하며, 예비 `PA4–PA7`은 `J4`(`J_SPARE`)로 인출된다. 기타 수동소자(`R1–R16`, `C1–C16` MLCC — **이번 판 `/VBUS_RAW` `C16` 100 nF 50 V 1206 X7R `C1206C104K5RACTU` `BOM-67` 포함**, `FB1–FB2`)는 모두 무극성 1206 패키지이다.
 
 | 부품 | 핀 | 회로도 기호 | 풋프린트 패드 (상대좌표 mm) | 연결 네트 | 데이터시트 기능 | 대조 결과 |
 |---|---|---|---|---|---|---|
@@ -162,20 +162,20 @@
 | `U2` TBD62003AFWG-EL (SOIC-16) | `16` | `O1` | Pad `16` `(2.475, -4.445)` | `/RLY_1` | O1 (CH1 Sink Output -> /RLY_1 -> J2.5; pairs with I1=Pin 1) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `A1` | `GND` | Pad `A1` `(-3.2, -3.68)` | `GND` | GND (paired w/ B12 at (-3.2,-3.68)) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `A12` | `GND` | Pad `A12` `(3.2, -3.68)` | `GND` | GND (paired w/ B1 at (+3.2,-3.68)) | **일치** |
-| `J1` USB4105-GF-A (USB-C 16P+4SH) | `A4` | `VBUS` | Pad `A4` `(-2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ B9 at (-2.4,-3.68) -> /VBUS_RAW) | **일치** |
+| `J1` USB4105-GF-A (USB-C 16P+4SH) | `A4` | `VBUS` | Pad `A4` `(-2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ B9 at (-2.4,-3.68) -> /VBUS_RAW + C16 100nF) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `A5` | `CC1` | Pad `A5` `(-1.25, -3.68)` | `/USB_CC1` | CC1 (independent R1 5.1 kΩ pulldown -> GND) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `A6` | `D+` | Pad `A6` `(-0.25, -3.68)` | `/USB_DP_CON` | D+ (tied w/ B6 -> /USB_DP_CON) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `A7` | `D-` | Pad `A7` `(0.25, -3.68)` | `/USB_DM_CON` | D- (tied w/ B7 -> /USB_DM_CON) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `A8` | `SBU1` | Pad `A8` `(1.25, -3.68)` | `NC` (`no_connect`) | SBU1 (NC, no_connect) | **일치** |
-| `J1` USB4105-GF-A (USB-C 16P+4SH) | `A9` | `VBUS` | Pad `A9` `(2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ B4 at (+2.4,-3.68) -> /VBUS_RAW) | **일치** |
+| `J1` USB4105-GF-A (USB-C 16P+4SH) | `A9` | `VBUS` | Pad `A9` `(2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ B4 at (+2.4,-3.68) -> /VBUS_RAW + C16 100nF) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `B1` | `GND` | Pad `B1` `(3.2, -3.68)` | `GND` | GND (paired w/ A12 at (+3.2,-3.68)) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `B12` | `GND` | Pad `B12` `(-3.2, -3.68)` | `GND` | GND (paired w/ A1 at (-3.2,-3.68)) | **일치** |
-| `J1` USB4105-GF-A (USB-C 16P+4SH) | `B4` | `VBUS` | Pad `B4` `(2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ A9 at (+2.4,-3.68) -> /VBUS_RAW) | **일치** |
+| `J1` USB4105-GF-A (USB-C 16P+4SH) | `B4` | `VBUS` | Pad `B4` `(2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ A9 at (+2.4,-3.68) -> /VBUS_RAW + C16 100nF) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `B5` | `CC2` | Pad `B5` `(1.75, -3.68)` | `/USB_CC2` | CC2 (independent R2 5.1 kΩ pulldown -> GND) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `B6` | `D+` | Pad `B6` `(0.75, -3.68)` | `/USB_DP_CON` | D+ (tied w/ A6 -> /USB_DP_CON) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `B7` | `D-` | Pad `B7` `(-0.75, -3.68)` | `/USB_DM_CON` | D- (tied w/ A7 -> /USB_DM_CON) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `B8` | `SBU2` | Pad `B8` `(-1.75, -3.68)` | `NC` (`no_connect`) | SBU2 (NC, no_connect) | **일치** |
-| `J1` USB4105-GF-A (USB-C 16P+4SH) | `B9` | `VBUS` | Pad `B9` `(-2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ A4 at (-2.4,-3.68) -> /VBUS_RAW) | **일치** |
+| `J1` USB4105-GF-A (USB-C 16P+4SH) | `B9` | `VBUS` | Pad `B9` `(-2.4, -3.68)` | `/VBUS_RAW` | VBUS (paired w/ A4 at (-2.4,-3.68) -> /VBUS_RAW + C16 100nF) | **일치** |
 | `J1` USB4105-GF-A (USB-C 16P+4SH) | `SH` | `SHIELD` | Pad `SH` `(-4.32,-3.105), (-4.32,1.075), (4.32,-3.105), (4.32,1.075)` | `/USB_SHIELD` | SHIELD (4x THT oval stakes -> /USB_SHIELD -> R3 0Ω -> GND) | **일치** |
 | `U4` AP2112K-3.3TRG1 (SOT-23-5) | `1` | `VIN` | Pad `1` `(-1.1375, -0.95)` | `/+5V_VBUS` | VIN (5V Input -> /+5V_VBUS + C3 1µF) | **일치** |
 | `U4` AP2112K-3.3TRG1 (SOT-23-5) | `2` | `GND` | Pad `2` `(-1.1375, 0)` | `GND` | GND (Ground) | **일치** |
@@ -186,7 +186,7 @@
 | `U3` USBLC6-2SC6 (SOT-23-6) | `2` | `GND` | Pad `2` `(-1.1375, 0)` | `GND` | GND (ESD return ground) | **일치** |
 | `U3` USBLC6-2SC6 (SOT-23-6) | `3` | `I/O2` | Pad `3` `(-1.1375, 0.95)` | `/USB_DP_CON` | I/O2 (Line 2 ESD pass-through w/ Pin 4 -> /USB_DP_CON) | **일치** |
 | `U3` USBLC6-2SC6 (SOT-23-6) | `4` | `I/O2` | Pad `4` `(1.1375, 0.95)` | `/USB_DP_CON` | I/O2 (Line 2 ESD pass-through w/ Pin 3 -> /USB_DP_CON) | **일치** |
-| `U3` USBLC6-2SC6 (SOT-23-6) | `5` | `VBUS` | Pad `5` `(1.1375, 0)` | `/VBUS_RAW` | VBUS (5V Rail clamp -> /VBUS_RAW) | **일치** |
+| `U3` USBLC6-2SC6 (SOT-23-6) | `5` | `VBUS` | Pad `5` `(1.1375, 0)` | `/VBUS_RAW` | VBUS (5V Rail clamp -> /VBUS_RAW + C16 100nF local decoupling) | **일치** |
 | `U3` USBLC6-2SC6 (SOT-23-6) | `6` | `I/O1` | Pad `6` `(1.1375, -0.95)` | `/USB_DM_CON` | I/O1 (Line 1 ESD pass-through w/ Pin 1 -> /USB_DM_CON) | **일치** |
 | `D1` PWR_LED (LED_1206) | `1` | `K` | Pad `1` `(-1.4, 0)` | `GND` | K Cathode (silk C-bracket / Fab chamfer -> GND) | **일치** |
 | `D1` PWR_LED (LED_1206) | `2` | `A` | Pad `2` `(1.4, 0)` | `/PWR_LED_A` | A Anode (<- R8 1k <- /+3V3, ~1.3 mA PWR_LED) | **일치** |
@@ -198,6 +198,16 @@
 | `L1` DLW31SN900SQ2L (1206 4P) | `4` | `4` | Pad `4` `(1.325, -0.575)` | `/USB_DM` | Coil 1 Out (3.2mm long axis 1<->4: /USB_DM -> U1.32) | **일치** |
 | `SW1` PTS645SM43SMTR92 (6×6 SMD) | `1` | `1` | Pad `1` `(-3.98,-2.25), (3.98,-2.25)` | `/+3V3` | SPST Terminal 1 (2x shorted pads y=-2.25 -> /+3V3) | **일치** |
 | `SW1` PTS645SM43SMTR92 (6×6 SMD) | `2` | `2` | Pad `2` `(-3.98,2.25), (3.98,2.25)` | `/BOOT0_SW` | SPST Terminal 2 (2x shorted pads y=+2.25 -> /BOOT0_SW -> R6 1k -> BOOT0) | **일치** |
+
+### 항목 §2 — `U3` (`USBLC6-2SC6`) 핀 5 `/VBUS_RAW` 인접 `C16` (`100 nF 1206`) 추가 반영
+
+| 검사 항목 | 사양 / 실측치 | 기준 | 판정 |
+|---|---|---|---|
+| 부품 사양 (`C16`) | `100nF` 50 V X7R 1206 MLCC · MPN `C1206C104K5RACTU` · `Capacitor_SMD:C_1206_3216Metric` · `BOM_ID = BOM-67` | ST `USBLC6-2SC6` 데이터시트 권장 회로 (이번 판 반영) | **반영 완료** |
+| 연결 및 배치 좌표 | `C16.1`=`/VBUS_RAW` `(10.725, 26.40)`, `C16.2`=`GND` `(13.675, 26.40)` (`C16` 중심 `(12.20, 26.40, 0°)`; `R2` `(11.50, 30.30, 90°)`로 `1.50 mm` 하향 조정해 코트야드 `0.47 mm` 확보) | `U3` 핀 5 직인접 & 코트야드 겹침 0건 | **일치** |
+| `J1` `VBUS` / `U3.5` 이격 | `C16.1`↔`J1.A9/B4` 패드 끝 **`2.31 mm`** (중심 `3.69 mm`), `C16.1`↔`U3.5` 패드 끝 **`2.32 mm`** (중심 `3.81 mm`) | 항목 4a `≤ 5.0 mm` → **`통과` 승격** | **통과** |
+| 전용 GND 비아 | `0.3/0.6 mm` GND 비아 `(14.800, 26.400)` — `C16.2` GND 패드 끝→비아 중심 **`0.55 mm`** (링 끝 `0.25 mm`, `0.40 mm` 직결 스텁) | `≤ 1.0 mm` | **충족** |
+| USB 차동쌍 & DRC/ERC | `/USB_DP` `5.085 mm` vs `/USB_DM` `5.329 mm` (Δ=`0.244 mm`, 비아 0, 100% GND 무변경) · ERC `0/0`, DRC `0/0/0/0` | 무훼손 & 0 위반 | **PASS (exit 0)** |
 
 ### 항목 A2 — `J2` 키잉 박스 헤더(`61201621621`) 교체 및 코트야드·기구 간섭 해소
 
@@ -211,7 +221,7 @@
 
 ### 마스터 3-보드 16/16핀 `J_CTRL` 교차 검증표 (`CTRL J2` ↔ `LISN J_CTRL1` ↔ `ISN_T8 J9`)
 
-- 넷리스트 근거: `CTRL_COMMON J2` (`Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`), `LISN_MAIN J_CTRL1` (`Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical` — 별도 태스크에서 동일 `61201621621` 적용 예정), `ISN_T8 J9` (`Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical` — 별도 태스크에서 동일 `61201621621` 적용 예정).
+- 넷리스트 근거: `CTRL_COMMON J2` (`Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`), `LISN_MAIN J_CTRL1` (`Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`), `ISN_T8 J9` (`Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`).
 - **키잉 1:1 직결(미러 반전 0건) 검증:** 양단 보드 모두 동일한 수직 키잉 박스 헤더 **`61201621621` (`Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`, DIN 41651 / IEC 60603-13)**를 사용하면 상면(체결면) 기준 홀수열(`1,3,5,7,9,11,13,15`) 외벽 중앙에 키잉 노치가 위치하고 핀 1이 좌상단`(0,0)`에 고정된다. 표준 직결형(straight-through) 16심 키잉 IDC 플랫 리본 케이블(양단 IDC 소켓의 키잉 돌기가 동일 방향이고 1번 적색선이 양단 소켓 핀 1 삼각형에 일치)을 양단에 체결하면 리본 도체 `k`가 양단 커넥터의 정확히 **핀 `k` ↔ 핀 `k` (`k = 1..16`)**에 1:1 연결되며, 좌우 미러 반전이나 180° 역삽입(`+5V_VBUS`↔`RLY_7` 단락)이 물리적으로 완전 차단된다.
 
 | 핀 | `CTRL_COMMON J2` 네트 | `LISN_MAIN J_CTRL1` 네트 | `ISN_T8 J9` 네트 | 직결 IDC 케이블 매핑 | 대조 결과 |

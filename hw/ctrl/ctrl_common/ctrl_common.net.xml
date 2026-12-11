@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>D:\emc_bench\hw\ctrl\ctrl_common\ctrl_common.kicad_sch</source>
-    <date>2026-12-11T21:17:16</date>
+    <date>2026-12-11T22:13:14</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -435,6 +435,35 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>7342340c-2b41-5ded-82ef-dfea1493cd95</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>100nF 50V X7R 1206 MLCC (USBLC6-2SC6 VBUS pin 5 decoupling)</description>
+      <fields>
+        <field name="MPN">C1206C104K5RACTU</field>
+        <field name="BOM_ID">BOM-67</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">100nF 50V X7R 1206 MLCC (USBLC6-2SC6 VBUS pin 5 decoupling)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="C1206C104K5RACTU"/>
+      <property name="BOM_ID" value="BOM-67"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ctrl_common.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c56d04b8-7d93-50f9-a637-f6728167c743</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2057,6 +2086,7 @@
       <node ref="R3" pin="1" pintype="passive"/>
     </net>
     <net code="42" name="/VBUS_RAW" class="Default">
+      <node ref="C16" pin="1" pintype="passive"/>
       <node ref="FB1" pin="1" pintype="passive"/>
       <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
       <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
@@ -2072,6 +2102,7 @@
       <node ref="C13" pin="2" pintype="passive"/>
       <node ref="C14" pin="2" pintype="passive"/>
       <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>

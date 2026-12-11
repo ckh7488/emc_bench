@@ -6969,6 +6969,178 @@
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
+		(uuid "8e308467-c746-5cb2-a654-f67621b0dfa1")
+		(at 12.2 26.4)
+		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "capacitor")
+		(property "Reference" "C16"
+			(at 0 -1.85 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b9c877b-183c-5930-a886-6a684dec0de7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 0 1.85 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ff2b76b-6d14-5d15-83af-f01c98f9ccf6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a40ff11b-796e-53b9-947a-7e8e83a108da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100nF 50V X7R 1206 MLCC (USBLC6-2SC6 VBUS pin 5 decoupling)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad73e39e-1b6a-5354-96e9-29de39b0ebfa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ae2b3278-8d49-576f-932f-adc720bd0b55")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "C1206C104K5RACTU"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "27c7f600-7b75-55a2-9040-ddbbbd100bc5")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "BOM_ID" "BOM-67"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5ae4182b-6f26-52b1-82a0-8712946662a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.711252 -0.91)
+			(end 0.711252 -0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6594c32d-af48-5038-beb3-848f4d1da729")
+		)
+		(fp_line
+			(start -0.711252 0.91)
+			(end 0.711252 0.91)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "afece3af-55d5-5c07-9db1-8d0d9fe8e107")
+		)
+		(fp_rect
+			(start -2.3 -1.15)
+			(end 2.3 1.15)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "3c5b9d82-8435-5e92-8a12-1be161a59c2f")
+		)
+		(fp_rect
+			(start -1.6 -0.8)
+			(end 1.6 0.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "947a5e7f-2f50-543b-bce9-65191cce850b")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "4abac441-bff1-59dd-9991-cbed9a067255")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "/VBUS_RAW")
+			(uuid "f1b49711-f311-5650-b556-581793c23008")
+		)
+		(pad "2" smd roundrect
+			(at 1.475 0)
+			(size 1.15 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.217391)
+			(net "GND")
+			(uuid "6abadfa4-61b9-57cd-8b97-41e030431533")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Capacitor_SMD:C_1206_3216Metric"
+		(layer "F.Cu")
 		(uuid "91a5ecb2-2d83-458c-8745-cf3be3bdca6e")
 		(at 11.2 6.8)
 		(descr "Capacitor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
@@ -8920,7 +9092,7 @@
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
 		(uuid "d352ac69-ff76-4b79-b55a-44e59db4a0fe")
-		(at 11.5 28.8 90)
+		(at 11.5 30.3 90)
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R2"
@@ -10762,6 +10934,14 @@
 		(uuid "81089783-1458-48fb-81ac-5147a72dd5d0")
 	)
 	(segment
+		(start 13.675 26.4)
+		(end 14.8 26.4)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "87e1ea92-d334-5f26-b7e8-ee6a84908cd5")
+	)
+	(segment
 		(start 31.275 11.2)
 		(end 31.25 11.25)
 		(width 0.22)
@@ -10938,7 +11118,7 @@
 		(uuid "59cbf80f-32e1-49c8-958b-fed0afd3fba4")
 	)
 	(via
-		(at 11.5 27.375)
+		(at 11.5 28.8375)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -11112,6 +11292,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "ed0407a2-7b9b-4b66-8061-5c4b3110a1ff")
+	)
+	(via
+		(at 14.8 26.4)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "GND")
+		(uuid "f07d1daa-646d-54d5-b2a8-e29baf244883")
 	)
 	(via
 		(at 29.25 25.0625)
@@ -11498,12 +11686,28 @@
 		(uuid "2e3a3b6f-ec98-43cf-a1ea-4ba4feb478df")
 	)
 	(segment
+		(start 10.25 25)
+		(end 10.725 25.475)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "/VBUS_RAW")
+		(uuid "3321ce34-172d-5a65-a20f-f9afc8de3a36")
+	)
+	(segment
 		(start 10.125 24.875)
 		(end 10.25 25)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "/VBUS_RAW")
 		(uuid "38f7c1ab-e084-4e9a-9a7f-e5fc97c7258a")
+	)
+	(segment
+		(start 10.725 25.475)
+		(end 10.725 26.4)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "/VBUS_RAW")
+		(uuid "3e0185cf-6290-58c1-b217-dd6f35d80a18")
 	)
 	(segment
 		(start 7.375 24.875)
@@ -12138,20 +12342,12 @@
 		(uuid "faa483e4-6679-41b9-a170-536ced810c53")
 	)
 	(segment
-		(start 11.5 30.25)
-		(end 11.5 30.2625)
+		(start 8.375 27.75)
+		(end 8.375 28.6375)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/USB_CC2")
-		(uuid "19ce7887-25cf-4629-8dcb-0843a378d289")
-	)
-	(segment
-		(start 10.375 29.75)
-		(end 10.5 29.75)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "46ff9ad9-9beb-4b04-a92a-303a0c681783")
+		(uuid "41a0b92a-fcd1-59f8-bfae-0eb26156b39f")
 	)
 	(segment
 		(start 5.375 27.75)
@@ -12170,28 +12366,12 @@
 		(uuid "5e46dd9e-4173-48b6-ab25-35c0b750d588")
 	)
 	(segment
-		(start 10.625 29.875)
-		(end 10.75 29.875)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "8cdf37d6-53d1-4f85-a2ef-fd1aa40283de")
-	)
-	(segment
 		(start 5.625 24.75)
 		(end 5.625 25.75)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/USB_CC2")
 		(uuid "903ab327-ea3b-4b39-bab3-66d271b297d2")
-	)
-	(segment
-		(start 11.25 30.125)
-		(end 11.375 30.25)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "92817a05-0071-4258-bb44-167a578d1020")
 	)
 	(segment
 		(start 5.625 25.75)
@@ -12202,28 +12382,12 @@
 		(uuid "998f9a1a-c1bc-4a91-b842-c5df7eeabfd7")
 	)
 	(segment
-		(start 10.5 29.75)
-		(end 10.625 29.875)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "a76f6329-35e0-46f2-bfc4-1572f332ec82")
-	)
-	(segment
 		(start 7.375 24.25)
 		(end 6.375 24.25)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/USB_CC2")
 		(uuid "a96dc930-1937-4ba6-86a3-1557db5a6064")
-	)
-	(segment
-		(start 11 30)
-		(end 11.125 30.125)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "aee38f37-a9bf-4101-8d5e-26b89b8bb109")
 	)
 	(segment
 		(start 7.355 24.25)
@@ -12234,28 +12398,12 @@
 		(uuid "b3b5cb55-1fcf-4025-82bc-2789ac4a11c8")
 	)
 	(segment
-		(start 10.75 29.875)
-		(end 10.875 30)
+		(start 8.375 28.6375)
+		(end 11.5 31.7625)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/USB_CC2")
-		(uuid "c4f111b4-75c4-4739-b771-d4027b628e09")
-	)
-	(segment
-		(start 10.875 30)
-		(end 11 30)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "d4d380bd-ed60-4c72-a858-075c523ba011")
-	)
-	(segment
-		(start 11.125 30.125)
-		(end 11.25 30.125)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "dad8140c-2669-47d2-9ed6-c417a273a515")
+		(uuid "cc3c6bb3-e800-59ed-8916-33a227ce49ba")
 	)
 	(segment
 		(start 6.375 24.25)
@@ -12272,22 +12420,6 @@
 		(layer "F.Cu")
 		(net "/USB_CC2")
 		(uuid "e8b9983e-4f34-4fc1-8a75-a896bad077af")
-	)
-	(segment
-		(start 11.375 30.25)
-		(end 11.5 30.25)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "eb433c32-7f43-43e3-9969-4a7c804c37b8")
-	)
-	(segment
-		(start 8.375 27.75)
-		(end 10.375 29.75)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/USB_CC2")
-		(uuid "fddcefd5-ce12-456c-9d80-829a708dbea8")
 	)
 	(segment
 		(start 5.5 18.875)

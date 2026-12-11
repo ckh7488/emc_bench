@@ -1,14 +1,15 @@
 * ISN_T8 Unified 4-Pair/2-Pair ISN - 2-Pair Common-Mode Verification (MAX)
 * Board PCB      : hw/isn/isn_t8/isn_t8.kicad_pcb (145.00 x 100.00 mm, 2-layer, KiCad 10.0)
-* PCB SHA256     : AC6765C766D8FC4DFB908CFBAD72A89FBAC435806BAF9BE13F2028710C787166
+* PCB SHA256     : 13D98ED12CBAD37957C2DE992678E69E9D8AACA1BC15C4EC970B8BE6621B6032
 * Mode / Corner  : 2-Pair Data Mode Default Unpowered (RLY_3=OFF, RLY_1=OFF, RLY_2=OFF; AE CM-short & CM-open) / MAX parasitics
+* L5 (BOM-65)    : 0 Ohm populated (RC1206JR-070RL, Rev 1)
 * Spec Target    : Spec I4 - |Z_CM(f)| in [130, 170] Ohm (150 +- 20 Ohm), V_SMA/V_CM ~ 1/3 (9.54 dB)
 * Sweep          : 150 kHz to 30 MHz (dec 100 150k 30Meg)
 *
 * Parasitic Sources:
 *   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
-*                  + 2D-FD coupled microstrip (trunk w=1.20mm s=0.55mm Z_diff=111.7 Ohm;
-*                  breakout w=0.28mm s=2.27mm Z_diff=241.6 Ohm)
+*                  with EUT-side B.Cu GND keepout + /SH_EUT shortening/keepout (C_SH_EUT=1.990 pF)
+*                  + 2D-FD unbacked EUT trunk (Z_diff=123.2 Ohm, Z_cm=154.6 Ohm) & breakout (Z_diff=281.0 Ohm)
 *   L1-L4 (744272222): L_CM=2.2m, DCR=0.30 Ohm, k=0.999943, C_w_cm=2*2.50p, R_p_cm=10k/2, C_diff=2*12.50p
 *   K1-K4 (IM03GR)   : C_open=1.00p, C_pole=1.00p, C_coil_gnd=2*1.00p, R_con=50m, L_pin=2.5n
 *   K5-K6 (G6K-2F-RF): C_open=0.30p, C_gnd=1.00p, R_con=100m, L_pin=2.5n
@@ -40,6 +41,12 @@ L_s n1 m1 1.2n
 R_m m1 n2 50m
 .ends res_0r
 
+.subckt l5_comp n1 n2
+* L5 (BOM-65, 1206 site): Rev 1 populated with 0 Ohm (RC1206JR-070RL)
+L_s n1 m1 1.2n
+R_m m1 n2 50m
+.ends l5_comp
+
 .subckt res_200w n1 n2
 L_s n1 m1 2.0n
 R_m m1 n2 200
@@ -53,7 +60,7 @@ C_p n1 n2 0.12p
 .ends res_49r9
 
 .subckt cm_choke_2m2 p_in n_in p_out n_out
-* Wurth WE-SL5 744272222 (2.2 mH CM choke, MAX corner)
+* Wurth WE-SL5 744272222 (2.2 mH CM choke, MAX corner, 1(dot)-2 / 4(dot)-3)
 R_dcp p_in p_i 0.30
 L_wp p_i p_out 2.2m
 R_dcn n_in n_i 0.30
@@ -69,15 +76,12 @@ C_d2 p_out n_out 12.50p
 
 * IM03GR DPDT relay in DE-ENERGIZED (2-pair default, COM->NC closed) state
 .subckt im03gr_sw com1 nc1 no1 com2 nc2 no2 gnd
-* Pole 1: COM1-NC1 closed, COM1-NO1 open
 R_c1 com1 p1m 50m
 L_c1 p1m nc1 2.5n
 C_o1 com1 no1 1.00p
-* Pole 2: COM2-NC2 closed, COM2-NO2 open
 R_c2 com2 p2m 50m
 L_c2 p2m nc2 2.5n
 C_o2 com2 no2 1.00p
-* Pole-to-pole and coil-to-GND capacitances
 C_pp com1 com2 1.00p
 C_g1 com1 gnd 1.00p
 C_g2 com2 gnd 1.00p
@@ -92,105 +96,101 @@ C_gcom com gnd 1.00p
 .ends g6k_rf_sw
 
 * ============================================================================
-* UNIFIED ISN_T8 FULL BOARD SUBCIRCUIT (PCB + COMPONENT PARASITICS)
+* UNIFIED ISN_T8 FULL BOARD SUBCIRCUIT (POST-1c PCB + COMPONENT PARASITICS)
 * ============================================================================
 .subckt isn_t8_board e1p e1n e2p e2n e3p e3n e4p e4n a1p a1n a2p a2n a3p a3n a4p a4n sh_rj sh_tb sma_ext cm_k5 sh_k5 gnd
 
-* --- PAIR 1 (EUT J1 -> /EUT_RJ_P1 -> R_0R -> /P1 trunk -> L1 -> /AE_P1 -> /AE_RJ_P1 -> J5) ---
-* J1 EUT RJ45 pins (L_pin=10.0n, C_pin_to_SH=1.25p, C_diff=1.50p)
+* --- PAIR 1 (EUT J1 -> /EUT_RJ_P1 [KO] -> R_0R -> /P1 trunk [KO] -> L1 -> /AE_P1 -> /AE_RJ_P1 -> J5) ---
 L_j1_p1p e1p j1_p1p 10.0n
 L_j1_p1n e1n j1_p1n 10.0n
 C_j1s_p1p j1_p1p sh_j1_int 1.25p
 C_j1s_p1n j1_p1n sh_j1_int 1.25p
 C_j1d_p1 j1_p1p j1_p1n 1.50p
 
-* /EUT_RJ_P1+/- breakout (len=30.26mm, w=0.28mm, kL=0.1029, Cg=2.183/2.197pF, Cmut=0.079pF)
-C_erj1_p1p j1_p1p gnd 0.5458p
-C_erj1_p1n j1_p1n gnd 0.5493p
-C_erjm1_p1 j1_p1p j1_p1n 0.0198p
+* /EUT_RJ_P1+/- breakout over B.Cu keepout (len=30.26mm, kL=0.3381, Cg=0.396/0.387pF, Cmut=0.373pF)
+C_erj1_p1p j1_p1p gnd 0.0991p
+C_erj1_p1n j1_p1n gnd 0.0969p
+C_erjm1_p1 j1_p1p j1_p1n 0.0932p
 R_erj1_p1p j1_p1p erjm_p1p 0.02655
-L_erj1_p1p erjm_p1p erj_p1p 12.974n
+L_erj1_p1p erjm_p1p erj_p1p 18.091n
 R_erj1_p1n j1_p1n erjm_p1n 0.02655
-L_erj1_p1n erjm_p1n erj_p1n 13.116n
-K_erj1_p1 L_erj1_p1p L_erj1_p1n 0.1029
-C_erj2_p1p erj_p1p gnd 1.0915p
-C_erj2_p1n erj_p1n gnd 1.0985p
-C_erjm2_p1 erj_p1p erj_p1n 0.0395p
+L_erj1_p1n erjm_p1n erj_p1n 18.064n
+K_erj1_p1 L_erj1_p1p L_erj1_p1n 0.3381
+C_erj2_p1p erj_p1p gnd 0.1981p
+C_erj2_p1n erj_p1n gnd 0.1937p
+C_erjm2_p1 erj_p1p erj_p1n 0.1864p
 R_erj2_p1p erj_p1p erj2m_p1p 0.02655
-L_erj2_p1p erj2m_p1p rjlnk_e_p1p 12.974n
+L_erj2_p1p erj2m_p1p rjlnk_e_p1p 18.091n
 R_erj2_p1n erj_p1n erj2m_p1n 0.02655
-L_erj2_p1n erj2m_p1n rjlnk_e_p1n 13.116n
-K_erj2_p1 L_erj2_p1p L_erj2_p1n 0.1029
-C_erj3_p1p rjlnk_e_p1p gnd 0.5458p
-C_erj3_p1n rjlnk_e_p1n gnd 0.5493p
-C_erjm3_p1 rjlnk_e_p1p rjlnk_e_p1n 0.0198p
+L_erj2_p1n erj2m_p1n rjlnk_e_p1n 18.064n
+K_erj2_p1 L_erj2_p1p L_erj2_p1n 0.3381
+C_erj3_p1p rjlnk_e_p1p gnd 0.0991p
+C_erj3_p1n rjlnk_e_p1n gnd 0.0969p
+C_erjm3_p1 rjlnk_e_p1p rjlnk_e_p1n 0.0932p
 
-* Mounted 0 Ohm RJ45 link resistors (R17-R24)
 X_r0e_p1p rjlnk_e_p1p p1p_pre res_0r
 X_r0e_p1n rjlnk_e_p1n p1n_pre res_0r
 
-* /P1+/- pre-trunk (9.94mm + DNP R25-R32 stub) + coupled trunk_a (6.20mm, w=1.20mm, s=0.55mm)
-C_pre_p1p p1p_pre gnd 0.7200p
-C_pre_p1n p1n_pre gnd 0.7200p
+* /P1+/- over B.Cu keepout (total C=0.964pF, L=58.22nH; trunk Z_diff=123.2 Ohm, Z_cm=154.6 Ohm)
+C_pre_p1p p1p_pre gnd 0.1976p
+C_pre_p1n p1n_pre gnd 0.1976p
 R_pre_p1p p1p_pre p1p_pm 0.0140
-L_pre_p1p p1p_pm p1p_ta 6.040n
+L_pre_p1p p1p_pm p1p_ta 11.327n
 R_pre_p1n p1n_pre p1n_pm 0.0140
-L_pre_p1n p1n_pm p1n_ta 6.040n
-C_ta1_p1p p1p_ta gnd 0.1819p
-C_ta1_p1n p1n_ta gnd 0.1819p
-C_tam1_p1 p1p_ta p1n_ta 0.0604p
+L_pre_p1n p1n_pm p1n_ta 11.327n
+C_ta1_p1p p1p_ta gnd 0.0408p
+C_ta1_p1n p1n_ta gnd 0.0408p
+C_tam1_p1 p1p_ta p1n_ta 0.1108p
 R_ta_p1p p1p_ta p1p_tam 0.0025
-L_ta_p1p p1p_tam p1p_tap 2.761n
+L_ta_p1p p1p_tam p1p_tap 4.902n
 R_ta_p1n p1n_ta p1n_tam 0.0025
-L_ta_p1n p1n_tam p1n_tap 2.761n
-K_ta_p1 L_ta_p1p L_ta_p1n 0.3159
-C_ta2_p1p p1p_tap gnd 0.1819p
-C_ta2_p1n p1n_tap gnd 0.1819p
-C_tam2_p1 p1p_tap p1n_tap 0.0604p
+L_ta_p1n p1n_tam p1n_tap 4.902n
+K_ta_p1 L_ta_p1p L_ta_p1n 0.5939
+C_ta2_p1p p1p_tap gnd 0.0408p
+C_ta2_p1n p1n_tap gnd 0.0408p
+C_tam2_p1 p1p_tap p1n_tap 0.1108p
 
-* /P1+/- coupled trunk_b (25.30mm = 2x 12.65mm, w=1.20mm, s=0.55mm) + post-trunk to L1
-C_tb1_p1p p1p_tap gnd 0.3712p
-C_tb1_p1n p1n_tap gnd 0.3712p
-C_tbm1_p1 p1p_tap p1n_tap 0.1232p
+C_tb1_p1p p1p_tap gnd 0.0833p
+C_tb1_p1n p1n_tap gnd 0.0833p
+C_tbm1_p1 p1p_tap p1n_tap 0.2261p
 R_tb1_p1p p1p_tap p1p_tb1m 0.0052
-L_tb1_p1p p1p_tb1m p1p_tbm 5.633n
+L_tb1_p1p p1p_tb1m p1p_tbm 10.001n
 R_tb1_p1n p1n_tap p1n_tb1m 0.0052
-L_tb1_p1n p1n_tb1m p1n_tbm 5.633n
-K_tb1_p1 L_tb1_p1p L_tb1_p1n 0.3159
-C_tb2_p1p p1p_tbm gnd 0.7423p
-C_tb2_p1n p1n_tbm gnd 0.7423p
-C_tbm2_p1 p1p_tbm p1n_tbm 0.2463p
+L_tb1_p1n p1n_tb1m p1n_tbm 10.001n
+K_tb1_p1 L_tb1_p1p L_tb1_p1n 0.5939
+C_tb2_p1p p1p_tbm gnd 0.1666p
+C_tb2_p1n p1n_tbm gnd 0.1666p
+C_tbm2_p1 p1p_tbm p1n_tbm 0.4522p
 R_tb2_p1p p1p_tbm p1p_tb2m 0.0052
-L_tb2_p1p p1p_tb2m p1p_end 5.633n
+L_tb2_p1p p1p_tb2m p1p_end 10.001n
 R_tb2_p1n p1n_tbm p1n_tb2m 0.0052
-L_tb2_p1n p1n_tb2m p1n_end 5.633n
-K_tb2_p1 L_tb2_p1p L_tb2_p1n 0.3159
-C_tb3_p1p p1p_end gnd 0.3712p
-C_tb3_p1n p1n_end gnd 0.3712p
-C_tbm3_p1 p1p_end p1n_end 0.1232p
+L_tb2_p1n p1n_tb2m p1n_end 10.001n
+K_tb2_p1 L_tb2_p1p L_tb2_p1n 0.5939
+C_tb3_p1p p1p_end gnd 0.0833p
+C_tb3_p1n p1n_end gnd 0.0833p
+C_tbm3_p1 p1p_end p1n_end 0.2261p
 R_post_p1p p1p_end p1p_postm 0.0050
-L_post_p1p p1p_postm p1p_l 3.810n
+L_post_p1p p1p_postm p1p_l 11.327n
 R_post_p1n p1n_end p1n_postm 0.0050
-L_post_p1n p1n_postm p1n_l 3.810n
-C_post_p1p p1p_l gnd 0.7190p
-C_post_p1n p1n_l gnd 0.7190p
+L_post_p1n p1n_postm p1n_l 11.327n
+C_post_p1p p1p_l gnd 0.1976p
+C_post_p1n p1n_l gnd 0.1976p
 
-* L1 CM choke (Wurth 744272222)
 X_l1 p1p_l p1n_l ae_p1p_l ae_p1n_l cm_choke_2m2
 
-* /AE_P1+/- trace (12.72mm, C=1.237pF, L_main=3.62nH L1->R_rj) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p1p ae_p1p_l gnd 0.6185p
-C_aep1_p1n ae_p1n_l gnd 0.6185p
+* /AE_P1+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
+C_aep1_p1p ae_p1p_l gnd 0.6159p
+C_aep1_p1n ae_p1n_l gnd 0.6159p
 R_aep_p1p ae_p1p_l ae_p1p_m 0.0064
 L_aep_p1p ae_p1p_m ae_p1p_r 3.620n
 R_aep_p1n ae_p1n_l ae_p1n_m 0.0064
 L_aep_p1n ae_p1n_m ae_p1n_r 3.620n
-C_aep2_p1p ae_p1p_r gnd 0.6185p
-C_aep2_p1n ae_p1n_r gnd 0.6185p
+C_aep2_p1p ae_p1p_r gnd 0.6159p
+C_aep2_p1n ae_p1n_r gnd 0.6159p
 X_r0a_p1p ae_p1p_r rjlnk_a_p1p res_0r
 X_r0a_p1n ae_p1n_r rjlnk_a_p1n res_0r
 
-* /AE_RJ_P1+/- breakout (len=37.15mm, w=0.28mm, kL=0.1029, Cg=2.728/2.157pF, Cmut=0.097pF)
+* /AE_RJ_P1+/- breakout over B.Cu GND (len=37.15mm, kL=0.1029, Cg=2.728/2.157pF, Cmut=0.097pF)
 C_arj1_p1p rjlnk_a_p1p gnd 0.6821p
 C_arj1_p1n rjlnk_a_p1n gnd 0.5392p
 C_arjm1_p1 rjlnk_a_p1p rjlnk_a_p1n 0.0242p
@@ -211,150 +211,145 @@ C_arj3_p1p j5_p1p gnd 0.6821p
 C_arj3_p1n j5_p1n gnd 0.5392p
 C_arjm3_p1 j5_p1p j5_p1n 0.0242p
 
-* J5 AE RJ45 pins (J5.SH bonded to GND)
 C_j5s_p1p j5_p1p gnd 1.25p
 C_j5s_p1n j5_p1n gnd 1.25p
 C_j5d_p1 j5_p1p j5_p1n 1.50p
 L_j5_p1p j5_p1p a1p 10.0n
 L_j5_p1n j5_p1n a1n 10.0n
 
-* Tap branch from /P1+/- -> 100nF C0G -> /AC_P1 -> R_first(402) -> /A_P1 -> R_second(402) -> /B_P1 -> K1
+* Tap branch from /P1+/- -> 100nF C0G -> /AC_P1 [KO] -> R_first(402) -> /A_P1 [KO] -> R_second(402) -> /B_P1 [KO] -> K1
 R_tap_p1p p1p_tap tapm_p1p 0.0135
-L_tap_p1p tapm_p1p ctap_p1p 5.640n
-C_tap_p1p ctap_p1p gnd 0.5000p
+L_tap_p1p tapm_p1p ctap_p1p 10.661n
+C_tap_p1p ctap_p1p gnd 0.1537p
 R_tap_p1n p1n_tap tapm_p1n 0.0135
-L_tap_p1n tapm_p1n ctap_p1n 5.640n
-C_tap_p1n ctap_p1n gnd 0.5000p
+L_tap_p1n tapm_p1n ctap_p1n 10.661n
+C_tap_p1n ctap_p1n gnd 0.1537p
 
 X_cc_p1p ctap_p1p ac1_p1p cap_100n
 X_cc_p1n ctap_p1n ac1_p1n cap_100n
 R_ac_p1p ac1_p1p acm_p1p 0.0034
-L_ac_p1p acm_p1p ac2_p1p 1.470n
-C_ac_p1p ac2_p1p gnd 0.3905p
+L_ac_p1p acm_p1p ac2_p1p 2.362n
+C_ac_p1p ac2_p1p gnd 0.1240p
 R_ac_p1n ac1_p1n acm_p1n 0.0034
-L_ac_p1n acm_p1n ac2_p1n 1.470n
-C_ac_p1n ac2_p1n gnd 0.3748p
+L_ac_p1n acm_p1n ac2_p1n 2.362n
+C_ac_p1n ac2_p1n gnd 0.1240p
 
 X_ra_p1p ac2_p1p a1_p1p res_402
 X_ra_p1n ac2_p1n a1_p1n res_402
 R_ap1_p1p a1_p1p ap1m_p1p 0.0050
-L_ap1_p1p ap1m_p1p a2_p1p 2.190n
-C_ap_p1p a2_p1p gnd 0.6556p
+L_ap1_p1p ap1m_p1p a2_p1p 3.559n
+C_ap_p1p a2_p1p gnd 0.2027p
 R_ap1_p1n a1_p1n ap1m_p1n 0.0050
-L_ap1_p1n ap1m_p1n a2_p1n 2.190n
-C_ap_p1n a2_p1n gnd 0.6509p
+L_ap1_p1n ap1m_p1n a2_p1n 3.559n
+C_ap_p1n a2_p1n gnd 0.2027p
 
 X_rb_p1p a2_p1p b1_p1p res_402
 X_rb_p1n a2_p1n b1_p1n res_402
 R_bp_p1p b1_p1p bpm_p1p 0.0111
-L_bp_p1p bpm_p1p b2_p1p 4.568n
-C_bp_p1p b2_p1p gnd 0.5434p
+L_bp_p1p bpm_p1p b2_p1p 7.313n
+C_bp_p1p b2_p1p gnd 0.1514p
 R_bp_p1n b1_p1n bpm_p1n 0.0111
-L_bp_p1n bpm_p1n b2_p1n 5.576n
-C_bp_p1n b2_p1n gnd 0.4572p
+L_bp_p1n bpm_p1n b2_p1n 7.313n
+C_bp_p1n b2_p1n gnd 0.1514p
 
 * K1 NC connected to /A_P1+/- (2-pair active tap)
 R_anc_p1p a2_p1p ancm_p1p 0.0077
-L_anc_p1p ancm_p1p k1_nc1 3.099n
+L_anc_p1p ancm_p1p k1_nc1 4.915n
 R_anc_p1n a2_p1n ancm_p1n 0.0077
-L_anc_p1n ancm_p1n k1_nc2 3.539n
+L_anc_p1n ancm_p1n k1_nc2 4.915n
 X_k1 k1_com1 k1_nc1 b2_p1p k1_com2 k1_nc2 b2_p1n gnd im03gr_sw
 
-* --- PAIR 2 (EUT J1 -> /EUT_RJ_P2 -> R_0R -> /P2 trunk -> L2 -> /AE_P2 -> /AE_RJ_P2 -> J5) ---
-* J1 EUT RJ45 pins (L_pin=10.0n, C_pin_to_SH=1.25p, C_diff=1.50p)
+* --- PAIR 2 (EUT J1 -> /EUT_RJ_P2 [KO] -> R_0R -> /P2 trunk [KO] -> L2 -> /AE_P2 -> /AE_RJ_P2 -> J5) ---
 L_j1_p2p e2p j1_p2p 10.0n
 L_j1_p2n e2n j1_p2n 10.0n
 C_j1s_p2p j1_p2p sh_j1_int 1.25p
 C_j1s_p2n j1_p2n sh_j1_int 1.25p
 C_j1d_p2 j1_p2p j1_p2n 1.50p
 
-* /EUT_RJ_P2+/- breakout (len=19.68mm, w=0.28mm, kL=0.1029, Cg=1.386/1.481pF, Cmut=0.051pF)
-C_erj1_p2p j1_p2p gnd 0.3464p
-C_erj1_p2n j1_p2n gnd 0.3702p
-C_erjm1_p2 j1_p2p j1_p2n 0.0128p
+* /EUT_RJ_P2+/- breakout over B.Cu keepout (len=19.68mm, kL=0.3381, Cg=0.286/0.289pF, Cmut=0.243pF)
+C_erj1_p2p j1_p2p gnd 0.0716p
+C_erj1_p2n j1_p2n gnd 0.0722p
+C_erjm1_p2 j1_p2p j1_p2n 0.0606p
 R_erj1_p2p j1_p2p erjm_p2p 0.01727
-L_erj1_p2p erjm_p2p erj_p2p 8.182n
+L_erj1_p2p erjm_p2p erj_p2p 11.405n
 R_erj1_p2n j1_p2n erjm_p2n 0.01727
-L_erj1_p2n erjm_p2n erj_p2n 7.704n
-K_erj1_p2 L_erj1_p2p L_erj1_p2n 0.1029
-C_erj2_p2p erj_p2p gnd 0.6929p
-C_erj2_p2n erj_p2n gnd 0.7405p
-C_erjm2_p2 erj_p2p erj_p2n 0.0257p
+L_erj1_p2n erjm_p2n erj_p2n 11.405n
+K_erj1_p2 L_erj1_p2p L_erj1_p2n 0.3381
+C_erj2_p2p erj_p2p gnd 0.1432p
+C_erj2_p2n erj_p2n gnd 0.1445p
+C_erjm2_p2 erj_p2p erj_p2n 0.1213p
 R_erj2_p2p erj_p2p erj2m_p2p 0.01727
-L_erj2_p2p erj2m_p2p rjlnk_e_p2p 8.182n
+L_erj2_p2p erj2m_p2p rjlnk_e_p2p 11.405n
 R_erj2_p2n erj_p2n erj2m_p2n 0.01727
-L_erj2_p2n erj2m_p2n rjlnk_e_p2n 7.704n
-K_erj2_p2 L_erj2_p2p L_erj2_p2n 0.1029
-C_erj3_p2p rjlnk_e_p2p gnd 0.3464p
-C_erj3_p2n rjlnk_e_p2n gnd 0.3702p
-C_erjm3_p2 rjlnk_e_p2p rjlnk_e_p2n 0.0128p
+L_erj2_p2n erj2m_p2n rjlnk_e_p2n 11.405n
+K_erj2_p2 L_erj2_p2p L_erj2_p2n 0.3381
+C_erj3_p2p rjlnk_e_p2p gnd 0.0716p
+C_erj3_p2n rjlnk_e_p2n gnd 0.0722p
+C_erjm3_p2 rjlnk_e_p2p rjlnk_e_p2n 0.0606p
 
-* Mounted 0 Ohm RJ45 link resistors (R17-R24)
 X_r0e_p2p rjlnk_e_p2p p2p_pre res_0r
 X_r0e_p2n rjlnk_e_p2n p2n_pre res_0r
 
-* /P2+/- pre-trunk (9.94mm + DNP R25-R32 stub) + coupled trunk_a (6.20mm, w=1.20mm, s=0.55mm)
-C_pre_p2p p2p_pre gnd 0.7200p
-C_pre_p2n p2n_pre gnd 0.7200p
+* /P2+/- over B.Cu keepout (total C=0.964pF, L=58.22nH; trunk Z_diff=123.2 Ohm, Z_cm=154.6 Ohm)
+C_pre_p2p p2p_pre gnd 0.1976p
+C_pre_p2n p2n_pre gnd 0.1976p
 R_pre_p2p p2p_pre p2p_pm 0.0140
-L_pre_p2p p2p_pm p2p_ta 6.040n
+L_pre_p2p p2p_pm p2p_ta 11.327n
 R_pre_p2n p2n_pre p2n_pm 0.0140
-L_pre_p2n p2n_pm p2n_ta 6.040n
-C_ta1_p2p p2p_ta gnd 0.1819p
-C_ta1_p2n p2n_ta gnd 0.1819p
-C_tam1_p2 p2p_ta p2n_ta 0.0604p
+L_pre_p2n p2n_pm p2n_ta 11.327n
+C_ta1_p2p p2p_ta gnd 0.0408p
+C_ta1_p2n p2n_ta gnd 0.0408p
+C_tam1_p2 p2p_ta p2n_ta 0.1108p
 R_ta_p2p p2p_ta p2p_tam 0.0025
-L_ta_p2p p2p_tam p2p_tap 2.761n
+L_ta_p2p p2p_tam p2p_tap 4.902n
 R_ta_p2n p2n_ta p2n_tam 0.0025
-L_ta_p2n p2n_tam p2n_tap 2.761n
-K_ta_p2 L_ta_p2p L_ta_p2n 0.3159
-C_ta2_p2p p2p_tap gnd 0.1819p
-C_ta2_p2n p2n_tap gnd 0.1819p
-C_tam2_p2 p2p_tap p2n_tap 0.0604p
+L_ta_p2n p2n_tam p2n_tap 4.902n
+K_ta_p2 L_ta_p2p L_ta_p2n 0.5939
+C_ta2_p2p p2p_tap gnd 0.0408p
+C_ta2_p2n p2n_tap gnd 0.0408p
+C_tam2_p2 p2p_tap p2n_tap 0.1108p
 
-* /P2+/- coupled trunk_b (25.30mm = 2x 12.65mm, w=1.20mm, s=0.55mm) + post-trunk to L2
-C_tb1_p2p p2p_tap gnd 0.3712p
-C_tb1_p2n p2n_tap gnd 0.3712p
-C_tbm1_p2 p2p_tap p2n_tap 0.1232p
+C_tb1_p2p p2p_tap gnd 0.0833p
+C_tb1_p2n p2n_tap gnd 0.0833p
+C_tbm1_p2 p2p_tap p2n_tap 0.2261p
 R_tb1_p2p p2p_tap p2p_tb1m 0.0052
-L_tb1_p2p p2p_tb1m p2p_tbm 5.633n
+L_tb1_p2p p2p_tb1m p2p_tbm 10.001n
 R_tb1_p2n p2n_tap p2n_tb1m 0.0052
-L_tb1_p2n p2n_tb1m p2n_tbm 5.633n
-K_tb1_p2 L_tb1_p2p L_tb1_p2n 0.3159
-C_tb2_p2p p2p_tbm gnd 0.7423p
-C_tb2_p2n p2n_tbm gnd 0.7423p
-C_tbm2_p2 p2p_tbm p2n_tbm 0.2463p
+L_tb1_p2n p2n_tb1m p2n_tbm 10.001n
+K_tb1_p2 L_tb1_p2p L_tb1_p2n 0.5939
+C_tb2_p2p p2p_tbm gnd 0.1666p
+C_tb2_p2n p2n_tbm gnd 0.1666p
+C_tbm2_p2 p2p_tbm p2n_tbm 0.4522p
 R_tb2_p2p p2p_tbm p2p_tb2m 0.0052
-L_tb2_p2p p2p_tb2m p2p_end 5.633n
+L_tb2_p2p p2p_tb2m p2p_end 10.001n
 R_tb2_p2n p2n_tbm p2n_tb2m 0.0052
-L_tb2_p2n p2n_tb2m p2n_end 5.633n
-K_tb2_p2 L_tb2_p2p L_tb2_p2n 0.3159
-C_tb3_p2p p2p_end gnd 0.3712p
-C_tb3_p2n p2n_end gnd 0.3712p
-C_tbm3_p2 p2p_end p2n_end 0.1232p
+L_tb2_p2n p2n_tb2m p2n_end 10.001n
+K_tb2_p2 L_tb2_p2p L_tb2_p2n 0.5939
+C_tb3_p2p p2p_end gnd 0.0833p
+C_tb3_p2n p2n_end gnd 0.0833p
+C_tbm3_p2 p2p_end p2n_end 0.2261p
 R_post_p2p p2p_end p2p_postm 0.0050
-L_post_p2p p2p_postm p2p_l 4.230n
+L_post_p2p p2p_postm p2p_l 11.327n
 R_post_p2n p2n_end p2n_postm 0.0050
-L_post_p2n p2n_postm p2n_l 4.230n
-C_post_p2p p2p_l gnd 0.6590p
-C_post_p2n p2n_l gnd 0.6590p
+L_post_p2n p2n_postm p2n_l 11.327n
+C_post_p2p p2p_l gnd 0.1976p
+C_post_p2n p2n_l gnd 0.1976p
 
-* L2 CM choke (Wurth 744272222)
 X_l2 p2p_l p2n_l ae_p2p_l ae_p2n_l cm_choke_2m2
 
-* /AE_P2+/- trace (12.72mm, C=1.237pF, L_main=3.62nH L2->R_rj) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p2p ae_p2p_l gnd 0.6185p
-C_aep1_p2n ae_p2n_l gnd 0.6185p
+* /AE_P2+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
+C_aep1_p2p ae_p2p_l gnd 0.6159p
+C_aep1_p2n ae_p2n_l gnd 0.6159p
 R_aep_p2p ae_p2p_l ae_p2p_m 0.0064
 L_aep_p2p ae_p2p_m ae_p2p_r 3.620n
 R_aep_p2n ae_p2n_l ae_p2n_m 0.0064
 L_aep_p2n ae_p2n_m ae_p2n_r 3.620n
-C_aep2_p2p ae_p2p_r gnd 0.6185p
-C_aep2_p2n ae_p2n_r gnd 0.6185p
+C_aep2_p2p ae_p2p_r gnd 0.6159p
+C_aep2_p2n ae_p2n_r gnd 0.6159p
 X_r0a_p2p ae_p2p_r rjlnk_a_p2p res_0r
 X_r0a_p2n ae_p2n_r rjlnk_a_p2n res_0r
 
-* /AE_RJ_P2+/- breakout (len=18.80mm, w=0.28mm, kL=0.1029, Cg=0.829/1.299pF, Cmut=0.049pF)
+* /AE_RJ_P2+/- breakout over B.Cu GND (len=18.80mm, kL=0.1029, Cg=0.829/1.299pF, Cmut=0.049pF)
 C_arj1_p2p rjlnk_a_p2p gnd 0.2074p
 C_arj1_p2n rjlnk_a_p2n gnd 0.3248p
 C_arjm1_p2 rjlnk_a_p2p rjlnk_a_p2n 0.0123p
@@ -375,150 +370,145 @@ C_arj3_p2p j5_p2p gnd 0.2074p
 C_arj3_p2n j5_p2n gnd 0.3248p
 C_arjm3_p2 j5_p2p j5_p2n 0.0123p
 
-* J5 AE RJ45 pins (J5.SH bonded to GND)
 C_j5s_p2p j5_p2p gnd 1.25p
 C_j5s_p2n j5_p2n gnd 1.25p
 C_j5d_p2 j5_p2p j5_p2n 1.50p
 L_j5_p2p j5_p2p a2p 10.0n
 L_j5_p2n j5_p2n a2n 10.0n
 
-* Tap branch from /P2+/- -> 100nF C0G -> /AC_P2 -> R_first(402) -> /A_P2 -> R_second(402) -> /B_P2 -> K2
+* Tap branch from /P2+/- -> 100nF C0G -> /AC_P2 [KO] -> R_first(402) -> /A_P2 [KO] -> R_second(402) -> /B_P2 [KO] -> K2
 R_tap_p2p p2p_tap tapm_p2p 0.0135
-L_tap_p2p tapm_p2p ctap_p2p 5.640n
-C_tap_p2p ctap_p2p gnd 0.5000p
+L_tap_p2p tapm_p2p ctap_p2p 10.661n
+C_tap_p2p ctap_p2p gnd 0.1537p
 R_tap_p2n p2n_tap tapm_p2n 0.0135
-L_tap_p2n tapm_p2n ctap_p2n 5.640n
-C_tap_p2n ctap_p2n gnd 0.5000p
+L_tap_p2n tapm_p2n ctap_p2n 10.661n
+C_tap_p2n ctap_p2n gnd 0.1537p
 
 X_cc_p2p ctap_p2p ac1_p2p cap_100n
 X_cc_p2n ctap_p2n ac1_p2n cap_100n
 R_ac_p2p ac1_p2p acm_p2p 0.0034
-L_ac_p2p acm_p2p ac2_p2p 1.470n
-C_ac_p2p ac2_p2p gnd 0.3748p
+L_ac_p2p acm_p2p ac2_p2p 2.362n
+C_ac_p2p ac2_p2p gnd 0.1240p
 R_ac_p2n ac1_p2n acm_p2n 0.0034
-L_ac_p2n acm_p2n ac2_p2n 1.470n
-C_ac_p2n ac2_p2n gnd 0.3748p
+L_ac_p2n acm_p2n ac2_p2n 2.362n
+C_ac_p2n ac2_p2n gnd 0.1240p
 
 X_ra_p2p ac2_p2p a1_p2p res_402
 X_ra_p2n ac2_p2n a1_p2n res_402
 R_ap1_p2p a1_p2p ap1m_p2p 0.0050
-L_ap1_p2p ap1m_p2p a2_p2p 2.190n
-C_ap_p2p a2_p2p gnd 0.6166p
+L_ap1_p2p ap1m_p2p a2_p2p 3.559n
+C_ap_p2p a2_p2p gnd 0.2027p
 R_ap1_p2n a1_p2n ap1m_p2n 0.0050
-L_ap1_p2n ap1m_p2n a2_p2n 2.190n
-C_ap_p2n a2_p2n gnd 0.6017p
+L_ap1_p2n ap1m_p2n a2_p2n 3.559n
+C_ap_p2n a2_p2n gnd 0.2027p
 
 X_rb_p2p a2_p2p b1_p2p res_402
 X_rb_p2n a2_p2n b1_p2n res_402
 R_bp_p2p b1_p2p bpm_p2p 0.0111
-L_bp_p2p bpm_p2p b2_p2p 5.576n
-C_bp_p2p b2_p2p gnd 0.4572p
+L_bp_p2p bpm_p2p b2_p2p 7.313n
+C_bp_p2p b2_p2p gnd 0.1514p
 R_bp_p2n b1_p2n bpm_p2n 0.0111
-L_bp_p2n bpm_p2n b2_p2n 5.576n
-C_bp_p2n b2_p2n gnd 0.4572p
+L_bp_p2n bpm_p2n b2_p2n 7.313n
+C_bp_p2n b2_p2n gnd 0.1514p
 
 * K2 NC connected to /A_P2+/- (2-pair active tap)
 R_anc_p2p a2_p2p ancm_p2p 0.0077
-L_anc_p2p ancm_p2p k2_nc1 3.738n
+L_anc_p2p ancm_p2p k2_nc1 4.915n
 R_anc_p2n a2_p2n ancm_p2n 0.0077
-L_anc_p2n ancm_p2n k2_nc2 4.177n
+L_anc_p2n ancm_p2n k2_nc2 4.915n
 X_k2 k2_com1 k2_nc1 b2_p2p k2_com2 k2_nc2 b2_p2n gnd im03gr_sw
 
-* --- PAIR 3 (EUT J1 -> /EUT_RJ_P3 -> R_0R -> /P3 trunk -> L3 -> /AE_P3 -> /AE_RJ_P3 -> J5) ---
-* J1 EUT RJ45 pins (L_pin=10.0n, C_pin_to_SH=1.25p, C_diff=1.50p)
+* --- PAIR 3 (EUT J1 -> /EUT_RJ_P3 [KO] -> R_0R -> /P3 trunk [KO] -> L3 -> /AE_P3 -> /AE_RJ_P3 -> J5) ---
 L_j1_p3p e3p j1_p3p 10.0n
 L_j1_p3n e3n j1_p3n 10.0n
 C_j1s_p3p j1_p3p sh_j1_int 1.25p
 C_j1s_p3n j1_p3n sh_j1_int 1.25p
 C_j1d_p3 j1_p3p j1_p3n 1.50p
 
-* /EUT_RJ_P3+/- breakout (len=20.58mm, w=0.28mm, kL=0.1029, Cg=1.766/1.521pF, Cmut=0.054pF)
-C_erj1_p3p j1_p3p gnd 0.4416p
-C_erj1_p3n j1_p3n gnd 0.3803p
-C_erjm1_p3 j1_p3p j1_p3n 0.0134p
+* /EUT_RJ_P3+/- breakout over B.Cu keepout (len=20.58mm, kL=0.3381, Cg=0.294/0.298pF, Cmut=0.254pF)
+C_erj1_p3p j1_p3p gnd 0.0735p
+C_erj1_p3n j1_p3n gnd 0.0745p
+C_erjm1_p3 j1_p3p j1_p3n 0.0634p
 R_erj1_p3p j1_p3p erjm_p3p 0.01806
-L_erj1_p3p erjm_p3p erj_p3p 8.800n
+L_erj1_p3p erjm_p3p erj_p3p 12.490n
 R_erj1_p3n j1_p3n erjm_p3n 0.01806
-L_erj1_p3n erjm_p3n erj_p3n 8.051n
-K_erj1_p3 L_erj1_p3p L_erj1_p3n 0.1029
-C_erj2_p3p erj_p3p gnd 0.8832p
-C_erj2_p3n erj_p3n gnd 0.7607p
-C_erjm2_p3 erj_p3p erj_p3n 0.0269p
+L_erj1_p3n erjm_p3n erj_p3n 11.923n
+K_erj1_p3 L_erj1_p3p L_erj1_p3n 0.3381
+C_erj2_p3p erj_p3p gnd 0.1471p
+C_erj2_p3n erj_p3n gnd 0.1490p
+C_erjm2_p3 erj_p3p erj_p3n 0.1268p
 R_erj2_p3p erj_p3p erj2m_p3p 0.01806
-L_erj2_p3p erj2m_p3p rjlnk_e_p3p 8.800n
+L_erj2_p3p erj2m_p3p rjlnk_e_p3p 12.490n
 R_erj2_p3n erj_p3n erj2m_p3n 0.01806
-L_erj2_p3n erj2m_p3n rjlnk_e_p3n 8.051n
-K_erj2_p3 L_erj2_p3p L_erj2_p3n 0.1029
-C_erj3_p3p rjlnk_e_p3p gnd 0.4416p
-C_erj3_p3n rjlnk_e_p3n gnd 0.3803p
-C_erjm3_p3 rjlnk_e_p3p rjlnk_e_p3n 0.0134p
+L_erj2_p3n erj2m_p3n rjlnk_e_p3n 11.923n
+K_erj2_p3 L_erj2_p3p L_erj2_p3n 0.3381
+C_erj3_p3p rjlnk_e_p3p gnd 0.0735p
+C_erj3_p3n rjlnk_e_p3n gnd 0.0745p
+C_erjm3_p3 rjlnk_e_p3p rjlnk_e_p3n 0.0634p
 
-* Mounted 0 Ohm RJ45 link resistors (R17-R24)
 X_r0e_p3p rjlnk_e_p3p p3p_pre res_0r
 X_r0e_p3n rjlnk_e_p3n p3n_pre res_0r
 
-* /P3+/- pre-trunk (9.94mm + DNP R25-R32 stub) + coupled trunk_a (6.20mm, w=1.20mm, s=0.55mm)
-C_pre_p3p p3p_pre gnd 0.7200p
-C_pre_p3n p3n_pre gnd 0.7200p
+* /P3+/- over B.Cu keepout (total C=0.964pF, L=58.22nH; trunk Z_diff=123.2 Ohm, Z_cm=154.6 Ohm)
+C_pre_p3p p3p_pre gnd 0.1976p
+C_pre_p3n p3n_pre gnd 0.1976p
 R_pre_p3p p3p_pre p3p_pm 0.0140
-L_pre_p3p p3p_pm p3p_ta 6.040n
+L_pre_p3p p3p_pm p3p_ta 11.327n
 R_pre_p3n p3n_pre p3n_pm 0.0140
-L_pre_p3n p3n_pm p3n_ta 6.040n
-C_ta1_p3p p3p_ta gnd 0.1819p
-C_ta1_p3n p3n_ta gnd 0.1819p
-C_tam1_p3 p3p_ta p3n_ta 0.0604p
+L_pre_p3n p3n_pm p3n_ta 11.327n
+C_ta1_p3p p3p_ta gnd 0.0408p
+C_ta1_p3n p3n_ta gnd 0.0408p
+C_tam1_p3 p3p_ta p3n_ta 0.1108p
 R_ta_p3p p3p_ta p3p_tam 0.0025
-L_ta_p3p p3p_tam p3p_tap 2.761n
+L_ta_p3p p3p_tam p3p_tap 4.902n
 R_ta_p3n p3n_ta p3n_tam 0.0025
-L_ta_p3n p3n_tam p3n_tap 2.761n
-K_ta_p3 L_ta_p3p L_ta_p3n 0.3159
-C_ta2_p3p p3p_tap gnd 0.1819p
-C_ta2_p3n p3n_tap gnd 0.1819p
-C_tam2_p3 p3p_tap p3n_tap 0.0604p
+L_ta_p3n p3n_tam p3n_tap 4.902n
+K_ta_p3 L_ta_p3p L_ta_p3n 0.5939
+C_ta2_p3p p3p_tap gnd 0.0408p
+C_ta2_p3n p3n_tap gnd 0.0408p
+C_tam2_p3 p3p_tap p3n_tap 0.1108p
 
-* /P3+/- coupled trunk_b (25.30mm = 2x 12.65mm, w=1.20mm, s=0.55mm) + post-trunk to L3
-C_tb1_p3p p3p_tap gnd 0.3712p
-C_tb1_p3n p3n_tap gnd 0.3712p
-C_tbm1_p3 p3p_tap p3n_tap 0.1232p
+C_tb1_p3p p3p_tap gnd 0.0833p
+C_tb1_p3n p3n_tap gnd 0.0833p
+C_tbm1_p3 p3p_tap p3n_tap 0.2261p
 R_tb1_p3p p3p_tap p3p_tb1m 0.0052
-L_tb1_p3p p3p_tb1m p3p_tbm 5.633n
+L_tb1_p3p p3p_tb1m p3p_tbm 10.001n
 R_tb1_p3n p3n_tap p3n_tb1m 0.0052
-L_tb1_p3n p3n_tb1m p3n_tbm 5.633n
-K_tb1_p3 L_tb1_p3p L_tb1_p3n 0.3159
-C_tb2_p3p p3p_tbm gnd 0.7423p
-C_tb2_p3n p3n_tbm gnd 0.7423p
-C_tbm2_p3 p3p_tbm p3n_tbm 0.2463p
+L_tb1_p3n p3n_tb1m p3n_tbm 10.001n
+K_tb1_p3 L_tb1_p3p L_tb1_p3n 0.5939
+C_tb2_p3p p3p_tbm gnd 0.1666p
+C_tb2_p3n p3n_tbm gnd 0.1666p
+C_tbm2_p3 p3p_tbm p3n_tbm 0.4522p
 R_tb2_p3p p3p_tbm p3p_tb2m 0.0052
-L_tb2_p3p p3p_tb2m p3p_end 5.633n
+L_tb2_p3p p3p_tb2m p3p_end 10.001n
 R_tb2_p3n p3n_tbm p3n_tb2m 0.0052
-L_tb2_p3n p3n_tb2m p3n_end 5.633n
-K_tb2_p3 L_tb2_p3p L_tb2_p3n 0.3159
-C_tb3_p3p p3p_end gnd 0.3712p
-C_tb3_p3n p3n_end gnd 0.3712p
-C_tbm3_p3 p3p_end p3n_end 0.1232p
+L_tb2_p3n p3n_tb2m p3n_end 10.001n
+K_tb2_p3 L_tb2_p3p L_tb2_p3n 0.5939
+C_tb3_p3p p3p_end gnd 0.0833p
+C_tb3_p3n p3n_end gnd 0.0833p
+C_tbm3_p3 p3p_end p3n_end 0.2261p
 R_post_p3p p3p_end p3p_postm 0.0050
-L_post_p3p p3p_postm p3p_l 4.230n
+L_post_p3p p3p_postm p3p_l 11.327n
 R_post_p3n p3n_end p3n_postm 0.0050
-L_post_p3n p3n_postm p3n_l 4.230n
-C_post_p3p p3p_l gnd 0.6590p
-C_post_p3n p3n_l gnd 0.6590p
+L_post_p3n p3n_postm p3n_l 11.327n
+C_post_p3p p3p_l gnd 0.1976p
+C_post_p3n p3n_l gnd 0.1976p
 
-* L3 CM choke (Wurth 744272222)
 X_l3 p3p_l p3n_l ae_p3p_l ae_p3n_l cm_choke_2m2
 
-* /AE_P3+/- trace (12.72mm, C=1.237pF, L_main=3.62nH L3->R_rj) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p3p ae_p3p_l gnd 0.6185p
-C_aep1_p3n ae_p3n_l gnd 0.6185p
+* /AE_P3+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
+C_aep1_p3p ae_p3p_l gnd 0.6159p
+C_aep1_p3n ae_p3n_l gnd 0.6159p
 R_aep_p3p ae_p3p_l ae_p3p_m 0.0064
 L_aep_p3p ae_p3p_m ae_p3p_r 3.620n
 R_aep_p3n ae_p3n_l ae_p3n_m 0.0064
 L_aep_p3n ae_p3n_m ae_p3n_r 3.620n
-C_aep2_p3p ae_p3p_r gnd 0.6185p
-C_aep2_p3n ae_p3n_r gnd 0.6185p
+C_aep2_p3p ae_p3p_r gnd 0.6159p
+C_aep2_p3n ae_p3n_r gnd 0.6159p
 X_r0a_p3p ae_p3p_r rjlnk_a_p3p res_0r
 X_r0a_p3n ae_p3n_r rjlnk_a_p3n res_0r
 
-* /AE_RJ_P3+/- breakout (len=19.66mm, w=0.28mm, kL=0.1029, Cg=1.377/1.214pF, Cmut=0.051pF)
+* /AE_RJ_P3+/- breakout over B.Cu GND (len=19.66mm, kL=0.1029, Cg=1.377/1.214pF, Cmut=0.051pF)
 C_arj1_p3p rjlnk_a_p3p gnd 0.3442p
 C_arj1_p3n rjlnk_a_p3n gnd 0.3036p
 C_arjm1_p3 rjlnk_a_p3p rjlnk_a_p3n 0.0128p
@@ -539,153 +529,147 @@ C_arj3_p3p j5_p3p gnd 0.3442p
 C_arj3_p3n j5_p3n gnd 0.3036p
 C_arjm3_p3 j5_p3p j5_p3n 0.0128p
 
-* J5 AE RJ45 pins (J5.SH bonded to GND)
 C_j5s_p3p j5_p3p gnd 1.25p
 C_j5s_p3n j5_p3n gnd 1.25p
 C_j5d_p3 j5_p3p j5_p3n 1.50p
 L_j5_p3p j5_p3p a3p 10.0n
 L_j5_p3n j5_p3n a3n 10.0n
 
-* Tap branch from /P3+/- -> 100nF C0G -> /AC_P3 -> R_first(402) -> /A_P3 -> R_second(402) -> /B_P3 -> K3
+* Tap branch from /P3+/- -> 100nF C0G -> /AC_P3 [KO] -> R_first(402) -> /A_P3 [KO] -> R_second(402) -> /B_P3 [KO] -> K3
 R_tap_p3p p3p_tap tapm_p3p 0.0135
-L_tap_p3p tapm_p3p ctap_p3p 5.640n
-C_tap_p3p ctap_p3p gnd 0.5000p
+L_tap_p3p tapm_p3p ctap_p3p 10.661n
+C_tap_p3p ctap_p3p gnd 0.1537p
 R_tap_p3n p3n_tap tapm_p3n 0.0135
-L_tap_p3n tapm_p3n ctap_p3n 5.640n
-C_tap_p3n ctap_p3n gnd 0.5000p
+L_tap_p3n tapm_p3n ctap_p3n 10.661n
+C_tap_p3n ctap_p3n gnd 0.1537p
 
 X_cc_p3p ctap_p3p ac1_p3p cap_100n
 X_cc_p3n ctap_p3n ac1_p3n cap_100n
 R_ac_p3p ac1_p3p acm_p3p 0.0034
-L_ac_p3p acm_p3p ac2_p3p 1.470n
-C_ac_p3p ac2_p3p gnd 0.3748p
+L_ac_p3p acm_p3p ac2_p3p 2.362n
+C_ac_p3p ac2_p3p gnd 0.1240p
 R_ac_p3n ac1_p3n acm_p3n 0.0034
-L_ac_p3n acm_p3n ac2_p3n 1.470n
-C_ac_p3n ac2_p3n gnd 0.3748p
+L_ac_p3n acm_p3n ac2_p3n 2.362n
+C_ac_p3n ac2_p3n gnd 0.1240p
 
 X_ra_p3p ac2_p3p a1_p3p res_402
 X_ra_p3n ac2_p3n a1_p3n res_402
 R_ap1_p3p a1_p3p ap1m_p3p 0.0050
-L_ap1_p3p ap1m_p3p a2_p3p 2.190n
-C_ap_p3p a2_p3p gnd 0.4153p
+L_ap1_p3p ap1m_p3p a2_p3p 3.521n
+C_ap_p3p a2_p3p gnd 0.1326p
 R_ap1_p3n a1_p3n ap1m_p3n 0.0050
-L_ap1_p3n ap1m_p3n a2_p3n 2.190n
-C_ap_p3n a2_p3n gnd 0.4088p
+L_ap1_p3n ap1m_p3n a2_p3n 3.521n
+C_ap_p3n a2_p3n gnd 0.1326p
 
 X_rb_p3p a2_p3p b1_p3p res_402
 X_rb_p3n a2_p3n b1_p3n res_402
 R_bp_p3p b1_p3p bpm_p3p 0.0111
-L_bp_p3p bpm_p3p b2_p3p 5.576n
-C_bp_p3p b2_p3p gnd 0.4572p
+L_bp_p3p bpm_p3p b2_p3p 7.313n
+C_bp_p3p b2_p3p gnd 0.1514p
 R_bp_p3n b1_p3n bpm_p3n 0.0111
-L_bp_p3n bpm_p3n b2_p3n 5.576n
-C_bp_p3n b2_p3n gnd 0.4572p
+L_bp_p3n bpm_p3n b2_p3n 7.313n
+C_bp_p3n b2_p3n gnd 0.1514p
 
-* K3 NC pads are unconnected (PCB pad C=0.153pF each, 1G DC convergence)
-C_k3_nc1 k3_nc1 gnd 0.1530p
-C_k3_nc2 k3_nc2 gnd 0.1530p
+* K3 NC pads unconnected (over B.Cu keepout, C_pad~0.04pF + 1G DC ref)
+C_k3_nc1 k3_nc1 gnd 0.0400p
+C_k3_nc2 k3_nc2 gnd 0.0400p
 R_dc_k3nc1 k3_nc1 gnd 1G
 R_dc_k3nc2 k3_nc2 gnd 1G
-* DC convergence bleed on floating AC-coupled B_P3+/- when K3 is open (2-pair)
 R_dc_b3p b2_p3p gnd 1G
 R_dc_b3n b2_p3n gnd 1G
 X_k3 k3_com1 k3_nc1 b2_p3p k3_com2 k3_nc2 b2_p3n gnd im03gr_sw
 
-* --- PAIR 4 (EUT J1 -> /EUT_RJ_P4 -> R_0R -> /P4 trunk -> L4 -> /AE_P4 -> /AE_RJ_P4 -> J5) ---
-* J1 EUT RJ45 pins (L_pin=10.0n, C_pin_to_SH=1.25p, C_diff=1.50p)
+* --- PAIR 4 (EUT J1 -> /EUT_RJ_P4 [KO] -> R_0R -> /P4 trunk [KO] -> L4 -> /AE_P4 -> /AE_RJ_P4 -> J5) ---
 L_j1_p4p e4p j1_p4p 10.0n
 L_j1_p4n e4n j1_p4n 10.0n
 C_j1s_p4p j1_p4p sh_j1_int 1.25p
 C_j1s_p4n j1_p4n sh_j1_int 1.25p
 C_j1d_p4 j1_p4p j1_p4n 1.50p
 
-* /EUT_RJ_P4+/- breakout (len=34.30mm, w=0.28mm, kL=0.1029, Cg=2.341/2.169pF, Cmut=0.090pF)
-C_erj1_p4p j1_p4p gnd 0.5852p
-C_erj1_p4n j1_p4n gnd 0.5421p
-C_erjm1_p4 j1_p4p j1_p4n 0.0224p
+* /EUT_RJ_P4+/- breakout over B.Cu keepout (len=34.30mm, kL=0.3381, Cg=0.428/0.431pF, Cmut=0.423pF)
+C_erj1_p4p j1_p4p gnd 0.1071p
+C_erj1_p4n j1_p4n gnd 0.1078p
+C_erjm1_p4 j1_p4p j1_p4n 0.1057p
 R_erj1_p4p j1_p4p erjm_p4p 0.03010
-L_erj1_p4p erjm_p4p erj_p4p 14.446n
+L_erj1_p4p erjm_p4p erj_p4p 20.437n
 R_erj1_p4n j1_p4n erjm_p4n 0.03010
-L_erj1_p4n erjm_p4n erj_p4n 12.792n
-K_erj1_p4 L_erj1_p4p L_erj1_p4n 0.1029
-C_erj2_p4p erj_p4p gnd 1.1704p
-C_erj2_p4n erj_p4n gnd 1.0843p
-C_erjm2_p4 erj_p4p erj_p4n 0.0448p
+L_erj1_p4n erjm_p4n erj_p4n 19.876n
+K_erj1_p4 L_erj1_p4p L_erj1_p4n 0.3381
+C_erj2_p4p erj_p4p gnd 0.2142p
+C_erj2_p4n erj_p4n gnd 0.2156p
+C_erjm2_p4 erj_p4p erj_p4n 0.2113p
 R_erj2_p4p erj_p4p erj2m_p4p 0.03010
-L_erj2_p4p erj2m_p4p rjlnk_e_p4p 14.446n
+L_erj2_p4p erj2m_p4p rjlnk_e_p4p 20.437n
 R_erj2_p4n erj_p4n erj2m_p4n 0.03010
-L_erj2_p4n erj2m_p4n rjlnk_e_p4n 12.792n
-K_erj2_p4 L_erj2_p4p L_erj2_p4n 0.1029
-C_erj3_p4p rjlnk_e_p4p gnd 0.5852p
-C_erj3_p4n rjlnk_e_p4n gnd 0.5421p
-C_erjm3_p4 rjlnk_e_p4p rjlnk_e_p4n 0.0224p
+L_erj2_p4n erj2m_p4n rjlnk_e_p4n 19.876n
+K_erj2_p4 L_erj2_p4p L_erj2_p4n 0.3381
+C_erj3_p4p rjlnk_e_p4p gnd 0.1071p
+C_erj3_p4n rjlnk_e_p4n gnd 0.1078p
+C_erjm3_p4 rjlnk_e_p4p rjlnk_e_p4n 0.1057p
 
-* Mounted 0 Ohm RJ45 link resistors (R17-R24)
 X_r0e_p4p rjlnk_e_p4p p4p_pre res_0r
 X_r0e_p4n rjlnk_e_p4n p4n_pre res_0r
 
-* /P4+/- pre-trunk (9.94mm + DNP R25-R32 stub) + coupled trunk_a (6.20mm, w=1.20mm, s=0.55mm)
-C_pre_p4p p4p_pre gnd 0.7200p
-C_pre_p4n p4n_pre gnd 0.7200p
+* /P4+/- over B.Cu keepout (total C=0.964pF, L=58.22nH; trunk Z_diff=123.2 Ohm, Z_cm=154.6 Ohm)
+C_pre_p4p p4p_pre gnd 0.1976p
+C_pre_p4n p4n_pre gnd 0.1976p
 R_pre_p4p p4p_pre p4p_pm 0.0140
-L_pre_p4p p4p_pm p4p_ta 6.040n
+L_pre_p4p p4p_pm p4p_ta 11.327n
 R_pre_p4n p4n_pre p4n_pm 0.0140
-L_pre_p4n p4n_pm p4n_ta 6.040n
-C_ta1_p4p p4p_ta gnd 0.1819p
-C_ta1_p4n p4n_ta gnd 0.1819p
-C_tam1_p4 p4p_ta p4n_ta 0.0604p
+L_pre_p4n p4n_pm p4n_ta 11.327n
+C_ta1_p4p p4p_ta gnd 0.0408p
+C_ta1_p4n p4n_ta gnd 0.0408p
+C_tam1_p4 p4p_ta p4n_ta 0.1108p
 R_ta_p4p p4p_ta p4p_tam 0.0025
-L_ta_p4p p4p_tam p4p_tap 2.761n
+L_ta_p4p p4p_tam p4p_tap 4.902n
 R_ta_p4n p4n_ta p4n_tam 0.0025
-L_ta_p4n p4n_tam p4n_tap 2.761n
-K_ta_p4 L_ta_p4p L_ta_p4n 0.3159
-C_ta2_p4p p4p_tap gnd 0.1819p
-C_ta2_p4n p4n_tap gnd 0.1819p
-C_tam2_p4 p4p_tap p4n_tap 0.0604p
+L_ta_p4n p4n_tam p4n_tap 4.902n
+K_ta_p4 L_ta_p4p L_ta_p4n 0.5939
+C_ta2_p4p p4p_tap gnd 0.0408p
+C_ta2_p4n p4n_tap gnd 0.0408p
+C_tam2_p4 p4p_tap p4n_tap 0.1108p
 
-* /P4+/- coupled trunk_b (25.30mm = 2x 12.65mm, w=1.20mm, s=0.55mm) + post-trunk to L4
-C_tb1_p4p p4p_tap gnd 0.3712p
-C_tb1_p4n p4n_tap gnd 0.3712p
-C_tbm1_p4 p4p_tap p4n_tap 0.1232p
+C_tb1_p4p p4p_tap gnd 0.0833p
+C_tb1_p4n p4n_tap gnd 0.0833p
+C_tbm1_p4 p4p_tap p4n_tap 0.2261p
 R_tb1_p4p p4p_tap p4p_tb1m 0.0052
-L_tb1_p4p p4p_tb1m p4p_tbm 5.633n
+L_tb1_p4p p4p_tb1m p4p_tbm 10.001n
 R_tb1_p4n p4n_tap p4n_tb1m 0.0052
-L_tb1_p4n p4n_tb1m p4n_tbm 5.633n
-K_tb1_p4 L_tb1_p4p L_tb1_p4n 0.3159
-C_tb2_p4p p4p_tbm gnd 0.7423p
-C_tb2_p4n p4n_tbm gnd 0.7423p
-C_tbm2_p4 p4p_tbm p4n_tbm 0.2463p
+L_tb1_p4n p4n_tb1m p4n_tbm 10.001n
+K_tb1_p4 L_tb1_p4p L_tb1_p4n 0.5939
+C_tb2_p4p p4p_tbm gnd 0.1666p
+C_tb2_p4n p4n_tbm gnd 0.1666p
+C_tbm2_p4 p4p_tbm p4n_tbm 0.4522p
 R_tb2_p4p p4p_tbm p4p_tb2m 0.0052
-L_tb2_p4p p4p_tb2m p4p_end 5.633n
+L_tb2_p4p p4p_tb2m p4p_end 10.001n
 R_tb2_p4n p4n_tbm p4n_tb2m 0.0052
-L_tb2_p4n p4n_tb2m p4n_end 5.633n
-K_tb2_p4 L_tb2_p4p L_tb2_p4n 0.3159
-C_tb3_p4p p4p_end gnd 0.3712p
-C_tb3_p4n p4n_end gnd 0.3712p
-C_tbm3_p4 p4p_end p4n_end 0.1232p
+L_tb2_p4n p4n_tb2m p4n_end 10.001n
+K_tb2_p4 L_tb2_p4p L_tb2_p4n 0.5939
+C_tb3_p4p p4p_end gnd 0.0833p
+C_tb3_p4n p4n_end gnd 0.0833p
+C_tbm3_p4 p4p_end p4n_end 0.2261p
 R_post_p4p p4p_end p4p_postm 0.0050
-L_post_p4p p4p_postm p4p_l 4.230n
+L_post_p4p p4p_postm p4p_l 11.327n
 R_post_p4n p4n_end p4n_postm 0.0050
-L_post_p4n p4n_postm p4n_l 4.230n
-C_post_p4p p4p_l gnd 0.6590p
-C_post_p4n p4n_l gnd 0.6590p
+L_post_p4n p4n_postm p4n_l 11.327n
+C_post_p4p p4p_l gnd 0.1976p
+C_post_p4n p4n_l gnd 0.1976p
 
-* L4 CM choke (Wurth 744272222)
 X_l4 p4p_l p4n_l ae_p4p_l ae_p4n_l cm_choke_2m2
 
-* /AE_P4+/- trace (12.72mm, C=1.237pF, L_main=3.62nH L4->R_rj) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p4p ae_p4p_l gnd 0.6185p
-C_aep1_p4n ae_p4n_l gnd 0.6185p
+* /AE_P4+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
+C_aep1_p4p ae_p4p_l gnd 0.6159p
+C_aep1_p4n ae_p4n_l gnd 0.6159p
 R_aep_p4p ae_p4p_l ae_p4p_m 0.0064
 L_aep_p4p ae_p4p_m ae_p4p_r 3.620n
 R_aep_p4n ae_p4n_l ae_p4n_m 0.0064
 L_aep_p4n ae_p4n_m ae_p4n_r 3.620n
-C_aep2_p4p ae_p4p_r gnd 0.6185p
-C_aep2_p4n ae_p4n_r gnd 0.6185p
+C_aep2_p4p ae_p4p_r gnd 0.6159p
+C_aep2_p4n ae_p4n_r gnd 0.6159p
 X_r0a_p4p ae_p4p_r rjlnk_a_p4p res_0r
 X_r0a_p4n ae_p4n_r rjlnk_a_p4n res_0r
 
-* /AE_RJ_P4+/- breakout (len=43.02mm, w=0.28mm, kL=0.1029, Cg=2.497/3.153pF, Cmut=0.112pF)
+* /AE_RJ_P4+/- breakout over B.Cu GND (len=43.02mm, kL=0.1029, Cg=2.497/3.153pF, Cmut=0.112pF)
 C_arj1_p4p rjlnk_a_p4p gnd 0.6242p
 C_arj1_p4n rjlnk_a_p4n gnd 0.7882p
 C_arjm1_p4 rjlnk_a_p4p rjlnk_a_p4n 0.0281p
@@ -706,86 +690,82 @@ C_arj3_p4p j5_p4p gnd 0.6242p
 C_arj3_p4n j5_p4n gnd 0.7882p
 C_arjm3_p4 j5_p4p j5_p4n 0.0281p
 
-* J5 AE RJ45 pins (J5.SH bonded to GND)
 C_j5s_p4p j5_p4p gnd 1.25p
 C_j5s_p4n j5_p4n gnd 1.25p
 C_j5d_p4 j5_p4p j5_p4n 1.50p
 L_j5_p4p j5_p4p a4p 10.0n
 L_j5_p4n j5_p4n a4n 10.0n
 
-* Tap branch from /P4+/- -> 100nF C0G -> /AC_P4 -> R_first(402) -> /A_P4 -> R_second(402) -> /B_P4 -> K4
+* Tap branch from /P4+/- -> 100nF C0G -> /AC_P4 [KO] -> R_first(402) -> /A_P4 [KO] -> R_second(402) -> /B_P4 [KO] -> K4
 R_tap_p4p p4p_tap tapm_p4p 0.0135
-L_tap_p4p tapm_p4p ctap_p4p 5.640n
-C_tap_p4p ctap_p4p gnd 0.5000p
+L_tap_p4p tapm_p4p ctap_p4p 10.661n
+C_tap_p4p ctap_p4p gnd 0.1537p
 R_tap_p4n p4n_tap tapm_p4n 0.0135
-L_tap_p4n tapm_p4n ctap_p4n 5.640n
-C_tap_p4n ctap_p4n gnd 0.5000p
+L_tap_p4n tapm_p4n ctap_p4n 10.661n
+C_tap_p4n ctap_p4n gnd 0.1537p
 
 X_cc_p4p ctap_p4p ac1_p4p cap_100n
 X_cc_p4n ctap_p4n ac1_p4n cap_100n
 R_ac_p4p ac1_p4p acm_p4p 0.0034
-L_ac_p4p acm_p4p ac2_p4p 1.470n
-C_ac_p4p ac2_p4p gnd 0.3748p
+L_ac_p4p acm_p4p ac2_p4p 2.362n
+C_ac_p4p ac2_p4p gnd 0.1240p
 R_ac_p4n ac1_p4n acm_p4n 0.0034
-L_ac_p4n acm_p4n ac2_p4n 1.470n
-C_ac_p4n ac2_p4n gnd 0.3748p
+L_ac_p4n acm_p4n ac2_p4n 2.362n
+C_ac_p4n ac2_p4n gnd 0.1240p
 
 X_ra_p4p ac2_p4p a1_p4p res_402
 X_ra_p4n ac2_p4n a1_p4n res_402
 R_ap1_p4p a1_p4p ap1m_p4p 0.0050
-L_ap1_p4p ap1m_p4p a2_p4p 2.190n
-C_ap_p4p a2_p4p gnd 0.4153p
+L_ap1_p4p ap1m_p4p a2_p4p 3.521n
+C_ap_p4p a2_p4p gnd 0.1326p
 R_ap1_p4n a1_p4n ap1m_p4n 0.0050
-L_ap1_p4n ap1m_p4n a2_p4n 2.190n
-C_ap_p4n a2_p4n gnd 0.4088p
+L_ap1_p4n ap1m_p4n a2_p4n 3.521n
+C_ap_p4n a2_p4n gnd 0.1326p
 
 X_rb_p4p a2_p4p b1_p4p res_402
 X_rb_p4n a2_p4n b1_p4n res_402
 R_bp_p4p b1_p4p bpm_p4p 0.0111
-L_bp_p4p bpm_p4p b2_p4p 5.576n
-C_bp_p4p b2_p4p gnd 0.4572p
+L_bp_p4p bpm_p4p b2_p4p 7.313n
+C_bp_p4p b2_p4p gnd 0.1514p
 R_bp_p4n b1_p4n bpm_p4n 0.0111
-L_bp_p4n bpm_p4n b2_p4n 5.576n
-C_bp_p4n b2_p4n gnd 0.4572p
+L_bp_p4n bpm_p4n b2_p4n 7.313n
+C_bp_p4n b2_p4n gnd 0.1514p
 
-* K4 NC pads are unconnected (PCB pad C=0.153pF each, 1G DC convergence)
-C_k4_nc1 k4_nc1 gnd 0.1530p
-C_k4_nc2 k4_nc2 gnd 0.1530p
+* K4 NC pads unconnected (over B.Cu keepout, C_pad~0.04pF + 1G DC ref)
+C_k4_nc1 k4_nc1 gnd 0.0400p
+C_k4_nc2 k4_nc2 gnd 0.0400p
 R_dc_k4nc1 k4_nc1 gnd 1G
 R_dc_k4nc2 k4_nc2 gnd 1G
-* DC convergence bleed on floating AC-coupled B_P4+/- when K4 is open (2-pair)
 R_dc_b4p b2_p4p gnd 1G
 R_dc_b4n b2_p4n gnd 1G
 X_k4 k4_com1 k4_nc1 b2_p4p k4_com2 k4_nc2 b2_p4n gnd im03gr_sw
 
-* --- /CM_NODE Bus (B.Cu keepout spine 69.8mm + 8x 1.8mm/via stubs + F.Cu to K5.2 & K6.4) ---
-* Exact PCB C_total = 7.742 pF (incl 10mm reference plate 1.112 pF), L_tot = 124.93 nH
+* --- /CM_NODE Bus (C=2.776pF, L=116.68nH) -> L5 -> /CM_NODE_RF (C=0.735pF, L=7.41nH) -> K5.2 ---
 R_cms_1a k1_com1 cms1am 0.0030
 L_cms_1a cms1am sp_1a 2.490n
-C_cms_1a sp_1a gnd 0.7300p
+C_cms_1a sp_1a gnd 0.2200p
 R_cms_1b k1_com2 cms1bm 0.0030
 L_cms_1b cms1bm sp_1b 2.490n
-C_cms_1b sp_1b gnd 0.7300p
+C_cms_1b sp_1b gnd 0.2200p
 R_cms_2a k2_com1 cms2am 0.0030
 L_cms_2a cms2am sp_2a 2.490n
-C_cms_2a sp_2a gnd 0.7300p
+C_cms_2a sp_2a gnd 0.2200p
 R_cms_2b k2_com2 cms2bm 0.0030
 L_cms_2b cms2bm sp_2b 2.490n
-C_cms_2b sp_2b gnd 0.7300p
+C_cms_2b sp_2b gnd 0.2200p
 R_cms_3a k3_com1 cms3am 0.0030
 L_cms_3a cms3am sp_3a 2.490n
-C_cms_3a sp_3a gnd 0.7300p
+C_cms_3a sp_3a gnd 0.2200p
 R_cms_3b k3_com2 cms3bm 0.0030
 L_cms_3b cms3bm sp_3b 2.490n
-C_cms_3b sp_3b gnd 0.7300p
+C_cms_3b sp_3b gnd 0.2200p
 R_cms_4a k4_com1 cms4am 0.0030
 L_cms_4a cms4am sp_4a 2.490n
-C_cms_4a sp_4a gnd 0.7300p
+C_cms_4a sp_4a gnd 0.2200p
 R_cms_4b k4_com2 cms4bm 0.0030
 L_cms_4b cms4bm sp_4b 2.490n
-C_cms_4b sp_4b gnd 0.7300p
+C_cms_4b sp_4b gnd 0.2200p
 
-* B.Cu keepout spine segments (9.6mm=11.40nH, 8.4mm=10.15nH)
 R_sp_1 sp_1a sp1m 0.0096
 L_sp_1 sp1m sp_1b 11.400n
 R_sp_2 sp_1b sp2m 0.0084
@@ -801,55 +781,53 @@ L_sp_6 sp6m sp_4a 10.150n
 R_sp_7 sp_4a sp7m 0.0096
 L_sp_7 sp7m sp_4b 11.400n
 
-* Exit from sp_4b -> via -> F.Cu junction -> K5.2 (cm_k5) & K6.4 (cm_k6)
-R_sp_ex sp_4b spexm 0.0240
-L_sp_ex spexm cm_junc 17.900n
-C_cm_junc cm_junc gnd 0.9020p
-R_cm_k5 cm_junc cmk5m 0.0179
-L_cm_k5 cmk5m cm_k5 9.840n
-C_cm_k5 cm_k5 gnd 0.5500p
-R_cm_k6 cm_junc cmk6m 0.0107
-L_cm_k6 cmk6m cm_k6 6.000n
+R_sp_ex sp_4b spexm 0.0220
+L_sp_ex spexm cm_junc 15.500n
+C_cm_junc cm_junc gnd 0.5661p
+R_cm_k6 cm_junc cmk6m 0.0065
+L_cm_k6 cmk6m cm_k6 3.500n
 C_cm_k6 cm_k6 gnd 0.4500p
-* DC convergence bleed on AC-coupled /CM_NODE
+R_cm_l5 cm_junc cml5m 0.0090
+L_cm_l5 cml5m cm_l5a 6.200n
+X_l5 cm_l5a cm_l5b l5_comp
+C_cmrf_1 cm_l5b gnd 0.3673p
+R_cmrf cm_l5b cmrfm 0.01263
+L_cmrf cmrfm cm_k5 7.409n
+C_cmrf_2 cm_k5 gnd 0.3673p
 R_dc_cm cm_junc gnd 1G
 
-* --- SHIELD PATH (/SH_EUT C=10.484pF -> R57||R58 -> /SH_NODE C=5.322pF -> K5.4 / K6.2) ---
-* J1.SH RJ45 shell pins (two parallel traces to J4.1: 47.50nH B.Cu || 59.0nH F.Cu)
+* --- SHIELD PATH (/SH_EUT C=1.990pF, 91.22mm KO -> R57||R58 -> /SH_NODE C=5.791pF -> K5.4 / K6.2) ---
 R_sh_j1a sh_rj sh_j1_int 0.005
-L_sh_b1 sh_j1_int sh_b1m 1.0n
-C_sh_j1 sh_j1_int gnd 3.5000p
-R_sh_tr1 sh_b1m sh_tr1m 0.0551
-L_sh_tr1 sh_tr1m sh_j4_int 47.500n
-R_sh_tr2 sh_b1m sh_tr2m 0.0720
-L_sh_tr2 sh_tr2m sh_j4_int 59.000n
-C_sh_mid sh_tr1m gnd 3.5000p
+L_sh_b1 sh_j1_int sh_b1m 2.5n
+C_sh_j1 sh_j1_int gnd 0.4975p
+R_sh_tr1 sh_b1m sh_tr1m 0.0440
+L_sh_tr1 sh_tr1m sh_mid 39.000n
+C_sh_mid sh_mid gnd 0.5572p
+R_sh_tr2 sh_mid sh_tr2m 0.0440
+L_sh_tr2 sh_tr2m sh_j4_int 39.000n
 
-* J4.1 shield terminal block (Phoenix 1729128: L_pin=8.0n, C_gnd=1.50p)
 L_j4_pin sh_tb sh_j4_int 8.0n
 C_j4_int sh_j4_int gnd 1.50p
-C_sh_j4pcb sh_j4_int gnd 2.2840p
+C_sh_j4pcb sh_j4_int gnd 0.4577p
 
-* J4.1 -> R57.1 (10.65nH) and R58.1 (12.90nH)
-R_sh_r57 sh_j4_int shr57m 0.0146
-L_sh_r57 shr57m sh_r57a 10.650n
-C_sh_r57 sh_r57a gnd 0.6000p
-R_sh_r58 sh_j4_int shr58m 0.0176
-L_sh_r58 shr58m sh_r58a 12.900n
-C_sh_r58 sh_r58a gnd 0.6000p
+* Moved R57/R58 adjacent to J4.1 (7.6mm to R57.1, +8.0mm to R58.1)
+R_sh_r57 sh_j4_int shr57m 0.0075
+L_sh_r57 shr57m sh_r57a 8.200n
+C_sh_r57 sh_r57a gnd 0.2388p
+R_sh_r58 sh_r57a shr58m 0.0080
+L_sh_r58 shr58m sh_r58a 8.800n
+C_sh_r58 sh_r58a gnd 0.2388p
 
-* R57, R58 (Bourns CRM2512-FX-2000ELF 200 Ohm 2 W x2 parallel = 100 Ohm)
 X_r57 sh_r57a sh_r57b res_200w
 X_r58 sh_r58a sh_r58b res_200w
 
-* /SH_NODE (C=5.322pF: R57.2->R58.2 4.73nH -> sh_junc 27.50nH -> K6.2 4.54nH / K5.4 15.14nH)
 C_shn_57 sh_r57b gnd 0.5000p
 R_shn_57 sh_r57b shn57m 0.0066
 L_shn_57 shn57m sh_r58b 4.730n
 C_shn_58 sh_r58b gnd 0.9000p
-R_shn_run sh_r58b shnrunm 0.0360
-L_shn_run shnrunm sh_junc 27.500n
-C_shn_jc sh_junc gnd 2.1220p
+R_shn_run sh_r58b shnrunm 0.0440
+L_shn_run shnrunm sh_junc 36.814n
+C_shn_jc sh_junc gnd 2.5907p
 R_shn_k6 sh_junc shnk6m 0.0047
 L_shn_k6 shnk6m sh_k6 4.540n
 C_shn_k6 sh_k6 gnd 0.8000p
@@ -859,19 +837,15 @@ C_shn_k5 sh_k5 gnd 1.0000p
 R_dc_sh sh_junc gnd 1G
 
 * --- K5 (SMA Selector) & K6 (49.9 Ohm Terminator) G6K-2F-RF-DC5 ---
-* K5: COM1=SMA_OUT, NC1=CM_NODE(cm_k5), NO1=SH_NODE(sh_k5)
 X_k5 k5_com cm_k5 sh_k5 gnd g6k_rf_sw
-* K6: COM1=TERM_49, NC1=SH_NODE(sh_k6), NO1=CM_NODE(cm_k6)
 X_k6 k6_com sh_k6 cm_k6 gnd g6k_rf_sw
 
-* /TERM_49 (3.89mm, L=2.57nH, C=0.415pF) -> R59 (49.9 Ohm 1%) -> GND
 C_t49_1 k6_com gnd 0.2075p
 R_t49 k6_com t49m 0.0048
 L_t49 t49m r59_top 2.570n
 C_t49_2 r59_top gnd 0.2075p
 X_r59 r59_top gnd res_49r9
 
-* /SMA_OUT (6.82mm, L=4.00nH, C=0.721pF) -> J10 SMA (142-0701-851)
 C_sma_1 k5_com gnd 0.3605p
 R_sma k5_com smam 0.0056
 L_sma smam sma_pad 4.000n
@@ -880,9 +854,6 @@ C_j10_l sma_pad gnd 0.50p
 L_j10_p sma_pad sma_ext 1.0n
 .ends isn_t8_board
 
-* ============================================================================
-* TESTBENCH 1: 2-PAIR CM (Pairs 1 & 2 driven, Pairs 3 & 4 unused/open), AE CM-SHORT
-* ============================================================================
 Vcm_sh eut_sh 0 dc 0 ac 1
 X_sh eut_sh eut_sh eut_sh eut_sh e3p_sh e3n_sh e4p_sh e4n_sh ae_sh ae_sh ae_sh ae_sh a3p_sh a3n_sh a4p_sh a4n_sh sh_rj_sh sh_tb_sh sma_sh cm_sh shn_sh 0 isn_t8_board
 R_ae_sh ae_sh 0 1u
@@ -898,9 +869,6 @@ R_sh_rj_sh sh_rj_sh 0 1G
 R_sh_tb_sh sh_tb_sh 0 1G
 R_rx_sh sma_sh 0 50
 
-* ============================================================================
-* TESTBENCH 2: 2-PAIR CM (Pairs 1 & 2 driven, Pairs 3 & 4 unused/open), AE CM-OPEN
-* ============================================================================
 Vcm_op eut_op 0 dc 0 ac 1
 X_op eut_op eut_op eut_op eut_op e3p_op e3n_op e4p_op e4n_op ae_op ae_op ae_op ae_op a3p_op a3n_op a4p_op a4n_op sh_rj_op sh_tb_op sma_op cm_op shn_op 0 isn_t8_board
 R_ae_op ae_op 0 1G

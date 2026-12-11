@@ -1,6 +1,6 @@
 * IEC100_Term Panel 2 Fixture Parasitic Verification (MIN corner)
 * Board: hw/fixtures/iec100_term/iec100_term.kicad_pcb
-* PCB SHA256: 798447dc161bd2c9ce47482cd50f8243a411f928de45faf13d21404b806b968d
+* PCB SHA256: 8d24ceb10f5597fcedfd5a15961c94dbe4c0cd31fa6bb0d58e8bfe916df118de
 * Modes: ATTEN-A (20dB), ATTEN-B (20dB), 2-Stage Cascade (40dB, Spec S1),
 *        50 Ohm 4W Dummy Load, IEC 100 Ohm 2W Term, Aux 100 Ohm Header, 250V DC-Block
 * Corner: min (2512 Cp=0.1pF Ls=1.2nH; 1206 Cp=0.05pF Ls=0.6nH;
@@ -58,7 +58,7 @@ Xr2 n_r2b 0 R2512 PARAMS: rval=120
 L_ser_in n_inj n_r3a 3.45n
 R_ser_in n_r3a n_r3b 0.0026
 C_r3in n_r3b 0 1.292p
-Xr3 n_r3b n_r3c R2512 PARAMS: rval=249
+Xr3 n_r3b n_r3c R2512 PARAMS: rval=274
 C_r3out n_r3c 0 1.292p
 L_ser_out n_r3c n_r3d 3.45n
 R_ser_out n_r3d n_outj 0.0026

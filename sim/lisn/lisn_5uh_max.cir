@@ -1,8 +1,9 @@
-LISN_MAIN 5uh corner max PCB parasitic verification
-* PCB SHA256 cc3c9d3cbfdb7ae7d62f2f92b9dccff95ee6ded40429a3186149f5c749ba015b
-* XML SHA256 890907e03fcd426eb02471984929a5ba85d2f215e9949f11220ca71dbcb4a01d
+LISN_MAIN 5uh corner max PCB parasitic verification (with C14=6.8pF)
+* PCB SHA256 8118fb9d49a490116f76835d559606c156d0bfa49a7eb1a830201e1278c45d60
+* XML SHA256 2661d9b651de99216361ed02faa472e078c4d8630f3b506fa03e76043afdab0e
 * Calculated PCB mesh Rdc/L and non-GND shunt C: pcb_parasitics.py, actual saved copper.
 * Stack: 35 um Cu, 1.50 mm FR4 er=4.2, 10.0 mm reference plate bonded to RF GND.
+* Includes C14 = 6.8 pF 50V C0G 1206 (CC1206DRNPO9BN6R8) on /DIRECT_BUS near K_OUT1.14.
 * Datasheet and estimated component sources: see ai/work/V1.md.
 * Linear small-signal AC at fixed contact states. No external models required.
 * ngspice -b sim/lisn/lisn_5uh_max.cir
@@ -10,12 +11,14 @@ LISN_MAIN 5uh corner max PCB parasitic verification
 
 * Component parasitics: datasheets, calculated conversions and estimates in V1.md.
 * SER2918H vendor SRF 16 MHz typ; full-air-coil body C split 42.5/57.5 percent.
+* C14: 6.8 pF 50V C0G 1206 (CC1206DRNPO9BN6R8) on /DIRECT_BUS near K_OUT1.14.
 .param rbank=0.00286 cbank=6.5964312267p cw=0.7p
 .param body=2.5p bodymid=.425 copperloss=2
 .param rk1=0.1 ck1open=3p ck1g=3p lk1=15n
 .param rrf=0.1 g6open=0.3p hfopen=0.2p rfg=1.0p rfpin=2.5n
 .param ls1206=1.2n cp1206=0.12p ls2512=2.0n cp2512=0.3p
 .param c10=105n l10=1.2n r10=0.03 cbulk=5.17u rbulk=0.02
+.param c14=6.8p l14=1.2n r14=0.05
 .param d1=800p d6=400p smallj=40p
 .param qcos=1100p qcosoff=1200p qron=0.042 qpin=2n
 .param shunt=5n fusel=20n fuser=0.03
@@ -192,148 +195,162 @@ Lpcb__3v3_route17 _3v3_route17_mid _3v3_13 0.017792110236n
 * _3v3_route18: 47.97253 mm
 Rpcb__3v3_route18 _3v3_13 _3v3_route18_mid 0.07858356768
 Lpcb__3v3_route18 _3v3_route18_mid _3v3_14 45.308868939n
-* PCB /+5V_VBUS: 23.83949 pF. Cap shunts apportioned by copper area.
-Cpcb__5v_vbus_1 _5v_vbus_1 0 0.59596883575p
-* _5v_vbus_2: J_CTRL1.1
-Cpcb__5v_vbus_2 _5v_vbus_2 0 1.7019028203p
-* _5v_vbus_3: D9.1
-Cpcb__5v_vbus_3 _5v_vbus_3 0 0.84408925699p
-* _5v_vbus_4: D8.1
-Cpcb__5v_vbus_4 _5v_vbus_4 0 1.7625292567p
-* _5v_vbus_5: K2.A1
-Cpcb__5v_vbus_5 _5v_vbus_5 0 3.6760896038p
-* _5v_vbus_6: K1.A1
-Cpcb__5v_vbus_6 _5v_vbus_6 0 3.0347500958p
-* _5v_vbus_7: D11.1
-Cpcb__5v_vbus_7 _5v_vbus_7 0 1.3221840863p
-Cpcb__5v_vbus_8 _5v_vbus_8 0 0.48679858952p
-Cpcb__5v_vbus_9 _5v_vbus_9 0 0.2450945327p
-Cpcb__5v_vbus_10 _5v_vbus_10 0 0.39978711108p
-Cpcb__5v_vbus_11 _5v_vbus_11 0 0.25114159493p
-Cpcb__5v_vbus_12 _5v_vbus_12 0 0.71573803665p
-Cpcb__5v_vbus_13 _5v_vbus_13 0 0.31949327492p
-Cpcb__5v_vbus_14 _5v_vbus_14 0 0.462825038p
-Cpcb__5v_vbus_15 _5v_vbus_15 0 0.2699611194p
-* _5v_vbus_16: K4.1
-Cpcb__5v_vbus_16 _5v_vbus_16 0 0.33923085542p
-* _5v_vbus_17: K_OUT1.1
-Cpcb__5v_vbus_17 _5v_vbus_17 0 0.39787006695p
-Cpcb__5v_vbus_18 _5v_vbus_18 0 0.28439510734p
-* _5v_vbus_19: D16.1
-Cpcb__5v_vbus_19 _5v_vbus_19 0 0.61300670926p
-* _5v_vbus_20: D10.1
-Cpcb__5v_vbus_20 _5v_vbus_20 0 0.78540028875p
-Cpcb__5v_vbus_21 _5v_vbus_21 0 0.23192269975p
-Cpcb__5v_vbus_22 _5v_vbus_22 0 0.70711292328p
-Cpcb__5v_vbus_23 _5v_vbus_23 0 0.73954880074p
-* _5v_vbus_24: D14.1
-Cpcb__5v_vbus_24 _5v_vbus_24 0 0.64776070433p
-* _5v_vbus_25: D15.1
-Cpcb__5v_vbus_25 _5v_vbus_25 0 0.64626442202p
-Cpcb__5v_vbus_26 _5v_vbus_26 0 0.58735660802p
-* _5v_vbus_27: K3.1
-Cpcb__5v_vbus_27 _5v_vbus_27 0 0.85883234426p
-* _5v_vbus_28: K_PM1.1
-Cpcb__5v_vbus_28 _5v_vbus_28 0 0.34647106664p
-* _5v_vbus_29: K_LINE1.1
-Cpcb__5v_vbus_29 _5v_vbus_29 0 0.56596415036p
+* PCB /+5V_VBUS: 24.70288 pF. Cap shunts apportioned by copper area.
+Cpcb__5v_vbus_1 _5v_vbus_1 0 0.5974184654p
+* _5v_vbus_2: C12.1
+Cpcb__5v_vbus_2 _5v_vbus_2 0 0.4023621966p
+* _5v_vbus_3: J_CTRL1.1
+Cpcb__5v_vbus_3 _5v_vbus_3 0 1.8153759665p
+* _5v_vbus_4: D9.1
+Cpcb__5v_vbus_4 _5v_vbus_4 0 0.84614241269p
+* _5v_vbus_5: D8.1
+Cpcb__5v_vbus_5 _5v_vbus_5 0 1.7668164182p
+* _5v_vbus_6: K2.A1
+Cpcb__5v_vbus_6 _5v_vbus_6 0 3.6850312936p
+* _5v_vbus_7: K1.A1
+Cpcb__5v_vbus_7 _5v_vbus_7 0 3.0421317967p
+* _5v_vbus_8: D11.1
+Cpcb__5v_vbus_8 _5v_vbus_8 0 1.3254001559p
+Cpcb__5v_vbus_9 _5v_vbus_9 0 0.48798267437p
+Cpcb__5v_vbus_10 _5v_vbus_10 0 0.24569069861p
+Cpcb__5v_vbus_11 _5v_vbus_11 0 0.40075954993p
+Cpcb__5v_vbus_12 _5v_vbus_12 0 0.25175246966p
+Cpcb__5v_vbus_13 _5v_vbus_13 0 0.71747899191p
+Cpcb__5v_vbus_14 _5v_vbus_14 0 0.32027040771p
+Cpcb__5v_vbus_15 _5v_vbus_15 0 0.46395080978p
+Cpcb__5v_vbus_16 _5v_vbus_16 0 0.27061777059p
+* _5v_vbus_17: K4.1
+Cpcb__5v_vbus_17 _5v_vbus_17 0 0.34005599773p
+* _5v_vbus_18: K_OUT1.1
+Cpcb__5v_vbus_18 _5v_vbus_18 0 0.39883784279p
+Cpcb__5v_vbus_19 _5v_vbus_19 0 0.28508686764p
+* _5v_vbus_20: D16.1
+Cpcb__5v_vbus_20 _5v_vbus_20 0 0.61449778169p
+* _5v_vbus_21: D10.1
+Cpcb__5v_vbus_21 _5v_vbus_21 0 0.78731068989p
+Cpcb__5v_vbus_22 _5v_vbus_22 0 0.2324868266p
+Cpcb__5v_vbus_23 _5v_vbus_23 0 0.70883289888p
+Cpcb__5v_vbus_24 _5v_vbus_24 0 0.17602862107p
+Cpcb__5v_vbus_25 _5v_vbus_25 0 0.62722725852p
+* _5v_vbus_26: D14.1
+Cpcb__5v_vbus_26 _5v_vbus_26 0 0.64933631208p
+* _5v_vbus_27: C13.1
+Cpcb__5v_vbus_27 _5v_vbus_27 0 0.28594631532p
+* _5v_vbus_28: D15.1
+Cpcb__5v_vbus_28 _5v_vbus_28 0 0.64783639023p
+Cpcb__5v_vbus_29 _5v_vbus_29 0 0.58878528936p
+* _5v_vbus_30: K3.1
+Cpcb__5v_vbus_30 _5v_vbus_30 0 0.80677421319p
+* _5v_vbus_31: K_PM1.1
+Cpcb__5v_vbus_31 _5v_vbus_31 0 0.34731381999p
+* _5v_vbus_32: K_LINE1.1
+Cpcb__5v_vbus_32 _5v_vbus_32 0 0.56734079686p
 Rdc__5v_vbus _5v_vbus_1 0 1G
 * _5v_vbus_route1: 6.66421 mm
 Rpcb__5v_vbus_route1 _5v_vbus_1 _5v_vbus_route1_mid 0.010916610667
-Lpcb__5v_vbus_route1 _5v_vbus_route1_mid _5v_vbus_18 8.6649750946n
+Lpcb__5v_vbus_route1 _5v_vbus_route1_mid _5v_vbus_19 8.6649750946n
 * _5v_vbus_route2: 20.55330 mm
 Rpcb__5v_vbus_route2 _5v_vbus_1 _5v_vbus_route2_mid 0.038847990495
-Lpcb__5v_vbus_route2 _5v_vbus_route2_mid _5v_vbus_29 21.482919543n
+Lpcb__5v_vbus_route2 _5v_vbus_route2_mid _5v_vbus_32 21.482919543n
 * _5v_vbus_route3: 4.38909 mm
 Rpcb__5v_vbus_route3 _5v_vbus_1 _5v_vbus_route3_mid 0.007189743
-Lpcb__5v_vbus_route3 _5v_vbus_route3_mid _5v_vbus_23 5.2299439774n
-* _5v_vbus_route4: 43.89948 mm
-Rpcb__5v_vbus_route4 _5v_vbus_2 _5v_vbus_route4_mid 0.071911536667
-Lpcb__5v_vbus_route4 _5v_vbus_route4_mid _5v_vbus_4 36.629423485n
-* _5v_vbus_route5: 11.24264 mm
-Rpcb__5v_vbus_route5 _5v_vbus_3 _5v_vbus_route5_mid 0.018416515048
-Lpcb__5v_vbus_route5 _5v_vbus_route5_mid _5v_vbus_5 9.7463755398n
-* _5v_vbus_route6: 11.82842 mm
-Rpcb__5v_vbus_route6 _5v_vbus_4 _5v_vbus_route6_mid 0.019376078476
-Lpcb__5v_vbus_route6 _5v_vbus_route6_mid _5v_vbus_6 15.360272794n
-* _5v_vbus_route7: 81.82843 mm
-Rpcb__5v_vbus_route7 _5v_vbus_5 _5v_vbus_route7_mid 0.13404275625
-Lpcb__5v_vbus_route7 _5v_vbus_route7_mid _5v_vbus_6 91.419169497n
-* _5v_vbus_route8: 31.64949 mm
-Rpcb__5v_vbus_route8 _5v_vbus_5 _5v_vbus_route8_mid 0.051844885818
-Lpcb__5v_vbus_route8 _5v_vbus_route8_mid _5v_vbus_22 27.937872702n
-* _5v_vbus_route9: 14.57842 mm
-Rpcb__5v_vbus_route9 _5v_vbus_7 _5v_vbus_route9_mid 0.023880840381
-Lpcb__5v_vbus_route9 _5v_vbus_route9_mid _5v_vbus_8 11.956250963n
-* _5v_vbus_route10: 19.82107 mm
-Rpcb__5v_vbus_route10 _5v_vbus_7 _5v_vbus_route10_mid 0.032468796234
-Lpcb__5v_vbus_route10 _5v_vbus_route10_mid _5v_vbus_12 14.334356232n
-* _5v_vbus_route11: 3.75000 mm
-Rpcb__5v_vbus_route11 _5v_vbus_8 _5v_vbus_route11_mid 0.0061428571429
-Lpcb__5v_vbus_route11 _5v_vbus_route11_mid _5v_vbus_11 2.6688165354n
-* _5v_vbus_route12: 5.25000 mm
-Rpcb__5v_vbus_route12 _5v_vbus_8 _5v_vbus_route12_mid 0.0086
-Lpcb__5v_vbus_route12 _5v_vbus_route12_mid _5v_vbus_9 3.7363431495n
-* _5v_vbus_route13: 3.31066 mm
-Rpcb__5v_vbus_route13 _5v_vbus_9 _5v_vbus_route13_mid 0.005423176381
-Lpcb__5v_vbus_route13 _5v_vbus_route13_mid _5v_vbus_10 2.3561451069n
+Lpcb__5v_vbus_route3 _5v_vbus_route3_mid _5v_vbus_24 5.2299439774n
+* _5v_vbus_route4: 6.00000 mm
+Rpcb__5v_vbus_route4 _5v_vbus_2 _5v_vbus_route4_mid 0.0098285714286
+Lpcb__5v_vbus_route4 _5v_vbus_route4_mid _5v_vbus_3 5.2456354629n
+* _5v_vbus_route5: 43.89948 mm
+Rpcb__5v_vbus_route5 _5v_vbus_3 _5v_vbus_route5_mid 0.071911536667
+Lpcb__5v_vbus_route5 _5v_vbus_route5_mid _5v_vbus_5 36.629423485n
+* _5v_vbus_route6: 11.24264 mm
+Rpcb__5v_vbus_route6 _5v_vbus_4 _5v_vbus_route6_mid 0.018416515048
+Lpcb__5v_vbus_route6 _5v_vbus_route6_mid _5v_vbus_6 9.7463755398n
+* _5v_vbus_route7: 11.82842 mm
+Rpcb__5v_vbus_route7 _5v_vbus_5 _5v_vbus_route7_mid 0.019376078476
+Lpcb__5v_vbus_route7 _5v_vbus_route7_mid _5v_vbus_7 15.360272794n
+* _5v_vbus_route8: 81.82843 mm
+Rpcb__5v_vbus_route8 _5v_vbus_6 _5v_vbus_route8_mid 0.13404275625
+Lpcb__5v_vbus_route8 _5v_vbus_route8_mid _5v_vbus_7 91.419169497n
+* _5v_vbus_route9: 31.64949 mm
+Rpcb__5v_vbus_route9 _5v_vbus_6 _5v_vbus_route9_mid 0.051844885818
+Lpcb__5v_vbus_route9 _5v_vbus_route9_mid _5v_vbus_23 27.937872702n
+* _5v_vbus_route10: 14.57842 mm
+Rpcb__5v_vbus_route10 _5v_vbus_8 _5v_vbus_route10_mid 0.023880840381
+Lpcb__5v_vbus_route10 _5v_vbus_route10_mid _5v_vbus_9 11.956250963n
+* _5v_vbus_route11: 19.82107 mm
+Rpcb__5v_vbus_route11 _5v_vbus_8 _5v_vbus_route11_mid 0.032468796234
+Lpcb__5v_vbus_route11 _5v_vbus_route11_mid _5v_vbus_13 14.334356232n
+* _5v_vbus_route12: 3.75000 mm
+Rpcb__5v_vbus_route12 _5v_vbus_9 _5v_vbus_route12_mid 0.0061428571429
+Lpcb__5v_vbus_route12 _5v_vbus_route12_mid _5v_vbus_12 2.6688165354n
+* _5v_vbus_route13: 5.25000 mm
+Rpcb__5v_vbus_route13 _5v_vbus_9 _5v_vbus_route13_mid 0.0086
+Lpcb__5v_vbus_route13 _5v_vbus_route13_mid _5v_vbus_10 3.7363431495n
 * _5v_vbus_route14: 3.31066 mm
-Rpcb__5v_vbus_route14 _5v_vbus_9 _5v_vbus_route14_mid 0.005423176381
-Lpcb__5v_vbus_route14 _5v_vbus_route14_mid _5v_vbus_10 2.3561451069n
-* _5v_vbus_route15: 12.74264 mm
-Rpcb__5v_vbus_route15 _5v_vbus_10 _5v_vbus_route15_mid 0.020873657905
-Lpcb__5v_vbus_route15 _5v_vbus_route15_mid _5v_vbus_12 9.9582334168n
-* _5v_vbus_route16: 4.00000 mm
-Rpcb__5v_vbus_route16 _5v_vbus_11 _5v_vbus_route16_mid 0.0065523809524
-Lpcb__5v_vbus_route16 _5v_vbus_route16_mid _5v_vbus_13 2.8467376377n
-* _5v_vbus_route17: 4.41421 mm
-Rpcb__5v_vbus_route17 _5v_vbus_11 _5v_vbus_route17_mid 0.0072309022165
-Lpcb__5v_vbus_route17 _5v_vbus_route17_mid _5v_vbus_13 3.1415269722n
-* _5v_vbus_route18: 2.10355 mm
-Rpcb__5v_vbus_route18 _5v_vbus_12 _5v_vbus_route18_mid 0.0034458152381
-Lpcb__5v_vbus_route18 _5v_vbus_route18_mid _5v_vbus_14 1.4970637395n
-* _5v_vbus_route19: 7.06066 mm
-Rpcb__5v_vbus_route19 _5v_vbus_13 _5v_vbus_route19_mid 0.011566033524
-Lpcb__5v_vbus_route19 _5v_vbus_route19_mid _5v_vbus_18 5.1010359994n
-* _5v_vbus_route20: 19.60659 mm
-Rpcb__5v_vbus_route20 _5v_vbus_14 _5v_vbus_route20_mid 0.03211746952
-Lpcb__5v_vbus_route20 _5v_vbus_route20_mid _5v_vbus_26 15.484048474n
-* _5v_vbus_route21: 0.35355 mm
-Rpcb__5v_vbus_route21 _5v_vbus_14 _5v_vbus_route21_mid 0.00057914857143
-Lpcb__5v_vbus_route21 _5v_vbus_route21_mid _5v_vbus_15 0.25161602295n
+Rpcb__5v_vbus_route14 _5v_vbus_10 _5v_vbus_route14_mid 0.005423176381
+Lpcb__5v_vbus_route14 _5v_vbus_route14_mid _5v_vbus_11 2.3561451069n
+* _5v_vbus_route15: 3.31066 mm
+Rpcb__5v_vbus_route15 _5v_vbus_10 _5v_vbus_route15_mid 0.005423176381
+Lpcb__5v_vbus_route15 _5v_vbus_route15_mid _5v_vbus_11 2.3561451069n
+* _5v_vbus_route16: 12.74264 mm
+Rpcb__5v_vbus_route16 _5v_vbus_11 _5v_vbus_route16_mid 0.020873657905
+Lpcb__5v_vbus_route16 _5v_vbus_route16_mid _5v_vbus_13 9.9582334168n
+* _5v_vbus_route17: 4.00000 mm
+Rpcb__5v_vbus_route17 _5v_vbus_12 _5v_vbus_route17_mid 0.0065523809524
+Lpcb__5v_vbus_route17 _5v_vbus_route17_mid _5v_vbus_14 2.8467376377n
+* _5v_vbus_route18: 4.41421 mm
+Rpcb__5v_vbus_route18 _5v_vbus_12 _5v_vbus_route18_mid 0.0072309022165
+Lpcb__5v_vbus_route18 _5v_vbus_route18_mid _5v_vbus_14 3.1415269722n
+* _5v_vbus_route19: 2.10355 mm
+Rpcb__5v_vbus_route19 _5v_vbus_13 _5v_vbus_route19_mid 0.0034458152381
+Lpcb__5v_vbus_route19 _5v_vbus_route19_mid _5v_vbus_15 1.4970637395n
+* _5v_vbus_route20: 7.06066 mm
+Rpcb__5v_vbus_route20 _5v_vbus_14 _5v_vbus_route20_mid 0.011566033524
+Lpcb__5v_vbus_route20 _5v_vbus_route20_mid _5v_vbus_19 5.1010359994n
+* _5v_vbus_route21: 19.60659 mm
+Rpcb__5v_vbus_route21 _5v_vbus_15 _5v_vbus_route21_mid 0.03211746952
+Lpcb__5v_vbus_route21 _5v_vbus_route21_mid _5v_vbus_29 15.484048474n
 * _5v_vbus_route22: 0.35355 mm
-Rpcb__5v_vbus_route22 _5v_vbus_14 _5v_vbus_route22_mid 0.00057914857143
-Lpcb__5v_vbus_route22 _5v_vbus_route22_mid _5v_vbus_15 0.25161602295n
-* _5v_vbus_route23: 4.76421 mm
-Rpcb__5v_vbus_route23 _5v_vbus_15 _5v_vbus_route23_mid 0.0078042297143
-Lpcb__5v_vbus_route23 _5v_vbus_route23_mid _5v_vbus_16 4.0195820265n
-* _5v_vbus_route24: 7.60444 mm
-Rpcb__5v_vbus_route24 _5v_vbus_15 _5v_vbus_route24_mid 0.012456796952
-Lpcb__5v_vbus_route24 _5v_vbus_route24_mid _5v_vbus_17 6.1263054765n
-* _5v_vbus_route25: 0.05000 mm
-Rpcb__5v_vbus_route25 _5v_vbus_18 _5v_vbus_route25_mid 8.1904761905e-05
-Lpcb__5v_vbus_route25 _5v_vbus_route25_mid _5v_vbus_19 0.057257826477n
-* _5v_vbus_route26: 8.40000 mm
-Rpcb__5v_vbus_route26 _5v_vbus_20 _5v_vbus_route26_mid 0.01376
-Lpcb__5v_vbus_route26 _5v_vbus_route26_mid _5v_vbus_21 6.3034698654n
-* _5v_vbus_route27: 2.00000 mm
-Rpcb__5v_vbus_route27 _5v_vbus_21 _5v_vbus_route27_mid 0.0037802197802
-Lpcb__5v_vbus_route27 _5v_vbus_route27_mid _5v_vbus_24 1.7928167523n
-* _5v_vbus_route28: 1.10000 mm
-Rpcb__5v_vbus_route28 _5v_vbus_21 _5v_vbus_route28_mid 0.0018019047619
-Lpcb__5v_vbus_route28 _5v_vbus_route28_mid _5v_vbus_22 0.78285285038n
-* _5v_vbus_route29: 1.50000 mm
-Rpcb__5v_vbus_route29 _5v_vbus_22 _5v_vbus_route29_mid 0.0024571428571
-Lpcb__5v_vbus_route29 _5v_vbus_route29_mid _5v_vbus_23 1.0675266141n
-* _5v_vbus_route30: 29.93146 mm
-Rpcb__5v_vbus_route30 _5v_vbus_23 _5v_vbus_route30_mid 0.049030583221
-Lpcb__5v_vbus_route30 _5v_vbus_route30_mid _5v_vbus_27 24.187888266n
-* _5v_vbus_route31: 1.91638 mm
-Rpcb__5v_vbus_route31 _5v_vbus_25 _5v_vbus_route31_mid 0.0036221627233
-Lpcb__5v_vbus_route31 _5v_vbus_route31_mid _5v_vbus_26 1.964675346n
-* _5v_vbus_route32: 8.28642 mm
-Rpcb__5v_vbus_route32 _5v_vbus_26 _5v_vbus_route32_mid 0.015662238312
-Lpcb__5v_vbus_route32 _5v_vbus_route32_mid _5v_vbus_28 10.533417718n
+Rpcb__5v_vbus_route22 _5v_vbus_15 _5v_vbus_route22_mid 0.00057914857143
+Lpcb__5v_vbus_route22 _5v_vbus_route22_mid _5v_vbus_16 0.25161602295n
+* _5v_vbus_route23: 0.35355 mm
+Rpcb__5v_vbus_route23 _5v_vbus_15 _5v_vbus_route23_mid 0.00057914857143
+Lpcb__5v_vbus_route23 _5v_vbus_route23_mid _5v_vbus_16 0.25161602295n
+* _5v_vbus_route24: 4.76421 mm
+Rpcb__5v_vbus_route24 _5v_vbus_16 _5v_vbus_route24_mid 0.0078042297143
+Lpcb__5v_vbus_route24 _5v_vbus_route24_mid _5v_vbus_17 4.0195820265n
+* _5v_vbus_route25: 7.60444 mm
+Rpcb__5v_vbus_route25 _5v_vbus_16 _5v_vbus_route25_mid 0.012456796952
+Lpcb__5v_vbus_route25 _5v_vbus_route25_mid _5v_vbus_18 6.1263054765n
+* _5v_vbus_route26: 0.05000 mm
+Rpcb__5v_vbus_route26 _5v_vbus_19 _5v_vbus_route26_mid 8.1904761905e-05
+Lpcb__5v_vbus_route26 _5v_vbus_route26_mid _5v_vbus_20 0.057257826477n
+* _5v_vbus_route27: 8.40000 mm
+Rpcb__5v_vbus_route27 _5v_vbus_21 _5v_vbus_route27_mid 0.01376
+Lpcb__5v_vbus_route27 _5v_vbus_route27_mid _5v_vbus_22 6.3034698654n
+* _5v_vbus_route28: 2.00000 mm
+Rpcb__5v_vbus_route28 _5v_vbus_22 _5v_vbus_route28_mid 0.0037802197802
+Lpcb__5v_vbus_route28 _5v_vbus_route28_mid _5v_vbus_26 1.7928167523n
+* _5v_vbus_route29: 1.10000 mm
+Rpcb__5v_vbus_route29 _5v_vbus_22 _5v_vbus_route29_mid 0.0018019047619
+Lpcb__5v_vbus_route29 _5v_vbus_route29_mid _5v_vbus_23 0.78285285038n
+* _5v_vbus_route30: 1.50000 mm
+Rpcb__5v_vbus_route30 _5v_vbus_23 _5v_vbus_route30_mid 0.0024571428571
+Lpcb__5v_vbus_route30 _5v_vbus_route30_mid _5v_vbus_24 1.0675266141n
+* _5v_vbus_route31: 2.61629 mm
+Rpcb__5v_vbus_route31 _5v_vbus_24 _5v_vbus_route31_mid 0.0042857321905
+Lpcb__5v_vbus_route31 _5v_vbus_route31_mid _5v_vbus_25 2.2178304025n
+* _5v_vbus_route32: 27.31517 mm
+Rpcb__5v_vbus_route32 _5v_vbus_25 _5v_vbus_route32_mid 0.04474485103
+Lpcb__5v_vbus_route32 _5v_vbus_route32_mid _5v_vbus_30 21.970057863n
+* _5v_vbus_route33: 0.37500 mm
+Rpcb__5v_vbus_route33 _5v_vbus_25 _5v_vbus_route33_mid 0.00061428571429
+Lpcb__5v_vbus_route33 _5v_vbus_route33_mid _5v_vbus_27 0.42943369858n
+* _5v_vbus_route34: 1.91638 mm
+Rpcb__5v_vbus_route34 _5v_vbus_28 _5v_vbus_route34_mid 0.0036221627233
+Lpcb__5v_vbus_route34 _5v_vbus_route34_mid _5v_vbus_29 1.964675346n
+* _5v_vbus_route35: 8.28642 mm
+Rpcb__5v_vbus_route35 _5v_vbus_29 _5v_vbus_route35_mid 0.015662238312
+Lpcb__5v_vbus_route35 _5v_vbus_route35_mid _5v_vbus_31 10.533417665n
 * PCB /ADC_I: 1.40997 pF. Cap shunts apportioned by copper area.
 * adc_i_1: J_CTRL1.10
 Cpcb_adc_i_1 adc_i_1 0 0.91896991519p
@@ -375,37 +392,37 @@ Lpcb_adc_t2_route1 adc_t2_route1_mid adc_t2_2 66.173787462n
 * adc_t2_route2: 2.48921 mm
 Rpcb_adc_t2_route2 adc_t2_2 adc_t2_route2_mid 0.0040775630476
 Lpcb_adc_t2_route2 adc_t2_route2_mid adc_t2_3 1.7715319488n
-* PCB /ADC_V: 1.17707 pF. Cap shunts apportioned by copper area.
+* PCB /ADC_V: 1.24723 pF. Cap shunts apportioned by copper area.
 * adc_v_1: J_CTRL1.9
-Cpcb_adc_v_1 adc_v_1 0 0.72179055814p
+Cpcb_adc_v_1 adc_v_1 0 0.75747226449p
 * adc_v_2: R9.2
-Cpcb_adc_v_2 adc_v_2 0 0.45527944186p
+Cpcb_adc_v_2 adc_v_2 0 0.48975773551p
 Rdc_adc_v adc_v_1 0 1G
-* adc_v_route1: 17.08777 mm
-Rpcb_adc_v_route1 adc_v_1 adc_v_route1_mid 0.027991400502
-Lpcb_adc_v_route1 adc_v_route1_mid adc_v_2 19.949857182n
-* PCB /ADC_V_RAW: 1.62828 pF. Cap shunts apportioned by copper area.
+* adc_v_route1: 19.20427 mm
+Rpcb_adc_v_route1 adc_v_1 adc_v_route1_mid 0.031458418838
+Lpcb_adc_v_route1 adc_v_route1_mid adc_v_2 21.529204146n
+* PCB /ADC_V_RAW: 1.75629 pF. Cap shunts apportioned by copper area.
 * adc_v_raw_1: R9.1
-Cpcb_adc_v_raw_1 adc_v_raw_1 0 0.33380923038p
+Cpcb_adc_v_raw_1 adc_v_raw_1 0 0.37021601636p
 * adc_v_raw_2: R8.1
-Cpcb_adc_v_raw_2 adc_v_raw_2 0 0.20899950722p
-Cpcb_adc_v_raw_3 adc_v_raw_3 0 0.29266872173p
+Cpcb_adc_v_raw_2 adc_v_raw_2 0 0.21793967063p
+Cpcb_adc_v_raw_3 adc_v_raw_3 0 0.33436726511p
 * adc_v_raw_4: R7.2
-Cpcb_adc_v_raw_4 adc_v_raw_4 0 0.27880379691p
+Cpcb_adc_v_raw_4 adc_v_raw_4 0 0.29778149267p
 * adc_v_raw_5: C9.1
-Cpcb_adc_v_raw_5 adc_v_raw_5 0 0.27149338281p
+Cpcb_adc_v_raw_5 adc_v_raw_5 0 0.28310678439p
 * adc_v_raw_6: D12.3
-Cpcb_adc_v_raw_6 adc_v_raw_6 0 0.24250536095p
+Cpcb_adc_v_raw_6 adc_v_raw_6 0 0.25287877084p
 Rdc_adc_v_raw adc_v_raw_1 0 1G
-* adc_v_raw_route1: 7.68369 mm
-Rpcb_adc_v_raw_route1 adc_v_raw_1 adc_v_raw_route1_mid 0.01258662268
-Lpcb_adc_v_raw_route1 adc_v_raw_route1_mid adc_v_raw_3 10.057165783n
+* adc_v_raw_route1: 8.98369 mm
+Rpcb_adc_v_raw_route1 adc_v_raw_1 adc_v_raw_route1_mid 0.014716146489
+Lpcb_adc_v_raw_route1 adc_v_raw_route1_mid adc_v_raw_3 10.982355515n
 * adc_v_raw_route2: 0.03750 mm
 Rpcb_adc_v_raw_route2 adc_v_raw_2 adc_v_raw_route2_mid 6.1428571429e-05
 Lpcb_adc_v_raw_route2 adc_v_raw_route2_mid adc_v_raw_3 0.026688165354n
-* adc_v_raw_route3: 4.31391 mm
-Rpcb_adc_v_raw_route3 adc_v_raw_3 adc_v_raw_route3_mid 0.0070665901558
-Lpcb_adc_v_raw_route3 adc_v_raw_route3_mid adc_v_raw_4 3.9913873528n
+* adc_v_raw_route3: 4.72819 mm
+Rpcb_adc_v_raw_route3 adc_v_raw_3 adc_v_raw_route3_mid 0.0077452180294
+Lpcb_adc_v_raw_route3 adc_v_raw_route3_mid adc_v_raw_4 4.4658012468n
 * adc_v_raw_route4: 5.89461 mm
 Rpcb_adc_v_raw_route4 adc_v_raw_3 adc_v_raw_route4_mid 0.0096559272987
 Lpcb_adc_v_raw_route4 adc_v_raw_route4_mid adc_v_raw_6 5.1152464542n
@@ -430,29 +447,38 @@ Rdc_damp_pos damp_pos_1 0 1G
 * damp_pos_route1: 6.78725 mm
 Rpcb_damp_pos_route1 damp_pos_1 damp_pos_route1_mid 0.011118157758
 Lpcb_damp_pos_route1 damp_pos_route1_mid damp_pos_2 5.7006471569n
-* PCB /DIRECT_BUS: 2.25589 pF. Cap shunts apportioned by copper area.
+* PCB /DIRECT_BUS: 2.74832 pF. Cap shunts apportioned by copper area.
 * direct_bus_1: K_OUT1.14
-Cpcb_direct_bus_1 direct_bus_1 0 0.64414733043p
-* direct_bus_2: K_PM1.2
-Cpcb_direct_bus_2 direct_bus_2 0 0.98068466331p
-* direct_bus_3: K_PM1.5
-Cpcb_direct_bus_3 direct_bus_3 0 0.63105800627p
+Cpcb_direct_bus_1 direct_bus_1 0 0.44331633909p
+Cpcb_direct_bus_2 direct_bus_2 0 0.49621947225p
+* direct_bus_3: C14.1
+Cpcb_direct_bus_3 direct_bus_3 0 0.47785661359p
+* direct_bus_4: K_PM1.2
+Cpcb_direct_bus_4 direct_bus_4 0 0.74357387536p
+* direct_bus_5: K_PM1.5
+Cpcb_direct_bus_5 direct_bus_5 0 0.58735369971p
 Rdc_direct_bus direct_bus_1 0 1G
-* direct_bus_route1: 10.17518 mm
-Rpcb_direct_bus_route1 direct_bus_1 direct_bus_route1_mid 0.011905649023
-Lpcb_direct_bus_route1 direct_bus_route1_mid direct_bus_2 7.9122860239n
-* direct_bus_route2: 11.50852 mm
-Rpcb_direct_bus_route2 direct_bus_2 direct_bus_route2_mid 0.013465756192
-Lpcb_direct_bus_route2 direct_bus_route2_mid direct_bus_3 13.41782447n
-* PCB /DIV_TOP: 0.14307 pF. Cap shunts apportioned by copper area.
+* direct_bus_route1: 5.29041 mm
+Rpcb_direct_bus_route1 direct_bus_1 direct_bus_route1_mid 0.0061901358256
+Lpcb_direct_bus_route1 direct_bus_route1_mid direct_bus_2 4.1072475814n
+* direct_bus_route2: 5.34086 mm
+Rpcb_direct_bus_route2 direct_bus_2 direct_bus_route2_mid 0.0062491695238
+Lpcb_direct_bus_route2 direct_bus_route2_mid direct_bus_3 3.4790864153n
+* direct_bus_route3: 4.88477 mm
+Rpcb_direct_bus_route3 direct_bus_2 direct_bus_route3_mid 0.0057155131973
+Lpcb_direct_bus_route3 direct_bus_route3_mid direct_bus_4 3.8050384425n
+* direct_bus_route4: 11.50852 mm
+Rpcb_direct_bus_route4 direct_bus_4 direct_bus_route4_mid 0.013465756192
+Lpcb_direct_bus_route4 direct_bus_route4_mid direct_bus_5 13.41782447n
+* PCB /DIV_TOP: 0.14255 pF. Cap shunts apportioned by copper area.
 * div_top_1: R7.1
-Cpcb_div_top_1 div_top_1 0 0.071535p
+Cpcb_div_top_1 div_top_1 0 0.071275p
 * div_top_2: R6.2
-Cpcb_div_top_2 div_top_2 0 0.071535p
+Cpcb_div_top_2 div_top_2 0 0.071275p
 Rdc_div_top div_top_1 0 1G
-* div_top_route1: 4.88694 mm
-Rpcb_div_top_route1 div_top_1 div_top_route1_mid 0.0080052731429
-Lpcb_div_top_route1 div_top_route1_mid div_top_2 5.5963112505n
+* div_top_route1: 4.81157 mm
+Rpcb_div_top_route1 div_top_1 div_top_route1_mid 0.0078818099048
+Lpcb_div_top_route1 div_top_route1_mid div_top_2 5.5100008028n
 * PCB /EUT_NEG: 3.77701 pF. Cap shunts apportioned by copper area.
 * eut_neg_1: J4.2
 Cpcb_eut_neg_1 eut_neg_1 0 0.70986657897p
@@ -491,22 +517,22 @@ Lpcb_eut_pos_route2 eut_pos_route2_mid eut_pos_4 3.5651751293n
 * eut_pos_route3: 3.91215 mm
 Rpcb_eut_pos_route3 eut_pos_2 eut_pos_route3_mid 0.0013732436992
 Lpcb_eut_pos_route3 eut_pos_route3_mid eut_pos_3 2.6866625415n
-* PCB /FIL_NEG: 8.27922 pF. Cap shunts apportioned by copper area.
+* PCB /FIL_NEG: 8.33410 pF. Cap shunts apportioned by copper area.
 * fil_neg_1: R5.1
-Cpcb_fil_neg_1 fil_neg_1 0 0.283656694p
+Cpcb_fil_neg_1 fil_neg_1 0 0.28553695318p
 * fil_neg_2: C4.1
-Cpcb_fil_neg_2 fil_neg_2 0 0.47386529612p
-Cpcb_fil_neg_3 fil_neg_3 0 0.37321138735p
+Cpcb_fil_neg_2 fil_neg_2 0 0.47700638036p
+Cpcb_fil_neg_3 fil_neg_3 0 0.37568527268p
 * fil_neg_4: C8.3
-Cpcb_fil_neg_4 fil_neg_4 0 0.056344215906p
+Cpcb_fil_neg_4 fil_neg_4 0 0.056717701641p
 * fil_neg_5: L4.1
-Cpcb_fil_neg_5 fil_neg_5 0 1.2969377166p
-Cpcb_fil_neg_6 fil_neg_6 0 0.6257151892p
-Cpcb_fil_neg_7 fil_neg_7 0 2.4215701989p
+Cpcb_fil_neg_5 fil_neg_5 0 1.3055346547p
+Cpcb_fil_neg_6 fil_neg_6 0 0.62986283228p
+Cpcb_fil_neg_7 fil_neg_7 0 2.4376219251p
 * fil_neg_8: R16.1
-Cpcb_fil_neg_8 fil_neg_8 0 0.091372362264p
+Cpcb_fil_neg_8 fil_neg_8 0 0.091978037103p
 * fil_neg_9: K2.11
-Cpcb_fil_neg_9 fil_neg_9 0 2.6565469397p
+Cpcb_fil_neg_9 fil_neg_9 0 2.674156243p
 Rdc_fil_neg fil_neg_1 0 1G
 * fil_neg_route1: 8.13382 mm
 Rpcb_fil_neg_route1 fil_neg_1 fil_neg_route1_mid 0.01332397181
@@ -808,19 +834,19 @@ Lpcb_neg_30u_route2 neg_30u_route2_mid neg_30u_3 5.8449032494n
 * neg_30u_route3: 5.51601 mm
 Rpcb_neg_30u_route3 neg_30u_3 neg_30u_route3_mid 0.0090357431371
 Lpcb_neg_30u_route3 neg_30u_route3_mid neg_30u_4 4.9188627555n
-* PCB /NEG_45U: 7.94150 pF. Cap shunts apportioned by copper area.
+* PCB /NEG_45U: 8.01243 pF. Cap shunts apportioned by copper area.
 * neg_45u_1: K2.14
-Cpcb_neg_45u_1 neg_45u_1 0 1.1965264473p
+Cpcb_neg_45u_1 neg_45u_1 0 1.2072132975p
 * neg_45u_2: R18.2
-Cpcb_neg_45u_2 neg_45u_2 0 0.070037588573p
-Cpcb_neg_45u_3 neg_45u_3 0 0.96457222323p
-Cpcb_neg_45u_4 neg_45u_4 0 2.0345971872p
+Cpcb_neg_45u_2 neg_45u_2 0 0.070663133641p
+Cpcb_neg_45u_3 neg_45u_3 0 0.9731873599p
+Cpcb_neg_45u_4 neg_45u_4 0 2.0527693182p
 * neg_45u_5: L6.2
-Cpcb_neg_45u_5 neg_45u_5 0 0.84454756733p
+Cpcb_neg_45u_5 neg_45u_5 0 0.85209069633p
 * neg_45u_6: L9.1
-Cpcb_neg_45u_6 neg_45u_6 0 2.6352493682p
+Cpcb_neg_45u_6 neg_45u_6 0 2.6587862615p
 * neg_45u_7: R33.1
-Cpcb_neg_45u_7 neg_45u_7 0 0.1959696182p
+Cpcb_neg_45u_7 neg_45u_7 0 0.19771993301p
 Rdc_neg_45u neg_45u_1 0 1G
 * neg_45u_route1: 33.63908 mm
 Rpcb_neg_45u_route1 neg_45u_1 neg_45u_route1_mid 0.0092620083483
@@ -964,23 +990,23 @@ Lpcb_pos_45u_route5 pos_45u_route5_mid pos_45u_4 0.041950916209n
 * pos_45u_route6: 35.04216 mm
 Rpcb_pos_45u_route6 pos_45u_5 pos_45u_route6_mid 0.057402388412
 Lpcb_pos_45u_route6 pos_45u_route6_mid pos_45u_6 40.128753428n
-* PCB /PROT_POS: 6.44764 pF. Cap shunts apportioned by copper area.
+* PCB /PROT_POS: 6.44961 pF. Cap shunts apportioned by copper area.
 * prot_pos_1: R3.1
-Cpcb_prot_pos_1 prot_pos_1 0 1.8171366692p
+Cpcb_prot_pos_1 prot_pos_1 0 1.8153757692p
 * prot_pos_2: U2.8
-Cpcb_prot_pos_2 prot_pos_2 0 0.14226544586p
+Cpcb_prot_pos_2 prot_pos_2 0 0.14623663259p
 * prot_pos_3: R6.1
-Cpcb_prot_pos_3 prot_pos_3 0 0.15460828104p
-Cpcb_prot_pos_4 prot_pos_4 0 1.6929149689p
+Cpcb_prot_pos_3 prot_pos_3 0 0.15856750693p
+Cpcb_prot_pos_4 prot_pos_4 0 1.6912744462p
 * prot_pos_5: Q1.2
-Cpcb_prot_pos_5 prot_pos_5 0 1.6945800837p
+Cpcb_prot_pos_5 prot_pos_5 0 1.6929379474p
 * prot_pos_6: D6.1
-Cpcb_prot_pos_6 prot_pos_6 0 0.43431420021p
-Cpcb_prot_pos_7 prot_pos_7 0 0.098514505978p
+Cpcb_prot_pos_6 prot_pos_6 0 0.43389332715p
+Cpcb_prot_pos_7 prot_pos_7 0 0.098419040295p
 * prot_pos_8: R2.1
-Cpcb_prot_pos_8 prot_pos_8 0 0.18517040313p
+Cpcb_prot_pos_8 prot_pos_8 0 0.18499096337p
 * prot_pos_9: R1.1
-Cpcb_prot_pos_9 prot_pos_9 0 0.22813544204p
+Cpcb_prot_pos_9 prot_pos_9 0 0.22791436693p
 Rdc_prot_pos prot_pos_1 0 1G
 * prot_pos_route1: 28.06857 mm
 Rpcb_prot_pos_route1 prot_pos_1 prot_pos_route1_mid 0.0056849280056
@@ -988,9 +1014,9 @@ Lpcb_prot_pos_route1 prot_pos_route1_mid prot_pos_4 11.19724437n
 * prot_pos_route2: 3.95394 mm
 Rpcb_prot_pos_route2 prot_pos_1 prot_pos_route2_mid 0.0077723163429
 Lpcb_prot_pos_route2 prot_pos_route2_mid prot_pos_2 3.2816529763n
-* prot_pos_route3: 9.78750 mm
-Rpcb_prot_pos_route3 prot_pos_2 prot_pos_route3_mid 0.016032857143
-Lpcb_prot_pos_route3 prot_pos_route3_mid prot_pos_3 13.117774838n
+* prot_pos_route3: 10.38750 mm
+Rpcb_prot_pos_route3 prot_pos_2 prot_pos_route3_mid 0.017015714286
+Lpcb_prot_pos_route3 prot_pos_route3_mid prot_pos_3 13.804868756n
 * prot_pos_route4: 8.07843 mm
 Rpcb_prot_pos_route4 prot_pos_4 prot_pos_route4_mid 0.013233233004
 Lpcb_prot_pos_route4 prot_pos_route4_mid prot_pos_7 5.7492906374n
@@ -1067,13 +1093,13 @@ Rdc_rf_cm_ct rf_cm_ct_1 0 1G
 * rf_cm_ct_route1: 10.26011 mm
 Rpcb_rf_cm_ct_route1 rf_cm_ct_1 rf_cm_ct_route1_mid 0.012005026523
 Lpcb_rf_cm_ct_route1 rf_cm_ct_route1_mid rf_cm_ct_2 6.6835320328n
-* PCB /RF_DM: 3.84484 pF. Cap shunts apportioned by copper area.
+* PCB /RF_DM: 3.82850 pF. Cap shunts apportioned by copper area.
 * rf_dm_1: R23.1
-Cpcb_rf_dm_1 rf_dm_1 0 0.71388156311p
+Cpcb_rf_dm_1 rf_dm_1 0 0.7108476723p
 * rf_dm_2: K4.6
-Cpcb_rf_dm_2 rf_dm_2 0 1.7456381393p
+Cpcb_rf_dm_2 rf_dm_2 0 1.738219436p
 * rf_dm_3: R22.2
-Cpcb_rf_dm_3 rf_dm_3 0 1.3853202975p
+Cpcb_rf_dm_3 rf_dm_3 0 1.3794328917p
 Rdc_rf_dm rf_dm_1 0 1G
 * rf_dm_route1: 10.91828 mm
 Rpcb_rf_dm_route1 rf_dm_1 rf_dm_route1_mid 0.013413886774
@@ -1108,23 +1134,23 @@ Rdc_rf_line_p rf_line_p_1 0 1G
 * rf_line_p_route1: 18.52197 mm
 Rpcb_rf_line_p_route1 rf_line_p_1 rf_line_p_route1_mid 0.02022717261
 Lpcb_rf_line_p_route1 rf_line_p_route1_mid rf_line_p_2 11.833125485n
-* PCB /RF_OUT: 3.25382 pF. Cap shunts apportioned by copper area.
+* PCB /RF_OUT: 3.24197 pF. Cap shunts apportioned by copper area.
 * rf_out_1: R28.2
-Cpcb_rf_out_1 rf_out_1 0 0.84886044127p
+Cpcb_rf_out_1 rf_out_1 0 0.84979695975p
 * rf_out_2: J5.1
-Cpcb_rf_out_2 rf_out_2 0 1.1205629881p
+Cpcb_rf_out_2 rf_out_2 0 1.1011618898p
 * rf_out_3: R29.1
-Cpcb_rf_out_3 rf_out_3 0 0.88228508909p
-Cpcb_rf_out_4 rf_out_4 0 0.00034010261233p
+Cpcb_rf_out_3 rf_out_3 0 0.885970791p
+Cpcb_rf_out_4 rf_out_4 0 0.00034257983341p
 * rf_out_5: D13.3
-Cpcb_rf_out_5 rf_out_5 0 0.40177137888p
+Cpcb_rf_out_5 rf_out_5 0 0.40469777959p
 Rdc_rf_out rf_out_1 0 1G
-* rf_out_route1: 11.85514 mm
-Rpcb_rf_out_route1 rf_out_1 rf_out_route1_mid 0.0074818359645
-Lpcb_rf_out_route1 rf_out_route1_mid rf_out_2 6.3692393834n
-* rf_out_route2: 12.67633 mm
-Rpcb_rf_out_route2 rf_out_2 rf_out_route2_mid 0.014832172805
-Lpcb_rf_out_route2 rf_out_route2_mid rf_out_3 13.38096816n
+* rf_out_route1: 11.75514 mm
+Rpcb_rf_out_route1 rf_out_1 rf_out_route1_mid 0.0074207130078
+Lpcb_rf_out_route1 rf_out_route1_mid rf_out_2 6.3160643108n
+* rf_out_route2: 12.57633 mm
+Rpcb_rf_out_route2 rf_out_2 rf_out_route2_mid 0.014715166002
+Lpcb_rf_out_route2 rf_out_route2_mid rf_out_3 13.31582722n
 * rf_out_route3: 10.63198 mm
 Rpcb_rf_out_route3 rf_out_3 rf_out_route3_mid 0.012440136098
 Lpcb_rf_out_route3 rf_out_route3_mid rf_out_5 6.9257696303n
@@ -1222,13 +1248,13 @@ Lpcb_rly_1_route3 rly_1_route3_mid rly_1_5 7.4318704717n
 * rly_1_route4: 77.57107 mm
 Rpcb_rly_1_route4 rly_1_3 rly_1_route4_mid 0.1270687968
 Lpcb_rly_1_route4 rly_1_route4_mid rly_1_4 83.653306439n
-* PCB /RLY_2: 8.68036 pF. Cap shunts apportioned by copper area.
+* PCB /RLY_2: 8.69459 pF. Cap shunts apportioned by copper area.
 * rly_2_1: J_CTRL1.6
-Cpcb_rly_2_1 rly_2_1 0 3.8036562056p
+Cpcb_rly_2_1 rly_2_1 0 3.8098916645p
 * rly_2_2: D10.2
-Cpcb_rly_2_2 rly_2_2 0 4.2001642484p
+Cpcb_rly_2_2 rly_2_2 0 4.207049716p
 * rly_2_3: K3.11
-Cpcb_rly_2_3 rly_2_3 0 0.67653954598p
+Cpcb_rly_2_3 rly_2_3 0 0.67764861953p
 Rdc_rly_2 rly_2_1 0 1G
 * rly_2_route1: 136.38895 mm
 Rpcb_rly_2_route1 rly_2_1 rly_2_route1_mid 0.22341808404
@@ -1236,14 +1262,14 @@ Lpcb_rly_2_route1 rly_2_route1_mid rly_2_2 151.68997108n
 * rly_2_route2: 17.97132 mm
 Rpcb_rly_2_route2 rly_2_2 rly_2_route2_mid 0.029438728723
 Lpcb_rly_2_route2 rly_2_route2_mid rly_2_3 14.249682846n
-* PCB /RLY_3: 5.39494 pF. Cap shunts apportioned by copper area.
+* PCB /RLY_3: 6.01530 pF. Cap shunts apportioned by copper area.
 * rly_3_1: J_CTRL1.7
-Cpcb_rly_3_1 rly_3_1 0 1.9737343341p
-Cpcb_rly_3_2 rly_3_2 0 2.1120665591p
+Cpcb_rly_3_1 rly_3_1 0 2.2006925267p
+Cpcb_rly_3_2 rly_3_2 0 2.3549314679p
 * rly_3_3: D11.2
-Cpcb_rly_3_3 rly_3_3 0 0.62003097091p
+Cpcb_rly_3_3 rly_3_3 0 0.69132785524p
 * rly_3_4: K4.11
-Cpcb_rly_3_4 rly_3_4 0 0.68910813588p
+Cpcb_rly_3_4 rly_3_4 0 0.76834815025p
 Rdc_rly_3 rly_3_1 0 1G
 * rly_3_route1: 108.45198 mm
 Rpcb_rly_3_route1 rly_3_1 rly_3_route1_mid 0.21318559915
@@ -1257,32 +1283,32 @@ Lpcb_rly_3_route3 rly_3_route3_mid rly_3_3 3.2025798424n
 * rly_3_route4: 4.50000 mm
 Rpcb_rly_3_route4 rly_3_2 rly_3_route4_mid 0.0088457142857
 Lpcb_rly_3_route4 rly_3_route4_mid rly_3_3 3.3463321735n
-* PCB /RLY_4: 1.14608 pF. Cap shunts apportioned by copper area.
-* rly_4_1: J_CTRL1.8
-Cpcb_rly_4_1 rly_4_1 0 0.70366701067p
-* rly_4_2: TP1.1
-Cpcb_rly_4_2 rly_4_2 0 0.44241298933p
+* PCB /RLY_4: 0.81128 pF. Cap shunts apportioned by copper area.
+* rly_4_1: TP1.1
+Cpcb_rly_4_1 rly_4_1 0 0.27917325716p
+* rly_4_2: J_CTRL1.8
+Cpcb_rly_4_2 rly_4_2 0 0.53210674284p
 Rdc_rly_4 rly_4_1 0 1G
-* rly_4_route1: 19.50465 mm
-Rpcb_rly_4_route1 rly_4_1 rly_4_route1_mid 0.031950480684
-Lpcb_rly_4_route1 rly_4_route1_mid rly_4_2 17.040156817n
-* PCB /RLY_5: 11.40262 pF. Cap shunts apportioned by copper area.
+* rly_4_route1: 10.33605 mm
+Rpcb_rly_4_route1 rly_4_1 rly_4_route1_mid 0.020317721143
+Lpcb_rly_4_route1 rly_4_route1_mid rly_4_2 10.014787005n
+* PCB /RLY_5: 11.58820 pF. Cap shunts apportioned by copper area.
 * rly_5_1: J_CTRL1.13
-Cpcb_rly_5_1 rly_5_1 0 3.6912948728p
-Cpcb_rly_5_2 rly_5_2 0 0.98019076844p
-Cpcb_rly_5_3 rly_5_3 0 3.0352106718p
+Cpcb_rly_5_1 rly_5_1 0 3.7513714607p
+Cpcb_rly_5_2 rly_5_2 0 0.99614357603p
+Cpcb_rly_5_3 rly_5_3 0 3.0846093535p
 * rly_5_4: D14.2
-Cpcb_rly_5_4 rly_5_4 0 0.90712548065p
+Cpcb_rly_5_4 rly_5_4 0 0.92188913555p
 * rly_5_5: D16.2
-Cpcb_rly_5_5 rly_5_5 0 1.1383048153p
+Cpcb_rly_5_5 rly_5_5 0 1.1568309617p
 * rly_5_6: K_OUT1.11
-Cpcb_rly_5_6 rly_5_6 0 0.66031156062p
+Cpcb_rly_5_6 rly_5_6 0 0.6710582679p
 * rly_5_7: K_LINE1.8
-Cpcb_rly_5_7 rly_5_7 0 0.99018183041p
+Cpcb_rly_5_7 rly_5_7 0 1.0062972446p
 Rdc_rly_5 rly_5_1 0 1G
 * rly_5_route1: 122.46761 mm
 Rpcb_rly_5_route1 rly_5_1 rly_5_route1_mid 0.2006136042
-Lpcb_rly_5_route1 rly_5_route1_mid rly_5_3 135.98440375n
+Lpcb_rly_5_route1 rly_5_route1_mid rly_5_3 133.75954774n
 * rly_5_route2: 9.10000 mm
 Rpcb_rly_5_route2 rly_5_2 rly_5_route2_mid 0.0172
 Lpcb_rly_5_route2 rly_5_route2_mid rly_5_4 11.171196202n
@@ -1316,15 +1342,15 @@ Lpcb_rly_6_route2 rly_6_route2_mid rly_6_3 9.7835148518n
 * rly_6_route3: 9.39733 mm
 Rpcb_rly_6_route3 rly_6_2 rly_6_route3_mid 0.017761986374
 Lpcb_rly_6_route3 rly_6_route3_mid rly_6_4 9.2852718651n
-* PCB /RLY_7: 1.26097 pF. Cap shunts apportioned by copper area.
+* PCB /RLY_7: 1.43850 pF. Cap shunts apportioned by copper area.
 * rly_7_1: TP2.1
-Cpcb_rly_7_1 rly_7_1 0 0.42685206102p
+Cpcb_rly_7_1 rly_7_1 0 0.51545733103p
 * rly_7_2: J_CTRL1.16
-Cpcb_rly_7_2 rly_7_2 0 0.83411793898p
+Cpcb_rly_7_2 rly_7_2 0 0.92304266897p
 Rdc_rly_7 rly_7_1 0 1G
-* rly_7_route1: 7.58553 mm
-Rpcb_rly_7_route1 rly_7_1 rly_7_route1_mid 0.012425820571
-Lpcb_rly_7_route1 rly_7_route1_mid rly_7_2 10.22592272n
+* rly_7_route1: 11.58553 mm
+Rpcb_rly_7_route1 rly_7_1 rly_7_route1_mid 0.018978201524
+Lpcb_rly_7_route1 rly_7_route1_mid rly_7_2 13.072660358n
 * PCB /SENSE_POS: 1.31153 pF. Cap shunts apportioned by copper area.
 * sense_pos_1: U2.1
 Cpcb_sense_pos_1 sense_pos_1 0 0.097374913858p
@@ -1406,9 +1432,9 @@ Lpcb_sup_pos_route2 sup_pos_route2_mid sup_pos_3 15.616886872n
 * unconnected__k1_pad12__1: K1.12
 Cpcb_unconnected__k1_pad12__1 unconnected__k1_pad12__1 0 1.75315p
 Rdc_unconnected__k1_pad12_ unconnected__k1_pad12__1 0 1G
-* PCB unconnected-(K2-Pad12): 1.75315 pF. Cap shunts apportioned by copper area.
+* PCB unconnected-(K2-Pad12): 1.83396 pF. Cap shunts apportioned by copper area.
 * unconnected__k2_pad12__1: K2.12
-Cpcb_unconnected__k2_pad12__1 unconnected__k2_pad12__1 0 1.75315p
+Cpcb_unconnected__k2_pad12__1 unconnected__k2_pad12__1 0 1.83396p
 Rdc_unconnected__k2_pad12_ unconnected__k2_pad12__1 0 1G
 * PCB unconnected-(L1-Mech-Pad3): 1.40058 pF. Cap shunts apportioned by copper area.
 * unconnected__l1_mech_pad3__1: L1.3
@@ -1495,16 +1521,20 @@ CD3 out_sense_5 iso_vss_6 {smallj}
 CD4 gate_drv_1 fused_2 {smallj}
 CD5 sup_neg_1 iso_vss_2 {smallj}
 CD7 fused_1 rev_z_1 {smallj}
-CD8 _5v_vbus_4 rly_1_3 {smallj}
-CD9 _5v_vbus_3 rly_1_2 {smallj}
-CD10 _5v_vbus_20 rly_2_2 {smallj}
-CD11 _5v_vbus_7 rly_3_3 {smallj}
-CD14 _5v_vbus_24 rly_5_4 {smallj}
-CD15 _5v_vbus_25 rly_6_3 {smallj}
-CD16 _5v_vbus_19 rly_5_5 {smallj}
+CD8 _5v_vbus_5 rly_1_3 {smallj}
+CD9 _5v_vbus_4 rly_1_2 {smallj}
+CD10 _5v_vbus_21 rly_2_2 {smallj}
+CD11 _5v_vbus_8 rly_3_3 {smallj}
+CD14 _5v_vbus_26 rly_5_4 {smallj}
+CD15 _5v_vbus_28 rly_6_3 {smallj}
+CD16 _5v_vbus_20 rly_5_5 {smallj}
 XC1 out_sense_2 iso_vss_5 CAP_RLC cap=47n esl=1n esr=.03
 XC6 _3v3_12 0 CAP_RLC cap=100n esl=1n esr=.03
 XC9 adc_v_raw_5 0 CAP_RLC cap=100n esl=1n esr=.03
+XC12 _5v_vbus_2 0 CAP_RLC cap=100n esl=1n esr=.03
+XC13 _5v_vbus_27 0 CAP_RLC cap=100n esl=1n esr=.03
+* C14: 6.8 pF 50V C0G 1206 shunt on /DIRECT_BUS near K_OUT1.14 (+dedicated GND via)
+XC14 direct_bus_3 0 CAP_RLC cap={c14} esl={l14} esr={r14}
 XC2 fil_pos_2 0 CAP_RLC cap={cbulk} esl=1.2n esr={rbulk}
 XC3 damp_pos_2 0 CAP_RLC cap={cbulk} esl=1.2n esr={rbulk}
 XC4 fil_neg_2 0 CAP_RLC cap={cbulk} esl=1.2n esr={rbulk}
@@ -1526,14 +1556,14 @@ XR11 _3v3_15 adc_t1_3 RES_RF rv=10k lead={ls1206} fringe={cp1206}
 XR12 _3v3_14 adc_t2_2 RES_RF rv=10k lead={ls1206} fringe={cp1206}
 XTH1 adc_t1_4 0 RES_RF rv=10k lead={ls1206} fringe={cp1206}
 XTH2 adc_t2_3 0 RES_RF rv=10k lead={ls1206} fringe={cp1206}
-Rcoil_K1 _5v_vbus_6 rly_1_5 62.5
-Rcoil_K2 _5v_vbus_5 rly_1_4 62.5
-Rcoil_K3 _5v_vbus_27 rly_2_3 178
-Rcoil_K4 _5v_vbus_16 rly_3_4 178
-Rcoil_K_OUT1 _5v_vbus_17 rly_5_6 178
-Rcoil_K_LINE1 _5v_vbus_29 rly_5_7 250
-Rcoil_K_PM1 _5v_vbus_28 rly_6_4 250
-Rctrl5 _5v_vbus_2 0 1G
+Rcoil_K1 _5v_vbus_7 rly_1_5 62.5
+Rcoil_K2 _5v_vbus_6 rly_1_4 62.5
+Rcoil_K3 _5v_vbus_30 rly_2_3 178
+Rcoil_K4 _5v_vbus_17 rly_3_4 178
+Rcoil_K_OUT1 _5v_vbus_18 rly_5_6 178
+Rcoil_K_LINE1 _5v_vbus_32 rly_5_7 250
+Rcoil_K_PM1 _5v_vbus_31 rly_6_4 250
+Rctrl5 _5v_vbus_3 0 1G
 CD12a adc_v_raw_6 0 {cj_bav}
 CD12b adc_v_raw_6 _3v3_11 {cj_bav}
 LD13 rf_out_5 d13_i {bavl}
@@ -1552,8 +1582,8 @@ XL7 pos_45u_6 pos_2u5_2 AIR share_a={1-bodymid} share_b={bodymid}
 XL8 pos_2u5_3 eut_pos_1 AIR share_a={bodymid} share_b={1-bodymid}
 XL9 neg_45u_6 neg_2u5_3 AIR share_a={1-bodymid} share_b={bodymid}
 XL10 neg_2u5_1 eut_neg_4 AIR share_a={bodymid} share_b={1-bodymid}
-XK1 fil_pos_8 unconnected__k1_pad12__1 pos_45u_1 _5v_vbus_6 CONTACT on={bypass_on} ron={rk1} lpin={lk1/2} coff={ck1open} cg={ck1g}
-XK2 fil_neg_9 unconnected__k2_pad12__1 neg_45u_1 _5v_vbus_5 CONTACT on={bypass_on} ron={rk1} lpin={lk1/2} coff={ck1open} cg={ck1g}
+XK1 fil_pos_8 unconnected__k1_pad12__1 pos_45u_1 _5v_vbus_7 CONTACT on={bypass_on} ron={rk1} lpin={lk1/2} coff={ck1open} cg={ck1g}
+XK2 fil_neg_9 unconnected__k2_pad12__1 neg_45u_1 _5v_vbus_6 CONTACT on={bypass_on} ron={rk1} lpin={lk1/2} coff={ck1open} cg={ck1g}
 XR13 fil_pos_7 pos_15u_1 RES_RF rv=330 lead={ls1206} fringe={cp1206}
 XR14 pos_15u_4 pos_30u_1 RES_RF rv=330 lead={ls1206} fringe={cp1206}
 XR15 pos_30u_4 pos_45u_2 RES_RF rv=330 lead={ls1206} fringe={cp1206}
@@ -1588,8 +1618,8 @@ Rtest_n n_1 mn {splitn}
 Rtestdc_n mn 0 1G
 XK_LINE1a rf_line_p_1 hyb_a_1 p_2 0 CONTACT on={line} ron={rrf} lpin={rfpin} coff={g6open} cg={rfg}
 XK_LINE1b rf_line_n_1 hyb_b_1 n_2 0 CONTACT on={line} ron={rrf} lpin={rfpin} coff={g6open} cg={rfg}
-XK_PM1a mp direct_bus_2 rf_term_p_1 0 CONTACT on={neg} ron={rrf} lpin={rfpin} coff={g6open} cg={rfg}
-XK_PM1b mn rf_term_n_1 direct_bus_3 0 CONTACT on={neg} ron={rrf} lpin={rfpin} coff={g6open} cg={rfg}
+XK_PM1a mp direct_bus_4 rf_term_p_1 0 CONTACT on={neg} ron={rrf} lpin={rfpin} coff={g6open} cg={rfg}
+XK_PM1b mn rf_term_n_1 direct_bus_5 0 CONTACT on={neg} ron={rrf} lpin={rfpin} coff={g6open} cg={rfg}
 XK3 mcm rf_term_cm_2 hyb_bus_5 0 CONTACT on={cm} ron={rrf} lpin={rfpin} coff={hfopen} cg={rfg}
 XK4 mdm rf_term_dm_3 hyb_bus_1 0 CONTACT on={dm} ron={rrf} lpin={rfpin} coff={hfopen} cg={rfg}
 XK_OUT1 rf_bus_1 hyb_bus_2 direct_bus_1 0 CONTACT on={line} ron={rrf} lpin={rfpin} coff={hfopen} cg={rfg}

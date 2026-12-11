@@ -527,7 +527,186 @@
       (property "Reference" "K" (at 0.0000 3.8100 0) (effects (font (size 1.0 1.0)))) (property "Value" "G6K-2F-RF-DC5" (at 0.0000 -3.8100 0) (effects (font (size 1.0 1.0))))
       (property "Footprint" "isn_t8_local:G6K-2F-RF-DC5" (at 0.0000 0.0000 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf" (at 0.0000 0.0000 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Description" "" (at 0.0000 0.0000 0) (effects (font (size 1.0 1.0)) (hide yes)))
       (symbol "G6K-2F-RF-DC5_0_1" (rectangle (start -10.16 12.7) (end 10.16 -16.51) (stroke (width 0.254) (type default)) (fill (type background))))
-      (symbol "G6K-2F-RF-DC5_1_1" (pin passive line (at -12.7 3.81 0) (length 2.54) (name "+" (effects (font (size 0.92 0.92)) )) (number "1" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 -3.81 0) (length 2.54) (name "−" (effects (font (size 0.92 0.92)) )) (number "8" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 10.16 0) (length 2.54) (name "NC1" (effects (font (size 0.92 0.92)) )) (number "2" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 10.16 180) (length 2.54) (name "COM1" (effects (font (size 0.92 0.92)) )) (number "3" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 5.08 180) (length 2.54) (name "NO1" (effects (font (size 0.92 0.92)) )) (number "4" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 -10.16 0) (length 2.54) (name "NC2" (effects (font (size 0.92 0.92)) )) (number "7" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 -5.08 180) (length 2.54) (name "COM2" (effects (font (size 0.92 0.92)) )) (number "6" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 -10.16 180) (length 2.54) (name "NO2" (effects (font (size 0.92 0.92)) )) (number "5" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 -15.24 0) (length 2.54) (name "Shield" (effects (font (size 0.92 0.92)) )) (number "SH" (effects (font (size 0.92 0.92)) ))))))
+      (symbol "G6K-2F-RF-DC5_1_1" (pin passive line (at -12.7 3.81 0) (length 2.54) (name "+" (effects (font (size 0.92 0.92)) )) (number "1" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 -3.81 0) (length 2.54) (name "−" (effects (font (size 0.92 0.92)) )) (number "8" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 10.16 0) (length 2.54) (name "NC1" (effects (font (size 0.92 0.92)) )) (number "2" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 10.16 180) (length 2.54) (name "COM1" (effects (font (size 0.92 0.92)) )) (number "3" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 5.08 180) (length 2.54) (name "NO1" (effects (font (size 0.92 0.92)) )) (number "4" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 -10.16 0) (length 2.54) (name "NC2" (effects (font (size 0.92 0.92)) )) (number "7" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 -5.08 180) (length 2.54) (name "COM2" (effects (font (size 0.92 0.92)) )) (number "6" (effects (font (size 0.92 0.92)) ))) (pin passive line (at 12.7 -10.16 180) (length 2.54) (name "NO2" (effects (font (size 0.92 0.92)) )) (number "5" (effects (font (size 0.92 0.92)) ))) (pin passive line (at -12.7 -15.24 0) (length 2.54) (name "Shield" (effects (font (size 0.92 0.92)) )) (number "SH" (effects (font (size 0.92 0.92)) )))))
+    (symbol "Device:L"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "L"
+			(at -1.27 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "inductor choke coil reactor magnetic"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "L_0_1"
+			(arc
+				(start 0 2.54)
+				(mid 0.6323 1.905)
+				(end 0 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 1.27)
+				(mid 0.6323 0.635)
+				(end 0 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 0)
+				(mid 0.6323 -0.635)
+				(end 0 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 -1.27)
+				(mid 0.6323 -1.905)
+				(end 0 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "L_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+  )
     (text "EUT / AE connectors" (at 21.59 24.13 0) (effects (font (size 2 2)) (justify left)) (uuid "aaaf7e3f-6dc5-513f-997d-85ca7899991a")) (text "RJ45 links fitted. For terminal wiring, change all eight links at both ends." (at 179.07 24.13 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "b8c74e3c-9880-5c36-b559-b171753e2b00")) (text "Selected data path and AE isolation" (at 244 35.56 0) (effects (font (size 2 2)) (justify left)) (uuid "10ea268a-45e2-5048-ac3d-611404adb038")) (text "AC coupling and common-mode pair selection" (at 21.59 185.42 0) (effects (font (size 2 2)) (justify left)) (uuid "d8f726d8-9172-5f91-a6d9-214b383a952e")) (text "K1 / K2 NC = 402 Ω. K3 / K4 NC = open. All NO = 804 Ω." (at 21.59 192 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "dff13e40-98f7-5687-b52c-426e6d55b841")) (text "Data / shield selection" (at 21.59 323.85 0) (effects (font (size 2 2)) (justify left)) (uuid "89b2a1ee-2d87-559d-baf1-157da4608399")) (text "All coils off: two pairs and data. Drive RLY_1 and RLY_2 together with RF off." (at 21.59 330.2 0) (effects (font (size 1.3 1.3)) (justify left)) (uuid "9bebfa4a-4806-582f-909f-7dfea32640ee")) (text "CTRL_2 interface" (at 326.39 323.85 0) (effects (font (size 2 2)) (justify left)) (uuid "8efe625a-cf82-5e7b-a4f1-ccc4438d4b20")) (text "Coil clamp: TBD62003 COM to +5V_VBUS on CTRL_2 for K5 / K6." (at 326.39 330.2 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "7f1337bd-89d0-58f8-bbcd-399a18048554")) (text "PoE prohibited. Receiver: external 50 Ω. Unselected source: 49.9 Ω on this board." (at 21.59 385 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "e6dc3f18-7ce4-5971-abb5-5f90769d9b84")) (symbol (lib_id "isn_t8_local:RJHSE5380") (at 35.56 53.34 0) (unit 1) (exclude_from_sim no)
       (in_bom yes) (on_board yes) (dnp no) (uuid "9c5f0a13-9ca7-5af5-8b67-9bee07022449")
       (property "Reference" "J1" (at 35.5600 33.0200 0) (effects (font (size 1.0 1.0)))) (property "Value" "RJHSE5380" (at 35.5600 34.6700 0) (effects (font (size 1.0 1.0)))) (property "Footprint" "isn_t8_local:RJHSE5380" (at 35.5600 53.3400 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Datasheet" "https://www.amphenol-cs.com/product/rjhse5380.html" (at 35.5600 53.3400 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Description" "" (at 35.5600 53.3400 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "MPN" "RJHSE5380" (at 35.5600 53.3400 0) (effects (font (size 1.0 1.0)) (hide yes))) (pin "1" (uuid "96c5d148-f0f4-5d3e-85da-ad4e6b034186")) (pin "2" (uuid "dab136ec-ca1d-5592-b65e-3e05249adf03")) (pin "3" (uuid "cc4ef857-61df-5ea9-98f5-a235f85c9acb")) (pin "4" (uuid "c2de7d81-8d02-51bc-a857-85f2d45599e6")) (pin "5" (uuid "8d5259b2-d538-5261-983a-6b6033eca7c1")) (pin "6" (uuid "00749c6a-ddee-5ab6-8b41-a1274ea4fabf")) (pin "7" (uuid "059c01a6-0488-51f8-84df-2bf1ff1ab643")) (pin "8" (uuid "6dbfd7bb-5969-5540-a7d9-5c978457d1ec")) (pin "SH" (uuid "6daabd12-a5cf-564c-b603-eccfc304d627"))
@@ -771,7 +950,7 @@
       (instances (project "isn_t8" (path "/5424c367-3105-592e-9683-8e48c2ed21ab" (reference "K4") (unit 1))))) (wire (pts (xy 472.44 250.19) (xy 464.82 250.19)) (stroke (width 0) (type default)) (uuid "7457083d-48e9-5b34-979c-4b332474865a")) (label "+5V_VBUS" (at 464.82 250.19 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "4bf3b2f9-77d8-5c59-8398-eb09b1f24b5b")) (wire (pts (xy 472.44 257.81) (xy 464.82 257.81)) (stroke (width 0) (type default)) (uuid "6b1ee232-2dce-59d7-b465-5aed4e7ab182")) (label "RLY_3" (at 464.82 257.81 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "1b23b79a-c578-581e-b331-8e14650fa8f6")) (no_connect (at 472.44 243.84) (uuid "4cf7cfd6-0ced-5b79-850a-0331c34e5d96")) (wire (pts (xy 497.84 243.84) (xy 505.46 243.84)) (stroke (width 0) (type default)) (uuid "07f9ebbb-d63e-5ad4-a815-6451043ebb96")) (label "CM_NODE" (at 505.46 243.84 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "ece92e5b-07df-54ab-b338-0d2e670040d0")) (wire (pts (xy 497.84 248.92) (xy 505.46 248.92)) (stroke (width 0) (type default)) (uuid "dc356844-0a23-591b-9c8d-38aaea905c9a")) (label "B_P4+" (at 505.46 248.92 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "9be5dfd9-7e24-5f70-830e-f6307ae45f12")) (no_connect (at 472.44 264.16) (uuid "2ff4dcb8-33f3-5ce1-b4d0-caddff205cfd")) (wire (pts (xy 497.84 259.08) (xy 505.46 259.08)) (stroke (width 0) (type default)) (uuid "c29c1616-6cc5-5503-84a7-48fe06d59985")) (label "CM_NODE" (at 505.46 259.08 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "40a4c2e2-26ca-5965-9730-083c3e1b516b")) (wire (pts (xy 497.84 264.16) (xy 505.46 264.16)) (stroke (width 0) (type default)) (uuid "72274e82-bd13-5480-a8b3-2314ed64f417")) (label "B_P4-" (at 505.46 264.16 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "ebbc20f7-91fc-5ada-afda-4e8049cbaa0b")) (symbol (lib_id "isn_t8_local:G6K-2F-RF-DC5") (at 69.85 354.33 0) (unit 1) (exclude_from_sim no)
       (in_bom yes) (on_board yes) (dnp no) (uuid "8dcba78a-4948-5e8d-9269-a782966e2288")
       (property "Reference" "K5" (at 69.8500 337.8200 0) (effects (font (size 1.0 1.0)))) (property "Value" "G6K-2F-RF-DC5" (at 69.8500 339.4700 0) (effects (font (size 1.0 1.0)))) (property "Footprint" "isn_t8_local:G6K-2F-RF-DC5" (at 69.8500 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf" (at 69.8500 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Description" "" (at 69.8500 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "MPN" "G6K-2F-RF-DC5" (at 69.8500 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (pin "1" (uuid "7f73bdd6-6714-5eb3-9ff4-f0624b9c667d")) (pin "8" (uuid "ee386291-980b-58a8-b65e-ffc4e011ff9b")) (pin "2" (uuid "cafa0c54-f2d9-5906-a904-b903463e46ac")) (pin "3" (uuid "097db8da-d881-569b-b209-4889a3ea0056")) (pin "4" (uuid "fe9591bd-e04c-5a2a-a5a9-a681d933d390")) (pin "7" (uuid "68d033d2-0ac8-5043-8aa3-8fefc86589c3")) (pin "6" (uuid "de5dcec4-e8b9-5416-b7ba-c96931dab630")) (pin "5" (uuid "2711ab49-4628-5949-9c36-abde34b96696")) (pin "SH" (uuid "544304f7-3bbf-549e-9295-05e83e73447f"))
-      (instances (project "isn_t8" (path "/5424c367-3105-592e-9683-8e48c2ed21ab" (reference "K5") (unit 1))))) (wire (pts (xy 57.15 350.52) (xy 49.53 350.52)) (stroke (width 0) (type default)) (uuid "6dc3a5ce-1702-542b-b707-63e968586368")) (label "+5V_VBUS" (at 49.53 350.52 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "d3811f1e-054d-5a9d-98b7-083ce0a34949")) (wire (pts (xy 57.15 358.14) (xy 49.53 358.14)) (stroke (width 0) (type default)) (uuid "2b1d8b17-3e0e-592c-a32b-3029165efcdd")) (label "RLY_1" (at 49.53 358.14 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "8510accc-09f4-5cde-b26e-50231481cc5e")) (wire (pts (xy 57.15 344.17) (xy 49.53 344.17)) (stroke (width 0) (type default)) (uuid "8c95e394-1c96-5999-9827-c82d491bab21")) (label "CM_NODE" (at 49.53 344.17 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "78bae7c2-f050-56e4-bbe0-6a9d6e02b23c")) (wire (pts (xy 82.55 344.17) (xy 90.17 344.17)) (stroke (width 0) (type default)) (uuid "67c6f047-93b9-5a34-8f24-0f9d3321e890")) (label "SMA_OUT" (at 90.17 344.17 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "2dcb80de-856d-50b3-8fb1-098ffcc7d450")) (wire (pts (xy 82.55 349.25) (xy 90.17 349.25)) (stroke (width 0) (type default)) (uuid "fde558f7-71c3-55b1-922c-3cf264bdc79a")) (label "SH_NODE" (at 90.17 349.25 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "8ba68361-cba0-5f31-a0cb-d430759196d8")) (no_connect (at 57.15 364.49) (uuid "654c2673-52a8-5897-9694-5cb50ea5a69a")) (no_connect (at 82.55 359.41) (uuid "29da210c-2dcd-5728-a310-e514ca5fdf31")) (no_connect (at 82.55 364.49) (uuid "4c57cadc-7f02-5b55-8d55-ec2e85202c41")) (wire (pts (xy 57.15 369.57) (xy 49.53 369.57)) (stroke (width 0) (type default)) (uuid "fb6b9217-7a53-5f0f-afc3-ecfff1996d89")) (label "GND" (at 49.53 369.57 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "76cadfc2-e1e6-5de4-bb0f-e5544a286360")) (symbol (lib_id "isn_t8_local:G6K-2F-RF-DC5") (at 144.78 354.33 0) (unit 1) (exclude_from_sim no)
+      (instances (project "isn_t8" (path "/5424c367-3105-592e-9683-8e48c2ed21ab" (reference "K5") (unit 1))))) (wire (pts (xy 57.15 350.52) (xy 49.53 350.52)) (stroke (width 0) (type default)) (uuid "6dc3a5ce-1702-542b-b707-63e968586368")) (label "+5V_VBUS" (at 49.53 350.52 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "d3811f1e-054d-5a9d-98b7-083ce0a34949")) (wire (pts (xy 57.15 358.14) (xy 49.53 358.14)) (stroke (width 0) (type default)) (uuid "2b1d8b17-3e0e-592c-a32b-3029165efcdd")) (label "RLY_1" (at 49.53 358.14 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "8510accc-09f4-5cde-b26e-50231481cc5e")) (wire (pts (xy 57.15 344.17) (xy 49.53 344.17)) (stroke (width 0) (type default)) (uuid "8c95e394-1c96-5999-9827-c82d491bab21")) (label "CM_NODE_RF" (at 49.53 344.17 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "78bae7c2-f050-56e4-bbe0-6a9d6e02b23c")) (wire (pts (xy 82.55 344.17) (xy 90.17 344.17)) (stroke (width 0) (type default)) (uuid "67c6f047-93b9-5a34-8f24-0f9d3321e890")) (label "SMA_OUT" (at 90.17 344.17 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "2dcb80de-856d-50b3-8fb1-098ffcc7d450")) (wire (pts (xy 82.55 349.25) (xy 90.17 349.25)) (stroke (width 0) (type default)) (uuid "fde558f7-71c3-55b1-922c-3cf264bdc79a")) (label "SH_NODE" (at 90.17 349.25 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "8ba68361-cba0-5f31-a0cb-d430759196d8")) (no_connect (at 57.15 364.49) (uuid "654c2673-52a8-5897-9694-5cb50ea5a69a")) (no_connect (at 82.55 359.41) (uuid "29da210c-2dcd-5728-a310-e514ca5fdf31")) (no_connect (at 82.55 364.49) (uuid "4c57cadc-7f02-5b55-8d55-ec2e85202c41")) (wire (pts (xy 57.15 369.57) (xy 49.53 369.57)) (stroke (width 0) (type default)) (uuid "fb6b9217-7a53-5f0f-afc3-ecfff1996d89")) (label "GND" (at 49.53 369.57 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "76cadfc2-e1e6-5de4-bb0f-e5544a286360")) (symbol (lib_id "isn_t8_local:G6K-2F-RF-DC5") (at 144.78 354.33 0) (unit 1) (exclude_from_sim no)
       (in_bom yes) (on_board yes) (dnp no) (uuid "89ff31a0-952f-596f-98da-7143690e7286")
       (property "Reference" "K6" (at 144.7800 337.8200 0) (effects (font (size 1.0 1.0)))) (property "Value" "G6K-2F-RF-DC5" (at 144.7800 339.4700 0) (effects (font (size 1.0 1.0)))) (property "Footprint" "isn_t8_local:G6K-2F-RF-DC5" (at 144.7800 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k_2f_rf.pdf" (at 144.7800 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Description" "" (at 144.7800 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "MPN" "G6K-2F-RF-DC5" (at 144.7800 354.3300 0) (effects (font (size 1.0 1.0)) (hide yes))) (pin "1" (uuid "43287c8a-da1e-5d55-ba1c-4ede3a89b546")) (pin "8" (uuid "68bb879a-1f14-55e0-bbcf-4d4242130733")) (pin "2" (uuid "cd6433eb-62ca-55ea-9d38-57b609921fa6")) (pin "3" (uuid "bc499b5c-ef60-50da-b74c-b8b9fc362a78")) (pin "4" (uuid "9922aa68-3f09-5a32-bb44-46824f3e38b9")) (pin "7" (uuid "2fac574f-bdc4-5c1d-b4b3-c59f83e8eadd")) (pin "6" (uuid "74072136-e771-558b-8c1b-0ebd162d4d3d")) (pin "5" (uuid "ef9cd126-05b7-5486-b5c2-a2ffc2f3e9fc")) (pin "SH" (uuid "cbc5fcd9-e4bf-5ad3-93df-23799d35d22e"))
       (instances (project "isn_t8" (path "/5424c367-3105-592e-9683-8e48c2ed21ab" (reference "K6") (unit 1))))) (wire (pts (xy 132.08 350.52) (xy 124.46 350.52)) (stroke (width 0) (type default)) (uuid "f8374d0a-13db-5ebe-961e-143c03fe6d53")) (label "+5V_VBUS" (at 124.46 350.52 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "0a9297d4-4ea8-5a9d-8522-aa2d227c0c97")) (wire (pts (xy 132.08 358.14) (xy 124.46 358.14)) (stroke (width 0) (type default)) (uuid "c33dd550-37ff-55a0-90f7-1aab9b2ef44c")) (label "RLY_2" (at 124.46 358.14 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "6442ff50-1ba1-56f0-ac14-ddde014b203a")) (wire (pts (xy 132.08 344.17) (xy 124.46 344.17)) (stroke (width 0) (type default)) (uuid "25f8244a-d155-5bce-8931-5e323637f453")) (label "SH_NODE" (at 124.46 344.17 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "a095b9a6-c2ac-583c-a4f7-c5fc7cb76799")) (wire (pts (xy 157.48 344.17) (xy 165.1 344.17)) (stroke (width 0) (type default)) (uuid "8a48972e-2d63-5755-869f-3f23c809a058")) (label "TERM_49" (at 165.1 344.17 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "ff12aed6-5d84-5c91-9582-3c562a0ec722")) (wire (pts (xy 157.48 349.25) (xy 165.1 349.25)) (stroke (width 0) (type default)) (uuid "0c578ab1-d21a-5980-82e5-d992ff041e83")) (label "CM_NODE" (at 165.1 349.25 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "c824daf8-f239-554f-bdb1-e5720e8e5a71")) (no_connect (at 132.08 364.49) (uuid "b90c0738-3a32-5e06-8cef-6ec62f0ce92c")) (no_connect (at 157.48 359.41) (uuid "3b528e99-bf94-5318-a2bd-2c5e3fae7cd4")) (no_connect (at 157.48 364.49) (uuid "d101e0bc-6b05-5704-a437-fe0c069bcaf1")) (wire (pts (xy 132.08 369.57) (xy 124.46 369.57)) (stroke (width 0) (type default)) (uuid "06a15116-8e8c-5d58-af92-a3cd25236561")) (label "GND" (at 124.46 369.57 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "b829b08f-ad2e-5be3-9639-3b3242e6d6b9")) (symbol (lib_id "Device:R") (at 228.6 344.17 90) (unit 1) (exclude_from_sim no)
@@ -809,4 +988,21 @@
       (in_bom yes) (on_board yes) (dnp no) (uuid "c3fdaa4f-fa3c-5628-b316-2c3e2b648502")
       (property "Reference" "C9" (at 421.6400 363.9500 90) (effects (font (size 1.0 1.0)))) (property "Value" "100nF 50V X7R" (at 421.6400 365.4500 90) (effects (font (size 1.0 1.0)))) (property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 421.6400 368.3000 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Datasheet" "" (at 421.6400 368.3000 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "Description" "BOM-67 +5V_VBUS decoupling at J9" (at 421.6400 368.3000 0) (effects (font (size 1.0 1.0)) (hide yes))) (property "MPN" "C1206C104K5RACTU" (at 421.6400 368.3000 0) (effects (font (size 1.0 1.0)) (hide yes))) (pin "1" (uuid "03438cbd-0207-53e2-9bde-e6a9a6bbbd0a")) (pin "2" (uuid "ac105348-f925-5dcc-b1e5-e1124fcd1909"))
       (instances (project "isn_t8" (path "/5424c367-3105-592e-9683-8e48c2ed21ab" (reference "C9") (unit 1))))) (wire (pts (xy 417.83 368.3) (xy 410.21 368.3)) (stroke (width 0) (type default)) (uuid "45065114-ad89-5ea8-ba78-18e51d94ab48")) (label "+5V_VBUS" (at 410.21 368.3 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "02964f71-98ed-560d-b23a-d4c94a756551")) (wire (pts (xy 425.45 368.3) (xy 433.07 368.3)) (stroke (width 0) (type default)) (uuid "69e76c67-f804-5c38-8d15-15624f98a95c")) (label "GND" (at 433.07 368.3 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "4e9f2d0b-81cc-517c-abe0-a10c3296d45e"))
+    
+    (symbol (lib_id "Device:L") (at 228.6 382.27 90) (unit 1) (exclude_from_sim no)
+      (in_bom yes) (on_board yes) (dnp no) (uuid "191dd9e1-a576-59f8-8a1f-9ab7f2fd2570")
+      (property "Reference" "L5" (at 228.6000 377.9200 90) (effects (font (size 1.0 1.0))))
+      (property "Value" "0R (110nH_TBD)" (at 228.6000 379.4200 90) (effects (font (size 1.0 1.0))))
+      (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 228.6000 382.2700 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (property "Datasheet" "" (at 228.6000 382.2700 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (property "Description" "BOM-65 /CM_NODE series 1206 inductor site (Rev 1: 0R populated; 110nH_TBD candidate)" (at 228.6000 382.2700 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (property "MPN" "RC1206JR-070RL" (at 228.6000 382.2700 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (property "BOM_ID" "BOM-65" (at 228.6000 382.2700 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (pin "1" (uuid "88e43ac2-a1fc-5bfd-9d55-bd71ba6ac3e7"))
+      (pin "2" (uuid "a92bd301-8148-5c54-a411-cc985be307a4"))
+      (instances (project "isn_t8" (path "/5424c367-3105-592e-9683-8e48c2ed21ab" (reference "L5") (unit 1)))))
+    (wire (pts (xy 224.79 382.27) (xy 217.17 382.27)) (stroke (width 0) (type default)) (uuid "3e6121f6-b8dd-5104-b81a-2b5bb5751693"))
+    (label "CM_NODE" (at 217.17 382.27 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid "b8861362-575c-5cf1-a1e2-33fd2003555b"))
+    (wire (pts (xy 232.41 382.27) (xy 240.03 382.27)) (stroke (width 0) (type default)) (uuid "9c97fc13-c345-5651-b584-2708982bbc53"))
+    (label "CM_NODE_RF" (at 240.03 382.27 180) (effects (font (size 0.95 0.95)) (justify right bottom)) (uuid "96a265f5-d1ee-5ca9-a8b8-3501f595f790"))
     (sheet_instances (path "/" (page "1"))))

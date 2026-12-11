@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>d:\emc_bench\hw\lisn\lisn_main.kicad_sch</source>
-    <date>2026-12-11T21:35:30</date>
+    <source>D:\emc_bench\hw\lisn\lisn_main.kicad_sch</source>
+    <date>2026-12-11T22:13:32</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -392,6 +392,37 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>c39c4600-09a7-5ce3-b97f-cab3413ba959</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>6.8pF</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <description>6.8pF 50V C0G +/-0.5pF 1206 (DIRECT_BUS shunt)</description>
+      <fields>
+        <field name="MPN">CC1206DRNPO9BN6R8</field>
+        <field name="DigiKey">311-1220-1-ND</field>
+        <field name="BOM ID">ADD</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">6.8pF 50V C0G +/-0.5pF 1206 (DIRECT_BUS shunt)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="CC1206DRNPO9BN6R8"/>
+      <property name="DigiKey" value="311-1220-1-ND"/>
+      <property name="BOM ID" value="ADD"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="lisn_main.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71fb642f-cc24-5fcf-b4b4-2d31b4ae11f9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3588,6 +3619,7 @@
       <node ref="R4" pin="2" pintype="passive"/>
     </net>
     <net code="10" name="/DIRECT_BUS" class="Default">
+      <node ref="C14" pin="1" pintype="passive"/>
       <node ref="K_OUT1" pin="14" pintype="passive"/>
       <node ref="K_PM1" pin="2" pinfunction="NC1_2" pintype="passive"/>
       <node ref="K_PM1" pin="5" pinfunction="NO2_5" pintype="passive"/>
@@ -3642,6 +3674,7 @@
     <net code="18" name="/GND" class="Default">
       <node ref="C12" pin="2" pintype="passive"/>
       <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
       <node ref="C2" pin="2" pintype="passive"/>
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
