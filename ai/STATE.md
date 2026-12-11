@@ -181,3 +181,11 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
 ## 9. Completed work (merged from `ai/work/`)
 
 - **D1** (Claude `[auto-fallback: sonnet]`): Built `doc/reports/emc-bench-flow/` (`index.html`, `report.css`, `flow.js`) in ATLAS offline `file://` format rendering `window.FLOW` (6-stage progress strip, dynamic owner/state filters, 4 review gates, chronological log). Supports optional `stage` field on `nextActions`/`reviewGates`. Browser visual/mobile check still `[unverified]`.
+- **G1** (Gemini): Completed LISN 60 V / 2.5 A sourcing (`ai/work/G1.md`, **+$13.54 USD/LISN**):
+  - TVS: `SMCJ60CA` ($1.03, DK 26k+, $V_R=60\text{ V}$, $V_C=96.8\text{ V}$) recommended over `SMCJ58CA` (leaks at 60 V continuous, DK 0 stock).
+  - Reverse-polarity controller: `LTC4359CMS8#PBF` (MSOP-8, $7.77) + DS p.13 Fig.10 aux diodes (`MMSZ5231B-7-F`, `S1B-13-F`) for −72 V reverse / +100 V surge. **`LM5050-1` disqualified** (IN abs max −0.3 V, OR-ing only).
+  - MOSFET: upgrade 100 V `IRLR3110ZTRPBF` → 150 V DPAK `IRFR4615TRLPBF` ($2.49, Δ+$0.06, +53 V clamp margin, 0.26 W @ 2.5 A).
+  - Current sense: `INA241A3IDR` (SOIC-8, Gain 50, 110 V CM / 120 V abs max, $3.76) + `WSL2512R0200FEA` (20 mΩ 1% 1 W 2512, $0.49; 2.5 A → 50 mV / 2.50 V ADC; 0.1 A → 100 mV). `INA240` disqualified (DK 2027 ETA & 90 V abs max < TVS clamp); `INA290` SC70-5 secondary.
+  - Sensors & divider: 2× TDK `B57621C5103J062` (1206 10 kΩ ±5% NTC, $1.07 ea); 0–70 V divider `TNPW1206200KBEEN` (200 kΩ 0.1% 200 V) + 2× `RT1206BRD0710KL` (10 kΩ 0.1%, 22:1 ratio).
+  - **CRITICAL safety fixes**: (1) `BOM-44` 1.0 kΩ 2 W bleed resistor dissipates **3.6 W at 60 V** (burns up!) → replace with `CRM2512-FX-4701ELF` (4.7 kΩ 2 W, 0.77 W @ 60 V, Δ+$0.03); (2) Omron `G2RL-1-E` (DS J117-E1-17 p.4) breaks only **≈0.8 A @ 60 V DC** (<2.5 A) → **firmware `I > 0.1 A` interlock is MANDATORY**, and p.6 confirms `G2RL-1-E` is **8-pin** (not 5-pin as in `bom_v1.csv`).
+  - Caps: `BOM-53/58/59` already ≥100 V (optional 250 V coupling cap `BOM-36` +$4.00); forbid `BOM-67` low-V caps on 60 V bus.
