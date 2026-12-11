@@ -42,8 +42,8 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page (v2.2 1 oz confirmed cost update, 2 oz quote removed) | P2-rev4 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (1 oz rev3) |
 | D4 | 3D usage guide (Stage 1 KiCad GLB + status badges DONE → Stage 2 remaining products/scenes → R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | in_progress (Stage 1 done; Stage 2 starting) |
-| H1 | LISN schematic + layout (R2 rework + 1 oz 35 µm: L3 5-mode, 16-pin J_CTRL, VBUS PASS) | R2 | `hw/lisn/` | GPT 6.2 + Gemini wrap | done (R2 재검토 대기) |
-| H2 | Unified ISN_T8 (16-pin J_CTRL) + 2-wire BMS ISN + Common 2L CTRL_1/2 (16-pin J_CTRL) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (all 3 boards 0 ERC/DRC) |
+| H1 | LISN schematic + layout (R2 + 1 oz + Claude EMC coil-node ≤0.5 pF keepout fix) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (EMC coil-node fix) |
+| H2 | Unified ISN_T8 (Claude 검토 통과) + 2-wire BMS ISN (Claude 검토 통과) + Common 2L CTRL_1/2 (0 ERC/DRC) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (ISN_T8·BMS_ISN Claude 통과; CTRL 완료) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 
