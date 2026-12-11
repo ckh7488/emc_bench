@@ -13,7 +13,7 @@ Last updated: 2026-12-11. Read this file plus `spec/spec.md` before doing anythi
 
 - Budget: KRW 4.0M **incl. VAT**, all of it spent as "PCB" (turnkey PCBA is allowed). Target ~3.7M; the rest is price buffer.
 - Not purchasable: cables, power supplies, modules, metal enclosures, M12 connectors, anything that is not a PCB. No disguising non-PCB items as PCB.
-- Payment: no prepayment or deposit. Post-paid domestic e-tax invoice only.
+- Payment: domestic e-tax invoice (bank transfer) or research-fund card. Normal order-then-pay is fine. Forbidden: depositing money with a vendor for work not yet specified. Delivery and photo evidence within Jan 2027.
 - Evidence: photos of delivered hardware within Jan 2027. Self-soldered is acceptable.
 - Rev 2 fixes are paid privately by the owner (JLCPCB etc.), so Rev 1 may leave footprints/options.
 - Packages: no 0402, QFN, BGA, CSP. Use hand-solderable parts only (SOIC, TSSOP, LQFP-48, SOT-23/89, 1206, 2512, THT). Every part must be orderable at DigiKey/Mouser.
@@ -169,7 +169,7 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
 | 12/14–15 | LISN, ISN T4, protection, placement |
 | 12/16 | USB control, 2-wire ISN, cal boards |
 | 12/17 (Thu) | core gerbers: LISN, ISN T4, protection, USB control, 2-wire ISN, cal boards |
-| week of 12/14 | PO (post-paid) |
+| week of 12/14 | PO (domestic e-tax invoice / research-fund card) |
 | late Dec | probes, comb, probe cal line gerbers |
 | Jan 2027 | delivery, photos, coil winding, LibreVNA acceptance |
 
