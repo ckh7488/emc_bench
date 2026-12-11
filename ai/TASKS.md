@@ -40,7 +40,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v1+v2) |
-| D4 | 3D usage guide (expanded: product 3D + SVG schematics + 6 step scenes; initial sample first) | – | `doc/reports/emc-bench-guide-3d/` | Opus + GPT + Gemini (parallel sample) | in_progress (sample: LISN + ISN T4) |
+| D4 | 3D usage guide (expanded: product 3D + SVG schematics + 6 step scenes; initial sample first) | – | `doc/reports/emc-bench-guide-3d/` | Opus + GPT + Gemini (parallel sample) | initial_sample_done (2/8 products, 2/6 scenes; awaiting owner review) |
 | H1 | LISN schematic + layout | P4, R1 | `hw/lisn/` | GPT | todo |
 | H2 | ISN T4 + 2-wire ISN schematic + layout | P4, R1 | `hw/isn/` | GPT | todo |
 | H3 | Limiter, L-pads, OSL jig, IEC 100 Ω term, coil jig (Panel 2 fixtures) | P4, R1 | `hw/fixtures/` | GPT | todo |

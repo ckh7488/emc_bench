@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3차원 제품 보기 및 사용 안내 | ATLAS</title>
+<link rel="stylesheet" href="../../assets/theme.v1.css">
+<link rel="stylesheet" href="report.css">
+<link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a href="../../index.html" aria-label="목록으로 돌아가기">← EMC 벤치</a>
+  <span class="review-tag">EMC 벤치 · 초기 샘플 2026-12-11</span>
+  <nav aria-label="문서 목차"><a href="#viewer">3D 보기</a><a href="#howto">조작법</a><a href="#detail">교체 방법·근거</a></nav>
+</header>
+<main>
+<section class="notice" role="note" aria-label="형태 예시 안내">
+  <span class="notice-mark" aria-hidden="true">!</span>
+  <div>
+    <strong class="notice-title">형태 예시입니다. 최종 설계 아님</strong>
+    <p>회로 설계 폴더 <code>hw/</code>에 KiCad(회로 기판 설계 프로그램)의 3D 내보내기 파일이 생기면, 화면 구성은 그대로 두고 보드마다 코드로 만든 예시 3D를 실제 KiCad 3D로 바로 바꿔 끼울 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="intro">
+  <h1>3차원 제품 보기 및 사용 안내</h1>
+  <p class="lead">EMC 벤치(전자파 잡음 측정 장비 묶음)의 보드를 돌려 보며 부품과 회로를 확인하고, 실제로 어떤 순서로 연결해 쓰는지 단계별로 따라가는 페이지입니다.</p>
+  <p class="meta">작성 2026-12-11 · 작성 AI · 기준 문서 spec/spec.md, ai/work/P3.md(보드 크기) · 상태: 초기 샘플(전원선 측정기, 2쌍 이더넷 측정기)</p>
+</section>
+
+<section id="viewer" class="sheet">
+  <p class="eyebrow">핵심 시각화</p>
+  <h2>3D로 보기</h2>
+  <div class="mode-tabs" role="tablist" aria-label="보기 방식">
+    <button type="button" role="tab" id="tab-product" data-mode="product" aria-selected="true" aria-controls="viewer-panel">제품별 3D 보기</button>
+    <button type="button" role="tab" id="tab-scene" data-mode="scene" aria-selected="false" aria-controls="viewer-panel" tabindex="-1">쓰는 법 단계 보기</button>
+  </div>
+
+  <div id="viewer-panel" role="tabpanel" aria-labelledby="tab-product">
+    <div class="picker" id="product-picker" aria-label="제품 고르기"></div>
+    <div class="picker" id="scene-picker" aria-label="사용 장면 고르기" hidden></div>
+
+    <p class="cue" id="reading-cue">읽는 법: 부품에 마우스를 올리면 오른쪽에 이름·역할·주의사항이 뜨고, 부품이나 아래 블록 단추를 누르면 그 부분으로 다가가 회로도가 열립니다.</p>
+
+    <div class="viewer-grid">
+      <div class="stage-col">
+        <div class="stage" id="stage" tabindex="0" aria-label="3D 그림. 마우스로 끌어 돌리고, 휠로 확대합니다. 이 영역에 초점이 있으면 화살표 키로 시점을 옮깁니다.">
+          <div class="stage-msg" id="stage-msg" role="status">3D 그림을 준비하는 중…</div>
+        </div>
+        <div class="tools" role="group" aria-label="3D 조작">
+          <button type="button" id="btn-reset">↺ 보기 초기화</button>
+          <button type="button" id="btn-bottom" aria-pressed="false">⤓ 바닥 접지면 보기</button>
+          <button type="button" id="btn-isolate" aria-pressed="false">◎ 선택 부품만 보기</button>
+          <label class="part-pick">부품 고르기
+            <select id="part-select" disabled><option value="">— 부품 고르기 —</option></select>
+          </label>
+        </div>
+        <p class="view-note" id="view-note" aria-live="polite"></p>
+        <div class="bar" id="block-bar" role="group" aria-label="기능 블록"></div>
+        <div class="bar step-bar" id="step-bar" role="group" aria-label="사용 단계" hidden></div>
+        <p class="model-badge" id="model-badge"></p>
+      </div>
+
+      <aside class="side" aria-label="설명 패널">
+        <section class="card" id="sum-card">
+          <div class="card-head"><h3 id="sum-title">제품</h3><span class="status" id="sum-status"></span></div>
+          <dl class="facts" id="sum-facts"></dl>
+          <p class="small" id="sum-text"></p>
+        </section>
+
+        <section class="card" id="step-card" hidden aria-live="polite">
+          <p class="eyebrow" id="step-no">단계</p>
+          <h3 id="step-title"></h3>
+          <p id="step-desc"></p>
+          <div class="chips" id="step-chips"></div>
+          <p class="legend small"><span class="lg lg-device">◆ 주황 빛</span> 이번 단계의 장치·커넥터 <span class="lg lg-cable">〰 청록 빛</span> 이번 단계의 케이블 · 흐린 것은 이번 단계와 무관</p>
+        </section>
+
+        <section class="card" id="inspector" aria-live="polite">
+          <p class="eyebrow" id="insp-head">부품 살펴보기</p>
+          <h3 id="insp-name">부품을 고르지 않았습니다</h3>
+          <p class="small" id="insp-role"></p>
+          <p class="caution small" id="insp-caution" hidden><strong>⚠ 주의</strong> <span></span></p>
+          <p class="small muted" id="insp-block" hidden></p>
+        </section>
+
+        <section class="card" id="block-card" aria-live="polite">
+          <p class="eyebrow">기능 블록 회로 (실물 → 확대 → 회로)</p>
+          <h3 id="block-name">기능 블록을 고르세요</h3>
+          <p class="small" id="block-role"></p>
+          <div class="schem" id="schem" hidden></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="howto" class="sheet">
+  <p class="eyebrow">조작법</p>
+  <h2>화면 다루는 법</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>하고 싶은 것</th><th>마우스</th><th>휴대폰·태블릿</th><th>키보드</th></tr></thead>
+    <tbody>
+      <tr><td>돌려 보기</td><td>왼쪽 버튼으로 끌기</td><td>한 손가락으로 끌기</td><td>3D 영역에 초점을 두고 화살표 키(시점 이동)</td></tr>
+      <tr><td>확대·축소</td><td>휠 굴리기</td><td>두 손가락 벌리기·오므리기</td><td>—</td></tr>
+      <tr><td>옆으로 옮기기</td><td>오른쪽 버튼으로 끌기</td><td>두 손가락으로 끌기</td><td>화살표 키</td></tr>
+      <tr><td>부품 이름 보기</td><td>부품 위에 올리기</td><td>부품을 한 번 누르기</td><td>"부품 고르기" 목록</td></tr>
+      <tr><td>회로도 열기</td><td>부품이나 블록 단추 누르기</td><td>블록 단추 누르기</td><td>Tab으로 블록 단추 이동 후 Enter</td></tr>
+      <tr><td>다음 단계</td><td>단계 단추·"다음 →"</td><td>단계 단추</td><td>Page Down / Page Up</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">색만으로 구분하지 않도록 기호를 함께 씁니다: ◆ 장치·커넥터, 〰 케이블, ● 샘플 준비됨, ○ 예정.</p>
+</section>
+
+<section id="detail" class="sheet">
+  <h2>교체 방법과 근거</h2>
+  <details open>
+    <summary>KiCad 3D로 바꾸는 3단계</summary>
+    <ol class="steps-doc">
+      <li><strong>내보내기:</strong> KiCad에서 보드마다 <em>파일 → 내보내기 → 3D 모델(glTF 바이너리, .glb)</em>을 실행해 <code>hw/&lt;보드&gt;/&lt;보드&gt;.glb</code>로 저장합니다. 예: <code>hw/lisn/lisn_main.glb</code>.</li>
+      <li><strong>감싸기:</strong> 더블클릭(file://)으로도 열리도록 .glb 파일을 글자(base64)로 바꿔 <code>models/&lt;제품 id&gt;.glb.js</code>에 <code>window.GUIDE3D_MODELS["lisn"] = { format: "glb-base64", data: "…", partMap: { "U3": { id, name, role, caution, blockId } } }</code> 형태로 담습니다. 같은 three.js r147 판의 <code>examples/js/loaders/GLTFLoader.js</code>를 <code>vendor/</code>에 복사하고, 두 파일을 <code>app.js</code> 앞에 <code>&lt;script&gt;</code>로 넣습니다.</li>
+      <li><strong>전환:</strong> 제품 정의(<code>sample-lisn.js</code> 등)의 <code>kicadModel.source</code>를 <code>"procedural"</code>에서 <code>"kicad-gltf"</code>로 바꿉니다. <code>app.js</code>의 <code>loadBoardModel(product)</code>가 KiCad 3D를 기준판 위에 올리고, <code>partMap</code>의 참조 번호(U3, J1 같은 부품 번호)로 이름·역할·주의사항과 기능 블록을 그대로 연결합니다. 파일이 없거나 읽기에 실패하면 예시 3D로 자동으로 돌아갑니다.</li>
+    </ol>
+    <p class="small muted">화면 구성, 옆 패널, 블록 회로도, 단계 보기는 바꾸지 않습니다. 사용 장면(작업대)은 계속 예시 3D이며, 그 안의 보드만 같은 방식으로 바꿀 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>보드 크기와 요구사항 번호 (P3 판넬 배치표 기준)</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>제품</th><th>보드 크기</th><th>제작 판넬</th><th>요구사항 번호</th><th>3D 상태</th></tr></thead>
+      <tbody>
+        <tr><td>전원선 노이즈 측정기 (LISN)</td><td>175 × 125 mm</td><td>판넬 2 (2층)</td><td>L1–L6</td><td>● 초기 샘플</td></tr>
+        <tr><td>2쌍 이더넷 측정기 (ISN T4)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>● 초기 샘플</td></tr>
+        <tr><td>4쌍 이더넷 측정기 (ISN T8)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>○ 예정</td></tr>
+        <tr><td>2선 통신선 측정기</td><td>80 × 55 mm</td><td>판넬 2 (2층)</td><td>I5</td><td>○ 예정</td></tr>
+        <tr><td>근접장 프로브 4종 + 프리앰프</td><td>115 × 72 mm 묶음 / 90 × 60 mm</td><td>판넬 1 (4층)</td><td>P1–P5</td><td>○ 예정</td></tr>
+        <tr><td>콤 제너레이터</td><td>75 × 55 mm</td><td>판넬 1 (4층)</td><td>C1–C4, U1–U4</td><td>○ 예정</td></tr>
+        <tr><td>외장 리미터</td><td>38 × 55 mm × 2</td><td>판넬 2 (2층)</td><td>S1, L5 지원</td><td>○ 예정</td></tr>
+        <tr><td>발룬·교정 보드</td><td>80 × 55 mm × 2</td><td>판넬 1 (4층)</td><td>S3</td><td>○ 예정</td></tr>
+        <tr><td>코일 측정 지그</td><td>75 × 40 mm</td><td>판넬 2 (2층)</td><td>S2</td><td>○ 예정</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">보드 크기는 P3의 좌표 검증(겹침 0건)을 통과한 설계치입니다. 제조사 확인은 <span class="unverified">[미검증]</span>입니다.</p>
+  </details>
+  <details>
+    <summary>단위와 좌표 약속 (3D 파일을 만드는 작업자용)</summary>
+    <ul class="small">
+      <li>3D 1칸 = 10 mm. 금속 기준판 윗면 높이 = 0.</li>
+      <li>보드는 외함 없이 모서리 M3 황동 지지대(높이 8 mm) 위에 놓입니다. 보드 아랫면 0.8, 윗면 0.96(1.6 mm 두께).</li>
+      <li>보드 아랫면은 전체가 구리 접지면이고, 커넥터(SMA·RJ45·바나나 잭·나사 단자)는 보드 앞쪽 끝(+Z)에 놓입니다.</li>
+      <li>부품 정보는 <code>GUIDE3D_PARTS.tagPart(물체, { id, name, role, caution, blockId })</code>로 붙이고, 화면은 이 정보만 읽어 옆 패널에 보여 줍니다(3D 위에 글자를 띄우지 않음).</li>
+    </ul>
+  </details>
+  <details>
+    <summary>데이터 상태</summary>
+    <ul class="small">
+      <li>3D 형태·부품 위치: <span class="unverified">가정(예시)</span> — 회로 배치 전이라 실제와 다릅니다.</li>
+      <li>보드 크기: 설계치 (P3 배치표). 제조사 확인 <span class="unverified">[미검증]</span>.</li>
+      <li>블록 회로도: 초기 설계안 <span class="unverified">[미검증]</span> — 전원선 측정기 회로 검토 전입니다.</li>
+      <li>측정값: 이 페이지에는 측정 결과가 없습니다. 장비 화면의 그림도 예시입니다.</li>
+    </ul>
+  </details>
+</section>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="parts-lib.js"></script>
+<script src="sample-lisn.js"></script>
+<script src="sample-isn.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
