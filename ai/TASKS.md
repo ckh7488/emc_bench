@@ -68,7 +68,8 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D3 | BOM page (v2.2 R3 정합: 93행·557개·$815.94 + BOM-97 L5 + R3 §5 전환 기준 + 원문 RFQ) | P2-L5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (R3 rev8) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs refreshed · R3 상태 반영 → Gate R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (GLB 5종 재갱신 완료 · R4 ready) |
 | D5 핀맵 | 기판에서 자동 추출한 9보드 54커넥터 204핀 2방향 안내와 V-check 항목 7 | R3 | `doc/reports/emc-bench-pinmap/` | Gemini | 완료 (항목 7 통과 · Chrome 6폭 0오류) |
-| D5 배선 | 3차원 작업대 연결도, 조립도·A4 PDF, 배선 정의와 기판 핀 대조 | D5 핀맵 | `tools/gen_pinmap.py`, `tools/gen_wiring.py`, `tools/wiring.yaml`, `doc/reports/emc-bench-wiring/`, `ai/work/D5.md` | GPT | W3 승인 · 나머지 도면 진행 |
+| D5 배선 | 최종 기판 3차원 연결도, W1–W10 및 분기 포함 조립도·A4 PDF 14장 | D5 핀맵 | `tools/wiring.yaml`, `doc/reports/emc-bench-wiring/`, `ai/work/D5.md` | GPT | 84/84행 대조 · 크롬 6개 폭 오류 0건 · 장치 결합품·길이 실측 대기 |
+| 사용 한계 지도 | 판정·참고·사용 금지 구간, A4 한계표 8장, 1월 교정과 컴퓨터 화면 표시 제안 | 명세 v1.1 | `design/design.md`, `doc/reports/emc-bench-adapter-limits/` | GPT | 문서 완료 · 실물 교정은 1월 |
 | R3 | 판넬 2 C판 (`304×295 mm`, 11개 윤곽·9종, 분리 탭 39개, 실장 좌표 262자리) | H1–H3 | `hw/panel2/`, `tools/build_panel2.py`, `ai/work/R3.md` | GPT | 판넬 2 최종 확정(Claude 판넬 검토 통과) · 12/17 제작 |
 | H1 | LISN schematic + layout (C14 6.8 pF 5µH 8코너 통과 · 60V U4/1ms 과도 통과 · 0 ERC/DRC) | R2 | `hw/lisn/`, `sim/lisn/` | GPT + Gemini | done (R3 통과 · 거버 출력 완료) |
 | H2 | Unified ISN_T8 (L5 120 nH 확정·744272222 보류 해제) + BMS_ISN + CTRL_COMMON (C16 100 nF) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (R3 통과 · 거버 출력 완료) |
@@ -145,5 +146,5 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
 |---|---|---|
 | R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget — **PASSED (conditional) 2026-12-11** |
 | R2 | H1 done (ERC=0, DRC=0, V-check pass) | LISN `ai/work/H1_vcheck.md` flagged items vs spec/EMC — **PASSED (conditional) 2026-12-11; pre-R3 EUT tap + DFM complete** |
-| R3 | before the 12/17 send (all P2 ERC=0, DRC=0, V-check pass) | Panel 2 gerbers, BOM, and `ai/work/*_vcheck.md` flagged items vs spec |
+| R3 | 12/17 시제품 발주용 C판 | Claude 판넬 검토 통과. 개별 제작 기판 검사와 V-check 통과. [제작용 최종 ZIP 기록](work/R3.md) |
 | R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |

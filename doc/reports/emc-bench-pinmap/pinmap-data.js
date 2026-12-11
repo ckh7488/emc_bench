@@ -2,7 +2,7 @@
 // Do not hand-edit; regenerate from KiCad .kicad_pcb + .net.xml sources.
 window.PINMAP_DATA = {
   "schema_version": "1.1",
-  "generated_at": "2026-12-12 00:24",
+  "generated_at": "2026-12-12 02:46",
   "passed": true,
   "overall": "PASS",
   "summary": {
@@ -19,9 +19,9 @@ window.PINMAP_DATA = {
     "sanity_passed": 33,
     "sanity_total": 33,
     "wiring_status": "PASS",
-    "wiring_cables_checked": 1,
-    "wiring_pins_matched": 16,
-    "wiring_pins_total": 16,
+    "wiring_cables_checked": 15,
+    "wiring_pins_matched": 84,
+    "wiring_pins_total": 84,
     "failure_count": 0
   },
   "j_ctrl": {
@@ -717,12 +717,267 @@ window.PINMAP_DATA = {
   ],
   "wiring": {
     "status": "PASS",
-    "cables_checked": 1,
-    "pins_matched": 16,
-    "pins_total": 16,
+    "cables_checked": 15,
+    "pins_matched": 84,
+    "pins_total": 84,
     "cables": [
       {
+        "id": "W1",
+        "cable_id": "W1",
+        "drawing_no": "EMCB-W1",
+        "from_board": "",
+        "from_connector": "",
+        "to_board": "ctrl_common",
+        "to_connector": "J1",
+        "matched_pins": 8,
+        "total_pins": 8,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "5 V",
+            "from_pin": "VBUS",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "A4/A9/B4/B9",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "VBUS_RAW",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "전원 귀로",
+            "from_pin": "GND",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "A1/A12/B1/B12",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 3,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "데이터 +",
+            "from_pin": "D+",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "A6/B6",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "USB_DP_CON",
+            "matched": true
+          },
+          {
+            "pin": 4,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "데이터 −",
+            "from_pin": "D−",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "A7/B7",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "USB_DM_CON",
+            "matched": true
+          },
+          {
+            "pin": 5,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "삽입 방향에 따라 선택",
+            "from_pin": "CC · 정방향",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "A5",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "USB_CC1",
+            "matched": true
+          },
+          {
+            "pin": 6,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "삽입 방향에 따라 선택",
+            "from_pin": "CC · 뒤집음",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "B5",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "USB_CC2",
+            "matched": true
+          },
+          {
+            "pin": 7,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "미연결",
+            "from_pin": "—",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "A8/B8",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 8,
+            "leg": "W1",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "셸",
+            "from_label": "측정 PC USB 1",
+            "net_from_pcb": "",
+            "to_pin": "SH",
+            "to_label": "CTRL_1 J1 (USB-C)",
+            "net_to_pcb": "USB_SHIELD",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W2",
+        "cable_id": "W2",
+        "drawing_no": "EMCB-W2",
+        "from_board": "",
+        "from_connector": "",
+        "to_board": "ctrl_common",
+        "to_connector": "J1",
+        "matched_pins": 8,
+        "total_pins": 8,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "5 V",
+            "from_pin": "VBUS",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "A4/A9/B4/B9",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "VBUS_RAW",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "전원 귀로",
+            "from_pin": "GND",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "A1/A12/B1/B12",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 3,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "데이터 +",
+            "from_pin": "D+",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "A6/B6",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "USB_DP_CON",
+            "matched": true
+          },
+          {
+            "pin": 4,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "데이터 −",
+            "from_pin": "D−",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "A7/B7",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "USB_DM_CON",
+            "matched": true
+          },
+          {
+            "pin": 5,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "삽입 방향에 따라 선택",
+            "from_pin": "CC · 정방향",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "A5",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "USB_CC1",
+            "matched": true
+          },
+          {
+            "pin": 6,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "삽입 방향에 따라 선택",
+            "from_pin": "CC · 뒤집음",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "B5",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "USB_CC2",
+            "matched": true
+          },
+          {
+            "pin": 7,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "미연결",
+            "from_pin": "—",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "A8/B8",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 8,
+            "leg": "W2",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "셸",
+            "from_label": "측정 PC USB 2",
+            "net_from_pcb": "",
+            "to_pin": "SH",
+            "to_label": "CTRL_2 J1 (USB-C)",
+            "net_to_pcb": "USB_SHIELD",
+            "matched": true
+          }
+        ]
+      },
+      {
         "id": "W3",
+        "cable_id": "W3",
         "drawing_no": "EMCB-W3",
         "from_board": "ctrl_common",
         "from_connector": "J2",
@@ -731,7 +986,1141 @@ window.PINMAP_DATA = {
         "matched_pins": 16,
         "total_pins": 16,
         "status": "PASS",
-        "errors": []
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W3",
+            "color": "적색",
+            "awg": "28 AWG",
+            "desc": "USB 5 V 릴레이 코일 전원",
+            "from_pin": "1",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "+5V_VBUS",
+            "to_pin": "1",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "+5V_VBUS",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "기준 접지",
+            "from_pin": "2",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "2",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 3,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "3.3 V 센서 전원",
+            "from_pin": "3",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "+3V3",
+            "to_pin": "3",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "+3V3",
+            "matched": true
+          },
+          {
+            "pin": 4,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "기준 접지",
+            "from_pin": "4",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "4",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 5,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "5/50 µH 모드 릴레이(K1·K2)",
+            "from_pin": "5",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_1",
+            "to_pin": "5",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_1",
+            "matched": true
+          },
+          {
+            "pin": 6,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "공통모드(CM) 선택 릴레이(K3)",
+            "from_pin": "6",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_2",
+            "to_pin": "6",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_2",
+            "matched": true
+          },
+          {
+            "pin": 7,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "차동모드(DM) 선택 릴레이(K4)",
+            "from_pin": "7",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_3",
+            "to_pin": "7",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_3",
+            "matched": true
+          },
+          {
+            "pin": 8,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "예비 릴레이 출력",
+            "from_pin": "8",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_4",
+            "to_pin": "8",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_4",
+            "matched": true
+          },
+          {
+            "pin": 9,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "입력 전압 측정 신호",
+            "from_pin": "9",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "ADC_V",
+            "to_pin": "9",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "ADC_V",
+            "matched": true
+          },
+          {
+            "pin": 10,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "부하 전류 측정 신호",
+            "from_pin": "10",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "ADC_I",
+            "to_pin": "10",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "ADC_I",
+            "matched": true
+          },
+          {
+            "pin": 11,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "온도 센서 1 신호",
+            "from_pin": "11",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "ADC_T1",
+            "to_pin": "11",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "ADC_T1",
+            "matched": true
+          },
+          {
+            "pin": 12,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "온도 센서 2 신호",
+            "from_pin": "12",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "ADC_T2",
+            "to_pin": "12",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "ADC_T2",
+            "matched": true
+          },
+          {
+            "pin": 13,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "LINE_MODE (하이브리드↔단독선)",
+            "from_pin": "13",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_5",
+            "to_pin": "13",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_5",
+            "matched": true
+          },
+          {
+            "pin": 14,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "PM_SEL (+선↔−선 단독 선택)",
+            "from_pin": "14",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_6",
+            "to_pin": "14",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_6",
+            "matched": true
+          },
+          {
+            "pin": 15,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "기준 접지",
+            "from_pin": "15",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "15",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 16,
+            "leg": "W3",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "예비 릴레이 출력",
+            "from_pin": "16",
+            "from_label": "CTRL_1 J2",
+            "net_from_pcb": "RLY_7",
+            "to_pin": "16",
+            "to_label": "LISN_MAIN J_CTRL1",
+            "net_to_pcb": "RLY_7",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W4",
+        "cable_id": "W4",
+        "drawing_no": "EMCB-W4",
+        "from_board": "ctrl_common",
+        "from_connector": "J2",
+        "to_board": "isn_t8",
+        "to_connector": "J9",
+        "matched_pins": 16,
+        "total_pins": 16,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W4",
+            "color": "적색",
+            "awg": "28 AWG",
+            "desc": "USB 5 V 릴레이 코일 전원",
+            "from_pin": "1",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "+5V_VBUS",
+            "to_pin": "1",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "+5V_VBUS",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "기준 접지",
+            "from_pin": "2",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "2",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 3,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "3",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "+3V3",
+            "to_pin": "3",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 4,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "기준 접지",
+            "from_pin": "4",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "4",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 5,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "실드 모드 릴레이 1",
+            "from_pin": "5",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_1",
+            "to_pin": "5",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "RLY_1",
+            "matched": true
+          },
+          {
+            "pin": 6,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "실드 모드 릴레이 2",
+            "from_pin": "6",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_2",
+            "to_pin": "6",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "RLY_2",
+            "matched": true
+          },
+          {
+            "pin": 7,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "2쌍·4쌍 선택",
+            "from_pin": "7",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_3",
+            "to_pin": "7",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "RLY_3",
+            "matched": true
+          },
+          {
+            "pin": 8,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "8",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_4",
+            "to_pin": "8",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 9,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "9",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "ADC_V",
+            "to_pin": "9",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 10,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "10",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "ADC_I",
+            "to_pin": "10",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 11,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "11",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "ADC_T1",
+            "to_pin": "11",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 12,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "12",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "ADC_T2",
+            "to_pin": "12",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 13,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "13",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_5",
+            "to_pin": "13",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 14,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "14",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_6",
+            "to_pin": "14",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          },
+          {
+            "pin": 15,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "기준 접지",
+            "from_pin": "15",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "15",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "GND",
+            "matched": true
+          },
+          {
+            "pin": 16,
+            "leg": "W4",
+            "color": "회색",
+            "awg": "28 AWG",
+            "desc": "이더넷 기판 미연결",
+            "from_pin": "16",
+            "from_label": "CTRL_2 J2",
+            "net_from_pcb": "RLY_7",
+            "to_pin": "16",
+            "to_label": "ISN_T8 J9",
+            "net_to_pcb": "NC",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W5",
+        "cable_id": "W5",
+        "drawing_no": "EMCB-W5",
+        "from_board": "",
+        "from_connector": "",
+        "to_board": "lisn_main",
+        "to_connector": "J2",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W5",
+            "color": "적색",
+            "awg": "18 AWG",
+            "desc": "직류 +",
+            "from_pin": "+V",
+            "from_label": "시험 전원 LRS-24-350 출력",
+            "net_from_pcb": "",
+            "to_pin": "1",
+            "to_label": "LISN_MAIN J2 입력",
+            "net_to_pcb": "SUP_POS",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W5",
+            "color": "흑색",
+            "awg": "18 AWG",
+            "desc": "직류 −",
+            "from_pin": "−V",
+            "from_label": "시험 전원 LRS-24-350 출력",
+            "net_from_pcb": "",
+            "to_pin": "2",
+            "to_label": "LISN_MAIN J2 입력",
+            "net_to_pcb": "SUP_NEG",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W6",
+        "cable_id": "W6",
+        "drawing_no": "EMCB-W6",
+        "from_board": "lisn_main",
+        "from_connector": "J4",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W6",
+            "color": "적색",
+            "awg": "18 AWG",
+            "desc": "직류 +",
+            "from_pin": "1",
+            "from_label": "LISN_MAIN J4 출력",
+            "net_from_pcb": "EUT_POS",
+            "to_pin": "전원 +",
+            "to_label": "시험 대상 센서 하단 전원",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W6",
+            "color": "흑색",
+            "awg": "18 AWG",
+            "desc": "직류 −",
+            "from_pin": "2",
+            "from_label": "LISN_MAIN J4 출력",
+            "net_from_pcb": "EUT_NEG",
+            "to_pin": "전원 −",
+            "to_label": "시험 대상 센서 하단 전원",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W7-1",
+        "cable_id": "W7",
+        "drawing_no": "EMCB-W7",
+        "from_board": "lisn_main",
+        "from_connector": "J5",
+        "to_board": "iec100_term",
+        "to_connector": "J1",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W7-1",
+            "color": "—",
+            "awg": "—",
+            "desc": "중심 도체",
+            "from_pin": "1",
+            "from_label": "LISN_MAIN J5 (SMA)",
+            "net_from_pcb": "RF_OUT",
+            "to_pin": "1",
+            "to_label": "IEC100 J1",
+            "net_to_pcb": "ATT1_IN",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W7-1",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "2",
+            "from_label": "LISN_MAIN J5 (SMA)",
+            "net_from_pcb": "GND",
+            "to_pin": "2",
+            "to_label": "IEC100 J1",
+            "net_to_pcb": "GND",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W7-2",
+        "cable_id": "W7",
+        "drawing_no": "EMCB-W7",
+        "from_board": "iec100_term",
+        "from_connector": "J2",
+        "to_board": "iec100_term",
+        "to_connector": "J3",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W7-2",
+            "color": "—",
+            "awg": "—",
+            "desc": "중심 도체",
+            "from_pin": "1",
+            "from_label": "IEC100 J2",
+            "net_from_pcb": "ATT1_OUT",
+            "to_pin": "1",
+            "to_label": "IEC100 J3",
+            "net_to_pcb": "ATT2_IN",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W7-2",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "2",
+            "from_label": "IEC100 J2",
+            "net_from_pcb": "GND",
+            "to_pin": "2",
+            "to_label": "IEC100 J3",
+            "net_to_pcb": "GND",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W7-3",
+        "cable_id": "W7",
+        "drawing_no": "EMCB-W7",
+        "from_board": "iec100_term",
+        "from_connector": "J4",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W7-3",
+            "color": "—",
+            "awg": "—",
+            "desc": "중심 도체",
+            "from_pin": "1",
+            "from_label": "IEC100 J4",
+            "net_from_pcb": "ATT2_OUT",
+            "to_pin": "중심",
+            "to_label": "LibreVNA 포트 1 (SMA)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W7-3",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "2",
+            "from_label": "IEC100 J4",
+            "net_from_pcb": "GND",
+            "to_pin": "셸",
+            "to_label": "LibreVNA 포트 1 (SMA)",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W8A",
+        "cable_id": "W8A",
+        "drawing_no": "EMCB-W8A",
+        "from_board": "isn_t8",
+        "from_connector": "J1",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 9,
+        "total_pins": 9,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W8A",
+            "color": "흰/주황",
+            "awg": "—",
+            "desc": "쌍 1 +",
+            "from_pin": "1",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P1+",
+            "to_pin": "1",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W8A",
+            "color": "주황",
+            "awg": "—",
+            "desc": "쌍 1 -",
+            "from_pin": "2",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P1-",
+            "to_pin": "2",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 3,
+            "leg": "W8A",
+            "color": "흰/녹색",
+            "awg": "—",
+            "desc": "쌍 2 +",
+            "from_pin": "3",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P2+",
+            "to_pin": "3",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 4,
+            "leg": "W8A",
+            "color": "파랑",
+            "awg": "—",
+            "desc": "쌍 3 +",
+            "from_pin": "4",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P3+",
+            "to_pin": "4",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 5,
+            "leg": "W8A",
+            "color": "흰/파랑",
+            "awg": "—",
+            "desc": "쌍 3 -",
+            "from_pin": "5",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P3-",
+            "to_pin": "5",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 6,
+            "leg": "W8A",
+            "color": "녹색",
+            "awg": "—",
+            "desc": "쌍 2 -",
+            "from_pin": "6",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P2-",
+            "to_pin": "6",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 7,
+            "leg": "W8A",
+            "color": "흰/갈색",
+            "awg": "—",
+            "desc": "쌍 4 +",
+            "from_pin": "7",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P4+",
+            "to_pin": "7",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 8,
+            "leg": "W8A",
+            "color": "갈색",
+            "awg": "—",
+            "desc": "쌍 4 -",
+            "from_pin": "8",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "EUT_RJ_P4-",
+            "to_pin": "8",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 9,
+            "leg": "W8A",
+            "color": "—",
+            "awg": "—",
+            "desc": "커넥터 셸",
+            "from_pin": "SH",
+            "from_label": "ISN_T8 J1 (RJ45 EUT)",
+            "net_from_pcb": "SH_EUT",
+            "to_pin": "셸",
+            "to_label": "센서 쪽 랜 접속부(미확인)",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W8B",
+        "cable_id": "W8B",
+        "drawing_no": "EMCB-W8B",
+        "from_board": "isn_t8",
+        "from_connector": "J5",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 9,
+        "total_pins": 9,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W8B",
+            "color": "흰/주황",
+            "awg": "—",
+            "desc": "쌍 1 +",
+            "from_pin": "1",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P1+",
+            "to_pin": "1",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W8B",
+            "color": "주황",
+            "awg": "—",
+            "desc": "쌍 1 -",
+            "from_pin": "2",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P1-",
+            "to_pin": "2",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 3,
+            "leg": "W8B",
+            "color": "흰/녹색",
+            "awg": "—",
+            "desc": "쌍 2 +",
+            "from_pin": "3",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P2+",
+            "to_pin": "3",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 4,
+            "leg": "W8B",
+            "color": "파랑",
+            "awg": "—",
+            "desc": "쌍 3 +",
+            "from_pin": "4",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P3+",
+            "to_pin": "4",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 5,
+            "leg": "W8B",
+            "color": "흰/파랑",
+            "awg": "—",
+            "desc": "쌍 3 -",
+            "from_pin": "5",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P3-",
+            "to_pin": "5",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 6,
+            "leg": "W8B",
+            "color": "녹색",
+            "awg": "—",
+            "desc": "쌍 2 -",
+            "from_pin": "6",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P2-",
+            "to_pin": "6",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 7,
+            "leg": "W8B",
+            "color": "흰/갈색",
+            "awg": "—",
+            "desc": "쌍 4 +",
+            "from_pin": "7",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P4+",
+            "to_pin": "7",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 8,
+            "leg": "W8B",
+            "color": "갈색",
+            "awg": "—",
+            "desc": "쌍 4 -",
+            "from_pin": "8",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "AE_RJ_P4-",
+            "to_pin": "8",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 9,
+            "leg": "W8B",
+            "color": "—",
+            "awg": "—",
+            "desc": "커넥터 셸",
+            "from_pin": "SH",
+            "from_label": "ISN_T8 J5 (RJ45 AE)",
+            "net_from_pcb": "GND",
+            "to_pin": "셸",
+            "to_label": "보조 장치(AE) RJ45",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W9",
+        "cable_id": "W9",
+        "drawing_no": "EMCB-W9",
+        "from_board": "isn_t8",
+        "from_connector": "J10",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W9",
+            "color": "—",
+            "awg": "—",
+            "desc": "중심 도체",
+            "from_pin": "1",
+            "from_label": "ISN_T8 J10 (SMA)",
+            "net_from_pcb": "SMA_OUT",
+            "to_pin": "중심",
+            "to_label": "LibreVNA 포트 2 (SMA)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W9",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "2",
+            "from_label": "ISN_T8 J10 (SMA)",
+            "net_from_pcb": "GND",
+            "to_pin": "셸",
+            "to_label": "LibreVNA 포트 2 (SMA)",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W10",
+        "cable_id": "W10",
+        "drawing_no": "EMCB-W10",
+        "from_board": "bms_isn",
+        "from_connector": "J3",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W10",
+            "color": "—",
+            "awg": "—",
+            "desc": "중심 도체",
+            "from_pin": "1",
+            "from_label": "BMS_ISN J3 (SMA)",
+            "net_from_pcb": "RF_OUT",
+            "to_pin": "중심",
+            "to_label": "LibreVNA 포트 1 (별도 시험)",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W10",
+            "color": "—",
+            "awg": "—",
+            "desc": "외부 차폐",
+            "from_pin": "2",
+            "from_label": "BMS_ISN J3 (SMA)",
+            "net_from_pcb": "GND",
+            "to_pin": "셸",
+            "to_label": "LibreVNA 포트 1 (별도 시험)",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W10A",
+        "cable_id": "W10A",
+        "drawing_no": "EMCB-W10A",
+        "from_board": "",
+        "from_connector": "",
+        "to_board": "bms_isn",
+        "to_connector": "J1",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W10A",
+            "color": "흰색",
+            "awg": "24 AWG",
+            "desc": "상위(H)",
+            "from_pin": "상위(H)",
+            "from_label": "2선 통신 시험 대상",
+            "net_from_pcb": "",
+            "to_pin": "1",
+            "to_label": "BMS_ISN J1 (시험 대상)",
+            "net_to_pcb": "EUT_H",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W10A",
+            "color": "청색",
+            "awg": "24 AWG",
+            "desc": "하위(L)",
+            "from_pin": "하위(L)",
+            "from_label": "2선 통신 시험 대상",
+            "net_from_pcb": "",
+            "to_pin": "2",
+            "to_label": "BMS_ISN J1 (시험 대상)",
+            "net_to_pcb": "EUT_L",
+            "matched": true
+          }
+        ]
+      },
+      {
+        "id": "W10B",
+        "cable_id": "W10B",
+        "drawing_no": "EMCB-W10B",
+        "from_board": "bms_isn",
+        "from_connector": "J2",
+        "to_board": "",
+        "to_connector": "",
+        "matched_pins": 2,
+        "total_pins": 2,
+        "status": "PASS",
+        "errors": [],
+        "rows": [
+          {
+            "pin": 1,
+            "leg": "W10B",
+            "color": "흰색",
+            "awg": "24 AWG",
+            "desc": "상위(H)",
+            "from_pin": "2",
+            "from_label": "BMS_ISN J2 (통신 상대)",
+            "net_from_pcb": "AE_H",
+            "to_pin": "상위(H)",
+            "to_label": "2선 통신 상대 장치",
+            "net_to_pcb": "",
+            "matched": true
+          },
+          {
+            "pin": 2,
+            "leg": "W10B",
+            "color": "청색",
+            "awg": "24 AWG",
+            "desc": "하위(L)",
+            "from_pin": "1",
+            "from_label": "BMS_ISN J2 (통신 상대)",
+            "net_from_pcb": "AE_L",
+            "to_pin": "하위(L)",
+            "to_label": "2선 통신 상대 장치",
+            "net_to_pcb": "",
+            "matched": true
+          }
+        ]
       }
     ],
     "errors": []
@@ -768,10 +2157,10 @@ window.PINMAP_DATA = {
         {
           "id": "7d",
           "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
-          "measured": "1종 / 16/16핀 일치",
+          "measured": "4종 / 22/22핀 일치",
           "limit": "전 핀 100% 일치 (누락·오배선 0건)",
           "status": "PASS",
-          "detail": "W3(16/16):PASS"
+          "detail": "W3(16/16):PASS, W5(2/2):PASS, W6(2/2):PASS, W7-1(2/2):PASS"
         }
       ],
       "connector_count": 6,
@@ -808,10 +2197,10 @@ window.PINMAP_DATA = {
         {
           "id": "7d",
           "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
-          "measured": "해당 없음 (핀 정의 대상 외)",
-          "limit": "배선 핀 정의 보드 적용",
+          "measured": "4종 / 36/36핀 일치",
+          "limit": "전 핀 100% 일치 (누락·오배선 0건)",
           "status": "PASS",
-          "detail": "현재 보드를 참조하는 wiring.yaml 핀 목록 없음"
+          "detail": "W4(16/16):PASS, W8A(9/9):PASS, W8B(9/9):PASS, W9(2/2):PASS"
         }
       ],
       "connector_count": 10,
@@ -848,10 +2237,10 @@ window.PINMAP_DATA = {
         {
           "id": "7d",
           "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
-          "measured": "해당 없음 (핀 정의 대상 외)",
-          "limit": "배선 핀 정의 보드 적용",
+          "measured": "3종 / 6/6핀 일치",
+          "limit": "전 핀 100% 일치 (누락·오배선 0건)",
           "status": "PASS",
-          "detail": "현재 보드를 참조하는 wiring.yaml 핀 목록 없음"
+          "detail": "W10(2/2):PASS, W10A(2/2):PASS, W10B(2/2):PASS"
         }
       ],
       "connector_count": 3,
@@ -888,10 +2277,10 @@ window.PINMAP_DATA = {
         {
           "id": "7d",
           "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
-          "measured": "1종 / 16/16핀 일치",
+          "measured": "4종 / 48/48핀 일치",
           "limit": "전 핀 100% 일치 (누락·오배선 0건)",
           "status": "PASS",
-          "detail": "W3(16/16):PASS"
+          "detail": "W1(8/8):PASS, W2(8/8):PASS, W3(16/16):PASS, W4(16/16):PASS"
         }
       ],
       "connector_count": 4,
@@ -968,10 +2357,10 @@ window.PINMAP_DATA = {
         {
           "id": "7d",
           "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
-          "measured": "해당 없음 (핀 정의 대상 외)",
-          "limit": "배선 핀 정의 보드 적용",
+          "measured": "3종 / 6/6핀 일치",
+          "limit": "전 핀 100% 일치 (누락·오배선 0건)",
           "status": "PASS",
-          "detail": "현재 보드를 참조하는 wiring.yaml 핀 목록 없음"
+          "detail": "W7-1(2/2):PASS, W7-2(2/2):PASS, W7-3(2/2):PASS"
         }
       ],
       "connector_count": 9,
@@ -2496,16 +3885,16 @@ window.PINMAP_DATA = {
       "group_ko": "제어·주 측정 보드",
       "role_ko": "이더넷(100 Mbps 2쌍 / 1 Gbps 4쌍)과 차폐 피복(실드)의 공통모드 잡음을 통신을 끊지 않고 측정하는 보드입니다.",
       "pcb_path": "hw/isn/isn_t8/isn_t8.kicad_pcb",
-      "pcb_sha256": "d9c95b18b584",
+      "pcb_sha256": "96394d67cbc9",
       "size_mm": [
         145.0,
-        100.0
+        111.0
       ],
       "bbox_mm": [
         25.0,
         30.0,
         170.0,
-        130.0
+        141.0
       ],
       "connector_count": 10,
       "pin_count": 56,
@@ -3496,12 +4885,12 @@ window.PINMAP_DATA = {
           "layer": "F.Cu",
           "at": {
             "x": 100.5,
-            "y": 121.0,
+            "y": 132.0,
             "rot": 180.0
           },
           "centroid_board": [
             96.94,
-            120.11
+            131.11
           ],
           "board_pos_ko": "기판 가운데 아래쪽",
           "key_notch_side": "latch_top_tab",
@@ -3525,7 +4914,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 100.5,
-                121.0
+                132.0
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3547,7 +4936,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 99.484,
-                119.22
+                130.22
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3569,7 +4958,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 98.468,
-                121.0
+                132.0
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3591,7 +4980,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 97.452,
-                119.22
+                130.22
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3613,7 +5002,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 96.436,
-                121.0
+                132.0
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3635,7 +5024,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 95.42,
-                119.22
+                130.22
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3657,7 +5046,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 94.404,
-                121.0
+                132.0
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3679,7 +5068,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 93.388,
-                119.22
+                130.22
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -3701,7 +5090,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 96.94,
-                120.11
+                131.11
               ],
               "pad_count": 2,
               "signal_class": "gnd",
@@ -3722,7 +5111,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 100.5,
-                121.0
+                132.0
               ],
               "size": [
                 1.5,
@@ -3743,7 +5132,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 99.484,
-                119.22
+                130.22
               ],
               "size": [
                 1.5,
@@ -3764,7 +5153,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 98.468,
-                121.0
+                132.0
               ],
               "size": [
                 1.5,
@@ -3785,7 +5174,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 97.452,
-                119.22
+                130.22
               ],
               "size": [
                 1.5,
@@ -3806,7 +5195,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 96.436,
-                121.0
+                132.0
               ],
               "size": [
                 1.5,
@@ -3827,7 +5216,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 95.42,
-                119.22
+                130.22
               ],
               "size": [
                 1.5,
@@ -3848,7 +5237,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 94.404,
-                121.0
+                132.0
               ],
               "size": [
                 1.5,
@@ -3869,7 +5258,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 93.388,
-                119.22
+                130.22
               ],
               "size": [
                 1.5,
@@ -3890,7 +5279,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 105.07,
-                120.11
+                131.11
               ],
               "size": [
                 2.3,
@@ -3911,7 +5300,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 88.81,
-                120.11
+                131.11
               ],
               "size": [
                 2.3,
@@ -3930,7 +5319,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 103.29,
-                123.54
+                134.54
               ],
               "drill": 3.25
             },
@@ -3941,7 +5330,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 90.59,
-                123.54
+                134.54
               ],
               "drill": 3.25
             }
@@ -3956,12 +5345,12 @@ window.PINMAP_DATA = {
           "layer": "F.Cu",
           "at": {
             "x": 66.5,
-            "y": 124.72,
+            "y": 135.72,
             "rot": 0.0
           },
           "centroid_board": [
             71.75,
-            124.72
+            135.72
           ],
           "board_pos_ko": "기판 왼쪽 아래쪽",
           "key_notch_side": "pin1_square_pad",
@@ -3985,7 +5374,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 66.5,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4007,7 +5396,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 70.0,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4029,7 +5418,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 73.5,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4051,7 +5440,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 77.0,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4072,7 +5461,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 66.5,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4093,7 +5482,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 70.0,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4114,7 +5503,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 73.5,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4135,7 +5524,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 77.0,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4157,12 +5546,12 @@ window.PINMAP_DATA = {
           "layer": "F.Cu",
           "at": {
             "x": 119.0,
-            "y": 124.72,
+            "y": 135.72,
             "rot": 0.0
           },
           "centroid_board": [
             124.25,
-            124.72
+            135.72
           ],
           "board_pos_ko": "기판 오른쪽 아래쪽",
           "key_notch_side": "pin1_square_pad",
@@ -4186,7 +5575,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 119.0,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4208,7 +5597,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 122.5,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4230,7 +5619,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 126.0,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4252,7 +5641,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 129.5,
-                124.72
+                135.72
               ],
               "pad_count": 1,
               "signal_class": "eth",
@@ -4273,7 +5662,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 119.0,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4294,7 +5683,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 122.5,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4315,7 +5704,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 126.0,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4336,7 +5725,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 129.5,
-                124.72
+                135.72
               ],
               "size": [
                 2.4,
@@ -4358,12 +5747,12 @@ window.PINMAP_DATA = {
           "layer": "F.Cu",
           "at": {
             "x": 141.0,
-            "y": 125.7,
+            "y": 136.7,
             "rot": 0.0
           },
           "centroid_board": [
             143.54,
-            125.7
+            136.7
           ],
           "board_pos_ko": "기판 오른쪽 아래쪽",
           "key_notch_side": "pin1_square_pad",
@@ -4387,7 +5776,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 141.0,
-                125.7
+                136.7
               ],
               "pad_count": 1,
               "signal_class": "gnd",
@@ -4409,7 +5798,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 146.08,
-                125.7
+                136.7
               ],
               "pad_count": 1,
               "signal_class": "gnd",
@@ -4430,7 +5819,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 141.0,
-                125.7
+                136.7
               ],
               "size": [
                 2.8,
@@ -4451,7 +5840,7 @@ window.PINMAP_DATA = {
               ],
               "board_xy": [
                 146.08,
-                125.7
+                136.7
               ],
               "size": [
                 2.8,

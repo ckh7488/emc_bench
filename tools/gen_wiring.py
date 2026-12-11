@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""EMC Bench W3 Harness Assembly CAD Drawing (SVG + A4 Landscape PDF) & Offline ATLAS Data Generator.
+"""Generate EMC Bench harness assembly drawings and offline 3D wiring data.
 
 Pulls live board connector pin<->net mappings from KiCad .kicad_pcb via tools/gen_pinmap.py
 and harness specifications from tools/wiring.yaml. Refuses to generate outputs if V-check Item 7
 (including 7d wiring.yaml <-> .kicad_pcb verification) fails!
 
-Outputs (Milestone 1 — W3 only):
-  - doc/reports/emc-bench-wiring/svg/EMCB-W3.svg
-  - doc/reports/emc-bench-wiring/pdf/EMCB-W3.pdf
-  - doc/reports/emc-bench-wiring/wiring-data.js
-  - temp/D5-wiring/w3_pdf_preview.png (optional via --preview-png)
+Drawings use the A4 landscape frame, title block and tables established by W3.
 """
 
 from __future__ import annotations
@@ -206,14 +202,286 @@ def _connector_front_side_svg(
     return "\n".join(parts)
 
 
-def build_w3_svg(cable: dict[str, Any], from_pcb_pins: dict[str, str], to_pcb_pins: dict[str, str]) -> str:
-    """Generate the monochrome EMCB-W3 A4 landscape engineering drawing."""
-    tb = cable["title_block"]
-    revs = cable["revisions"]
+def _ribbon_outline(cable: dict[str, Any], id_table: list[dict[str, str]]) -> list[str]:
+    s: list[str] = []
+    # 4. Top-Center Outline Drawing (외형도) x=14..186, y=21..76
+    s.append('  <g id="outline-drawing">')
+    s.append('    <text x="16.0" y="25.0" font-size="2.8" font-weight="700" fill="#000">외형도 (OUTLINE DRAWING)</text>')
+    s.append('    <line x1="16.0" y1="26.2" x2="62.0" y2="26.2" stroke="#000" stroke-width="0.35"/>')
+
+    # Connector A (x=34..43, y=45..61), Connector B (x=159..168, y=45..61), Ribbon (x=43..159, y=46.6..59.4)
+    ax0, ax1 = 34.0, 43.0
+    bx0, bx1 = 159.0, 168.0
+    cy_top, cy_bot = 45.0, 61.0
+    ry_top, ry_bot = 46.6, 59.4
+    dim_y = 33.5
+
+    # Overall length, including the connectors
+    s.append(f'    <line x1="{ax0:.1f}" y1="{dim_y - 1.5:.1f}" x2="{ax0:.1f}" y2="{cy_top - 0.8:.1f}" stroke="#000" stroke-width="0.20"/>')
+    s.append(f'    <line x1="{bx1:.1f}" y1="{dim_y - 1.5:.1f}" x2="{bx1:.1f}" y2="{cy_top - 0.8:.1f}" stroke="#000" stroke-width="0.20"/>')
+    s.append(f'    <line x1="{ax0 + 0.5:.1f}" y1="{dim_y:.1f}" x2="{bx1 - 0.5:.1f}" y2="{dim_y:.1f}" stroke="#000" stroke-width="0.28" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>')
+    s.append(f'    <rect x="{(ax0 + bx1) / 2 - 11.5:.1f}" y="{dim_y - 4.4:.1f}" width="23.0" height="3.8" fill="#fff"/>')
+    s.append(f'    <text x="{(ax0 + bx1) / 2:.1f}" y="{dim_y - 1.4:.1f}" text-anchor="middle" font-size="3.1" font-weight="700" fill="#000">{esc(cable["length_label"])}</text>')
+
+    # Ribbon cable body (16 parallel strands)
+    s.append(f'    <rect x="{ax1:.1f}" y="{ry_top:.2f}" width="{bx0 - ax1:.1f}" height="{ry_bot - ry_top:.2f}" fill="#ffffff" stroke="#000" stroke-width="0.35"/>')
+    # Strand #1 (topmost, red stripe represented in CAD monochrome by hatched dark band)
+    strand_h = (ry_bot - ry_top) / 16.0
+    s.append(f'    <rect x="{ax1:.1f}" y="{ry_top:.2f}" width="{bx0 - ax1:.1f}" height="{strand_h * 1.15:.2f}" fill="url(#red-hatch)" stroke="#000" stroke-width="0.25"/>')
+    for k in range(1, 16):
+        sy = ry_top + k * strand_h
+        s.append(f'    <line x1="{ax1:.1f}" y1="{sy:.2f}" x2="{bx0:.1f}" y2="{sy:.2f}" stroke="#000" stroke-width="0.14"/>')
+
+    # Left Connector A (IDC 2x8 female socket + strain relief + key bump)
+    s.append(f'    <rect x="{ax0:.1f}" y="{cy_top:.1f}" width="6.8" height="{cy_bot - cy_top:.1f}" fill="#fff" stroke="#000" stroke-width="0.42"/>')
+    s.append(f'    <rect x="{ax0 + 6.8:.1f}" y="{cy_top + 0.8:.1f}" width="2.2" height="{cy_bot - cy_top - 1.6:.1f}" fill="#e6e6e6" stroke="#000" stroke-width="0.30"/>')
+    # Pin 1 triangle on top edge of Connector A
+    s.append(f'    <polygon points="{ax0 + 2.2:.1f},{cy_top + 0.5:.1f} {ax0 + 1.2:.1f},{cy_top + 2.3:.1f} {ax0 + 3.2:.1f},{cy_top + 2.3:.1f}" fill="#000"/>')
+    s.append(f'    <text x="{ax0 + 4.5:.1f}" y="{cy_top - 2.2:.1f}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">A</text>')
+    s.append(f'    <text x="{ax0 + 5.5:.1f}" y="{cy_bot + 4.0:.1f}" text-anchor="end" font-size="2.0" fill="#000">{esc(cable["from"]["display"])}</text>')
+
+    # Right Connector B (IDC 2x8 female socket + strain relief + key bump)
+    s.append(f'    <rect x="{bx0 + 2.2:.1f}" y="{cy_top:.1f}" width="6.8" height="{cy_bot - cy_top:.1f}" fill="#fff" stroke="#000" stroke-width="0.42"/>')
+    s.append(f'    <rect x="{bx0:.1f}" y="{cy_top + 0.8:.1f}" width="2.2" height="{cy_bot - cy_top - 1.6:.1f}" fill="#e6e6e6" stroke="#000" stroke-width="0.30"/>')
+    s.append(f'    <polygon points="{bx0 + 6.8:.1f},{cy_top + 0.5:.1f} {bx0 + 5.8:.1f},{cy_top + 2.3:.1f} {bx0 + 7.8:.1f},{cy_top + 2.3:.1f}" fill="#000"/>')
+    s.append(f'    <text x="{bx0 + 4.5:.1f}" y="{cy_top - 2.2:.1f}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">B</text>')
+    s.append(f'    <text x="{bx0 + 4.5:.1f}" y="{cy_bot + 4.0:.1f}" font-size="2.0" fill="#000">{esc(cable["to"]["display"])}</text>')
+
+    # 2 Cable Ties (Item 3) at x=66 and x=136
+    for tx in (66.0, 136.0):
+        s.append(f'    <rect x="{tx - 1.0:.1f}" y="{ry_top - 0.7:.1f}" width="2.0" height="{ry_bot - ry_top + 1.4:.1f}" fill="#d0d0d0" stroke="#000" stroke-width="0.30"/>')
+        s.append(f'    <rect x="{tx - 1.5:.1f}" y="{ry_bot + 0.4:.1f}" width="3.0" height="1.6" fill="#000" stroke="#000" stroke-width="0.20"/>')
+
+    # 2 Flag Identification Labels (Item 4) at x=53 (A) and x=149 (B)
+    for lx, label in zip((53.0, 149.0), id_table):
+        # Wrap band around ribbon
+        s.append(f'    <rect x="{lx - 1.1:.1f}" y="{ry_top - 0.3:.1f}" width="2.2" height="{ry_bot - ry_top + 0.6:.1f}" fill="#fff" stroke="#000" stroke-width="0.28"/>')
+        # Flag hanging down
+        s.append(f'    <line x1="{lx:.1f}" y1="{ry_bot + 0.3:.1f}" x2="{lx:.1f}" y2="{ry_bot + 2.5:.1f}" stroke="#000" stroke-width="0.25"/>')
+        s.append(f'    <rect x="{lx - 10.0:.1f}" y="{ry_bot + 2.5:.1f}" width="20.0" height="5.2" fill="#fff" stroke="#000" stroke-width="0.28"/>')
+        s.append(f'    <text x="{lx:.1f}" y="{ry_bot + 5.9:.1f}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">{esc(label["code"])}</text>')
+
+    # Pin 1 red-stripe callout
+    s.append('    <polyline points="82.0,46.9 86.0,40.8 112.0,40.8" fill="none" stroke="#000" stroke-width="0.24" marker-start="url(#dot)"/>')
+    s.append('    <text x="99.0" y="39.8" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">1번선 (적색 띠)</text>')
+
+    # Label position note (20~30 mm)
+    s.append('    <text x="101.0" y="72.8" text-anchor="middle" font-size="1.95" fill="#000">④ 라벨 위치 · 양쪽 소켓의 케이블 출구에서 각각 20~30 mm</text>')
+
+    # BOM Callout Balloons ① ② ③ ④
+    balloons = [
+        (1, 22.0, 50.0, 35.5, 50.0),    # ① Connector A
+        (2, 123.0, 40.5, 118.0, 52.0),  # ② Ribbon cable
+        (3, 76.0, 67.5, 67.0, 60.5),    # ③ Cable tie
+        (4, 127.0, 66.5, 139.0, 64.5),  # ④ ID label
+    ]
+    for bno, bx, by, tx, ty in balloons:
+        s.append(f'    <line x1="{bx:.1f}" y1="{by:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="#000" stroke-width="0.25" marker-end="url(#dot)"/>')
+        s.append(f'    <circle cx="{bx:.1f}" cy="{by:.1f}" r="2.7" fill="#fff" stroke="#000" stroke-width="0.32"/>')
+        s.append(f'    <text x="{bx:.1f}" y="{by + 0.95:.1f}" text-anchor="middle" font-size="2.4" font-weight="700" fill="#000">{bno}</text>')
+
+    # Subtle separator under outline drawing
+    s.append('    <line x1="14.0" y1="75.8" x2="186.0" y2="75.8" stroke="#000" stroke-width="0.20" stroke-dasharray="2.0 1.2"/>')
+    s.append('  </g>')
+
+    # 5. Center Connector Front & Side Views (x=14..186, y=77.5..107.5)
+    s.append('  <g id="connector-views">')
+    endpoint_a = cable["from"]
+    endpoint_b = cable["to"]
+    s.append(_connector_front_side_svg(16.0, 77.5, f'커넥터 A 정면도·측면도 ({endpoint_a["display"]})', f'{endpoint_a["connector_mpn"]} · {endpoint_a["connector_desc"]}', "A"))
+    s.append('    <line x1="101.0" y1="78.0" x2="101.0" y2="106.5" stroke="#000" stroke-width="0.20" stroke-dasharray="1.5 1.2"/>')
+    s.append(_connector_front_side_svg(105.0, 77.5, f'커넥터 B 정면도·측면도 ({endpoint_b["display"]})', f'{endpoint_b["connector_mpn"]} · {endpoint_b["connector_desc"]}', "B"))
+    s.append('    <line x1="14.0" y1="108.5" x2="186.0" y2="108.5" stroke="#000" stroke-width="0.20" stroke-dasharray="2.0 1.2"/>')
+    s.append('  </g>')
+
+    return s
+
+
+def _ribbon_pin_diagram(cable: dict[str, Any], live_pins: list[dict[str, Any]]) -> list[str]:
+    s: list[str] = []
+    endpoint_a, endpoint_b = cable["from"], cable["to"]
+    # 7. Bottom-Left Wiring Diagram (배선도) x=14..138, y=111..196
+    s.append('  <g id="wiring-diagram">')
+    s.append('    <text x="16.0" y="114.2" font-size="2.8" font-weight="700" fill="#000">배선도 (WIRING DIAGRAM · 1:1 직결)</text>')
+    s.append('    <line x1="16.0" y1="115.4" x2="77.0" y2="115.4" stroke="#000" stroke-width="0.35"/>')
+
+    lx_box, rx_box = 35.0, 108.0
+    bw = 8.0
+    y_box_top = 122.0
+    pitch = 4.05
+    y_box_h = 16 * pitch + 2.4  # 67.2 mm -> bottom at 189.2
+
+    # Housing headers
+    s.append(f'    <text x="{lx_box:.1f}" y="{y_box_top - 1.6:.1f}" font-size="2.25" font-weight="700" fill="#000">A · {esc(endpoint_a["display"])}</text>')
+    s.append(f'    <text x="{rx_box + bw:.1f}" y="{y_box_top - 1.6:.1f}" text-anchor="end" font-size="2.25" font-weight="700" fill="#000">B · {esc(endpoint_b["display"])}</text>')
+    s.append(f'    <text x="{lx_box - 2.5:.1f}" y="{y_box_top - 1.6:.1f}" text-anchor="end" font-size="1.85" fill="#000">기판 신호</text>')
+    s.append(f'    <text x="{rx_box + bw + 2.5:.1f}" y="{y_box_top - 1.6:.1f}" font-size="1.85" fill="#000">기판 신호</text>')
+
+    # Rounded connector housings A & B
+    s.append(f'    <rect x="{lx_box:.1f}" y="{y_box_top:.1f}" width="{bw:.1f}" height="{y_box_h:.1f}" rx="2.0" fill="#fff" stroke="#000" stroke-width="0.42"/>')
+    s.append(f'    <rect x="{rx_box:.1f}" y="{y_box_top:.1f}" width="{bw:.1f}" height="{y_box_h:.1f}" rx="2.0" fill="#fff" stroke="#000" stroke-width="0.42"/>')
+
+    for idx, (p, live) in enumerate(zip(cable["pins"], live_pins, strict=True)):
+        pnum = str(p["pin"])
+        fp = str(p.get("from_pin", pnum))
+        tp = str(p.get("to_pin", pnum))
+        yc = y_box_top + 1.2 + (idx + 0.5) * pitch
+        # Cell divider lines inside housings
+        if idx > 0:
+            y_div = y_box_top + 1.2 + idx * pitch
+            s.append(f'    <line x1="{lx_box:.1f}" y1="{y_div:.2f}" x2="{lx_box + bw:.1f}" y2="{y_div:.2f}" stroke="#000" stroke-width="0.18"/>')
+            s.append(f'    <line x1="{rx_box:.1f}" y1="{y_div:.2f}" x2="{rx_box + bw:.1f}" y2="{y_div:.2f}" stroke="#000" stroke-width="0.18"/>')
+
+        # Pin numbers
+        s.append(f'    <text x="{lx_box + bw / 2:.1f}" y="{yc + 0.75:.2f}" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">{esc(fp)}</text>')
+        s.append(f'    <text x="{rx_box + bw / 2:.1f}" y="{yc + 0.75:.2f}" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">{esc(tp)}</text>')
+
+        # Auto-extracted live .kicad_pcb signal nets at BOTH ends
+        net_from = live["net_from_pcb"]
+        net_to = live["net_to_pcb"]
+        s.append(f'    <text x="{lx_box - 1.5:.1f}" y="{yc + 0.75:.2f}" text-anchor="end" font-size="1.95" font-family="{FONT_MONO}" fill="#000">{esc(net_from)}</text>')
+        s.append(f'    <text x="{rx_box + bw + 1.5:.1f}" y="{yc + 0.75:.2f}" font-size="1.95" font-family="{FONT_MONO}" fill="#000">{esc(net_to)}</text>')
+
+        # Horizontal wire line
+        is_p1 = (pnum == "1")
+        lw = 0.42 if is_p1 else 0.22
+        s.append(f'    <line x1="{lx_box + bw:.1f}" y1="{yc:.2f}" x2="{rx_box:.1f}" y2="{yc:.2f}" stroke="#000" stroke-width="{lw:.2f}"/>')
+
+        # Wire spec text centered above wire line
+        spec_txt = f'품번 {p["bom_item"]}, {p["awg"]}, {p["color"]}'
+        if is_p1:
+            spec_txt += " (1번선)"
+        s.append(
+            f'    <text x="{(lx_box + bw + rx_box) / 2:.1f}" y="{yc - 0.65:.2f}" text-anchor="middle" '
+            f'font-size="1.82" font-weight="{"700" if is_p1 else "400"}" fill="#000">{esc(spec_txt)}</text>'
+        )
+
+    # Connector MPN captions below housings
+    s.append(f'    <text x="{lx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 3.4:.1f}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">{esc(cable["from"]["connector_mpn"])}</text>')
+    s.append(f'    <text x="{lx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 6.0:.1f}" text-anchor="middle" font-size="1.75" fill="#000">(Würth 2×8 IDC)</text>')
+    s.append(f'    <text x="{rx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 3.4:.1f}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">{esc(cable["to"]["connector_mpn"])}</text>')
+    s.append(f'    <text x="{rx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 6.0:.1f}" text-anchor="middle" font-size="1.75" fill="#000">(Würth 2×8 IDC)</text>')
+    s.append('  </g>')
+
+    return s
+
+
+def _plug_face(style: str, x: float, y: float) -> str:
+    """Schematic view of a mating face, centered at the cable end."""
+    if style == "sma":
+        return (
+            f'<circle cx="{x}" cy="{y}" r="3.5" fill="white" stroke="black" stroke-width=".35"/>'
+            f'<circle cx="{x}" cy="{y}" r=".75" fill="black"/>'
+        )
+    if style == "usb_c":
+        return (
+            f'<rect x="{x-5}" y="{y-2.3}" width="10" height="4.6" rx="2.3" fill="white" stroke="black" stroke-width=".35"/>'
+            f'<line x1="{x-3}" y1="{y}" x2="{x+3}" y2="{y}" stroke="black" stroke-width=".4"/>'
+        )
+    if style == "rj45":
+        return (
+            f'<path d="M{x-7} {y-3} H{x+7} V{y+2} H{x+2} V{y+3.5} H{x-2} V{y+2} H{x-7} Z" '
+            'fill="white" stroke="black" stroke-width=".33"/>'
+            + "".join(
+                f'<line x1="{x-5.25+i*1.5}" y1="{y-2.1}" x2="{x-5.25+i*1.5}" y2="{y+.4}" stroke="black" stroke-width=".3"/>'
+                for i in range(8)
+            )
+        )
+    return (
+        f'<rect x="{x-6}" y="{y-3}" width="12" height="6" rx="1" fill="white" stroke="black" stroke-width=".35"/>'
+        f'<circle cx="{x-2.7}" cy="{y}" r="1.1" fill="white" stroke="black" stroke-width=".3"/>'
+        f'<circle cx="{x+2.7}" cy="{y}" r="1.1" fill="black"/>'
+    )
+
+
+def _harness_outline(cable: dict[str, Any], legs: list[dict[str, Any]]) -> list[str]:
+    s = [
+        '<g id="outline-drawing">',
+        '<text x="16" y="25" font-size="2.8" font-weight="700">외형도 (OUTLINE DRAWING)</text>',
+        '<path d="M16 26.2 H62" stroke="black" stroke-width=".35"/>',
+        f'<text x="16" y="32" font-size="2.25">{esc(cable["outline"])}</text>',
+    ]
+    for i, leg in enumerate(legs):
+        y = 45 + i * 21
+        start, end = leg["from"], leg["to"]
+        s.extend([
+            f'<path d="M38 {y} H163" stroke="black" stroke-width=".62"/>',
+            f'<path d="M38 {y-7} H163" stroke="black" stroke-width=".22" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>',
+            f'<text x="100.5" y="{y-8.6}" text-anchor="middle" font-size="2.55" font-weight="700">{esc(leg["label"])} · {esc(leg["length_label"])} mm</text>',
+            _plug_face(start["connector_style"], 38, y),
+            _plug_face(end["connector_style"], 163, y),
+            f'<text x="17" y="{y+6.6}" font-size="2.15">A · {esc(start["display"])}</text>',
+            f'<text x="184" y="{y+6.6}" text-anchor="end" font-size="2.15">B · {esc(end["display"])}</text>',
+        ])
+    s.extend([
+        '<text x="17" y="103" font-size="2.05">커넥터 결합면 개략 · 길이 *는 가정값</text>',
+        '<path d="M13 108.5 H186" stroke="black" stroke-width=".22"/>',
+        '</g>',
+    ])
+    return s
+
+
+def _harness_pin_table(legs: list[dict[str, Any]], rows: list[dict[str, Any]]) -> list[str]:
+    s = [
+        '<g id="wiring-diagram">',
+        '<text x="16" y="114.2" font-size="2.8" font-weight="700">배선도 (WIRING DIAGRAM)</text>',
+        '<path d="M16 115.4 H72" stroke="black" stroke-width=".35"/>',
+    ]
+    if not rows:
+        for i, leg in enumerate(legs):
+            y = 124 + i * 15
+            s.extend([
+                f'<text x="16" y="{y}" font-size="2.5" font-weight="700">EMCB-{esc(leg["label"])} 상세도</text>',
+                f'<text x="16" y="{y+5}" font-size="2.1">{esc(leg["from"]["display"])} ↔ {esc(leg["to"]["display"])}</text>',
+            ])
+    y = 120.0
+    for leg in legs:
+        contacts = [row for row in rows if row["leg"] == leg["label"]]
+        if not contacts:
+            continue
+        cols = (16, 62, 95)
+        for x, label in zip(cols, (f"A · {leg['label']} 단자 / 신호", "도체", "B 단자 / 기판 신호"), strict=True):
+            s.append(f'<text x="{x}" y="{y}" font-size="2.15" font-weight="700">{label}</text>')
+        for row in contacts:
+            y += 4.65
+            wire = row["desc"]
+            if row["color"] != "—":
+                wire += f' · {row["color"]}'
+            left = " · ".join(v for v in (row["from_pin"], row["net_from_pcb"]) if v)
+            right = " · ".join(v for v in (row["to_pin"], row["net_to_pcb"]) if v)
+            s.append(f'<path d="M16 {y+1.15} H135" stroke="#b6b6b6" stroke-width=".16"/>')
+            for x, value in zip(cols, (left, wire, right), strict=True):
+                s.append(f'<text x="{x}" y="{y}" font-size="1.94">{esc(value)}</text>')
+        y += 5.2
+    s.append('</g>')
+    return s
+
+
+def build_drawing_svg(
+    cable: dict[str, Any], legs: list[dict[str, Any]], live_pins: list[dict[str, Any]], date: str,
+) -> str:
+    """Generate the shared A4 engineering drawing with the appropriate connector views."""
+    tb = cable.get("title_block") or {
+        "title_ko": cable["name"], "title_en": "", "drawing_no": cable["drawing_no"],
+        "designed": "AI", "checked": "-", "approved": "-", "scale": "NS", "unit": "mm",
+        "projection": "제3각법", "sheet_size": "A4", "sheet_no": "1/1",
+    }
+    revs = cable.get("revisions") or [
+        {"rev": "0", "desc": "초도 작성 · 벤치 길이 가정", "date": date, "by": "AI", "approved": "-"},
+    ]
     bom = cable["bom"]
-    id_table = cable["id_table"]
+    if len(legs) == 1 and not cable.get("members"):
+        default_ids = [
+            {"kind": "커넥터", "mark": side, "code": f"{cable['drawing_no']} / {side}"}
+            for side in ("A", "B")
+        ] + [{"kind": "케이블", "mark": cable["id"], "code": cable["drawing_no"]}]
+    else:
+        default_ids = [
+            {"kind": "케이블", "mark": leg["label"], "code": f"EMCB-{leg['label']}"}
+            for leg in legs
+        ]
+    id_table = cable.get("id_table") or default_ids
     notes = cable["notes"]
-    pins = cable["pins"]
     dno = tb["drawing_no"]
 
     W, H = 297.0, 210.0
@@ -319,95 +587,8 @@ def build_w3_svg(cable: dict[str, Any], from_pcb_pins: dict[str, str], to_pcb_pi
             cx += cw
     s.append('  </g>')
 
-    # 4. Top-Center Outline Drawing (외형도) x=14..186, y=21..76
-    s.append('  <g id="outline-drawing">')
-    s.append('    <text x="16.0" y="25.0" font-size="2.8" font-weight="700" fill="#000">외형도 (OUTLINE DRAWING)</text>')
-    s.append('    <line x1="16.0" y1="26.2" x2="62.0" y2="26.2" stroke="#000" stroke-width="0.35"/>')
-
-    # Connector A (x=34..43, y=45..61), Connector B (x=159..168, y=45..61), Ribbon (x=43..159, y=46.6..59.4)
-    ax0, ax1 = 34.0, 43.0
-    bx0, bx1 = 159.0, 168.0
-    cy_top, cy_bot = 45.0, 61.0
-    ry_top, ry_bot = 46.6, 59.4
-    dim_y = 33.5
-
-    # Overall length dimension: 300±10*
-    s.append(f'    <line x1="{ax0:.1f}" y1="{dim_y - 1.5:.1f}" x2="{ax0:.1f}" y2="{cy_top - 0.8:.1f}" stroke="#000" stroke-width="0.20"/>')
-    s.append(f'    <line x1="{bx1:.1f}" y1="{dim_y - 1.5:.1f}" x2="{bx1:.1f}" y2="{cy_top - 0.8:.1f}" stroke="#000" stroke-width="0.20"/>')
-    s.append(f'    <line x1="{ax0 + 0.5:.1f}" y1="{dim_y:.1f}" x2="{bx1 - 0.5:.1f}" y2="{dim_y:.1f}" stroke="#000" stroke-width="0.28" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>')
-    s.append(f'    <rect x="{(ax0 + bx1) / 2 - 11.5:.1f}" y="{dim_y - 4.4:.1f}" width="23.0" height="3.8" fill="#fff"/>')
-    s.append(f'    <text x="{(ax0 + bx1) / 2:.1f}" y="{dim_y - 1.4:.1f}" text-anchor="middle" font-size="3.1" font-weight="700" fill="#000">{esc(cable["length_label"])}</text>')
-
-    # Ribbon cable body (16 parallel strands)
-    s.append(f'    <rect x="{ax1:.1f}" y="{ry_top:.2f}" width="{bx0 - ax1:.1f}" height="{ry_bot - ry_top:.2f}" fill="#ffffff" stroke="#000" stroke-width="0.35"/>')
-    # Strand #1 (topmost, red stripe represented in CAD monochrome by hatched dark band)
-    strand_h = (ry_bot - ry_top) / 16.0
-    s.append(f'    <rect x="{ax1:.1f}" y="{ry_top:.2f}" width="{bx0 - ax1:.1f}" height="{strand_h * 1.15:.2f}" fill="url(#red-hatch)" stroke="#000" stroke-width="0.25"/>')
-    for k in range(1, 16):
-        sy = ry_top + k * strand_h
-        s.append(f'    <line x1="{ax1:.1f}" y1="{sy:.2f}" x2="{bx0:.1f}" y2="{sy:.2f}" stroke="#000" stroke-width="0.14"/>')
-
-    # Left Connector A (IDC 2x8 female socket + strain relief + key bump)
-    s.append(f'    <rect x="{ax0:.1f}" y="{cy_top:.1f}" width="6.8" height="{cy_bot - cy_top:.1f}" fill="#fff" stroke="#000" stroke-width="0.42"/>')
-    s.append(f'    <rect x="{ax0 + 6.8:.1f}" y="{cy_top + 0.8:.1f}" width="2.2" height="{cy_bot - cy_top - 1.6:.1f}" fill="#e6e6e6" stroke="#000" stroke-width="0.30"/>')
-    # Pin 1 triangle on top edge of Connector A
-    s.append(f'    <polygon points="{ax0 + 2.2:.1f},{cy_top + 0.5:.1f} {ax0 + 1.2:.1f},{cy_top + 2.3:.1f} {ax0 + 3.2:.1f},{cy_top + 2.3:.1f}" fill="#000"/>')
-    s.append(f'    <text x="{ax0 + 4.5:.1f}" y="{cy_top - 2.2:.1f}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">A</text>')
-    s.append(f'    <text x="{ax0 + 5.5:.1f}" y="{cy_bot + 4.0:.1f}" text-anchor="end" font-size="2.0" fill="#000">{esc(cable["from"]["display"])}</text>')
-
-    # Right Connector B (IDC 2x8 female socket + strain relief + key bump)
-    s.append(f'    <rect x="{bx0 + 2.2:.1f}" y="{cy_top:.1f}" width="6.8" height="{cy_bot - cy_top:.1f}" fill="#fff" stroke="#000" stroke-width="0.42"/>')
-    s.append(f'    <rect x="{bx0:.1f}" y="{cy_top + 0.8:.1f}" width="2.2" height="{cy_bot - cy_top - 1.6:.1f}" fill="#e6e6e6" stroke="#000" stroke-width="0.30"/>')
-    s.append(f'    <polygon points="{bx0 + 6.8:.1f},{cy_top + 0.5:.1f} {bx0 + 5.8:.1f},{cy_top + 2.3:.1f} {bx0 + 7.8:.1f},{cy_top + 2.3:.1f}" fill="#000"/>')
-    s.append(f'    <text x="{bx0 + 4.5:.1f}" y="{cy_top - 2.2:.1f}" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">B</text>')
-    s.append(f'    <text x="{bx0 + 4.5:.1f}" y="{cy_bot + 4.0:.1f}" font-size="2.0" fill="#000">{esc(cable["to"]["display"])}</text>')
-
-    # 2 Cable Ties (Item 3) at x=66 and x=136
-    for tx in (66.0, 136.0):
-        s.append(f'    <rect x="{tx - 1.0:.1f}" y="{ry_top - 0.7:.1f}" width="2.0" height="{ry_bot - ry_top + 1.4:.1f}" fill="#d0d0d0" stroke="#000" stroke-width="0.30"/>')
-        s.append(f'    <rect x="{tx - 1.5:.1f}" y="{ry_bot + 0.4:.1f}" width="3.0" height="1.6" fill="#000" stroke="#000" stroke-width="0.20"/>')
-
-    # 2 Flag Identification Labels (Item 4) at x=53 (A) and x=149 (B)
-    for lx, label in zip((53.0, 149.0), id_table):
-        # Wrap band around ribbon
-        s.append(f'    <rect x="{lx - 1.1:.1f}" y="{ry_top - 0.3:.1f}" width="2.2" height="{ry_bot - ry_top + 0.6:.1f}" fill="#fff" stroke="#000" stroke-width="0.28"/>')
-        # Flag hanging down
-        s.append(f'    <line x1="{lx:.1f}" y1="{ry_bot + 0.3:.1f}" x2="{lx:.1f}" y2="{ry_bot + 2.5:.1f}" stroke="#000" stroke-width="0.25"/>')
-        s.append(f'    <rect x="{lx - 10.0:.1f}" y="{ry_bot + 2.5:.1f}" width="20.0" height="5.2" fill="#fff" stroke="#000" stroke-width="0.28"/>')
-        s.append(f'    <text x="{lx:.1f}" y="{ry_bot + 5.9:.1f}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">{esc(label["code"])}</text>')
-
-    # Pin 1 red-stripe callout
-    s.append('    <polyline points="82.0,46.9 86.0,40.8 112.0,40.8" fill="none" stroke="#000" stroke-width="0.24" marker-start="url(#dot)"/>')
-    s.append('    <text x="99.0" y="39.8" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">1번선 (적색 띠)</text>')
-
-    # Label position note (20~30 mm)
-    s.append('    <text x="101.0" y="72.8" text-anchor="middle" font-size="1.95" fill="#000">④ 라벨 위치 · 양쪽 소켓의 케이블 출구에서 각각 20~30 mm</text>')
-
-    # BOM Callout Balloons ① ② ③ ④
-    balloons = [
-        (1, 22.0, 50.0, 35.5, 50.0),    # ① Connector A
-        (2, 123.0, 40.5, 118.0, 52.0),  # ② Ribbon cable
-        (3, 76.0, 67.5, 67.0, 60.5),    # ③ Cable tie
-        (4, 127.0, 66.5, 139.0, 64.5),  # ④ ID label
-    ]
-    for bno, bx, by, tx, ty in balloons:
-        s.append(f'    <line x1="{bx:.1f}" y1="{by:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="#000" stroke-width="0.25" marker-end="url(#dot)"/>')
-        s.append(f'    <circle cx="{bx:.1f}" cy="{by:.1f}" r="2.7" fill="#fff" stroke="#000" stroke-width="0.32"/>')
-        s.append(f'    <text x="{bx:.1f}" y="{by + 0.95:.1f}" text-anchor="middle" font-size="2.4" font-weight="700" fill="#000">{bno}</text>')
-
-    # Subtle separator under outline drawing
-    s.append('    <line x1="14.0" y1="75.8" x2="186.0" y2="75.8" stroke="#000" stroke-width="0.20" stroke-dasharray="2.0 1.2"/>')
-    s.append('  </g>')
-
-    # 5. Center Connector Front & Side Views (x=14..186, y=77.5..107.5)
-    s.append('  <g id="connector-views">')
-    endpoint_a = cable["from"]
-    endpoint_b = cable["to"]
-    s.append(_connector_front_side_svg(16.0, 77.5, f'커넥터 A 정면도·측면도 ({endpoint_a["display"]})', f'{endpoint_a["connector_mpn"]} · {endpoint_a["connector_desc"]}', "A"))
-    s.append('    <line x1="101.0" y1="78.0" x2="101.0" y2="106.5" stroke="#000" stroke-width="0.20" stroke-dasharray="1.5 1.2"/>')
-    s.append(_connector_front_side_svg(105.0, 77.5, f'커넥터 B 정면도·측면도 ({endpoint_b["display"]})', f'{endpoint_b["connector_mpn"]} · {endpoint_b["connector_desc"]}', "B"))
-    s.append('    <line x1="14.0" y1="108.5" x2="186.0" y2="108.5" stroke="#000" stroke-width="0.20" stroke-dasharray="2.0 1.2"/>')
-    s.append('  </g>')
+    ribbon = cable["cable_type"] == "ribbon_16"
+    s.extend(_ribbon_outline(cable, id_table) if ribbon else _harness_outline(cable, legs))
 
     # 6. Right-Middle Notes (주기) x=190..286, y=29..112
     nx0, ny0, nw = 190.0, 29.0, 96.0
@@ -432,68 +613,10 @@ def build_w3_svg(cable: dict[str, Any], from_pcb_pins: dict[str, str], to_pcb_pi
         cur_y += 0.75
     s.append('  </g>')
 
-    # 7. Bottom-Left Wiring Diagram (배선도) x=14..138, y=111..196
-    s.append('  <g id="wiring-diagram">')
-    s.append('    <text x="16.0" y="114.2" font-size="2.8" font-weight="700" fill="#000">배선도 (WIRING DIAGRAM · 1:1 직결)</text>')
-    s.append('    <line x1="16.0" y1="115.4" x2="77.0" y2="115.4" stroke="#000" stroke-width="0.35"/>')
-
-    lx_box, rx_box = 35.0, 108.0
-    bw = 8.0
-    y_box_top = 122.0
-    pitch = 4.05
-    y_box_h = 16 * pitch + 2.4  # 67.2 mm -> bottom at 189.2
-
-    # Housing headers
-    s.append(f'    <text x="{lx_box:.1f}" y="{y_box_top - 1.6:.1f}" font-size="2.25" font-weight="700" fill="#000">A · {esc(endpoint_a["display"])}</text>')
-    s.append(f'    <text x="{rx_box + bw:.1f}" y="{y_box_top - 1.6:.1f}" text-anchor="end" font-size="2.25" font-weight="700" fill="#000">B · {esc(endpoint_b["display"])}</text>')
-    s.append(f'    <text x="{lx_box - 2.5:.1f}" y="{y_box_top - 1.6:.1f}" text-anchor="end" font-size="1.85" fill="#000">기판 신호</text>')
-    s.append(f'    <text x="{rx_box + bw + 2.5:.1f}" y="{y_box_top - 1.6:.1f}" font-size="1.85" fill="#000">기판 신호</text>')
-
-    # Rounded connector housings A & B
-    s.append(f'    <rect x="{lx_box:.1f}" y="{y_box_top:.1f}" width="{bw:.1f}" height="{y_box_h:.1f}" rx="2.0" fill="#fff" stroke="#000" stroke-width="0.42"/>')
-    s.append(f'    <rect x="{rx_box:.1f}" y="{y_box_top:.1f}" width="{bw:.1f}" height="{y_box_h:.1f}" rx="2.0" fill="#fff" stroke="#000" stroke-width="0.42"/>')
-
-    for idx, p in enumerate(pins):
-        pnum = str(p["pin"])
-        fp = str(p.get("from_pin", pnum))
-        tp = str(p.get("to_pin", pnum))
-        yc = y_box_top + 1.2 + (idx + 0.5) * pitch
-        # Cell divider lines inside housings
-        if idx > 0:
-            y_div = y_box_top + 1.2 + idx * pitch
-            s.append(f'    <line x1="{lx_box:.1f}" y1="{y_div:.2f}" x2="{lx_box + bw:.1f}" y2="{y_div:.2f}" stroke="#000" stroke-width="0.18"/>')
-            s.append(f'    <line x1="{rx_box:.1f}" y1="{y_div:.2f}" x2="{rx_box + bw:.1f}" y2="{y_div:.2f}" stroke="#000" stroke-width="0.18"/>')
-
-        # Pin numbers
-        s.append(f'    <text x="{lx_box + bw / 2:.1f}" y="{yc + 0.75:.2f}" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">{esc(fp)}</text>')
-        s.append(f'    <text x="{rx_box + bw / 2:.1f}" y="{yc + 0.75:.2f}" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">{esc(tp)}</text>')
-
-        # Auto-extracted live .kicad_pcb signal nets at BOTH ends
-        net_from = from_pcb_pins[fp]
-        net_to = to_pcb_pins[tp]
-        s.append(f'    <text x="{lx_box - 1.5:.1f}" y="{yc + 0.75:.2f}" text-anchor="end" font-size="1.95" font-family="{FONT_MONO}" fill="#000">{esc(net_from)}</text>')
-        s.append(f'    <text x="{rx_box + bw + 1.5:.1f}" y="{yc + 0.75:.2f}" font-size="1.95" font-family="{FONT_MONO}" fill="#000">{esc(net_to)}</text>')
-
-        # Horizontal wire line
-        is_p1 = (pnum == "1")
-        lw = 0.42 if is_p1 else 0.22
-        s.append(f'    <line x1="{lx_box + bw:.1f}" y1="{yc:.2f}" x2="{rx_box:.1f}" y2="{yc:.2f}" stroke="#000" stroke-width="{lw:.2f}"/>')
-
-        # Wire spec text centered above wire line
-        spec_txt = f'품번 {p["bom_item"]}, {p["awg"]}, {p["color"]}'
-        if is_p1:
-            spec_txt += " (1번선)"
-        s.append(
-            f'    <text x="{(lx_box + bw + rx_box) / 2:.1f}" y="{yc - 0.65:.2f}" text-anchor="middle" '
-            f'font-size="1.82" font-weight="{"700" if is_p1 else "400"}" fill="#000">{esc(spec_txt)}</text>'
-        )
-
-    # Connector MPN captions below housings
-    s.append(f'    <text x="{lx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 3.4:.1f}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">{esc(cable["from"]["connector_mpn"])}</text>')
-    s.append(f'    <text x="{lx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 6.0:.1f}" text-anchor="middle" font-size="1.75" fill="#000">(Würth 2×8 IDC)</text>')
-    s.append(f'    <text x="{rx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 3.4:.1f}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">{esc(cable["to"]["connector_mpn"])}</text>')
-    s.append(f'    <text x="{rx_box + bw / 2:.1f}" y="{y_box_top + y_box_h + 6.0:.1f}" text-anchor="middle" font-size="1.75" fill="#000">(Würth 2×8 IDC)</text>')
-    s.append('  </g>')
+    if ribbon:
+        s.extend(_ribbon_pin_diagram(cable, live_pins))
+    else:
+        s.extend(_harness_pin_table(legs, live_pins))
 
     # 8. Bottom-Center Identification Table (표 1. 식별부호) x=138..186 (width 48 mm), y=164..195
     ix0, iy0, iw = 138.0, 165.0, 48.0
@@ -536,14 +659,13 @@ def build_w3_svg(cable: dict[str, Any], from_pcb_pins: dict[str, str], to_pcb_pi
     s.append(f'    <rect x="{vx0:.1f}" y="{vy0:.1f}" width="{vw:.1f}" height="{vh:.1f}" fill="#fff" stroke="#000" stroke-width="0.28" stroke-dasharray="1.6 1.0"/>')
     s.append(f'    <text x="{vx0 + vw / 2:.1f}" y="{vy0 + 4.2:.1f}" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">자동 핀맵 검증 요약</text>')
     s.append(f'    <line x1="{vx0 + 2.0:.1f}" y1="{vy0 + 5.6:.1f}" x2="{vx0 + vw - 2.0:.1f}" y2="{vy0 + 5.6:.1f}" stroke="#000" stroke-width="0.20"/>')
-    matched = sum(from_pcb_pins[str(p["from_pin"])] == to_pcb_pins[str(p["to_pin"])] == gen_pinmap.normalize_net(p["net"]) for p in pins)
     v_lines = [
-        f"• 두 기판과 배선 정의 {matched}/{len(pins)} 일치",
-        "• 출처 · ctrl_common.kicad_pcb",
-        "             lisn_main.kicad_pcb",
-        "• 기판 신호 이름은 CAD에서 자동 추출",
-        "• 양산 전 길이와 승인란 확인",
-    ]
+        f"기판 신호 대조 {sum(row['matched'] for row in live_pins)}/{len(live_pins)}행 일치",
+        "기판 신호 이름은 CAD 자동 추출",
+        "벤치 배치 후 가정 길이 확인",
+    ] if live_pins else ["W8A·W8B 상세도의 핀 대조 참조", "벤치 배치 후 가정 길이 확인"]
+    if cable["id"] == "W4":
+        v_lines.insert(2, "이더넷 기판의 NC는 미연결 핀")
     for vi, vl in enumerate(v_lines):
         s.append(f'    <text x="{vx0 + 2.2:.1f}" y="{vy0 + 9.0 + vi * 3.0:.1f}" font-size="1.78" fill="#000">{esc(vl)}</text>')
     s.append('  </g>')
@@ -644,8 +766,12 @@ def build_w3_svg(cable: dict[str, Any], from_pcb_pins: dict[str, str], to_pcb_pi
     # Right half: 도명 (y=159..179) and 도번 (y=179..199)
     s.append(f'    <line x1="{tmid:.1f}" y1="179.0" x2="{tx0 + tw:.1f}" y2="179.0" stroke="#000" stroke-width="0.35"/>')
     s.append(f'    <text x="{tmid + 2.0:.1f}" y="162.3" font-size="1.85" font-weight="700" fill="#000">도명 (TITLE)</text>')
-    s.append(f'    <text x="{tmid + 25.0:.1f}" y="168.8" text-anchor="middle" font-size="2.85" font-weight="700" fill="#000">{esc(tb["title_ko"])}</text>')
-    s.append(f'    <text x="{tmid + 25.0:.1f}" y="174.2" text-anchor="middle" font-size="1.85" fill="#000">{esc(tb["title_en"])}</text>')
+    title_lines = wrap_text_mm(tb["title_ko"], 44, 2.65)
+    for index, line in enumerate(title_lines):
+        y = (168.8 if len(title_lines) == 1 else 167.3) + 4.0 * index
+        s.append(f'    <text x="{tmid + 25.0:.1f}" y="{y:.1f}" text-anchor="middle" font-size="2.65" font-weight="700" fill="#000">{esc(line)}</text>')
+    if tb["title_en"]:
+        s.append(f'    <text x="{tmid + 25.0:.1f}" y="176.1" text-anchor="middle" font-size="1.85" fill="#000">{esc(tb["title_en"])}</text>')
 
     s.append(f'    <text x="{tmid + 2.0:.1f}" y="182.6" font-size="1.85" font-weight="700" fill="#000">도번 (DWG NO.)</text>')
     s.append(f'    <text x="{tmid + 25.0:.1f}" y="193.2" text-anchor="middle" font-size="5.6" font-weight="700" fill="#000">{esc(dno)}</text>')
@@ -676,8 +802,8 @@ def render_svg_to_a4_pdf(svg_path: Path, pdf_path: Path, *, chrome_no_sandbox: b
         "</body></html>\n"
     )
 
-    with tempfile.TemporaryDirectory(prefix="emcb_w3_pdf_") as td:
-        tmp_html = Path(td) / "emcb_w3.html"
+    with tempfile.TemporaryDirectory(prefix="emcb_wiring_pdf_") as td:
+        tmp_html = Path(td) / "emcb_wiring.html"
         tmp_html.write_text(html_doc, encoding="utf-8")
         cmd = [
             str(CHROME_EXE),
@@ -780,7 +906,7 @@ def populate_3d_routes(wiring: dict[str, Any], boards: dict[str, Any]) -> None:
 
     for cable in wiring["cables"]:
         segments = []
-        for segment in cable.get("segments", [cable]):
+        for segment in ([] if cable.get("members") else gen_pinmap.wiring_legs(cable)):
             start = resolve_port(bench, boards, segment.get("from", cable["from"]))
             end = resolve_port(bench, boards, segment.get("to", cable["to"]))
             segments.append({"start": start, "end": end, "waypoints_mm": segment.get("waypoints_mm", [])})
@@ -789,7 +915,7 @@ def populate_3d_routes(wiring: dict[str, Any], boards: dict[str, Any]) -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Generate EMCB-W3 CAD SVG, A4 Landscape PDF, and offline wiring-data.js."
+        description="Generate A4 harness drawings, PDFs, and offline wiring-data.js."
     )
     parser.add_argument("--wiring-yaml", default=str(DEFAULT_WIRING_YAML))
     parser.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR))
@@ -817,75 +943,49 @@ def main(argv: Sequence[str] | None = None) -> int:
     populate_3d_routes(wiring, boards_by_id)
 
     cables = wiring["cables"]
-    w3 = next((c for c in cables if c.get("id") == "W3"), None)
-    if not w3:
-        print("[GEN_WIRING ABORT] Cable W3 not found in wiring.yaml", file=sys.stderr)
-        return 1
+    cable_by_id = {cable["id"]: cable for cable in cables}
+    rows_by_cable = {cable["id"]: [] for cable in cables}
+    for result in item7["wiring"]["cables"]:
+        rows_by_cable[result["cable_id"]].extend(result["rows"])
 
-    # Extract live PCB pin maps for W3 endpoints
-    def get_live_pin_map(board_id: str, ref: str) -> dict[str, str]:
-        b = boards_by_id[board_id]
-        c = next(x for x in b["connectors"] if x["ref"] == ref)
-        return {p["pin"]: p["net_norm"] for p in c["pins"]}
+    drawings = {}
+    for cable in cables:
+        if cable["status"] != "ready":
+            continue
+        cid, number = cable["id"], cable["drawing_no"]
+        source = [cable_by_id[key] for key in cable.get("members", [])] or [cable]
+        legs = []
+        for item in source:
+            for leg in gen_pinmap.wiring_legs(item):
+                legs.append({
+                    "label": item["id"] if leg is item else leg["label"],
+                    "from": leg.get("from", item["from"]),
+                    "to": leg.get("to", item["to"]),
+                    "length_label": leg["length_label"],
+                })
+        pin_rows = rows_by_cable[cid]
+        svg_path = out_dir / "svg" / f"{number}.svg"
+        pdf_path = out_dir / "pdf" / f"{number}.pdf"
+        svg_path.parent.mkdir(parents=True, exist_ok=True)
+        svg_path.write_text(build_drawing_svg(cable, legs, pin_rows, wiring["meta"]["created"]), encoding="utf-8")
+        pdf_info = render_svg_to_a4_pdf(svg_path, pdf_path, chrome_no_sandbox=args.chrome_no_sandbox)
+        drawings[cid] = {
+            "drawing_no": number,
+            "svg_rel": f"svg/{number}.svg",
+            "pdf_rel": f"pdf/{number}.pdf",
+            "pdf_info": pdf_info,
+            "live_pins": pin_rows,
+        }
+        print(f"[DRAWING] {number} · {len(pin_rows)} rows · A4 SVG/PDF")
+        if cid == "W3" and not args.no_preview and args.preview_png:
+            render_pdf_preview_png(pdf_path, Path(args.preview_png))
 
-    from_pcb = get_live_pin_map(w3["from"]["board"], w3["from"]["connector"])
-    to_pcb = get_live_pin_map(w3["to"]["board"], w3["to"]["connector"])
-
-    # 2. Generate EMCB-W3.svg
-    svg_dir = out_dir / "svg"
-    pdf_dir = out_dir / "pdf"
-    svg_dir.mkdir(parents=True, exist_ok=True)
-    pdf_dir.mkdir(parents=True, exist_ok=True)
-
-    w3_svg = build_w3_svg(w3, from_pcb, to_pcb)
-    svg_path = svg_dir / "EMCB-W3.svg"
-    svg_path.write_text(w3_svg, encoding="utf-8")
-
-    # 3. Render EMCB-W3.pdf via headless Chrome and verify with PyMuPDF
-    pdf_path = pdf_dir / "EMCB-W3.pdf"
-    pdf_info = render_svg_to_a4_pdf(svg_path, pdf_path, chrome_no_sandbox=args.chrome_no_sandbox)
-
-    # 4. Optional high-res PNG preview for visual inspection
-    png_info = None
-    if not args.no_preview and args.preview_png:
-        png_info = render_pdf_preview_png(pdf_path, Path(args.preview_png))
-
-    # 5. Enrich W3 live pin rows for ATLAS UI
-    live_pins_w3 = []
-    for p in w3["pins"]:
-        fp = str(p.get("from_pin", p["pin"]))
-        tp = str(p.get("to_pin", p["pin"]))
-        live_pins_w3.append({
-            "pin": int(p["pin"]),
-            "from_pin": fp,
-            "to_pin": tp,
-            "net_yaml": str(p["net"]),
-            "net_from_pcb": from_pcb[fp],
-            "net_to_pcb": to_pcb[tp],
-            "matched": (from_pcb[fp] == to_pcb[tp] == gen_pinmap.normalize_net(str(p["net"]))),
-            "bom_item": p["bom_item"],
-            "awg": p["awg"],
-            "color": p["color"],
-            "desc": p["desc"],
-        })
-
-    # 6. Write offline wiring-data.js (window.WIRING_DATA)
     payload_obj = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "meta": wiring["meta"],
         "bench": wiring["bench"],
         "cables": cables,
-        "drawings": {
-            "W3": {
-                "drawing_no": w3["drawing_no"],
-                "svg_rel": "svg/EMCB-W3.svg",
-                "pdf_rel": "pdf/EMCB-W3.pdf",
-                "pdf_info": pdf_info,
-                "live_pins": live_pins_w3,
-                "from_pcb_source": boards_by_id[w3["from"]["board"]]["pcb_path"],
-                "to_pcb_source": boards_by_id[w3["to"]["board"]]["pcb_path"],
-            }
-        },
+        "drawings": drawings,
         "item7": {
             "overall": item7["overall"],
             "passed": item7["passed"],
@@ -905,11 +1005,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     print(f"[GEN_WIRING PASS] Item 7={item7['overall']} (wiring7d={item7['summary']['wiring_pins_matched']}/{item7['summary']['wiring_pins_total']})")
-    print(f"  SVG: {svg_path} ({svg_path.stat().st_size:,} bytes)")
-    print(f"  PDF: {pdf_path} ({pdf_info['pages']} page, {pdf_info['width_pt']}x{pdf_info['height_pt']} pt, {pdf_info['bytes']:,} bytes)")
+    print(f"  Drawings: {len(drawings)} SVG/PDF pairs")
     print(f"  JS : {js_path} ({js_path.stat().st_size:,} bytes)")
-    if png_info:
-        print(f"  PNG: {png_info['png_path']} ({png_info['width_px']}x{png_info['height_px']} px)")
     return 0
 
 

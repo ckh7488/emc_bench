@@ -14,7 +14,6 @@
   let hoverTarget = null;
   let updateScene = () => {};
 
-  drawingThumb.alt = 'W3 16핀 리본 케이블의 A4 가로 조립도';
   drawingThumb.width = 1188;
   drawingThumb.height = 840;
   byId('svg-link').append(drawingThumb);
@@ -45,9 +44,10 @@
     byId('selected-summary').textContent = selected.summary_ko;
     byId('drawing-length').textContent = drawing
       ? `${selected.length_label} mm · ${data.meta.assumed_length_note}`
-      : '조립도는 W3 검토 후 작성합니다.';
+      : '배치 예시';
     byId('drawing-content').hidden = !drawing;
     if (drawing) {
+      drawingThumb.alt = `${id} A4 가로 조립도`;
       drawingThumb.src = drawing.svg_rel;
       byId('svg-link').href = drawing.svg_rel;
       byId('show-drawing').href = drawing.svg_rel;
@@ -57,6 +57,7 @@
     for (const [buttonId, button] of cableButtons) {
       button.setAttribute('aria-pressed', String(buttonId === id));
     }
+    showPinRows([id, ...(selected.members || [])].flatMap((key) => data.drawings[key]?.live_pins || []));
     updateScene();
   }
 
@@ -78,22 +79,30 @@
   }
   selectCable(selected.id);
 
-  const rows = data.drawings.W3.live_pins;
-  const matchCount = rows.filter((pin) => pin.matched).length;
-  const matchStatus = data.item7.passed ? '통과' : '실패';
-  byId('pin-result').textContent = `두 기판의 핀과 배선 정의 ${matchCount}/${rows.length} 일치 · V-check 항목 7 ${matchStatus}`;
-  for (const pin of rows) {
-    const row = document.createElement('tr');
-    const pinNumber = document.createElement('th');
-    pinNumber.scope = 'row';
-    pinNumber.textContent = pin.pin;
-    row.append(pinNumber);
-    for (const value of [pin.net_from_pcb, pin.net_to_pcb, `${pin.color} · ${pin.awg}`]) {
-      const cell = document.createElement('td');
-      cell.textContent = value;
-      row.append(cell);
+  function showPinRows(rows) {
+    const body = byId('pin-rows');
+    body.replaceChildren();
+    const matchCount = rows.filter((pin) => pin.matched).length;
+    const matchStatus = data.item7.passed ? '통과' : '실패';
+    byId('pin-title').textContent = `${selected.id} 핀 대조`;
+    byId('pin-result').textContent = `기판 단자와 배선 정의 ${matchCount}/${rows.length}행 일치 · V-check 항목 7 ${matchStatus}`;
+    for (const pin of rows) {
+      const row = document.createElement('tr');
+      const pinNumber = document.createElement('th');
+      pinNumber.scope = 'row';
+      pinNumber.textContent = pin.leg === selected.id ? pin.pin : `${pin.leg} · ${pin.pin}`;
+      row.append(pinNumber);
+      for (const side of ['from', 'to']) {
+        const cell = document.createElement('td');
+        cell.textContent = [pin[`${side}_pin`], pin[`net_${side}_pcb`]].filter(Boolean).join(' · ');
+        cell.title = pin[`${side}_label`];
+        row.append(cell);
+      }
+      const wire = document.createElement('td');
+      wire.textContent = [pin.desc, pin.color, pin.awg].filter((value) => value && value !== '—').join(' · ');
+      row.append(wire);
+      body.append(row);
     }
-    byId('pin-rows').append(row);
   }
   for (const part of Object.values(data.meta.mpn_verification)) {
     const row = document.createElement('li');
@@ -365,7 +374,7 @@
         group.visible = cable.id !== alternative.id || showAlternative;
         if (cable.id === alternative.alternative_to && showAlternative) group.visible = false;
         const isHovered = cable.id === hoverTarget?.cableId;
-        const isSelected = cable.id === selected.id;
+        const isSelected = cable.id === selected.id || selected.members?.includes(cable.id);
         wireMaterial.color.copy(color);
         if (isSelected) wireMaterial.color.lerp(new THREE.Color(0x88edcc), .55);
         if (isHovered) wireMaterial.color.lerp(new THREE.Color(0xf4da96), .55);

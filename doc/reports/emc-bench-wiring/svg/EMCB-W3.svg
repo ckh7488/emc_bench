@@ -100,13 +100,13 @@
     <text x="268.8" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">작성</text>
     <line x1="274.5" y1="15.0" x2="274.5" y2="27.0" stroke="#000" stroke-width="0.25"/>
     <text x="280.2" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">승인</text>
-    <text x="194.5" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">0</text>
-    <text x="200.5" y="21.8" font-size="2.0" fill="#000">초도 작성 (W3 검토용)</text>
+    <text x="194.5" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">1</text>
+    <text x="200.5" y="21.8" font-size="2.0" fill="#000">W3 원안 승인 및 1 m 구매 품번</text>
     <text x="254.0" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">2026-12-12</text>
     <text x="268.8" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">AI</text>
-    <text x="280.2" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">-</text>
-    <text x="194.5" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">1</text>
-    <text x="200.5" y="25.8" font-size="2.0" fill="#000">리본 케이블 1 m 구매 품번 반영</text>
+    <text x="280.2" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">민서</text>
+    <text x="194.5" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">2</text>
+    <text x="200.5" y="25.8" font-size="2.0" fill="#000">완성 길이 0.5 m 가정값 반영</text>
     <text x="254.0" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">2026-12-12</text>
     <text x="268.8" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">AI</text>
     <text x="280.2" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">-</text>
@@ -118,7 +118,7 @@
     <line x1="168.0" y1="32.0" x2="168.0" y2="44.2" stroke="#000" stroke-width="0.20"/>
     <line x1="34.5" y1="33.5" x2="167.5" y2="33.5" stroke="#000" stroke-width="0.28" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>
     <rect x="89.5" y="29.1" width="23.0" height="3.8" fill="#fff"/>
-    <text x="101.0" y="32.1" text-anchor="middle" font-size="3.1" font-weight="700" fill="#000">300±10*</text>
+    <text x="101.0" y="32.1" text-anchor="middle" font-size="3.1" font-weight="700" fill="#000">500±10*</text>
     <rect x="43.0" y="46.60" width="116.0" height="12.80" fill="#ffffff" stroke="#000" stroke-width="0.35"/>
     <rect x="43.0" y="46.60" width="116.0" height="0.92" fill="url(#red-hatch)" stroke="#000" stroke-width="0.25"/>
     <line x1="43.0" y1="47.40" x2="159.0" y2="47.40" stroke="#000" stroke-width="0.14"/>
@@ -458,11 +458,9 @@
     <rect x="138.0" y="126.0" width="48.0" height="29.0" fill="#fff" stroke="#000" stroke-width="0.28" stroke-dasharray="1.6 1.0"/>
     <text x="162.0" y="130.2" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">자동 핀맵 검증 요약</text>
     <line x1="140.0" y1="131.6" x2="184.0" y2="131.6" stroke="#000" stroke-width="0.20"/>
-    <text x="140.2" y="135.0" font-size="1.78" fill="#000">• 두 기판과 배선 정의 16/16 일치</text>
-    <text x="140.2" y="138.0" font-size="1.78" fill="#000">• 출처 · ctrl_common.kicad_pcb</text>
-    <text x="140.2" y="141.0" font-size="1.78" fill="#000">             lisn_main.kicad_pcb</text>
-    <text x="140.2" y="144.0" font-size="1.78" fill="#000">• 기판 신호 이름은 CAD에서 자동 추출</text>
-    <text x="140.2" y="147.0" font-size="1.78" fill="#000">• 양산 전 길이와 승인란 확인</text>
+    <text x="140.2" y="135.0" font-size="1.78" fill="#000">기판 신호 대조 16/16행 일치</text>
+    <text x="140.2" y="138.0" font-size="1.78" fill="#000">기판 신호 이름은 CAD 자동 추출</text>
+    <text x="140.2" y="141.0" font-size="1.78" fill="#000">벤치 배치 후 가정 길이 확인</text>
   </g>
   <g id="bom-table">
     <rect x="188.0" y="117.0" width="98.0" height="41.5" fill="#fff" stroke="#000" stroke-width="0.38"/>
@@ -491,7 +489,7 @@
     <text x="196.7" y="140.1" font-size="1.88" fill="#000">케이블</text>
     <text x="217.2" y="137.2" font-size="1.82" fill="#000">63911615521CAB (1.27 mm, 28 AWG,</text>
     <text x="217.2" y="140.1" font-size="1.82" fill="#000">회색·1번 적색)</text>
-    <text x="259.8" y="137.2" text-anchor="middle" font-size="1.9" fill="#000">0.3 m*</text>
+    <text x="259.8" y="137.2" text-anchor="middle" font-size="1.9" fill="#000">0.5 m*</text>
     <text x="259.8" y="140.1" text-anchor="middle" font-size="1.75" fill="#000">(1 m 단위 구매)</text>
     <text x="268.7" y="138.7" font-size="1.88" fill="#000">Würth Elektronik</text>
     <line x1="188.0" y1="142.1" x2="286.0" y2="142.1" stroke="#000" stroke-width="0.22"/>
@@ -542,8 +540,8 @@
     <polygon points="226.7,193.3 231.7,192.2 231.7,196.8 226.7,195.7" fill="none" stroke="#000" stroke-width="0.22"/>
     <line x1="236.0" y1="179.0" x2="286.0" y2="179.0" stroke="#000" stroke-width="0.35"/>
     <text x="238.0" y="162.3" font-size="1.85" font-weight="700" fill="#000">도명 (TITLE)</text>
-    <text x="261.0" y="168.8" text-anchor="middle" font-size="2.85" font-weight="700" fill="#000">제어기 1 ↔ LISN 16핀 리본 케이블</text>
-    <text x="261.0" y="174.2" text-anchor="middle" font-size="1.85" fill="#000">CTRL_1 J2 - LISN_MAIN J_CTRL1 16P IDC RIBBON</text>
+    <text x="261.0" y="168.8" text-anchor="middle" font-size="2.65" font-weight="700" fill="#000">제어기 1 ↔ LISN 16핀 리본 케이블</text>
+    <text x="261.0" y="176.1" text-anchor="middle" font-size="1.85" fill="#000">CTRL_1 J2 - LISN_MAIN J_CTRL1 16P IDC RIBBON</text>
     <text x="238.0" y="182.6" font-size="1.85" font-weight="700" fill="#000">도번 (DWG NO.)</text>
     <text x="261.0" y="193.2" text-anchor="middle" font-size="5.6" font-weight="700" fill="#000">EMCB-W3</text>
   </g>

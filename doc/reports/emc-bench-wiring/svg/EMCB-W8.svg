@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297.0 210.0" role="img" aria-label="EMCB-W8 이더넷 측정기 연결 세트 배선 조립도">
+  <title>EMCB-W8 — 이더넷 측정기 연결 세트</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 6" refX="9" refY="3" markerWidth="6" markerHeight="3.6" orient="auto">
+      <path d="M0,0.5 L10,3 L0,5.5 Z" fill="#000"/>
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 6" refX="1" refY="3" markerWidth="6" markerHeight="3.6" orient="auto">
+      <path d="M10,0.5 L0,3 L10,5.5 Z" fill="#000"/>
+    </marker>
+    <marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2">
+      <circle cx="3" cy="3" r="2.2" fill="#000"/>
+    </marker>
+    <pattern id="red-hatch" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1.4" height="1.4" fill="#d8d8d8"/>
+      <line x1="0" y1="0" x2="0" y2="1.4" stroke="#000" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <style>text { font-family: 'Malgun Gothic', 'Nanum Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }</style>
+  <rect x="0" y="0" width="297.0" height="210.0" fill="#ffffff"/>
+  <g id="frame" stroke="#000" fill="none">
+    <rect x="5.0" y="5.0" width="287.0" height="200.0" stroke-width="0.30"/>
+    <rect x="11.0" y="11.0" width="275.0" height="188.0" stroke-width="0.55"/>
+    <line x1="45.375" y1="5.0" x2="45.375" y2="11.0" stroke-width="0.25"/>
+    <line x1="45.375" y1="199.0" x2="45.375" y2="205.0" stroke-width="0.25"/>
+    <line x1="79.750" y1="5.0" x2="79.750" y2="11.0" stroke-width="0.25"/>
+    <line x1="79.750" y1="199.0" x2="79.750" y2="205.0" stroke-width="0.25"/>
+    <line x1="114.125" y1="5.0" x2="114.125" y2="11.0" stroke-width="0.25"/>
+    <line x1="114.125" y1="199.0" x2="114.125" y2="205.0" stroke-width="0.25"/>
+    <line x1="148.500" y1="5.0" x2="148.500" y2="11.0" stroke-width="0.25"/>
+    <line x1="148.500" y1="199.0" x2="148.500" y2="205.0" stroke-width="0.25"/>
+    <line x1="182.875" y1="5.0" x2="182.875" y2="11.0" stroke-width="0.25"/>
+    <line x1="182.875" y1="199.0" x2="182.875" y2="205.0" stroke-width="0.25"/>
+    <line x1="217.250" y1="5.0" x2="217.250" y2="11.0" stroke-width="0.25"/>
+    <line x1="217.250" y1="199.0" x2="217.250" y2="205.0" stroke-width="0.25"/>
+    <line x1="251.625" y1="5.0" x2="251.625" y2="11.0" stroke-width="0.25"/>
+    <line x1="251.625" y1="199.0" x2="251.625" y2="205.0" stroke-width="0.25"/>
+    <text x="28.19" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">1</text>
+    <text x="28.19" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">1</text>
+    <text x="62.56" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">2</text>
+    <text x="62.56" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">2</text>
+    <text x="96.94" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">3</text>
+    <text x="96.94" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">3</text>
+    <text x="131.31" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">4</text>
+    <text x="131.31" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">4</text>
+    <text x="165.69" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">5</text>
+    <text x="165.69" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">5</text>
+    <text x="200.06" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">6</text>
+    <text x="200.06" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">6</text>
+    <text x="234.44" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">7</text>
+    <text x="234.44" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">7</text>
+    <text x="268.81" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">8</text>
+    <text x="268.81" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">8</text>
+    <line x1="5.0" y1="42.333" x2="11.0" y2="42.333" stroke-width="0.25"/>
+    <line x1="286.0" y1="42.333" x2="292.0" y2="42.333" stroke-width="0.25"/>
+    <line x1="5.0" y1="73.667" x2="11.0" y2="73.667" stroke-width="0.25"/>
+    <line x1="286.0" y1="73.667" x2="292.0" y2="73.667" stroke-width="0.25"/>
+    <line x1="5.0" y1="105.000" x2="11.0" y2="105.000" stroke-width="0.25"/>
+    <line x1="286.0" y1="105.000" x2="292.0" y2="105.000" stroke-width="0.25"/>
+    <line x1="5.0" y1="136.333" x2="11.0" y2="136.333" stroke-width="0.25"/>
+    <line x1="286.0" y1="136.333" x2="292.0" y2="136.333" stroke-width="0.25"/>
+    <line x1="5.0" y1="167.667" x2="11.0" y2="167.667" stroke-width="0.25"/>
+    <line x1="286.0" y1="167.667" x2="292.0" y2="167.667" stroke-width="0.25"/>
+    <text x="8.00" y="27.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">A</text>
+    <text x="289.00" y="27.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">A</text>
+    <text x="8.00" y="58.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">B</text>
+    <text x="289.00" y="58.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">B</text>
+    <text x="8.00" y="90.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">C</text>
+    <text x="289.00" y="90.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">C</text>
+    <text x="8.00" y="121.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">D</text>
+    <text x="289.00" y="121.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">D</text>
+    <text x="8.00" y="152.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">E</text>
+    <text x="289.00" y="152.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">E</text>
+    <text x="8.00" y="184.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">F</text>
+    <text x="289.00" y="184.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">F</text>
+    <line x1="148.50" y1="5.0" x2="148.50" y2="14.0" stroke-width="0.45"/>
+    <polygon points="148.50,11.30 147.30,8.80 149.70,8.80" fill="#000" stroke="none"/>
+    <line x1="148.50" y1="205.0" x2="148.50" y2="196.0" stroke-width="0.45"/>
+    <polygon points="148.50,198.70 147.30,201.20 149.70,201.20" fill="#000" stroke="none"/>
+    <line x1="5.0" y1="105.00" x2="14.0" y2="105.00" stroke-width="0.45"/>
+    <polygon points="11.30,105.00 8.80,103.80 8.80,106.20" fill="#000" stroke="none"/>
+    <line x1="292.0" y1="105.00" x2="283.0" y2="105.00" stroke-width="0.45"/>
+    <polygon points="285.70,105.00 288.20,103.80 288.20,106.20" fill="#000" stroke="none"/>
+  </g>
+  <g id="inverted-dno">
+    <rect x="11.0" y="11.0" width="32.0" height="8.0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+    <text x="27.0" y="16.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000" transform="rotate(180 27.0 15.0)">EMCB-W8</text>
+  </g>
+  <g id="revision-table">
+    <rect x="190.0" y="11.0" width="96.0" height="16.0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+    <rect x="190.0" y="11.0" width="96.0" height="4.0" fill="#f2f2f2" stroke="#000" stroke-width="0.30"/>
+    <text x="238.0" y="13.9" text-anchor="middle" font-size="2.3" font-weight="700" fill="#000">수정 내용</text>
+    <line x1="190.0" y1="19.0" x2="286.0" y2="19.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="190.0" y1="23.0" x2="286.0" y2="23.0" stroke="#000" stroke-width="0.25"/>
+    <text x="194.5" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">번호</text>
+    <line x1="199.0" y1="15.0" x2="199.0" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="222.0" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">내용</text>
+    <line x1="245.0" y1="15.0" x2="245.0" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="254.0" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">날짜</text>
+    <line x1="263.0" y1="15.0" x2="263.0" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="268.8" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">작성</text>
+    <line x1="274.5" y1="15.0" x2="274.5" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="280.2" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">승인</text>
+    <text x="194.5" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">0</text>
+    <text x="200.5" y="21.8" font-size="2.0" fill="#000">초도 작성 · 벤치 길이 가정</text>
+    <text x="254.0" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">2026-12-12</text>
+    <text x="268.8" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">AI</text>
+    <text x="280.2" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">-</text>
+  </g>
+<g id="outline-drawing">
+<text x="16" y="25" font-size="2.8" font-weight="700">외형도 (OUTLINE DRAWING)</text>
+<path d="M16 26.2 H62" stroke="black" stroke-width=".35"/>
+<text x="16" y="32" font-size="2.25">W8A 시험 대상 · W8B 보조 장치</text>
+<path d="M38 45 H163" stroke="black" stroke-width=".62"/>
+<path d="M38 38 H163" stroke="black" stroke-width=".22" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>
+<text x="100.5" y="36.4" text-anchor="middle" font-size="2.55" font-weight="700">W8A · 1000* mm</text>
+<path d="M31 42 H45 V47 H40 V48.5 H36 V47 H31 Z" fill="white" stroke="black" stroke-width=".33"/><line x1="32.75" y1="42.9" x2="32.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="34.25" y1="42.9" x2="34.25" y2="45.4" stroke="black" stroke-width=".3"/><line x1="35.75" y1="42.9" x2="35.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="37.25" y1="42.9" x2="37.25" y2="45.4" stroke="black" stroke-width=".3"/><line x1="38.75" y1="42.9" x2="38.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="40.25" y1="42.9" x2="40.25" y2="45.4" stroke="black" stroke-width=".3"/><line x1="41.75" y1="42.9" x2="41.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="43.25" y1="42.9" x2="43.25" y2="45.4" stroke="black" stroke-width=".3"/>
+<path d="M156 42 H170 V47 H165 V48.5 H161 V47 H156 Z" fill="white" stroke="black" stroke-width=".33"/><line x1="157.75" y1="42.9" x2="157.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="159.25" y1="42.9" x2="159.25" y2="45.4" stroke="black" stroke-width=".3"/><line x1="160.75" y1="42.9" x2="160.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="162.25" y1="42.9" x2="162.25" y2="45.4" stroke="black" stroke-width=".3"/><line x1="163.75" y1="42.9" x2="163.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="165.25" y1="42.9" x2="165.25" y2="45.4" stroke="black" stroke-width=".3"/><line x1="166.75" y1="42.9" x2="166.75" y2="45.4" stroke="black" stroke-width=".3"/><line x1="168.25" y1="42.9" x2="168.25" y2="45.4" stroke="black" stroke-width=".3"/>
+<text x="17" y="51.6" font-size="2.15">A · ISN_T8 J1 (RJ45 EUT)</text>
+<text x="184" y="51.6" text-anchor="end" font-size="2.15">B · 센서 쪽 랜 접속부(미확인)</text>
+<path d="M38 66 H163" stroke="black" stroke-width=".62"/>
+<path d="M38 59 H163" stroke="black" stroke-width=".22" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>
+<text x="100.5" y="57.4" text-anchor="middle" font-size="2.55" font-weight="700">W8B · 1000* mm</text>
+<path d="M31 63 H45 V68 H40 V69.5 H36 V68 H31 Z" fill="white" stroke="black" stroke-width=".33"/><line x1="32.75" y1="63.9" x2="32.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="34.25" y1="63.9" x2="34.25" y2="66.4" stroke="black" stroke-width=".3"/><line x1="35.75" y1="63.9" x2="35.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="37.25" y1="63.9" x2="37.25" y2="66.4" stroke="black" stroke-width=".3"/><line x1="38.75" y1="63.9" x2="38.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="40.25" y1="63.9" x2="40.25" y2="66.4" stroke="black" stroke-width=".3"/><line x1="41.75" y1="63.9" x2="41.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="43.25" y1="63.9" x2="43.25" y2="66.4" stroke="black" stroke-width=".3"/>
+<path d="M156 63 H170 V68 H165 V69.5 H161 V68 H156 Z" fill="white" stroke="black" stroke-width=".33"/><line x1="157.75" y1="63.9" x2="157.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="159.25" y1="63.9" x2="159.25" y2="66.4" stroke="black" stroke-width=".3"/><line x1="160.75" y1="63.9" x2="160.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="162.25" y1="63.9" x2="162.25" y2="66.4" stroke="black" stroke-width=".3"/><line x1="163.75" y1="63.9" x2="163.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="165.25" y1="63.9" x2="165.25" y2="66.4" stroke="black" stroke-width=".3"/><line x1="166.75" y1="63.9" x2="166.75" y2="66.4" stroke="black" stroke-width=".3"/><line x1="168.25" y1="63.9" x2="168.25" y2="66.4" stroke="black" stroke-width=".3"/>
+<text x="17" y="72.6" font-size="2.15">A · ISN_T8 J5 (RJ45 AE)</text>
+<text x="184" y="72.6" text-anchor="end" font-size="2.15">B · 보조 장치(AE) RJ45</text>
+<text x="17" y="103" font-size="2.05">커넥터 결합면 개략 · 길이 *는 가정값</text>
+<path d="M13 108.5 H186" stroke="black" stroke-width=".22"/>
+</g>
+  <g id="notes">
+    <line x1="188.0" y1="27.0" x2="188.0" y2="199.0" stroke="#000" stroke-width="0.25"/>
+    <text x="191.0" y="32.4" font-size="2.8" font-weight="700" fill="#000">주기 (NOTES)</text>
+    <line x1="191.0" y1="33.6" x2="222.0" y2="33.6" stroke="#000" stroke-width="0.30"/>
+    <text x="191.0" y="37.6" font-size="2.35" font-weight="700" fill="#000">1. 일반사항</text>
+    <text x="191.2" y="41.40" font-size="2.08" font-weight="700" fill="#000">가.</text>
+    <text x="195.6" y="41.40" font-size="2.08" fill="#000">ISN_T8 J1은 시험 대상 쪽, J5는 보조 장치 쪽이다.</text>
+    <text x="191.2" y="45.33" font-size="2.08" font-weight="700" fill="#000">나.</text>
+    <text x="195.6" y="45.33" font-size="2.08" fill="#000">직결과 측정기 삽입을 비교할 때 같은 케이블 조건을 기록한다.</text>
+    <text x="191.2" y="49.26" font-size="2.08" font-weight="700" fill="#000">다.</text>
+    <text x="195.6" y="49.26" font-size="2.08" fill="#000">이더넷 전원 공급(PoE) 포트에는 연결하지 않는다. 각 결선은 W8A·W8B 상세도를 따른다.</text>
+  </g>
+<g id="wiring-diagram">
+<text x="16" y="114.2" font-size="2.8" font-weight="700">배선도 (WIRING DIAGRAM)</text>
+<path d="M16 115.4 H72" stroke="black" stroke-width=".35"/>
+<text x="16" y="124" font-size="2.5" font-weight="700">EMCB-W8A 상세도</text>
+<text x="16" y="129" font-size="2.1">ISN_T8 J1 (RJ45 EUT) ↔ 센서 쪽 랜 접속부(미확인)</text>
+<text x="16" y="139" font-size="2.5" font-weight="700">EMCB-W8B 상세도</text>
+<text x="16" y="144" font-size="2.1">ISN_T8 J5 (RJ45 AE) ↔ 보조 장치(AE) RJ45</text>
+</g>
+  <g id="id-table">
+    <text x="138.0" y="163.4" font-size="2.35" font-weight="700" fill="#000">표 1. 식별부호</text>
+    <rect x="138.0" y="165.0" width="48.0" height="16.9" fill="#fff" stroke="#000" stroke-width="0.35"/>
+    <rect x="138.0" y="165.0" width="48.0" height="4.5" fill="#f2f2f2" stroke="#000" stroke-width="0.28"/>
+    <text x="144.5" y="168.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">구분</text>
+    <line x1="151.0" y1="165.0" x2="151.0" y2="181.9" stroke="#000" stroke-width="0.24"/>
+    <text x="155.0" y="168.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">표시</text>
+    <line x1="159.0" y1="165.0" x2="159.0" y2="181.9" stroke="#000" stroke-width="0.24"/>
+    <text x="172.5" y="168.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">식별 부호</text>
+    <text x="144.5" y="173.4" text-anchor="middle" font-size="1.95" font-weight="400" fill="#000">케이블</text>
+    <text x="155.0" y="173.4" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">W8A</text>
+    <text x="160.2" y="173.4" font-size="1.85" fill="#000">EMCB-W8A</text>
+    <line x1="138.0" y1="175.7" x2="186.0" y2="175.7" stroke="#000" stroke-width="0.22"/>
+    <text x="144.5" y="179.6" text-anchor="middle" font-size="1.95" font-weight="400" fill="#000">케이블</text>
+    <text x="155.0" y="179.6" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">W8B</text>
+    <text x="160.2" y="179.6" font-size="1.85" fill="#000">EMCB-W8B</text>
+    <rect x="138.0" y="126.0" width="48.0" height="29.0" fill="#fff" stroke="#000" stroke-width="0.28" stroke-dasharray="1.6 1.0"/>
+    <text x="162.0" y="130.2" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">자동 핀맵 검증 요약</text>
+    <line x1="140.0" y1="131.6" x2="184.0" y2="131.6" stroke="#000" stroke-width="0.20"/>
+    <text x="140.2" y="135.0" font-size="1.78" fill="#000">W8A·W8B 상세도의 핀 대조 참조</text>
+    <text x="140.2" y="138.0" font-size="1.78" fill="#000">벤치 배치 후 가정 길이 확인</text>
+  </g>
+  <g id="bom-table">
+    <rect x="188.0" y="117.0" width="98.0" height="25.1" fill="#fff" stroke="#000" stroke-width="0.38"/>
+    <rect x="188.0" y="117.0" width="98.0" height="4.2" fill="#f2f2f2" stroke="#000" stroke-width="0.28"/>
+    <text x="237.0" y="120.0" text-anchor="middle" font-size="2.35" font-weight="700" fill="#000">부품 목록 (BILL OF MATERIALS)</text>
+    <line x1="188.0" y1="125.7" x2="286.0" y2="125.7" stroke="#000" stroke-width="0.30"/>
+    <text x="191.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">품번</text>
+    <line x1="195.5" y1="121.2" x2="195.5" y2="142.1" stroke="#000" stroke-width="0.24"/>
+    <text x="205.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">품명</text>
+    <line x1="216.0" y1="121.2" x2="216.0" y2="142.1" stroke="#000" stroke-width="0.24"/>
+    <text x="234.0" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">규격</text>
+    <line x1="252.0" y1="121.2" x2="252.0" y2="142.1" stroke="#000" stroke-width="0.24"/>
+    <text x="259.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">수량</text>
+    <line x1="267.5" y1="121.2" x2="267.5" y2="142.1" stroke="#000" stroke-width="0.24"/>
+    <text x="276.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">제조사</text>
+    <text x="191.8" y="130.5" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">1</text>
+    <text x="196.7" y="130.5" font-size="1.88" fill="#000">시험 대상 쪽 W8A</text>
+    <text x="217.2" y="130.5" font-size="1.82" fill="#000">EMCB-W8A 도면</text>
+    <text x="259.8" y="130.5" text-anchor="middle" font-size="1.9" fill="#000">1 EA</text>
+    <text x="268.7" y="130.5" font-size="1.88" fill="#000">업체 제안</text>
+    <line x1="188.0" y1="133.9" x2="286.0" y2="133.9" stroke="#000" stroke-width="0.22"/>
+    <text x="191.8" y="138.7" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">2</text>
+    <text x="196.7" y="138.7" font-size="1.88" fill="#000">보조 장치 쪽 W8B</text>
+    <text x="217.2" y="138.7" font-size="1.82" fill="#000">EMCB-W8B 도면</text>
+    <text x="259.8" y="138.7" text-anchor="middle" font-size="1.9" fill="#000">1 EA</text>
+    <text x="268.7" y="138.7" font-size="1.88" fill="#000">업체 제안</text>
+  </g>
+  <g id="title-block">
+    <rect x="188.0" y="159.0" width="98.0" height="40.0" fill="#fff" stroke="#000" stroke-width="0.50"/>
+    <line x1="236.0" y1="159.0" x2="236.0" y2="199.0" stroke="#000" stroke-width="0.40"/>
+    <rect x="188.0" y="159.0" width="48.0" height="4.5" fill="#f2f2f2" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="163.5" x2="236.0" y2="163.5" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="172.0" x2="236.0" y2="172.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="181.0" x2="236.0" y2="181.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="190.0" x2="236.0" y2="190.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="204.0" y1="159.0" x2="204.0" y2="190.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="220.0" y1="159.0" x2="220.0" y2="190.0" stroke="#000" stroke-width="0.25"/>
+    <text x="196.0" y="162.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">설계</text>
+    <text x="196.0" y="169.0" text-anchor="middle" font-size="2.35" fill="#000">AI</text>
+    <text x="212.0" y="162.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">검도</text>
+    <text x="212.0" y="169.0" text-anchor="middle" font-size="2.35" fill="#000">-</text>
+    <text x="228.0" y="162.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">승인</text>
+    <text x="228.0" y="169.0" text-anchor="middle" font-size="2.35" fill="#000">-</text>
+    <text x="196.0" y="174.8" text-anchor="middle" font-size="1.75" fill="#000">척도</text>
+    <text x="196.0" y="179.3" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">NS</text>
+    <text x="212.0" y="174.8" text-anchor="middle" font-size="1.75" fill="#000">단위</text>
+    <text x="212.0" y="179.3" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">mm</text>
+    <text x="228.0" y="174.8" text-anchor="middle" font-size="1.75" fill="#000">투상법</text>
+    <text x="228.0" y="179.3" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">제3각법</text>
+    <text x="196.0" y="183.8" text-anchor="middle" font-size="1.75" fill="#000">용지</text>
+    <text x="196.0" y="188.2" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">A4</text>
+    <text x="212.0" y="183.8" text-anchor="middle" font-size="1.75" fill="#000">매수</text>
+    <text x="212.0" y="188.2" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">1/1</text>
+    <text x="228.0" y="183.8" text-anchor="middle" font-size="1.75" fill="#000">작성일</text>
+    <text x="228.0" y="188.2" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">2026-12-12</text>
+    <text x="190.0" y="193.0" font-size="1.75" fill="#000">프로젝트</text>
+    <text x="190.0" y="197.2" font-size="2.2" font-weight="700" fill="#000">EMC 벤치 (EMCB)</text>
+    <circle cx="222.5" cy="194.5" r="1.2" fill="none" stroke="#000" stroke-width="0.22"/>
+    <circle cx="222.5" cy="194.5" r="2.3" fill="none" stroke="#000" stroke-width="0.22"/>
+    <polygon points="226.7,193.3 231.7,192.2 231.7,196.8 226.7,195.7" fill="none" stroke="#000" stroke-width="0.22"/>
+    <line x1="236.0" y1="179.0" x2="286.0" y2="179.0" stroke="#000" stroke-width="0.35"/>
+    <text x="238.0" y="162.3" font-size="1.85" font-weight="700" fill="#000">도명 (TITLE)</text>
+    <text x="261.0" y="168.8" text-anchor="middle" font-size="2.65" font-weight="700" fill="#000">이더넷 측정기 연결 세트</text>
+    <text x="238.0" y="182.6" font-size="1.85" font-weight="700" fill="#000">도번 (DWG NO.)</text>
+    <text x="261.0" y="193.2" text-anchor="middle" font-size="5.6" font-weight="700" fill="#000">EMCB-W8</text>
+  </g>
+</svg>

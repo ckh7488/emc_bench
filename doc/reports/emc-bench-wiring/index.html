@@ -6,19 +6,19 @@
   <title>벤치 연결과 케이블 조립도 | ATLAS</title>
   <link rel="icon" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../assets/theme.v1.css">
-  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="report.css?v=20261212-2">
 </head>
 <body>
 <header class="top">
   <a href="../../index.html">← EMC 벤치</a>
-  <span class="review-tag">W3 검토용</span>
+  <span class="review-tag">판넬 2 C판</span>
   <nav aria-label="문서 목차"><a href="#visual">3D 배선</a><a href="#evidence">핀 대조</a></nav>
 </header>
 <main>
   <section class="intro">
     <h1>벤치 연결과 케이블 조립도</h1>
     <p class="lead">벤치에서 케이블이나 커넥터를 선택하면 연결 정보와 조립도를 확인할 수 있습니다.</p>
-    <p class="meta"><time id="drawing-date"></time> · 벤치 배치 예시 · W3 케이블 길이 가정</p>
+    <p class="meta"><time id="drawing-date"></time> · 벤치 배치 예시 · 길이 가정</p>
   </section>
 
   <section id="visual" class="sheet">
@@ -48,7 +48,7 @@
         <p id="selected-summary"></p>
         <p id="drawing-length" class="length-note"></p>
         <div id="drawing-content" hidden>
-          <a id="svg-link" class="paper-frame" target="_blank" rel="noopener" aria-label="W3 조립도 확대"></a>
+          <a id="svg-link" class="paper-frame" target="_blank" rel="noopener" aria-label="선택한 조립도 확대"></a>
           <div class="drawing-actions">
             <a id="pdf-link" class="primary-action" download>PDF로 받기</a>
             <a id="show-drawing" target="_blank" rel="noopener">도면 확대</a>
@@ -59,13 +59,13 @@
   </section>
 
   <section id="evidence" class="sheet">
-    <h2 class="section-title">W3 핀 대조</h2>
+    <h2 class="section-title" id="pin-title">케이블 핀 대조</h2>
     <p id="pin-result"></p>
     <details>
-      <summary>16개 핀과 두 기판의 신호 이름</summary>
+      <summary>단자 번호와 기판 신호 이름</summary>
       <div class="pin-table-wrap">
         <table class="pin-table">
-          <thead><tr><th scope="col">핀</th><th scope="col">CTRL_1 J2</th><th scope="col">LISN J_CTRL1</th><th scope="col">배선</th></tr></thead>
+          <thead><tr><th scope="col">핀/구간</th><th scope="col">단자 A</th><th scope="col">단자 B</th><th scope="col">배선</th></tr></thead>
           <tbody id="pin-rows"></tbody>
         </table>
       </div>
@@ -73,7 +73,7 @@
     <details>
       <summary>부품 자료와 배치 가정</summary>
       <p>재사용한 기판 모형의 출처는 <a href="../emc-bench-guide-3d/index.html">3차원 제품 보기 및 사용 안내</a>입니다.</p>
-      <p>벤치 위치와 케이블 경로는 배치 예시입니다. W3의 300 ± 10 mm는 조립 길이 가정입니다.</p>
+      <p>케이블의 별표(*) 치수는 큰 책상에서 여유를 둔 가정값입니다. 센서와 2선 통신 장치의 실제 결합품은 실물 대조 후 선정합니다.</p>
       <ul id="part-sources"></ul>
     </details>
   </section>
@@ -81,15 +81,15 @@
 <script src="../emc-bench-guide-3d/vendor/three.min.js"></script>
 <script src="../emc-bench-guide-3d/vendor/OrbitControls.js"></script>
 <script src="../emc-bench-guide-3d/vendor/GLTFLoader.js"></script>
-<script src="../emc-bench-guide-3d/models/manifest.js"></script>
+<script src="../emc-bench-guide-3d/models/manifest.js?v=20261212-2"></script>
 <script src="../emc-bench-guide-3d/models/ctrl.glb.js"></script>
 <script src="../emc-bench-guide-3d/models/lisn.glb.js"></script>
-<script src="../emc-bench-guide-3d/models/isn-t8.glb.js"></script>
+<script src="../emc-bench-guide-3d/models/isn-t8.glb.js?v=20261212-2"></script>
 <script src="../emc-bench-guide-3d/models/bms-isn.glb.js"></script>
 <script src="../emc-bench-guide-3d/models/iec100.glb.js"></script>
 <script src="../emc-bench-guide-3d/parts-lib.js"></script>
 <script src="../emc-bench-guide-3d/glb-loader.js"></script>
-<script src="wiring-data.js"></script>
-<script src="wiring.js"></script>
+<script src="wiring-data.js?v=20261212-2"></script>
+<script src="wiring.js?v=20261212-2"></script>
 </body>
 </html>

@@ -525,16 +525,40 @@ def load_wiring_yaml(path: Path | None = None) -> dict[str, Any]:
         ends = [cable.get(side) for side in ("from", "to")]
         if any(not isinstance(end, dict) for end in ends):
             raise ValueError(f"{cid}: from and to must define cable endpoints")
-        pins = cable.get("pins", [])
-        if not isinstance(pins, list):
-            raise ValueError(f"{cid}: pins must be a list")
-        if cable.get("status") == "ready" and all(end.get("board") for end in ends) and not pins:
-            raise ValueError(f"{cid}: release-ready inter-board cable has no pins")
-        if pins:
-            checked_cables += 1
+        members = cable.get("members", [])
+        if members:
+            if not isinstance(members, list) or cable.get("pins") or cable.get("segments"):
+                raise ValueError(f"{cid}: a cable set must refer to its member cables")
+            continue
+        legs = wiring_legs(cable)
+        if not isinstance(legs, list) or not legs:
+            raise ValueError(f"{cid}: segments must be a nonempty list")
+        for leg in legs:
+            pins = leg.get("pins", [])
+            if not isinstance(pins, list):
+                raise ValueError(f"{cid}: pins must be a list")
+            if cable.get("status") == "ready" and not pins:
+                raise ValueError(f"{cid}: assembly drawing has no pins")
+            if pins:
+                checked_cables += 1
+            for side in ("from", "to"):
+                endpoint = leg.get(side, cable[side])
+                device = data["bench"]["devices"].get(endpoint.get("device"))
+                if device is None or endpoint.get("board") != device.get("board_id"):
+                    raise ValueError(f"{cid}: {side} connection and bench device do not name the same board")
+    assemblies = {c["id"] for c in cables if not c.get("members")}
+    for cable in cables:
+        members = cable.get("members", [])
+        if len(members) != len(set(members)) or not set(members) <= assemblies:
+            raise ValueError(f"{cable['id']}: unknown or repeated member cable")
     if not checked_cables:
         raise ValueError("wiring.yaml has no cable pin definitions to verify")
     return data
+
+
+def wiring_legs(cable: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return the physical lengths of cable in a drawing."""
+    return cable.get("segments", [cable])
 
 
 def _pin_sort_key(pin: str) -> tuple[int, int, str]:
@@ -1309,6 +1333,78 @@ def _verify_external_connector_sanity(boards_by_id: dict[str, dict[str, Any]]) -
     return checks
 
 
+def _verify_wiring_leg(
+    label: str,
+    from_cfg: dict[str, Any],
+    to_cfg: dict[str, Any],
+    entries: list[dict[str, Any]],
+    extracted: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[str]]:
+    errors: list[str] = []
+    endpoints = {"from": from_cfg, "to": to_cfg}
+    maps: dict[str, dict[str, str]] = {}
+    seen = {side: set() for side in endpoints}
+    for side, endpoint in endpoints.items():
+        if "board" not in endpoint:
+            continue
+        board, ref = endpoint["board"], endpoint.get("connector")
+        connectors = extracted.get(board, {}).get("connectors", [])
+        connector = next((item for item in connectors if item["ref"] == ref), None)
+        if connector is None:
+            errors.append(f"{label}: {side} connector not found in PCB: {board}:{ref}")
+        maps[side] = {p["pin"]: p["net_norm"] for p in connector["pins"]} if connector else {}
+
+    straight_ribbon = all(
+        JCTRL_BOARD_REFS.get(ep.get("board")) == ep["connector"]
+        for ep in endpoints.values() if "connector" in ep
+    ) and all("connector" in ep for ep in endpoints.values())
+    rows = []
+    seen_ids: set[str] = set()
+    for entry in entries:
+        start_errors = len(errors)
+        if not isinstance(entry, dict) or any(not entry.get(k) for k in ("pin", "from_pin", "to_pin")):
+            errors.append(f"{label}: invalid pin entry {entry!r}")
+            continue
+        wire = str(entry["pin"])
+        if wire in seen_ids:
+            errors.append(f"{label}: duplicate wire {wire}")
+        seen_ids.add(wire)
+        row = {"pin": entry["pin"], "leg": label, "color": entry.get("color", "—"),
+               "awg": entry.get("awg", "—"), "desc": entry.get("desc", "")}
+        for side, endpoint in endpoints.items():
+            defined_pins = entry[f"{side}_pin"]
+            pins = list(map(str, defined_pins)) if isinstance(defined_pins, list) else [str(defined_pins)]
+            row[f"{side}_pin"] = "/".join(pins)
+            row[f"{side}_label"] = endpoint["display"]
+            row[f"net_{side}_pcb"] = ""
+            if straight_ribbon and pins != [wire]:
+                errors.append(f"{label}: keyed ribbon wire {wire} must connect straight through")
+            if side not in maps:
+                continue
+            expected = entry.get(f"{side}_net", entry.get("net"))
+            pcb_nets = []
+            for pin in pins:
+                actual = maps[side].get(pin)
+                if pin in seen[side]:
+                    errors.append(f"{label}: duplicate {side} pin {pin}")
+                seen[side].add(pin)
+                if not expected or actual != normalize_net(str(expected)):
+                    errors.append(
+                        f"{label} wire {wire}: {endpoint['board']}:{endpoint.get('connector')}.{pin} "
+                        f"expected {expected!r}, PCB has {actual!r}"
+                    )
+                if actual is not None and actual not in pcb_nets:
+                    pcb_nets.append(actual)
+            row[f"net_{side}_pcb"] = "/".join(pcb_nets)
+        row["matched"] = len(errors) == start_errors
+        rows.append(row)
+    for side, live in maps.items():
+        missing = sorted(live.keys() - seen[side], key=_pin_sort_key)
+        if missing:
+            errors.append(f"{label}: missing {side} PCB pins {missing}")
+    return rows, errors
+
+
 def _verify_wiring_yaml(
     wiring_data: dict[str, Any],
     extracted: dict[str, dict[str, Any]],
@@ -1322,127 +1418,37 @@ def _verify_wiring_yaml(
     matched_pins = 0
     target_set = set(target_ids)
 
-    def get_conn(bid: str, ref: str) -> dict[str, Any] | None:
-        b = extracted.get(bid)
-        if not b:
-            return None
-        return next((c for c in b["connectors"] if c["ref"] == ref), None)
-
     for cable in wiring_data["cables"]:
-        pins_cfg = cable.get("pins", [])
-        if not pins_cfg:
-            continue
-        cid = cable["id"]
-        from_cfg = cable["from"]
-        to_cfg = cable["to"]
-        from_bid = str(from_cfg.get("board", ""))
-        from_ref = str(from_cfg.get("connector", ""))
-        to_bid = str(to_cfg.get("board", ""))
-        to_ref = str(to_cfg.get("connector", ""))
-
-        if not check_all and (from_bid not in target_set and to_bid not in target_set):
-            continue
-
-        c_errs: list[str] = []
-        c_from = get_conn(from_bid, from_ref)
-        c_to = get_conn(to_bid, to_ref)
-        if not c_from:
-            c_errs.append(f"{cid}: from connector not found in PCB: {from_bid}:{from_ref}")
-        if not c_to:
-            c_errs.append(f"{cid}: to connector not found in PCB: {to_bid}:{to_ref}")
-
-        from_map = {p["pin"]: p["net_norm"] for p in c_from["pins"]} if c_from else {}
-        to_map = {p["pin"]: p["net_norm"] for p in c_to["pins"]} if c_to else {}
-
-        seen_from: set[str] = set()
-        seen_to: set[str] = set()
-        seen_wire: set[str] = set()
-        straight_ribbon = (
-            JCTRL_BOARD_REFS.get(from_bid) == from_ref
-            and JCTRL_BOARD_REFS.get(to_bid) == to_ref
-        )
-        c_matched = 0
-        c_total = max(len(pins_cfg), len(from_map), len(to_map))
-
-        for entry in pins_cfg:
-            if not isinstance(entry, dict) or any(
-                not entry.get(field) for field in ("pin", "from_pin", "to_pin", "net")
-            ):
-                c_errs.append(f"{cid}: invalid pin entry {entry!r}")
+        for leg in wiring_legs(cable):
+            pins = leg.get("pins", [])
+            if not pins:
                 continue
-            p_id = str(entry["pin"])
-            fp = str(entry["from_pin"])
-            tp = str(entry["to_pin"])
-            yaml_net = normalize_net(str(entry["net"]))
+            label = leg.get("label", cable["id"]) if leg is not cable else cable["id"]
+            start = leg.get("from", cable["from"])
+            end = leg.get("to", cable["to"])
+            from_board, to_board = start.get("board", ""), end.get("board", "")
+            if not check_all and not target_set.intersection((from_board, to_board)):
+                continue
 
-            pin_ok = True
-            if p_id in seen_wire:
-                c_errs.append(f"{cid}: duplicate wire pin {p_id}")
-                pin_ok = False
-            seen_wire.add(p_id)
-            if straight_ribbon and (p_id != fp or fp != tp):
-                c_errs.append(f"{cid}: keyed ribbon wire {p_id} is not straight through ({fp} → {tp})")
-                pin_ok = False
-            if fp in seen_from:
-                c_errs.append(f"{cid}: duplicate from_pin {fp}")
-                pin_ok = False
-            seen_from.add(fp)
-            if tp in seen_to:
-                c_errs.append(f"{cid}: duplicate to_pin {tp}")
-                pin_ok = False
-            seen_to.add(tp)
-
-            if c_from:
-                if fp not in from_map:
-                    c_errs.append(f"{cid} pin {p_id}: extra from_pin {fp} not present on {from_bid}:{from_ref}")
-                    pin_ok = False
-                elif from_map[fp] != yaml_net:
-                    c_errs.append(
-                        f"{cid} pin {p_id}: wiring.yaml net={yaml_net!r} != PCB {from_bid}:{from_ref}.{fp}={from_map[fp]!r}"
-                    )
-                    pin_ok = False
-            else:
-                pin_ok = False
-
-            if c_to:
-                if tp not in to_map:
-                    c_errs.append(f"{cid} pin {p_id}: extra to_pin {tp} not present on {to_bid}:{to_ref}")
-                    pin_ok = False
-                elif to_map[tp] != yaml_net:
-                    c_errs.append(
-                        f"{cid} pin {p_id}: wiring.yaml net={yaml_net!r} != PCB {to_bid}:{to_ref}.{tp}={to_map[tp]!r}"
-                    )
-                    pin_ok = False
-            else:
-                pin_ok = False
-
-            if pin_ok:
-                c_matched += 1
-
-        if c_from:
-            missing_from = sorted(set(from_map) - seen_from, key=_pin_sort_key)
-            if missing_from:
-                c_errs.append(f"{cid}: missing from_pins for {from_bid}:{from_ref}: {missing_from}")
-        if c_to:
-            missing_to = sorted(set(to_map) - seen_to, key=_pin_sort_key)
-            if missing_to:
-                c_errs.append(f"{cid}: missing to_pins for {to_bid}:{to_ref}: {missing_to}")
-
-        total_pins += c_total
-        matched_pins += c_matched
-        errors.extend(c_errs)
-        cable_results.append({
-            "id": cid,
-            "drawing_no": str(cable.get("drawing_no", cid)),
-            "from_board": from_bid,
-            "from_connector": from_ref,
-            "to_board": to_bid,
-            "to_connector": to_ref,
-            "matched_pins": c_matched,
-            "total_pins": c_total,
-            "status": "PASS" if not c_errs else "FAIL",
-            "errors": c_errs,
-        })
+            rows, leg_errors = _verify_wiring_leg(label, start, end, pins, extracted)
+            matched = sum(row["matched"] for row in rows)
+            total_pins += len(pins)
+            matched_pins += matched
+            errors.extend(leg_errors)
+            cable_results.append({
+                "id": label,
+                "cable_id": cable["id"],
+                "drawing_no": cable["drawing_no"],
+                "from_board": from_board,
+                "from_connector": start.get("connector", ""),
+                "to_board": to_board,
+                "to_connector": end.get("connector", ""),
+                "matched_pins": matched,
+                "total_pins": len(pins),
+                "status": "FAIL" if leg_errors else "PASS",
+                "errors": leg_errors,
+                "rows": rows,
+            })
 
     return {
         "status": "PASS" if not errors else "FAIL",
@@ -1505,18 +1511,17 @@ def check_connector_pinmaps(
 
     if wiring_data is not None:
         target_set = set(target_ids)
-        for c in wiring_data["cables"]:
-            if not c.get("pins"):
-                continue
-            fb = str(c["from"].get("board", ""))
-            tb = str(c["to"].get("board", ""))
-            if fb not in boards_cfg or tb not in boards_cfg:
-                wiring_load_err = f"{c['id']}: unknown board endpoint ({fb!r}, {tb!r})"
-                break
-            if board_ids is None or fb in target_set or tb in target_set:
-                for bid in (fb, tb):
-                    if bid not in extract_ids:
-                        extract_ids.append(bid)
+        for cable in wiring_data["cables"]:
+            for leg in wiring_legs(cable):
+                if not leg.get("pins"):
+                    continue
+                endpoints = [leg.get(side, cable[side]) for side in ("from", "to")]
+                boards = [ep["board"] for ep in endpoints if "board" in ep]
+                if not boards or any(bid not in boards_cfg for bid in boards):
+                    wiring_load_err = f"{cable['id']}: unknown board endpoint {boards!r}"
+                    continue
+                if board_ids is None or target_set.intersection(boards):
+                    extract_ids.extend(bid for bid in dict.fromkeys(boards) if bid not in extract_ids)
 
     extracted: dict[str, dict[str, Any]] = {}
     for bid in extract_ids:

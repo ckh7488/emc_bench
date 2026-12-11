@@ -1,6 +1,5 @@
 # EMC Bench — 3D Bench Connection & Harness Assembly Single Source of Truth (D5)
-# Milestone 1: W3 (EMCB-W3: CTRL_1 J2 <-> LISN_MAIN J_CTRL1 16-pin keyed ribbon cable)
-# Remaining cables are 3D previews pending the W3 review.
+# Bench positions and cut lengths are assumptions. Pin assignments below are checked against the PCBs.
 
 meta:
   project: "EMC 벤치 (전도성 전자파 시험 시스템)"
@@ -38,8 +37,8 @@ bench:
       J2: {origin: centroid, offset_mm: [0, 0], height_mm: 13, heading_deg: 0}
     lisn_main:
       J_CTRL1: {origin: centroid, offset_mm: [0, 0], height_mm: 13, heading_deg: 0}
-      J1: {origin: centroid, offset_mm: [0, 0], height_mm: 19, heading_deg: 0}
-      J3: {origin: centroid, offset_mm: [0, 0], height_mm: 19, heading_deg: 0}
+      J2: {origin: centroid, offset_mm: [0, 0], height_mm: 8, heading_deg: 0}
+      J4: {origin: centroid, offset_mm: [0, 0], height_mm: 8, heading_deg: 0}
       J5: {origin: footprint, offset_mm: [0, 6.5], height_mm: 0, heading_deg: 0}
     isn_t8:
       J9: {origin: centroid, offset_mm: [0, 0], height_mm: 13, heading_deg: 0}
@@ -94,7 +93,7 @@ bench:
       pos_mm: [-285, 0, 25]
       rot_y_deg: 90
       size_mm: [115, 48, 95]
-      role: "시험 대상 센서에 공급할 24 V 직류 전원을 생성해 전원선 측정기(LISN_MAIN) 입력 단자(J1/J2)로 보냅니다."
+      role: "시험 대상 센서에 공급할 24 V 직류 전원을 생성해 전원선 측정기(LISN_MAIN) 입력 단자(J2)로 보냅니다."
       anchors_local_mm:
         OUT: [0.0, 18.0, 47.5, 0]
     LISN_MAIN:
@@ -115,7 +114,7 @@ bench:
       board_id: "isn_t8"
       pos_mm: [155, 0, 5]
       rot_y_deg: 0
-      size_mm: [145, 22, 100]
+      size_mm: [145, 22, 111]
       role: "이더넷 통신(2쌍 100 Mbps / 4쌍 1 Gbps)을 유지하면서 데이터선과 실드의 공통모드 잡음을 50 Ω 출력(J10)으로 측정합니다."
     SENSOR:
       name: "시험 대상 센서 (EUT)"
@@ -191,18 +190,86 @@ bench:
         BUS: [0, 10, 17, 0]
 
 cables:
+  - id: "W1"
+    drawing_no: "EMCB-W1"
+    name: "측정 PC ↔ 제어기 1 USB-C 케이블"
+    short_name: "USB-C (PC ↔ CTRL_1)"
+    status: "ready"
+    status_ko: "조립도 작성"
+    cable_type: "usb_c"
+    color_hex: "#2d6d8c"
+    tube_radius_mm: 1.9
+    length_label: "1000*"
+    assumed: true
+    from: {device: "PC", anchor: "USB1", display: "측정 PC USB 1", connector_style: "usb_c"}
+    to: {device: "CTRL_1", board: "ctrl_common", connector: "J1", display: "CTRL_1 J1 (USB-C)", connector_style: "usb_c"}
+    summary_ko: "측정용 데스크톱 PC에서 제어기 1(CTRL_1 J1)로 5 V 전원과 제어 명령을 전달하는 USB-C 케이블입니다."
+    outline: "USB-C 수 ↔ USB-C 수"
+    pins:
+      - {pin: 1, from_pin: "VBUS", to_pin: ["A4", "A9", "B4", "B9"], desc: "5 V", color: "—", awg: "—", to_net: "VBUS_RAW"}
+      - {pin: 2, from_pin: "GND", to_pin: ["A1", "A12", "B1", "B12"], desc: "전원 귀로", color: "—", awg: "—", to_net: "GND"}
+      - {pin: 3, from_pin: "D+", to_pin: ["A6", "B6"], desc: "데이터 +", color: "—", awg: "—", to_net: "USB_DP_CON"}
+      - {pin: 4, from_pin: "D−", to_pin: ["A7", "B7"], desc: "데이터 −", color: "—", awg: "—", to_net: "USB_DM_CON"}
+      - {pin: 5, from_pin: "CC · 정방향", to_pin: "A5", desc: "삽입 방향에 따라 선택", color: "—", awg: "—", to_net: "USB_CC1"}
+      - {pin: 6, from_pin: "CC · 뒤집음", to_pin: "B5", desc: "삽입 방향에 따라 선택", color: "—", awg: "—", to_net: "USB_CC2"}
+      - {pin: 7, from_pin: "—", to_pin: ["A8", "B8"], desc: "미연결", color: "—", awg: "—", to_net: "NC"}
+      - {pin: 8, from_pin: "셸", to_pin: "SH", desc: "외부 차폐", color: "—", awg: "—", to_net: "USB_SHIELD"}
+    waypoints_mm: [[-340.0, 8.0, -76.0], [-235.0, 8.0, -78.0], [-192.0, 14.0, -125.0]]
+    bom:
+      - {item: 1, name: "USB-C 데이터 케이블", spec: "업체 제안 · USB 2.0, C 수–수, 5 V", qty: "1 m*", mfr: "업체 제안"}
+      - {item: 2, name: "식별 라벨", spec: "업체 제안 (양쪽 설치)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 양쪽 USB-C 수 플러그의 완제품을 사용한다. 5 V와 USB 2.0 데이터를 모두 지원해야 한다."
+      - "나. 기판 단자 A·B열은 플러그 방향에 따라 접촉한다. CC1과 CC2를 서로 연결하지 않는다."
+      - "다. 플러그 방향을 바꿔 각각 제어기 인식과 명령 응답, 케이블 고정을 확인한다."
+      - "라. 식별 라벨을 양쪽에 붙인다. * 길이는 완제품 끝부터 끝까지의 가정값이다."
+
+  - id: "W2"
+    drawing_no: "EMCB-W2"
+    name: "측정 PC ↔ 제어기 2 USB-C 케이블"
+    short_name: "USB-C (PC ↔ CTRL_2)"
+    status: "ready"
+    status_ko: "조립도 작성"
+    cable_type: "usb_c"
+    color_hex: "#3b84a8"
+    tube_radius_mm: 1.9
+    length_label: "2000*"
+    assumed: true
+    from: {device: "PC", anchor: "USB2", display: "측정 PC USB 2", connector_style: "usb_c"}
+    to: {device: "CTRL_2", board: "ctrl_common", connector: "J1", display: "CTRL_2 J1 (USB-C)", connector_style: "usb_c"}
+    summary_ko: "측정용 데스크톱 PC에서 제어기 2(CTRL_2 J1)로 5 V 전원과 이더넷 측정기 제어 명령을 전달하는 USB-C 케이블입니다."
+    outline: "USB-C 수 ↔ USB-C 수"
+    pins:
+      - {pin: 1, from_pin: "VBUS", to_pin: ["A4", "A9", "B4", "B9"], desc: "5 V", color: "—", awg: "—", to_net: "VBUS_RAW"}
+      - {pin: 2, from_pin: "GND", to_pin: ["A1", "A12", "B1", "B12"], desc: "전원 귀로", color: "—", awg: "—", to_net: "GND"}
+      - {pin: 3, from_pin: "D+", to_pin: ["A6", "B6"], desc: "데이터 +", color: "—", awg: "—", to_net: "USB_DP_CON"}
+      - {pin: 4, from_pin: "D−", to_pin: ["A7", "B7"], desc: "데이터 −", color: "—", awg: "—", to_net: "USB_DM_CON"}
+      - {pin: 5, from_pin: "CC · 정방향", to_pin: "A5", desc: "삽입 방향에 따라 선택", color: "—", awg: "—", to_net: "USB_CC1"}
+      - {pin: 6, from_pin: "CC · 뒤집음", to_pin: "B5", desc: "삽입 방향에 따라 선택", color: "—", awg: "—", to_net: "USB_CC2"}
+      - {pin: 7, from_pin: "—", to_pin: ["A8", "B8"], desc: "미연결", color: "—", awg: "—", to_net: "NC"}
+      - {pin: 8, from_pin: "셸", to_pin: "SH", desc: "외부 차폐", color: "—", awg: "—", to_net: "USB_SHIELD"}
+    waypoints_mm: [[-310.0, 8.0, -195.0], [-45.0, 8.0, -198.0], [62.0, 12.0, -162.0]]
+    bom:
+      - {item: 1, name: "USB-C 데이터 케이블", spec: "업체 제안 · USB 2.0, C 수–수, 5 V", qty: "2 m*", mfr: "업체 제안"}
+      - {item: 2, name: "식별 라벨", spec: "업체 제안 (양쪽 설치)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 양쪽 USB-C 수 플러그의 완제품을 사용한다. 5 V와 USB 2.0 데이터를 모두 지원해야 한다."
+      - "나. 기판 단자 A·B열은 플러그 방향에 따라 접촉한다. CC1과 CC2를 서로 연결하지 않는다."
+      - "다. 플러그 방향을 바꿔 각각 제어기 인식과 명령 응답, 케이블 고정을 확인한다."
+      - "라. 식별 라벨을 양쪽에 붙인다. * 길이는 완제품 끝부터 끝까지의 가정값이다."
+
   - id: "W3"
     drawing_no: "EMCB-W3"
     name: "제어기 1 ↔ 전원선 측정기 16핀 리본 케이블"
     short_name: "16핀 제어 리본 (CTRL_1 ↔ LISN)"
     status: "ready"
-    status_ko: "검토용 도면"
+    status_ko: "승인 · 길이 가정"
     cable_type: "ribbon_16"
     color_hex: "#197d71"
     tube_radius_mm: 2.2
-    length_mm: 300
+    length_mm: 500
     tol_mm: 10
-    length_label: "300±10*"
+    length_label: "500±10*"
     assumed: true
     from:
       label: "A"
@@ -248,7 +315,7 @@ cables:
       - {pin: 16, from_pin: 16, to_pin: 16, net: "RLY_7",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "예비 릴레이 출력"}
     bom:
       - {item: 1, name: "IDC 암소켓 (16핀·키 돌기)", spec: "61201623021 (2×8, 2.54 mm, 금도금, 28 AWG)", qty: "2 EA", mfr: "Würth Elektronik"}
-      - {item: 2, name: "16심 평면 리본 케이블", spec: "63911615521CAB (1.27 mm, 28 AWG, 회색·1번 적색)", qty: "0.3 m* (1 m 단위 구매)", mfr: "Würth Elektronik"}
+      - {item: 2, name: "16심 평면 리본 케이블", spec: "63911615521CAB (1.27 mm, 28 AWG, 회색·1번 적색)", qty: "0.5 m* (1 m 단위 구매)", mfr: "Würth Elektronik"}
       - {item: 3, name: "케이블 타이", spec: "업체 제안 (폭 2.5 mm 내외, 나일론)", qty: "2 EA", mfr: "업체 제안"}
       - {item: 4, name: "식별 라벨", spec: "업체 제안 (플래그형 또는 열수축 라벨)", qty: "2 EA", mfr: "업체 제안"}
     id_table:
@@ -263,8 +330,8 @@ cables:
       - "마. 제어용 5 V DC 회로에 사용한다. USB 전원을 분리한 상태에서 연결한다."
       - "바. * 치수는 양쪽 소켓 바깥면 간 길이 가정이다. 케이블을 편 상태에서 측정한다."
     revisions:
-      - {rev: "0", desc: "초도 작성 (W3 검토용)", date: "2026-12-12", by: "AI", approved: "-"}
-      - {rev: "1", desc: "리본 케이블 1 m 구매 품번 반영", date: "2026-12-12", by: "AI", approved: "-"}
+      - {rev: "1", desc: "W3 원안 승인 및 1 m 구매 품번", date: "2026-12-12", by: "AI", approved: "민서"}
+      - {rev: "2", desc: "완성 길이 0.5 m 가정값 반영", date: "2026-12-12", by: "AI", approved: "-"}
     title_block:
       designed: "AI"
       checked: "-"
@@ -278,226 +345,368 @@ cables:
       sheet_size: "A4"
       sheet_no: "1/1"
 
-  - id: "W1"
-    drawing_no: "EMCB-W1"
-    name: "측정 PC ↔ 제어기 1 USB-C 케이블"
-    short_name: "USB-C (PC ↔ CTRL_1)"
-    status: "pending"
-    status_ko: "확인 후 예정"
-    cable_type: "usb_c"
-    color_hex: "#2d6d8c"
-    tube_radius_mm: 1.9
-    length_label: "미확정"
-    assumed: true
-    from: {device: "PC", anchor: "USB1", display: "측정 PC USB 1", connector_style: "usb_c"}
-    to: {device: "CTRL_1", board: "ctrl_common", connector: "J1", display: "CTRL_1 J1 (USB-C)", connector_style: "usb_c"}
-    summary_ko: "측정용 데스크톱 PC에서 제어기 1(CTRL_1 J1)로 5 V 전원과 제어 명령을 전달하는 USB-C 케이블입니다. W3 검토 완료 후 상세 도면을 작성합니다."
-    waypoints_mm:
-      - [-340.0, 8.0, -76.0]
-      - [-235.0, 8.0, -78.0]
-      - [-192.0, 14.0, -125.0]
-
-  - id: "W2"
-    drawing_no: "EMCB-W2"
-    name: "측정 PC ↔ 제어기 2 USB-C 케이블"
-    short_name: "USB-C (PC ↔ CTRL_2)"
-    status: "pending"
-    status_ko: "확인 후 예정"
-    cable_type: "usb_c"
-    color_hex: "#3b84a8"
-    tube_radius_mm: 1.9
-    length_label: "미확정"
-    assumed: true
-    from: {device: "PC", anchor: "USB2", display: "측정 PC USB 2", connector_style: "usb_c"}
-    to: {device: "CTRL_2", board: "ctrl_common", connector: "J1", display: "CTRL_2 J1 (USB-C)", connector_style: "usb_c"}
-    summary_ko: "측정용 데스크톱 PC에서 제어기 2(CTRL_2 J1)로 5 V 전원과 이더넷 측정기 제어 명령을 전달하는 USB-C 케이블입니다."
-    waypoints_mm:
-      - [-310.0, 8.0, -195.0]
-      - [-45.0, 8.0, -198.0]
-      - [62.0, 12.0, -162.0]
-
   - id: "W4"
     drawing_no: "EMCB-W4"
     name: "제어기 2 ↔ 이더넷 측정기 16핀 리본 케이블"
     short_name: "16핀 제어 리본 (CTRL_2 ↔ ISN_T8)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "조립도 작성"
     cable_type: "ribbon_16"
     color_hex: "#2fa393"
     tube_radius_mm: 2.2
-    length_label: "300±10* (W3 공용)"
+    length_label: "500±10*"
     assumed: true
-    from: {device: "CTRL_2", board: "ctrl_common", connector: "J2", display: "CTRL_2 J2", connector_style: "idc_16"}
-    to: {device: "ISN_T8", board: "isn_t8", connector: "J9", display: "ISN_T8 J9", connector_style: "idc_16"}
-    summary_ko: "제어기 2(CTRL_2 J2)와 통합 이더넷 측정기(ISN_T8 J9)를 잇는 16핀 리본 케이블입니다. 1·2·4·5·6·7·15번 핀을 사용하며 W3와 동일 규격 공용 가능합니다."
-    waypoints_mm:
-      - [168.0, 42.0, -112.0]
-      - [195.0, 42.0, -64.0]
-      - [199.6, 36.0, -25.0]
+    from: {device: "CTRL_2", board: "ctrl_common", connector: "J2", display: "CTRL_2 J2", connector_style: "idc_16", connector_mpn: "61201623021", connector_desc: "2×8 16핀 IDC 소켓 (키 돌기)", label: "A", pc_board_connector: "J2"}
+    to: {device: "ISN_T8", board: "isn_t8", connector: "J9", display: "ISN_T8 J9", connector_style: "idc_16", connector_mpn: "61201623021", connector_desc: "2×8 16핀 IDC 소켓 (키 돌기)", label: "B", pc_board_connector: "J9"}
+    summary_ko: "최종 이더넷 측정기 J9와 제어기 2를 16핀 직결한다. 통합 이더넷 측정기에서 1·2·4·5·6·7·15번을 쓴다."
+    outline: "키 달린 16핀 직결 리본"
+    pins:
+      - {pin: 1, from_pin: 1, to_pin: 1, net: "+5V_VBUS", bom_item: 2, awg: "28 AWG", color: "적색", desc: "USB 5 V 릴레이 코일 전원"}
+      - {pin: 2, from_pin: 2, to_pin: 2, net: "GND", bom_item: 2, awg: "28 AWG", color: "회색", desc: "기준 접지"}
+      - {pin: 3, from_pin: 3, to_pin: 3, net: "+3V3", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 4, from_pin: 4, to_pin: 4, net: "GND", bom_item: 2, awg: "28 AWG", color: "회색", desc: "기준 접지"}
+      - {pin: 5, from_pin: 5, to_pin: 5, net: "RLY_1", bom_item: 2, awg: "28 AWG", color: "회색", desc: "실드 모드 릴레이 1"}
+      - {pin: 6, from_pin: 6, to_pin: 6, net: "RLY_2", bom_item: 2, awg: "28 AWG", color: "회색", desc: "실드 모드 릴레이 2"}
+      - {pin: 7, from_pin: 7, to_pin: 7, net: "RLY_3", bom_item: 2, awg: "28 AWG", color: "회색", desc: "2쌍·4쌍 선택"}
+      - {pin: 8, from_pin: 8, to_pin: 8, net: "RLY_4", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 9, from_pin: 9, to_pin: 9, net: "ADC_V", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 10, from_pin: 10, to_pin: 10, net: "ADC_I", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 11, from_pin: 11, to_pin: 11, net: "ADC_T1", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 12, from_pin: 12, to_pin: 12, net: "ADC_T2", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 13, from_pin: 13, to_pin: 13, net: "RLY_5", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 14, from_pin: 14, to_pin: 14, net: "RLY_6", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 15, from_pin: 15, to_pin: 15, net: "GND", bom_item: 2, awg: "28 AWG", color: "회색", desc: "기준 접지"}
+      - {pin: 16, from_pin: 16, to_pin: 16, net: "RLY_7", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+    waypoints_mm: [[161, 39, -112], [176, 42, -62], [184, 38, -23]]
+    bom:
+      - {item: 1, name: "IDC 암소켓 (16핀·키 돌기)", spec: "61201623021 (2×8, 2.54 mm, 금도금, 28 AWG)", qty: "2 EA", mfr: "Würth Elektronik"}
+      - {item: 2, name: "16심 평면 리본 케이블", spec: "63911615521CAB (1.27 mm, 28 AWG, 회색·1번 적색)", qty: "0.5 m* (1 m 단위 구매)", mfr: "Würth Elektronik"}
+      - {item: 3, name: "케이블 타이", spec: "업체 제안 (폭 2.5 mm 내외, 나일론)", qty: "2 EA", mfr: "업체 제안"}
+      - {item: 4, name: "식별 라벨", spec: "업체 제안 (플래그형 또는 열수축 라벨)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 1번선(적색 띠)을 양쪽 결합면의 ▲ 1번 위치에 맞춘다. 양쪽 키 돌기는 홀수 핀 열 쪽이다."
+      - "나. A·B 소켓을 제조사 지침에 따라 압착한다. 케이블을 비틀지 않고 1:1로 연결한 뒤 스트레인 릴리프 체결을 확인한다."
+      - "다. 라벨은 각 소켓의 케이블 출구에서 20~30 mm 떨어진 곳에 부착한다. 케이블 타이는 리본을 손상시키지 않게 고정한다."
+      - "라. 완성품마다 16개 핀의 양 끝 1:1 도통과 서로 다른 핀 120쌍의 단락 여부를 검사한다."
+      - "마. 제어용 5 V DC 회로에 사용한다. USB 전원을 분리한 상태에서 연결한다."
+      - "바. * 치수는 양쪽 소켓 바깥면 간 길이 가정이다. 케이블을 편 상태에서 측정한다."
 
   - id: "W5"
     drawing_no: "EMCB-W5"
     name: "시험 전원 → LISN_MAIN 입력 전원선"
     short_name: "직류 전원 입력 (PSU → LISN)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "조립도 작성"
     cable_type: "power"
     color_hex: "#cf752d"
     tube_radius_mm: 2.4
-    length_label: "미확정"
+    length_label: "800*"
     assumed: true
     from: {device: "PSU", anchor: "OUT", display: "시험 전원 LRS-24-350 출력", connector_style: "power_term"}
-    to: {device: "LISN_MAIN", board: "lisn_main", connector: "J1", display: "LISN_MAIN J1/J2 입력", connector_style: "power_term"}
-    summary_ko: "시험 전원(24 V 직류)을 전원선 측정기(LISN_MAIN)의 입력 바나나·나사 단자로 공급하는 직류 전원 케이블입니다."
-    waypoints_mm:
-      - [-195.0, 14.0, 42.0]
-      - [-152.0, 16.0, 56.0]
+    to: {device: "LISN_MAIN", board: "lisn_main", connector: "J2", display: "LISN_MAIN J2 입력", connector_style: "power_term"}
+    summary_ko: "시험 전원 24 V 직류 출력에서 전원선 측정기 J2 입력으로 연결한다. J1은 동일 극성의 대체 바나나 단자다."
+    outline: "직류 2선 · + 적색 / − 흑색"
+    pins:
+      - {pin: 1, from_pin: "+V", to_pin: "1", desc: "직류 +", color: "적색", awg: "18 AWG", to_net: "SUP_POS"}
+      - {pin: 2, from_pin: "−V", to_pin: "2", desc: "직류 −", color: "흑색", awg: "18 AWG", to_net: "SUP_NEG"}
+    waypoints_mm: [[-195.0, 14.0, 42.0], [-152.0, 16.0, 56.0]]
+    bom:
+      - {item: 1, name: "2선 직류 케이블", spec: "업체 제안 · 동선 18 AWG, 적/흑, 2.5 A 이상", qty: "0.8 m*", mfr: "업체 제안"}
+      - {item: 2, name: "전원측 압착 단자", spec: "업체 제안 · LRS 단자 치수 (미확인)", qty: "2 EA", mfr: "업체 제안"}
+      - {item: 3, name: "기판측 페룰", spec: "업체 제안 · J2 규격에 맞춰 선정", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 전원을 끈 상태에서 +V(7–9 중 한 단자)와 −V(4–6 중 한 단자)를 연결한다. 입력 AC 단자는 사용 금지다."
+      - "나. +는 J2.1, −는 J2.2에 연결한다. J1 바나나 대안은 같은 극성을 쓴다."
+      - "다. 24 V 시험용이다. 전원측 단자 치수 및 LISN 단자에 맞는 압착 형상을 실물로 확인한다."
+      - "라. 도통·극성과 +/− 사이 절연을 확인한다. * 노출 선단을 포함한 가정 길이다."
 
   - id: "W6"
     drawing_no: "EMCB-W6"
     name: "LISN_MAIN EUT 단자 → 시험 대상 센서 전원선"
     short_name: "센서 전원 (LISN → 센서)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "센서 결합품 확인 필요"
     cable_type: "power"
     color_hex: "#d9534f"
     tube_radius_mm: 2.4
-    length_label: "미확정"
+    length_label: "1000*"
     assumed: true
-    from: {device: "LISN_MAIN", board: "lisn_main", connector: "J3", display: "LISN_MAIN J3/J4 (EUT)", connector_style: "power_term"}
+    from: {device: "LISN_MAIN", board: "lisn_main", connector: "J4", display: "LISN_MAIN J4 출력", connector_style: "power_term"}
     to: {device: "SENSOR", anchor: "PWR", display: "시험 대상 센서 하단 전원", connector_style: "power_term"}
-    summary_ko: "LISN_MAIN의 시험 대상 출력(J3/J4)에서 시험 대상 센서 하단 전원 커넥터로 직류 전원을 공급하는 케이블입니다."
-    waypoints_mm:
-      - [30.0, 12.0, 88.0]
-      - [160.0, 8.0, 88.0]
-      - [255.0, 8.0, 45.0]
-      - [277.0, 11.0, -17.0]
+    summary_ko: "전원선 측정기 J4와 센서 전원을 잇는다. 센서 쪽 단자·핀 번호는 (미확인)으로 남긴다."
+    outline: "직류 2선 · + 적색 / − 흑색"
+    pins:
+      - {pin: 1, from_pin: "1", to_pin: "전원 +", desc: "직류 +", color: "적색", awg: "18 AWG", from_net: "EUT_POS"}
+      - {pin: 2, from_pin: "2", to_pin: "전원 −", desc: "직류 −", color: "흑색", awg: "18 AWG", from_net: "EUT_NEG"}
+    waypoints_mm: [[30.0, 12.0, 88.0], [160.0, 8.0, 88.0], [255.0, 8.0, 45.0], [277.0, 11.0, -17.0]]
+    bom:
+      - {item: 1, name: "2선 직류 케이블", spec: "업체 제안 · 동선 18 AWG, 적/흑, 2.5 A 이상", qty: "1 m*", mfr: "업체 제안"}
+      - {item: 2, name: "기판측 페룰", spec: "업체 제안 · J4 규격에 맞춰 선정", qty: "2 EA", mfr: "업체 제안"}
+      - {item: 3, name: "센서 결합품", spec: "(미확인) · 실물 확인 후 선정", qty: "1 EA", mfr: "(미확인)"}
+    notes:
+      - "가. +는 J4.1, −는 J4.2에서 센서 전원의 같은 극성으로 연결한다. J3 바나나 대안은 같은 극성을 쓴다."
+      - "나. 센서 결합품과 극성 핀 번호는 (미확인)이다. 실물 핀 번호와 정격 전압 확인 후 종단한다."
+      - "다. 전원 인가 전에 도통·극성과 +/− 사이 절연을 확인한다. * 노출 선단을 포함한 가정 길이다."
 
   - id: "W7"
     drawing_no: "EMCB-W7"
     name: "LISN_MAIN J5 → IEC100(40 dB) → LibreVNA 동축선"
     short_name: "RF 측정 동축 (LISN → IEC100 → VNA)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "조립도 작성"
     cable_type: "coax_sma"
     color_hex: "#263238"
     tube_radius_mm: 1.8
-    length_label: "미확정"
+    length_label: "500* / 300* / 600*"
     assumed: true
     from: {device: "LISN_MAIN", board: "lisn_main", connector: "J5", display: "LISN_MAIN J5 (SMA)", connector_style: "sma"}
     via: {device: "IEC100", display: "IEC100 감쇠기 두 단"}
     to: {device: "LIBREVNA", anchor: "PORT1", display: "LibreVNA 포트 1 (SMA)", connector_style: "sma"}
     summary_ko: "LISN 출력을 IEC100의 감쇠기 두 단에 직렬 연결합니다. J1로 들어가고 J2–J3을 동축으로 이은 뒤 J4에서 LibreVNA로 연결합니다."
+    outline: "50 Ω 동축 3가닥 · 20 dB 두 단 직렬"
     segments:
-      - to: {device: "IEC100", connector: "J1", connector_style: "sma"}
+      - label: "W7-1"
+        from: {device: "LISN_MAIN", board: "lisn_main", connector: "J5", display: "LISN_MAIN J5 (SMA)", connector_style: "sma"}
+        to: {device: "IEC100", connector: "J1", connector_style: "sma", board: "iec100_term", display: "IEC100 J1"}
+        length_label: "500*"
         waypoints_mm: [[-68, 15, 97], [-165, 13, 98], [-178, 14, 123]]
-      - from: {device: "IEC100", connector: "J2", connector_style: "sma"}
-        to: {device: "IEC100", connector: "J3", connector_style: "sma"}
+        pins:
+          - {pin: 1, from_pin: "1", to_pin: "1", desc: "중심 도체", color: "—", awg: "—", from_net: "RF_OUT", to_net: "ATT1_IN"}
+          - {pin: 2, from_pin: "2", to_pin: "2", desc: "외부 차폐", color: "—", awg: "—", from_net: "GND", to_net: "GND"}
+      - label: "W7-2"
+        from: {device: "IEC100", connector: "J2", connector_style: "sma", board: "iec100_term", display: "IEC100 J2"}
+        to: {device: "IEC100", connector: "J3", connector_style: "sma", board: "iec100_term", display: "IEC100 J3"}
+        length_label: "300*"
         waypoints_mm: [[-62, 17, 120], [-63, 10, 95], [-171, 10, 95], [-184, 12, 152]]
-      - from: {device: "IEC100", connector: "J4", connector_style: "sma"}
+        pins:
+          - {pin: 1, from_pin: "1", to_pin: "1", desc: "중심 도체", color: "—", awg: "—", from_net: "ATT1_OUT", to_net: "ATT2_IN"}
+          - {pin: 2, from_pin: "2", to_pin: "2", desc: "외부 차폐", color: "—", awg: "—", from_net: "GND", to_net: "GND"}
+      - label: "W7-3"
+        from: {device: "IEC100", connector: "J4", connector_style: "sma", board: "iec100_term", display: "IEC100 J4"}
+        to: {device: "LIBREVNA", anchor: "PORT1", display: "LibreVNA 포트 1 (SMA)", connector_style: "sma"}
+        length_label: "600*"
         waypoints_mm: [[-55, 13, 147], [-33, 12, 110], [38, 13, 111]]
+        pins:
+          - {pin: 1, from_pin: "1", to_pin: "중심", desc: "중심 도체", color: "—", awg: "—", from_net: "ATT2_OUT"}
+          - {pin: 2, from_pin: "2", to_pin: "셸", desc: "외부 차폐", color: "—", awg: "—", from_net: "GND"}
+    bom:
+      - {item: 1, name: "W7-1 동축 완제품", spec: "업체 제안 · 일반 SMA 수–수, 50 Ω", qty: "500 mm*", mfr: "업체 제안"}
+      - {item: 2, name: "W7-2 동축 완제품", spec: "업체 제안 · 일반 SMA 수–수, 50 Ω", qty: "300 mm*", mfr: "업체 제안"}
+      - {item: 3, name: "W7-3 동축 완제품", spec: "업체 제안 · 일반 SMA 수–수, 50 Ω", qty: "600 mm*", mfr: "업체 제안"}
+    notes:
+      - "가. 일반 SMA 수–수 50 Ω 완제품을 사용한다. 역극성형은 금지한다."
+      - "나. 분판 뒤 기판의 SMA를 실장한다. 체결 시 기판을 지지하고 케이블을 비틀지 않는다."
+      - "다. 중심과 실드 각각의 도통 및 둘 사이 절연을 확인한다."
+      - "라. * 길이는 커넥터 끝부터 끝까지의 가정값이다. 계측기 연결 전 입력이 허용 범위에 드는지 확인한다."
+      - "마. 첫 연결은 LISN 대기 모드에서 두 감쇠단을 거친다. J2와 J3은 동축으로 연결한다."
+      - "바. 감쇠량을 실측해 수신 레벨 보정에 적용한다. 두 감쇠단 사이는 W7-2가 연결한다."
+
+  - id: "W8"
+    drawing_no: "EMCB-W8"
+    name: "이더넷 측정기 연결 세트"
+    short_name: "이더넷 측정 연결 · W8A와 W8B"
+    status: "ready"
+    status_ko: "조립도 작성"
+    cable_type: "set"
+    color_hex: "#4a79b8"
+    tube_radius_mm: 2.1
+    length_label: "1000* × 2"
+    assumed: true
+    from: {device: "SENSOR", anchor: "ETH", display: "센서 쪽 랜 접속부(미확인)", connector_style: "rj45"}
+    to: {device: "AE_BOX", anchor: "RJ45", display: "보조 장치(AE) RJ45", connector_style: "rj45"}
+    summary_ko: "시험 대상 쪽 W8A와 보조 장치 쪽 W8B의 두 랜선을 이더넷 측정기에 각각 연결한다."
+    members: ["W8A", "W8B"]
+    outline: "W8A 시험 대상 · W8B 보조 장치"
+    bom:
+      - {item: 1, name: "시험 대상 쪽 W8A", spec: "EMCB-W8A 도면", qty: "1 EA", mfr: "업체 제안"}
+      - {item: 2, name: "보조 장치 쪽 W8B", spec: "EMCB-W8B 도면", qty: "1 EA", mfr: "업체 제안"}
+    notes:
+      - "가. ISN_T8 J1은 시험 대상 쪽, J5는 보조 장치 쪽이다."
+      - "나. 직결과 측정기 삽입을 비교할 때 같은 케이블 조건을 기록한다."
+      - "다. 이더넷 전원 공급(PoE) 포트에는 연결하지 않는다. 각 결선은 W8A·W8B 상세도를 따른다."
 
   - id: "W8A"
     drawing_no: "EMCB-W8A"
     name: "ISN_T8 RJ45(EUT) ↔ 시험 대상 센서 이더넷선"
     short_name: "이더넷 EUT (ISN_T8 ↔ 센서)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "센서 접속부 확인 필요"
     cable_type: "ethernet"
     color_hex: "#4a79b8"
     tube_radius_mm: 2.1
-    length_label: "미확정"
+    length_label: "1000*"
     assumed: true
     from: {device: "ISN_T8", board: "isn_t8", connector: "J1", display: "ISN_T8 J1 (RJ45 EUT)", connector_style: "rj45"}
-    to: {device: "SENSOR", anchor: "ETH", display: "시험 대상 센서 하단 이더넷", connector_style: "rj45"}
-    summary_ko: "통합 이더넷 측정기(ISN_T8 J1)와 시험 대상 센서 하단 이더넷 단자를 연결하는 차폐 랜(RJ45) 케이블입니다."
-    waypoints_mm:
-      - [154.6, 18.0, -68.0]
-      - [225.0, 12.0, -96.0]
-      - [241.0, 12.0, -23.0]
-      - [313.0, 13.0, -19.0]
+    to: {device: "SENSOR", anchor: "ETH", display: "센서 쪽 랜 접속부(미확인)", connector_style: "rj45"}
+    summary_ko: "시험 대상 쪽 연결선이다. 센서의 RJ45 접속 형상·변환 커넥터 필요 여부는 (미확인)이다."
+    outline: "차폐형 8극 랜선 · 6등급 · 양쪽 T568B"
+    pins:
+      - {pin: 1, from_pin: "1", to_pin: "1", desc: "쌍 1 +", color: "흰/주황", awg: "—", from_net: "EUT_RJ_P1+"}
+      - {pin: 2, from_pin: "2", to_pin: "2", desc: "쌍 1 -", color: "주황", awg: "—", from_net: "EUT_RJ_P1-"}
+      - {pin: 3, from_pin: "3", to_pin: "3", desc: "쌍 2 +", color: "흰/녹색", awg: "—", from_net: "EUT_RJ_P2+"}
+      - {pin: 4, from_pin: "4", to_pin: "4", desc: "쌍 3 +", color: "파랑", awg: "—", from_net: "EUT_RJ_P3+"}
+      - {pin: 5, from_pin: "5", to_pin: "5", desc: "쌍 3 -", color: "흰/파랑", awg: "—", from_net: "EUT_RJ_P3-"}
+      - {pin: 6, from_pin: "6", to_pin: "6", desc: "쌍 2 -", color: "녹색", awg: "—", from_net: "EUT_RJ_P2-"}
+      - {pin: 7, from_pin: "7", to_pin: "7", desc: "쌍 4 +", color: "흰/갈색", awg: "—", from_net: "EUT_RJ_P4+"}
+      - {pin: 8, from_pin: "8", to_pin: "8", desc: "쌍 4 -", color: "갈색", awg: "—", from_net: "EUT_RJ_P4-"}
+      - {pin: 9, from_pin: "SH", to_pin: "셸", desc: "커넥터 셸", color: "—", awg: "—", from_net: "SH_EUT"}
+    waypoints_mm: [[155, 23, -73], [225, 13, -94], [242, 12, -18], [313, 14, -14]]
+    bom:
+      - {item: 1, name: "차폐 랜선 완제품", spec: "업체 제안 · 6등급, RJ45 수–수 직결", qty: "1 m*", mfr: "업체 제안"}
+      - {item: 2, name: "식별 라벨", spec: "업체 제안 (양쪽 설치)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 양쪽 8극 랜 수 플러그, 차폐형 6등급 완제품, 양 끝 T568B 직결을 사용한다."
+      - "나. 1–2, 3–6, 4–5, 7–8의 쌍과 양쪽 셸 도통을 시험한다. 갈라진 쌍, 역결선, 단락이 없어야 한다."
+      - "다. 이더넷 전원 공급(PoE) 포트에 연결하지 않는다. 장치별 접속부는 실물에서 확인한다."
+      - "라. * 길이는 양쪽 플러그 끝부터 끝까지의 가정값이다."
 
   - id: "W8B"
     drawing_no: "EMCB-W8B"
     name: "ISN_T8 RJ45(AE) ↔ 보조 장치(AE) 이더넷선"
     short_name: "이더넷 AE (ISN_T8 ↔ 보조 장치)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "조립도 작성"
     cable_type: "ethernet"
     color_hex: "#5d8fd1"
     tube_radius_mm: 2.1
-    length_label: "미확정"
+    length_label: "1000*"
     assumed: true
     from: {device: "ISN_T8", board: "isn_t8", connector: "J5", display: "ISN_T8 J5 (RJ45 AE)", connector_style: "rj45"}
     to: {device: "AE_BOX", anchor: "RJ45", display: "보조 장치(AE) RJ45", connector_style: "rj45"}
     summary_ko: "통합 이더넷 측정기(ISN_T8 J5)와 통신 상대 보조 장치(AE)를 연결하는 랜(RJ45) 케이블입니다."
-    waypoints_mm:
-      - [156.0, 16.0, 88.0]
+    outline: "차폐형 8극 랜선 · 6등급 · 양쪽 T568B"
+    pins:
+      - {pin: 1, from_pin: "1", to_pin: "1", desc: "쌍 1 +", color: "흰/주황", awg: "—", from_net: "AE_RJ_P1+"}
+      - {pin: 2, from_pin: "2", to_pin: "2", desc: "쌍 1 -", color: "주황", awg: "—", from_net: "AE_RJ_P1-"}
+      - {pin: 3, from_pin: "3", to_pin: "3", desc: "쌍 2 +", color: "흰/녹색", awg: "—", from_net: "AE_RJ_P2+"}
+      - {pin: 4, from_pin: "4", to_pin: "4", desc: "쌍 3 +", color: "파랑", awg: "—", from_net: "AE_RJ_P3+"}
+      - {pin: 5, from_pin: "5", to_pin: "5", desc: "쌍 3 -", color: "흰/파랑", awg: "—", from_net: "AE_RJ_P3-"}
+      - {pin: 6, from_pin: "6", to_pin: "6", desc: "쌍 2 -", color: "녹색", awg: "—", from_net: "AE_RJ_P2-"}
+      - {pin: 7, from_pin: "7", to_pin: "7", desc: "쌍 4 +", color: "흰/갈색", awg: "—", from_net: "AE_RJ_P4+"}
+      - {pin: 8, from_pin: "8", to_pin: "8", desc: "쌍 4 -", color: "갈색", awg: "—", from_net: "AE_RJ_P4-"}
+      - {pin: 9, from_pin: "SH", to_pin: "셸", desc: "커넥터 셸", color: "—", awg: "—", from_net: "GND"}
+    waypoints_mm: [[155, 21, 78], [155, 12, 95], [165, 15, 113]]
+    bom:
+      - {item: 1, name: "차폐 랜선 완제품", spec: "업체 제안 · 6등급, RJ45 수–수 직결", qty: "1 m*", mfr: "업체 제안"}
+      - {item: 2, name: "식별 라벨", spec: "업체 제안 (양쪽 설치)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 양쪽 8극 랜 수 플러그, 차폐형 6등급 완제품, 양 끝 T568B 직결을 사용한다."
+      - "나. 1–2, 3–6, 4–5, 7–8의 쌍과 양쪽 셸 도통을 시험한다. 갈라진 쌍, 역결선, 단락이 없어야 한다."
+      - "다. 이더넷 전원 공급(PoE) 포트에 연결하지 않는다. 장치별 접속부는 실물에서 확인한다."
+      - "라. * 길이는 양쪽 플러그 끝부터 끝까지의 가정값이다."
 
   - id: "W9"
     drawing_no: "EMCB-W9"
     name: "ISN_T8 J10 → LibreVNA 동축선"
     short_name: "RF 측정 동축 (ISN_T8 → VNA)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "조립도 작성"
     cable_type: "coax_sma"
     color_hex: "#37474f"
     tube_radius_mm: 1.8
-    length_label: "미확정"
+    length_label: "1000*"
     assumed: true
     from: {device: "ISN_T8", board: "isn_t8", connector: "J10", display: "ISN_T8 J10 (SMA)", connector_style: "sma"}
     to: {device: "LIBREVNA", anchor: "PORT2", display: "LibreVNA 포트 2 (SMA)", connector_style: "sma"}
     summary_ko: "통합 이더넷 측정기(ISN_T8 J10)의 50 Ω 공통모드·실드 노이즈 출력을 LibreVNA로 전달하는 SMA 동축 케이블입니다."
-    waypoints_mm:
-      - [247.0, 14.0, 68.0]
-      - [122.0, 10.0, 100.0]
-      - [-13.0, 14.0, 112.0]
+    outline: "50 Ω 동축 · SMA 수–수"
+    pins:
+      - {pin: 1, from_pin: "1", to_pin: "중심", desc: "중심 도체", color: "—", awg: "—", from_net: "SMA_OUT"}
+      - {pin: 2, from_pin: "2", to_pin: "셸", desc: "외부 차폐", color: "—", awg: "—", from_net: "GND"}
+    waypoints_mm: [[252, 17, 12], [260, 13, 70], [121, 10, 102], [-13, 14, 112]]
+    bom:
+      - {item: 1, name: "50 Ω 동축 완제품", spec: "업체 제안 · 일반 SMA 수–수, 50 Ω", qty: "1 m*", mfr: "업체 제안"}
+      - {item: 2, name: "식별 라벨", spec: "업체 제안 (양쪽 설치)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 일반 SMA 수–수 50 Ω 완제품을 사용한다. 역극성형은 금지한다."
+      - "나. 분판 뒤 기판의 SMA를 실장한다. 체결 시 기판을 지지하고 케이블을 비틀지 않는다."
+      - "다. 중심과 실드 각각의 도통 및 둘 사이 절연을 확인한다."
+      - "라. * 길이는 커넥터 끝부터 끝까지의 가정값이다. 계측기 연결 전 입력이 허용 범위에 드는지 확인한다."
 
   - id: "W10"
     drawing_no: "EMCB-W10"
     name: "BMS_ISN 2선 통신 측정 연결선"
     short_name: "2선 통신 측정 (BMS_ISN)"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "조립도 작성"
     cable_type: "coax_sma"
     color_hex: "#7a6696"
     tube_radius_mm: 1.8
-    length_label: "미확정"
+    length_label: "1000*"
     assumed: true
     from: {device: "BMS_ISN", board: "bms_isn", connector: "J3", display: "BMS_ISN J3 (SMA)", connector_style: "sma"}
     to: {device: "LIBREVNA", anchor: "PORT1", display: "LibreVNA 포트 1 (별도 시험)", connector_style: "sma"}
     summary_ko: "별도 2선 시험 시 LibreVNA 포트 1을 LISN 경로(W7)에서 분리하고 BMS_ISN J3에 연결합니다."
     alternative_to: "W7"
+    outline: "50 Ω 동축 · SMA 수–수"
+    pins:
+      - {pin: 1, from_pin: "1", to_pin: "중심", desc: "중심 도체", color: "—", awg: "—", from_net: "RF_OUT"}
+      - {pin: 2, from_pin: "2", to_pin: "셸", desc: "외부 차폐", color: "—", awg: "—", from_net: "GND"}
     waypoints_mm: [[248, 12, 183], [224, 12, 111], [71, 12, 108], [40, 12, 118]]
+    bom:
+      - {item: 1, name: "50 Ω 동축 완제품", spec: "업체 제안 · 일반 SMA 수–수, 50 Ω", qty: "1 m*", mfr: "업체 제안"}
+      - {item: 2, name: "식별 라벨", spec: "업체 제안 (양쪽 설치)", qty: "2 EA", mfr: "업체 제안"}
+    notes:
+      - "가. 일반 SMA 수–수 50 Ω 완제품을 사용한다. 역극성형은 금지한다."
+      - "나. 분판 뒤 기판의 SMA를 실장한다. 체결 시 기판을 지지하고 케이블을 비틀지 않는다."
+      - "다. 중심과 실드 각각의 도통 및 둘 사이 절연을 확인한다."
+      - "라. * 길이는 커넥터 끝부터 끝까지의 가정값이다. 계측기 연결 전 입력이 허용 범위에 드는지 확인한다."
+      - "마. 2선 시험 때 LibreVNA 포트 1에서 W7을 빼고 이 케이블을 연결한다."
 
   - id: "W10A"
     drawing_no: "EMCB-W10A"
     name: "2선 통신 시험 대상 ↔ BMS_ISN J1"
     short_name: "2선 시험 대상 ↔ BMS_ISN"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "장치 결합품 확인 필요"
     cable_type: "two_wire"
     color_hex: "#5c8970"
     tube_radius_mm: 1.9
-    length_label: "미확정"
+    length_label: "750*"
     assumed: true
     from: {device: "BUS_EUT", anchor: "BUS", display: "2선 통신 시험 대상", connector_style: "two_wire"}
     to: {device: "BMS_ISN", board: "bms_isn", connector: "J1", display: "BMS_ISN J1 (시험 대상)", connector_style: "two_wire"}
     summary_ko: "시험 대상의 CAN 또는 RS-485 두 선을 BMS_ISN 시험 대상 쪽에 연결합니다."
+    outline: "2선 통신 · 꼬임 1쌍"
+    pins:
+      - {pin: 1, from_pin: "상위(H)", to_pin: "1", desc: "상위(H)", color: "흰색", awg: "24 AWG", to_net: "EUT_H"}
+      - {pin: 2, from_pin: "하위(L)", to_pin: "2", desc: "하위(L)", color: "청색", awg: "24 AWG", to_net: "EUT_L"}
     waypoints_mm: [[244, 11, 117], [244, 13, 145]]
+    bom:
+      - {item: 1, name: "2선 꼬임선", spec: "업체 제안 · 120 Ω, 24 AWG, 흰/청", qty: "0.75 m*", mfr: "업체 제안"}
+      - {item: 2, name: "기판측 페룰", spec: "업체 제안 · 5.08 mm 단자대 적합품", qty: "2 EA", mfr: "업체 제안"}
+      - {item: 3, name: "장치측 종단", spec: "(미확인) · 장치 확인 후 선정", qty: "1 EA", mfr: "(미확인)"}
+    notes:
+      - "가. 장치 H는 기판 1번, L은 2번에 연결한다. J1의 H는 1번 핀이다."
+      - "나. RS-485 A/B 표기는 기기마다 다를 수 있다. 장치 데이터시트의 신호 방향을 확인해 두 선을 연결한다."
+      - "다. 장치측 커넥터·핀 번호는 (미확인)이다. 기존 양끝 종단 조건과 기준 전위를 유지한다."
+      - "라. 2선 도통과 절연을 확인한다. * 길이는 두 절단면 사이의 가정값이다."
 
   - id: "W10B"
     drawing_no: "EMCB-W10B"
     name: "BMS_ISN J2 ↔ 2선 통신 상대 장치"
     short_name: "BMS_ISN ↔ 2선 통신 상대"
-    status: "pending"
-    status_ko: "확인 후 예정"
+    status: "ready"
+    status_ko: "장치 결합품 확인 필요"
     cable_type: "two_wire"
     color_hex: "#6d9f82"
     tube_radius_mm: 1.9
-    length_label: "미확정"
+    length_label: "750*"
     assumed: true
     from: {device: "BMS_ISN", board: "bms_isn", connector: "J2", display: "BMS_ISN J2 (통신 상대)", connector_style: "two_wire"}
     to: {device: "BUS_AE", anchor: "BUS", display: "2선 통신 상대 장치", connector_style: "two_wire"}
     summary_ko: "BMS_ISN의 상대 장치 쪽을 CAN 또는 RS-485 통신 상대에 연결합니다."
+    outline: "2선 통신 · 꼬임 1쌍"
+    pins:
+      - {pin: 1, from_pin: "2", to_pin: "상위(H)", desc: "상위(H)", color: "흰색", awg: "24 AWG", from_net: "AE_H"}
+      - {pin: 2, from_pin: "1", to_pin: "하위(L)", desc: "하위(L)", color: "청색", awg: "24 AWG", from_net: "AE_L"}
     waypoints_mm: [[362, 13, 145], [366, 11, 165]]
+    bom:
+      - {item: 1, name: "2선 꼬임선", spec: "업체 제안 · 120 Ω, 24 AWG, 흰/청", qty: "0.75 m*", mfr: "업체 제안"}
+      - {item: 2, name: "기판측 페룰", spec: "업체 제안 · 5.08 mm 단자대 적합품", qty: "2 EA", mfr: "업체 제안"}
+      - {item: 3, name: "장치측 종단", spec: "(미확인) · 장치 확인 후 선정", qty: "1 EA", mfr: "(미확인)"}
+    notes:
+      - "가. 장치 H는 기판 2번, L은 1번에 연결한다. J2의 H는 2번 핀이다."
+      - "나. RS-485 A/B 표기는 기기마다 다를 수 있다. 장치 데이터시트의 신호 방향을 확인해 두 선을 연결한다."
+      - "다. 장치측 커넥터·핀 번호는 (미확인)이다. 기존 양끝 종단 조건과 기준 전위를 유지한다."
+      - "라. 2선 도통과 절연을 확인한다. * 길이는 두 절단면 사이의 가정값이다."
