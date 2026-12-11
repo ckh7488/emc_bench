@@ -1,0 +1,79 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; word-break: keep-all; }
+a { color: var(--sc-accent); }
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 12px max(18px, calc((100vw - var(--sc-width)) / 2 + 32px));
+  border-bottom: 1px solid var(--sc-line);
+  background: var(--sc-surface);
+}
+.top nav { display: flex; gap: 14px; }
+.top a { color: var(--sc-ink); text-decoration: none; }
+.top > a { font-weight: 750; }
+main { max-width: var(--sc-width); margin: auto; padding: 0 clamp(18px, 3vw, 32px) 28px; }
+.intro { padding: 28px 0 4px; }
+.intro h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.25; margin: 0 0 8px; }
+.lead { margin: 0 0 8px; }
+.meta { color: var(--sc-muted); font-size: .84rem; }
+.sheet { margin: 14px 0; padding: clamp(14px, 2vw, 22px); border: 1px solid var(--sc-line); border-radius: var(--sc-radius); background: var(--sc-surface); }
+.sheet h2 { margin: 0 0 8px; font-size: 1.32rem; }
+.sheet p { margin: 0 0 10px; }
+.controls, .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.controls label { display: flex; align-items: center; gap: 8px; }
+.controls input, .controls select {
+  color: var(--sc-ink);
+  border: 1px solid var(--sc-line);
+  background: var(--sc-surface);
+  border-radius: 6px;
+  font: inherit;
+  padding: 4px 8px;
+  width: 8rem;
+}
+.legend { padding: 0; list-style: none; }
+.legend li, .result, dt { border-radius: 4px; padding: 3px 8px; }
+.judge { background: var(--sc-accent-soft); }
+.reference { background: var(--sc-warn-bg, #fff1c5); }
+.forbidden, .track { background: #eef1f2; }
+.bands { --name-width: 16rem; --state-width: 8rem; margin: 20px 0; }
+.band-row { display: grid; grid-template-columns: var(--name-width) minmax(0, 1fr) var(--state-width); gap: 14px; align-items: center; margin: 10px 0; }
+.axis { position: relative; height: 2rem; margin-left: calc(var(--name-width) + 14px); margin-right: calc(var(--state-width) + 14px); }
+.axis span { position: absolute; transform: translateX(-50%); color: var(--sc-muted); font-size: .8rem; }
+.axis span:first-child { transform: none; }
+.axis span:nth-last-child(2) { top: .9rem; }
+.axis span:last-child { transform: translateX(-100%); }
+.track { position: relative; height: 14px; border-radius: 4px; outline: 1px solid var(--sc-line); }
+.track.conditional { outline-style: dashed; background: transparent; }
+.segment, .cursor { position: absolute; top: 0; height: 100%; }
+.segment:first-child { border-radius: 4px 0 0 4px; }
+.segment.judge { background: var(--sc-accent); }
+.segment.reference { background: var(--sc-warn-bg, #f7d67a); }
+.cursor { width: 2px; background: var(--sc-ink); transform: translateX(-1px); }
+.result { text-align: center; font-size: .86rem; }
+#cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.limit-card { border: 1px solid var(--sc-line); padding: 16px; border-radius: 8px; }
+.limit-card h3 { margin: 4px 0 18px; }
+.limit-card dl { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 10px; margin: 0 0 16px; align-items: start; }
+.limit-card dd { margin: 2px 0; overflow-wrap: anywhere; }
+.limit-card dt { font-weight: 650; }
+@media (max-width: 760px) {
+  .bands { --name-width: 0rem; --state-width: 0rem; }
+  .axis { margin: 0; }
+  .band-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; margin: 15px 0; }
+  .band-row .track { grid-column: 1 / -1; grid-row: 2; }
+  .limit-card dl { grid-template-columns: 1fr; gap: 3px; }
+  .limit-card dd { margin-bottom: 8px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  html, body, main, #sheets, #cards { display: block; margin: 0; padding: 0; max-width: none; border: 0; box-shadow: none; background: white; }
+  .top, .intro, #map, #sheets-title, #sources, .print-link { display: none; }
+  .limit-card { break-after: page; break-inside: avoid; print-color-adjust: exact; border: 0; padding: 12mm 0 0; border-top: 2px solid var(--sc-accent); }
+  .limit-card:last-child { break-after: auto; }
+  .limit-card h3 { font-size: 24pt; margin: 7mm 0 8mm; }
+  .limit-card dl { grid-template-columns: 45mm minmax(0, 1fr); gap: 5mm; }
+  .limit-card dt, .limit-card dd { font-size: 13pt; }
+}

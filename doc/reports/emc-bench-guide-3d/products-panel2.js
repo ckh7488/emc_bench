@@ -560,21 +560,21 @@
   window.GUIDE3D_KICAD_CONFIGS['isn-t8'] = {
     glbId: 'isn-t8',
     widthMm: 145,
-    heightMm: 100,
+    heightMm: 111,
     holeInsetMm: 5.0,
     plateWMm: 230,
     plateDMm: 180,
     boardInfo: {
       id: 'isn-t8-kicad-pcb',
       name: '통합 이더넷 측정 보드 (ISN_T8 · KiCad 실물)',
-      role: '145 × 100 mm 2층 기판입니다. 보드 1장으로 4쌍(1기가비트)과 2쌍(100메가비트 · 크레인용)을 PC 제어로 전환합니다.',
+      role: '145 × 111 mm 2층 기판입니다. 쌍마다 공통모드 초크 두 개를 직렬로 배치했습니다.',
       caution: '이더넷 전원 공급(PoE) 금지 · 무전원 기본값 = 2쌍 모드 · 기준판 M3 스페이서 ≥ 15 mm'
     },
     hitZones: [
-      { id: 'kzone-isn-eut', blockId: 'isn-connectors', name: '시험 대상 측 접속 단자 (랜 포트 · 8선 나사 단자 · 실드)', role: '위쪽 가장자리에 차폐 RJ45, 4극 나사 단자 ×2, 2극 실드 단자와 대칭 0 Ω 선택 링크가 놓여 있습니다.', caution: 'PoE 금지 — 데이터 신호만 연결하세요.', xMm: 2, zMm: -41, wMm: 106, dMm: 16, hMm: 6, color: 0x197d71 },
-      { id: 'kzone-isn-ae', blockId: 'isn-connectors', name: '보조 장비 측 접속 단자 (랜 포트 · 8선 나사 단자 · 실드)', role: '아래쪽 가장자리에 제어반 PC·스위치 연결용 RJ45, 8선 나사 단자, 실드 단자가 대칭 배치되어 있습니다.', caution: 'PoE 금지 — 데이터 신호만 연결하세요.', xMm: 2, zMm: 41, wMm: 106, dMm: 16, hMm: 6, color: 0x197d71 },
+      { id: 'kzone-isn-eut', blockId: 'isn-connectors', name: '시험 대상 측 접속 단자 (랜 포트 · 8선 나사 단자 · 실드)', role: '위쪽 가장자리에 차폐 RJ45, 4극 나사 단자 ×2, 2극 실드 단자와 대칭 0 Ω 선택 링크가 놓여 있습니다.', caution: 'PoE 금지 — 데이터 신호만 연결하세요.', xMm: 2, zMm: -46.5, wMm: 106, dMm: 16, hMm: 6, color: 0x197d71 },
+      { id: 'kzone-isn-ae', blockId: 'isn-connectors', name: '보조 장비 측 접속 단자 (랜 포트 · 8선 나사 단자)', role: '아래쪽 가장자리에 제어반 PC나 스위치 연결용 RJ45와 4극 나사 단자 두 개가 있습니다.', caution: 'PoE 금지 — 데이터 신호만 연결하세요.', xMm: 2, zMm: 46.5, wMm: 106, dMm: 16, hMm: 6, color: 0x197d71 },
       { id: 'kzone-isn-net', blockId: 'isn-network', name: '150 Ω 저항망 + 4쌍·2쌍 PC 전환 릴레이 (IM03GR ×4)', role: '0.1% 정밀 402 Ω 저항 16개와 소형 2극 신호 릴레이 4개로 4쌍/2쌍 모드 모두 150.5 Ω · 9.57 dB를 유지합니다.', caution: '무전원/초기 상태는 안전한 2쌍 모드입니다.', xMm: 0, zMm: -5, wMm: 82, dMm: 34, hMm: 5.5, color: 0xcf752d },
-      { id: 'kzone-isn-choke', blockId: 'isn-choke', name: '보조 장비 측 4쌍 공통모드 초크 (744272222 ×4)', role: '2.2 mH 공통모드 초크 4개가 보조 장비 측 외부 노이즈를 차단하며, 0 Ω 비교 시험 우회 자리를 함께 둡니다.', xMm: 0, zMm: 21, wMm: 82, dMm: 16, hMm: 6, color: 0x577c96 },
+      { id: 'kzone-isn-choke', blockId: 'isn-choke', name: '보조 장비 측 공통모드 초크 (744272222 ×8)', role: '각 데이터 쌍에 2.2 mH 공통모드 초크 두 개를 같은 권선 방향으로 직렬 연결했습니다.', xMm: .5, zMm: 20.5, wMm: 76, dMm: 27, hMm: 6, color: 0x577c96 },
       { id: 'kzone-isn-relay', blockId: 'isn-shield-relay', name: '데이터선·실드 고주파 릴레이 · 제어 헤더 · 50 Ω SMA 출력', role: '오른쪽 구역의 G6K-2F-RF 고주파 릴레이 2개, 제어 보드 연결 헤더, 50 Ω SMA 측정 출력 단자입니다.', caution: '반드시 고주파 신호가 꺼진 상태에서 모드를 전환하세요.', xMm: 55, zMm: 5, wMm: 34, dMm: 48, hMm: 6.5, color: 0x197d71 }
     ]
   };

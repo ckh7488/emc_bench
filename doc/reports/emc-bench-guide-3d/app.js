@@ -20,7 +20,7 @@
 
   var panel2 = (window.GUIDE3D_BOARD_STATUS || {}).panel2;
   if (panel2) {
-    $('#panel-package-status').textContent = '판넬 2 합판 패키지 · ' + panel2.status;
+    $('#panel-package-status').textContent = panel2.status;
     $('#panel-package-items').textContent = panel2.items;
   }
 
@@ -40,7 +40,7 @@
   /* ------------------------------------------------------------------ */
   var ROADMAP_PRODUCTS = [
     { id: 'lisn', aliases: ['lisn', 'lisn-main'], name: '전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)', shortName: '전원선 측정기', sizeMm: '175 × 125 mm', specIds: 'L1–L6', panelNote: '판넬 2 (2층 · 외주 실장 · M3 스페이서 15 mm)', boards: [{ label: 'LISN MAIN 175×125', w: 175, d: 125 }], summary: '직류 전원선에 실린 잡음을 일정한 조건에서 꺼내 측정 장비로 보내는 보드입니다.' },
-    { id: 'isn-t8', aliases: ['isn-t8', 'isnt8', 'isn_t8', 'isn'], name: '통합 이더넷 임피던스 안정화 회로망 (4쌍·2쌍 모드 전환)', shortName: '통합 이더넷 측정기', sizeMm: '145 × 100 mm', specIds: 'I1–I4, I6', panelNote: '판넬 2 (2층 · 4쌍/2쌍 1장 통합 · M3 스페이서 15 mm)', boards: [{ label: 'ISN T8 4P/2P 145×100', w: 145, d: 100 }], summary: '1기가비트 이더넷(선 4쌍)과 100메가비트 이더넷(선 2쌍 · 크레인용)을 보드 1장에서 PC 제어로 전환해 공통모드 잡음을 측정합니다. 전원이 꺼진 기본 상태는 2쌍 모드입니다.' },
+    { id: 'isn-t8', aliases: ['isn-t8', 'isnt8', 'isn_t8', 'isn'], name: '통합 이더넷 임피던스 안정화 회로망 (4쌍·2쌍 모드 전환)', shortName: '통합 이더넷 측정기', sizeMm: '145 × 111 mm', specIds: 'I1–I4, I6–I7', panelNote: '판넬 2 (2층 · 이중 초크 · M3 스페이서 15 mm)', boards: [{ label: 'ISN_T8 145×111', w: 145, d: 111 }], summary: '1기가비트 이더넷(선 4쌍)과 100메가비트 이더넷(선 2쌍 · 크레인용)을 보드 1장에서 PC 제어로 전환해 공통모드 잡음을 측정합니다. 전원이 꺼진 기본 상태는 2쌍 모드입니다.' },
     { id: 'bms-isn', aliases: ['bms-isn', 'isn-2wire', 'bmsisn'], name: '2선 통신선 측정기 (산업용 직렬 통신용 · BMS_ISN)', shortName: '2선 통신선 측정기', sizeMm: '80 × 55 mm', specIds: 'I4, I5', panelNote: '판넬 2 (2층 · 외주 실장 · M3 스페이서 15 mm)', boards: [{ label: 'BMS_ISN 80×55', w: 80, d: 55 }], summary: '배터리 관리 장치에서 쓰는 산업용 2선 직렬 통신(CAN·RS-485)에 실린 잡음을 측정하는 보드입니다.' },
     { id: 'limiter', aliases: ['limiter', 'limiter2'], name: '외장 리미터 (순간 과전압 보호 보드 · Limiter2)', shortName: '외장 리미터', sizeMm: '38 × 55 mm × 2장', specIds: 'S1', panelNote: '판넬 2 (2층 · 베어 기판 + 직접 납땜 · M3 스페이서 15 mm)', boards: [{ label: 'LIMITER 1', w: 38, d: 55 }, { label: 'LIMITER 2', w: 38, d: 55 }], summary: '갑자기 큰 전압이 들어와도 측정 장비 입력이 망가지지 않게 막아 주는 보호 보드입니다.' },
     { id: 'iec100', aliases: ['iec100', 'iec100-term', 'iec100term'], name: '감쇠기 포함 IEC100 보드 (20 dB ×2 감쇠기 · 종단 통합)', shortName: 'IEC100·감쇠기 보드', sizeMm: '65 × 100 mm', specIds: 'S1, I4, S3', panelNote: '판넬 2 (2층 · 베어 기판 + 직접 납땜 · M3 스페이서 15 mm)', boards: [{ label: 'IEC100_Term 65×100', w: 65, d: 100 }], summary: '초기 안전 확인용 20 dB 2 W 감쇠기 2구간(직렬 40 dB)과 50 Ω 4 W 더미, IEC 100 Ω 종단, 250 V 직류 차단기를 한 보드에 모았습니다.' },

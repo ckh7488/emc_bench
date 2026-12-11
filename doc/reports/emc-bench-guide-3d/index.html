@@ -18,8 +18,8 @@
 <section class="notice" role="note" aria-label="설계 진행 및 실물·예시 구분 안내">
   <span class="notice-mark" aria-hidden="true">!</span>
   <div>
-    <strong class="notice-title" id="panel-package-status">판넬 2 합판 패키지 · 판넬 검토 대기</strong>
-    <p>보드별 ‘Claude 검토 통과’는 12월 11일 개별 보드 R3 검토 결과입니다. 판넬 2 합판의 <span id="panel-package-items">분리 탭, 스텐실, 부품 좌표표(CPL), 최종 이더넷 측정기</span>는 12월 16일 함께 검토합니다.</p>
+    <strong class="notice-title" id="panel-package-status">판넬 2 최종 확정(Claude 판넬 검토 통과)</strong>
+    <p id="panel-package-items">12/17 시제품 제작용. 실장 좌표 262자리 일치, 우측 6보드 스텐실 개구 0개.</p>
     <p>배치 완료 보드는 KiCad 설계 파일에서 내보낸 3D 모델을 사용합니다. 판넬 1의 설계 전 보드와 작업대 사용 장면은 형태 예시입니다.</p>
   </div>
 </section>
@@ -136,7 +136,7 @@
     <li><code>744272222</code> 초크 1개의 공통모드 임피던스를 VNA로 훑어 공진 주파수와 최대 임피던스를 기록합니다. 이 값과 곡선으로 초크 모델을 맞춥니다.</li>
     <li>2쌍·4쌍·실드 모드의 공통모드 임피던스와 전압 분배계수를 0.15–80 MHz에서 측정해 주파수별로 저장합니다. 합격을 판정하는 구간은 0.15–30 MHz입니다.</li>
     <li>실드 단자에서 측정 출력까지의 격리와 직결 대비 100M·1GbE 통신 오류 수를 확인하고 RF 전류 프로브를 교정합니다.</li>
-    <li>PC 프로그램은 측정표로 전압을 보정합니다. 30 MHz 초과에서는 보정 전압을 회색 ‘참고’로 표시하고, 벤치 판정에는 교정된 프로브로 잰 케이블 공통모드 전류를 씁니다.</li>
+    <li>30 MHz 초과의 통신선 판정은 교정된 전류 프로브로 합니다. 2쌍·실드는 80 MHz까지 보정 전압을 참고하고, 4쌍의 30 MHz 초과 일반 측정은 사용 금지입니다. <a href="../emc-bench-adapter-limits/index.html">어댑터 사용 한계 지도</a></li>
   </ol>
 </section>
 
@@ -193,10 +193,10 @@
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/GLTFLoader.js"></script>
-<script src="board-status.js"></script>
-<script src="models/manifest.js"></script>
+<script src="board-status.js?v=20261212-2"></script>
+<script src="models/manifest.js?v=20261212-2"></script>
 <script src="models/lisn.glb.js"></script>
-<script src="models/isn-t8.glb.js"></script>
+<script src="models/isn-t8.glb.js?v=20261212-2"></script>
 <script src="models/bms-isn.glb.js"></script>
 <script src="models/limiter.glb.js"></script>
 <script src="models/iec100.glb.js"></script>
@@ -209,9 +209,9 @@
 <script src="sensor-pala720.js"></script>
 <script src="sample-lisn.js"></script>
 <script src="sample-isn.js"></script>
-<script src="products-panel2.js"></script>
+<script src="products-panel2.js?v=20261212-2"></script>
 <script src="products-panel1.js"></script>
-<script src="scenes-extra.js"></script>
-<script src="app.js"></script>
+<script src="scenes-extra.js?v=20261212-2"></script>
+<script src="app.js?v=20261212-2"></script>
 </body>
 </html>

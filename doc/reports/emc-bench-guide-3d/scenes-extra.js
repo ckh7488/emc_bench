@@ -772,8 +772,8 @@
         loadGlbOrFallback(THREE, PARTS, 'osl', { wMm: 90, dMm: 55, holeInsetMm: 4.5 }, function () {
           return PARTS.createBoard({ wMm: 90, dMm: 55, standoffHeightMm: STANDOFF_MM, silkTitle: 'OSL STAR 90×55' });
         }),
-        loadGlbOrFallback(THREE, PARTS, 'isn-t8', { wMm: 145, dMm: 100, holeInsetMm: 5.0 }, function () {
-          return PARTS.createBoard({ wMm: 145, dMm: 100, standoffHeightMm: STANDOFF_MM, silkTitle: 'ISN_T8 145×100', silkWarn: 'PoE 금지' });
+        loadGlbOrFallback(THREE, PARTS, 'isn-t8', { wMm: 145, dMm: 111, holeInsetMm: 5.0 }, function () {
+          return PARTS.createBoard({ wMm: 145, dMm: 111, standoffHeightMm: STANDOFF_MM, silkTitle: 'ISN_T8 145×111', silkWarn: 'PoE 금지' });
         }),
         loadGlbOrFallback(THREE, PARTS, 'ctrl', { wMm: 60, dMm: 45, holeInsetMm: 4.0 }, function () {
           return B.buildCtrlBoard(THREE, PARTS, null, 'CTRL_2 60×45');
@@ -802,7 +802,7 @@
         isn.position.set(17.8, 0, -0.5);
         reg(isn, {
           id: 'isn-t8-board',
-          name: '통합 이더넷 측정기 (ISN_T8 · 145 × 100 mm' + (isn.userData.glbMeshCount ? ' · KiCad 실물' : '') + ')',
+          name: '통합 이더넷 측정기 (ISN_T8 · 145 × 111 mm' + (isn.userData.glbMeshCount ? ' · KiCad 실물' : '') + ')',
           role: '1장의 보드에서 2쌍(100메가·무전원 기본)과 4쌍(1기가) 모드를 모두 검증하는 통합 측정기입니다.',
           caution: '두 모드 모두 150 ± 20 Ω 및 분배 약 9.5 dB 기준 충족 여부를 확인합니다.'
         });
