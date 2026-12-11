@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ctrl_local")(type "KiCad")(uri "${KIPRJMOD}/ctrl_local.kicad_sym")(options "")(descr "H2-CTRL Local Symbols"))
+)
