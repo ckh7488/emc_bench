@@ -1,0 +1,550 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297.0 210.0" role="img" aria-label="EMCB-W3 제어기 1 ↔ LISN 16핀 리본 케이블 배선 조립도">
+  <title>EMCB-W3 — 제어기 1 ↔ LISN 16핀 리본 케이블</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 6" refX="9" refY="3" markerWidth="6" markerHeight="3.6" orient="auto">
+      <path d="M0,0.5 L10,3 L0,5.5 Z" fill="#000"/>
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 6" refX="1" refY="3" markerWidth="6" markerHeight="3.6" orient="auto">
+      <path d="M10,0.5 L0,3 L10,5.5 Z" fill="#000"/>
+    </marker>
+    <marker id="dot" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2">
+      <circle cx="3" cy="3" r="2.2" fill="#000"/>
+    </marker>
+    <pattern id="red-hatch" width="1.4" height="1.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="1.4" height="1.4" fill="#d8d8d8"/>
+      <line x1="0" y1="0" x2="0" y2="1.4" stroke="#000" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <style>text { font-family: 'Malgun Gothic', 'Nanum Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }</style>
+  <rect x="0" y="0" width="297.0" height="210.0" fill="#ffffff"/>
+  <g id="frame" stroke="#000" fill="none">
+    <rect x="5.0" y="5.0" width="287.0" height="200.0" stroke-width="0.30"/>
+    <rect x="11.0" y="11.0" width="275.0" height="188.0" stroke-width="0.55"/>
+    <line x1="45.375" y1="5.0" x2="45.375" y2="11.0" stroke-width="0.25"/>
+    <line x1="45.375" y1="199.0" x2="45.375" y2="205.0" stroke-width="0.25"/>
+    <line x1="79.750" y1="5.0" x2="79.750" y2="11.0" stroke-width="0.25"/>
+    <line x1="79.750" y1="199.0" x2="79.750" y2="205.0" stroke-width="0.25"/>
+    <line x1="114.125" y1="5.0" x2="114.125" y2="11.0" stroke-width="0.25"/>
+    <line x1="114.125" y1="199.0" x2="114.125" y2="205.0" stroke-width="0.25"/>
+    <line x1="148.500" y1="5.0" x2="148.500" y2="11.0" stroke-width="0.25"/>
+    <line x1="148.500" y1="199.0" x2="148.500" y2="205.0" stroke-width="0.25"/>
+    <line x1="182.875" y1="5.0" x2="182.875" y2="11.0" stroke-width="0.25"/>
+    <line x1="182.875" y1="199.0" x2="182.875" y2="205.0" stroke-width="0.25"/>
+    <line x1="217.250" y1="5.0" x2="217.250" y2="11.0" stroke-width="0.25"/>
+    <line x1="217.250" y1="199.0" x2="217.250" y2="205.0" stroke-width="0.25"/>
+    <line x1="251.625" y1="5.0" x2="251.625" y2="11.0" stroke-width="0.25"/>
+    <line x1="251.625" y1="199.0" x2="251.625" y2="205.0" stroke-width="0.25"/>
+    <text x="28.19" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">1</text>
+    <text x="28.19" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">1</text>
+    <text x="62.56" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">2</text>
+    <text x="62.56" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">2</text>
+    <text x="96.94" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">3</text>
+    <text x="96.94" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">3</text>
+    <text x="131.31" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">4</text>
+    <text x="131.31" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">4</text>
+    <text x="165.69" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">5</text>
+    <text x="165.69" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">5</text>
+    <text x="200.06" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">6</text>
+    <text x="200.06" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">6</text>
+    <text x="234.44" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">7</text>
+    <text x="234.44" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">7</text>
+    <text x="268.81" y="9.10" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">8</text>
+    <text x="268.81" y="203.20" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">8</text>
+    <line x1="5.0" y1="42.333" x2="11.0" y2="42.333" stroke-width="0.25"/>
+    <line x1="286.0" y1="42.333" x2="292.0" y2="42.333" stroke-width="0.25"/>
+    <line x1="5.0" y1="73.667" x2="11.0" y2="73.667" stroke-width="0.25"/>
+    <line x1="286.0" y1="73.667" x2="292.0" y2="73.667" stroke-width="0.25"/>
+    <line x1="5.0" y1="105.000" x2="11.0" y2="105.000" stroke-width="0.25"/>
+    <line x1="286.0" y1="105.000" x2="292.0" y2="105.000" stroke-width="0.25"/>
+    <line x1="5.0" y1="136.333" x2="11.0" y2="136.333" stroke-width="0.25"/>
+    <line x1="286.0" y1="136.333" x2="292.0" y2="136.333" stroke-width="0.25"/>
+    <line x1="5.0" y1="167.667" x2="11.0" y2="167.667" stroke-width="0.25"/>
+    <line x1="286.0" y1="167.667" x2="292.0" y2="167.667" stroke-width="0.25"/>
+    <text x="8.00" y="27.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">A</text>
+    <text x="289.00" y="27.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">A</text>
+    <text x="8.00" y="58.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">B</text>
+    <text x="289.00" y="58.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">B</text>
+    <text x="8.00" y="90.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">C</text>
+    <text x="289.00" y="90.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">C</text>
+    <text x="8.00" y="121.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">D</text>
+    <text x="289.00" y="121.57" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">D</text>
+    <text x="8.00" y="152.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">E</text>
+    <text x="289.00" y="152.90" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">E</text>
+    <text x="8.00" y="184.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">F</text>
+    <text x="289.00" y="184.23" text-anchor="middle" font-size="2.5" fill="#000" stroke="none">F</text>
+    <line x1="148.50" y1="5.0" x2="148.50" y2="14.0" stroke-width="0.45"/>
+    <polygon points="148.50,11.30 147.30,8.80 149.70,8.80" fill="#000" stroke="none"/>
+    <line x1="148.50" y1="205.0" x2="148.50" y2="196.0" stroke-width="0.45"/>
+    <polygon points="148.50,198.70 147.30,201.20 149.70,201.20" fill="#000" stroke="none"/>
+    <line x1="5.0" y1="105.00" x2="14.0" y2="105.00" stroke-width="0.45"/>
+    <polygon points="11.30,105.00 8.80,103.80 8.80,106.20" fill="#000" stroke="none"/>
+    <line x1="292.0" y1="105.00" x2="283.0" y2="105.00" stroke-width="0.45"/>
+    <polygon points="285.70,105.00 288.20,103.80 288.20,106.20" fill="#000" stroke="none"/>
+  </g>
+  <g id="inverted-dno">
+    <rect x="11.0" y="11.0" width="32.0" height="8.0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+    <text x="27.0" y="16.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#000" transform="rotate(180 27.0 15.0)">EMCB-W3</text>
+  </g>
+  <g id="revision-table">
+    <rect x="190.0" y="11.0" width="96.0" height="16.0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+    <rect x="190.0" y="11.0" width="96.0" height="4.0" fill="#f2f2f2" stroke="#000" stroke-width="0.30"/>
+    <text x="238.0" y="13.9" text-anchor="middle" font-size="2.3" font-weight="700" fill="#000">수정 내용</text>
+    <line x1="190.0" y1="19.0" x2="286.0" y2="19.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="190.0" y1="23.0" x2="286.0" y2="23.0" stroke="#000" stroke-width="0.25"/>
+    <text x="194.5" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">번호</text>
+    <line x1="199.0" y1="15.0" x2="199.0" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="222.0" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">내용</text>
+    <line x1="245.0" y1="15.0" x2="245.0" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="254.0" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">날짜</text>
+    <line x1="263.0" y1="15.0" x2="263.0" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="268.8" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">작성</text>
+    <line x1="274.5" y1="15.0" x2="274.5" y2="27.0" stroke="#000" stroke-width="0.25"/>
+    <text x="280.2" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">승인</text>
+    <text x="194.5" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">0</text>
+    <text x="200.5" y="21.8" font-size="2.0" fill="#000">초도 작성 (W3 검토용)</text>
+    <text x="254.0" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">2026-12-12</text>
+    <text x="268.8" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">AI</text>
+    <text x="280.2" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">-</text>
+    <text x="194.5" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">1</text>
+    <text x="200.5" y="25.8" font-size="2.0" fill="#000">리본 케이블 1 m 구매 품번 반영</text>
+    <text x="254.0" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">2026-12-12</text>
+    <text x="268.8" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">AI</text>
+    <text x="280.2" y="25.8" text-anchor="middle" font-size="2.0" fill="#000">-</text>
+  </g>
+  <g id="outline-drawing">
+    <text x="16.0" y="25.0" font-size="2.8" font-weight="700" fill="#000">외형도 (OUTLINE DRAWING)</text>
+    <line x1="16.0" y1="26.2" x2="62.0" y2="26.2" stroke="#000" stroke-width="0.35"/>
+    <line x1="34.0" y1="32.0" x2="34.0" y2="44.2" stroke="#000" stroke-width="0.20"/>
+    <line x1="168.0" y1="32.0" x2="168.0" y2="44.2" stroke="#000" stroke-width="0.20"/>
+    <line x1="34.5" y1="33.5" x2="167.5" y2="33.5" stroke="#000" stroke-width="0.28" marker-start="url(#arr-rev)" marker-end="url(#arr)"/>
+    <rect x="89.5" y="29.1" width="23.0" height="3.8" fill="#fff"/>
+    <text x="101.0" y="32.1" text-anchor="middle" font-size="3.1" font-weight="700" fill="#000">300±10*</text>
+    <rect x="43.0" y="46.60" width="116.0" height="12.80" fill="#ffffff" stroke="#000" stroke-width="0.35"/>
+    <rect x="43.0" y="46.60" width="116.0" height="0.92" fill="url(#red-hatch)" stroke="#000" stroke-width="0.25"/>
+    <line x1="43.0" y1="47.40" x2="159.0" y2="47.40" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="48.20" x2="159.0" y2="48.20" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="49.00" x2="159.0" y2="49.00" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="49.80" x2="159.0" y2="49.80" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="50.60" x2="159.0" y2="50.60" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="51.40" x2="159.0" y2="51.40" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="52.20" x2="159.0" y2="52.20" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="53.00" x2="159.0" y2="53.00" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="53.80" x2="159.0" y2="53.80" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="54.60" x2="159.0" y2="54.60" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="55.40" x2="159.0" y2="55.40" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="56.20" x2="159.0" y2="56.20" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="57.00" x2="159.0" y2="57.00" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="57.80" x2="159.0" y2="57.80" stroke="#000" stroke-width="0.14"/>
+    <line x1="43.0" y1="58.60" x2="159.0" y2="58.60" stroke="#000" stroke-width="0.14"/>
+    <rect x="34.0" y="45.0" width="6.8" height="16.0" fill="#fff" stroke="#000" stroke-width="0.42"/>
+    <rect x="40.8" y="45.8" width="2.2" height="14.4" fill="#e6e6e6" stroke="#000" stroke-width="0.30"/>
+    <polygon points="36.2,45.5 35.2,47.3 37.2,47.3" fill="#000"/>
+    <text x="38.5" y="42.8" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">A</text>
+    <text x="39.5" y="65.0" text-anchor="end" font-size="2.0" fill="#000">CTRL_1 J2</text>
+    <rect x="161.2" y="45.0" width="6.8" height="16.0" fill="#fff" stroke="#000" stroke-width="0.42"/>
+    <rect x="159.0" y="45.8" width="2.2" height="14.4" fill="#e6e6e6" stroke="#000" stroke-width="0.30"/>
+    <polygon points="165.8,45.5 164.8,47.3 166.8,47.3" fill="#000"/>
+    <text x="163.5" y="42.8" text-anchor="middle" font-size="3.2" font-weight="700" fill="#000">B</text>
+    <text x="163.5" y="65.0" font-size="2.0" fill="#000">LISN_MAIN J_CTRL1</text>
+    <rect x="65.0" y="45.9" width="2.0" height="14.2" fill="#d0d0d0" stroke="#000" stroke-width="0.30"/>
+    <rect x="64.5" y="59.8" width="3.0" height="1.6" fill="#000" stroke="#000" stroke-width="0.20"/>
+    <rect x="135.0" y="45.9" width="2.0" height="14.2" fill="#d0d0d0" stroke="#000" stroke-width="0.30"/>
+    <rect x="134.5" y="59.8" width="3.0" height="1.6" fill="#000" stroke="#000" stroke-width="0.20"/>
+    <rect x="51.9" y="46.3" width="2.2" height="13.4" fill="#fff" stroke="#000" stroke-width="0.28"/>
+    <line x1="53.0" y1="59.7" x2="53.0" y2="61.9" stroke="#000" stroke-width="0.25"/>
+    <rect x="43.0" y="61.9" width="20.0" height="5.2" fill="#fff" stroke="#000" stroke-width="0.28"/>
+    <text x="53.0" y="65.3" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">EMCB-W3 / A</text>
+    <rect x="147.9" y="46.3" width="2.2" height="13.4" fill="#fff" stroke="#000" stroke-width="0.28"/>
+    <line x1="149.0" y1="59.7" x2="149.0" y2="61.9" stroke="#000" stroke-width="0.25"/>
+    <rect x="139.0" y="61.9" width="20.0" height="5.2" fill="#fff" stroke="#000" stroke-width="0.28"/>
+    <text x="149.0" y="65.3" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">EMCB-W3 / B</text>
+    <polyline points="82.0,46.9 86.0,40.8 112.0,40.8" fill="none" stroke="#000" stroke-width="0.24" marker-start="url(#dot)"/>
+    <text x="99.0" y="39.8" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">1번선 (적색 띠)</text>
+    <text x="101.0" y="72.8" text-anchor="middle" font-size="1.95" fill="#000">④ 라벨 위치 · 양쪽 소켓의 케이블 출구에서 각각 20~30 mm</text>
+    <line x1="22.0" y1="50.0" x2="35.5" y2="50.0" stroke="#000" stroke-width="0.25" marker-end="url(#dot)"/>
+    <circle cx="22.0" cy="50.0" r="2.7" fill="#fff" stroke="#000" stroke-width="0.32"/>
+    <text x="22.0" y="51.0" text-anchor="middle" font-size="2.4" font-weight="700" fill="#000">1</text>
+    <line x1="123.0" y1="40.5" x2="118.0" y2="52.0" stroke="#000" stroke-width="0.25" marker-end="url(#dot)"/>
+    <circle cx="123.0" cy="40.5" r="2.7" fill="#fff" stroke="#000" stroke-width="0.32"/>
+    <text x="123.0" y="41.5" text-anchor="middle" font-size="2.4" font-weight="700" fill="#000">2</text>
+    <line x1="76.0" y1="67.5" x2="67.0" y2="60.5" stroke="#000" stroke-width="0.25" marker-end="url(#dot)"/>
+    <circle cx="76.0" cy="67.5" r="2.7" fill="#fff" stroke="#000" stroke-width="0.32"/>
+    <text x="76.0" y="68.5" text-anchor="middle" font-size="2.4" font-weight="700" fill="#000">3</text>
+    <line x1="127.0" y1="66.5" x2="139.0" y2="64.5" stroke="#000" stroke-width="0.25" marker-end="url(#dot)"/>
+    <circle cx="127.0" cy="66.5" r="2.7" fill="#fff" stroke="#000" stroke-width="0.32"/>
+    <text x="127.0" y="67.5" text-anchor="middle" font-size="2.4" font-weight="700" fill="#000">4</text>
+    <line x1="14.0" y1="75.8" x2="186.0" y2="75.8" stroke="#000" stroke-width="0.20" stroke-dasharray="2.0 1.2"/>
+  </g>
+  <g id="connector-views">
+<text x="16.00" y="80.70" font-size="2.35" font-weight="700" fill="#000">커넥터 A 정면도·측면도 (CTRL_1 J2)</text>
+<text x="16.00" y="83.50" font-size="1.95" fill="#000">61201623021 · 2×8 16핀 IDC 소켓 (키 돌기)</text>
+<path d="M 21.00 88.70 H 35.80 V 86.70 H 42.20 V 88.70 H 57.00 V 97.90 H 21.00 Z" fill="#fff" stroke="#000" stroke-width="0.38"/>
+<rect x="22.40" y="89.80" width="33.20" height="7.00" fill="none" stroke="#000" stroke-width="0.22"/>
+<text x="39.00" y="86.10" text-anchor="middle" font-size="1.75" font-weight="700" fill="#000">키 돌기 (홀수열)</text>
+<polygon points="25.00,88.20 23.80,86.30 26.20,86.30" fill="#000"/>
+<text x="22.80" y="87.60" text-anchor="end" font-size="1.9" font-weight="700" fill="#000">1</text>
+<rect x="24.05" y="90.75" width="1.9" height="1.9" fill="#000" stroke="#000" stroke-width="0.34"/>
+<rect x="24.55" y="91.25" width="0.9" height="0.9" fill="#fff"/>
+<rect x="24.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="25.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">2</text>
+<rect x="28.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="28.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="29.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">4</text>
+<rect x="32.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="32.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="33.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">6</text>
+<rect x="36.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="36.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="37.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">8</text>
+<rect x="40.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="40.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="41.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">10</text>
+<rect x="44.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="44.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="45.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">12</text>
+<rect x="48.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="48.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="49.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">14</text>
+<rect x="52.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="52.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="53.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">16</text>
+<text x="20.20" y="92.30" text-anchor="end" font-size="1.6" fill="#000">홀</text>
+<text x="20.20" y="95.50" text-anchor="end" font-size="1.6" fill="#000">짝</text>
+<text x="57.80" y="92.30" font-size="1.6" fill="#000">15</text>
+<text x="57.80" y="95.50" font-size="1.6" fill="#000">16</text>
+<text x="39.00" y="103.10" text-anchor="middle" font-size="1.8" fill="#000">정면도 (암소켓 결합면 · 짝수열 2~16)</text>
+<rect x="68.00" y="88.70" width="9.5" height="9.2" fill="#fff" stroke="#000" stroke-width="0.38"/>
+<rect x="77.50" y="89.50" width="3.0" height="7.6" fill="#f0f0f0" stroke="#000" stroke-width="0.30"/>
+<rect x="69.50" y="86.90" width="5.2" height="1.8" fill="#fff" stroke="#000" stroke-width="0.32"/>
+<line x1="80.50" y1="92.70" x2="89.50" y2="92.70" stroke="#000" stroke-width="0.55"/>
+<line x1="80.50" y1="93.70" x2="89.50" y2="93.70" stroke="#000" stroke-width="0.25"/>
+<line x1="63.80" y1="93.30" x2="67.40" y2="93.30" stroke="#000" stroke-width="0.25" marker-end="url(#arr)"/>
+<text x="72.80" y="86.10" text-anchor="middle" font-size="1.7" fill="#000">키 돌기</text>
+<text x="85.20" y="91.50" text-anchor="middle" font-size="1.65" fill="#000">리본</text>
+<text x="74.50" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">릴리프</text>
+<text x="76.50" y="103.10" text-anchor="middle" font-size="1.8" fill="#000">측면도 (A)</text>
+    <line x1="101.0" y1="78.0" x2="101.0" y2="106.5" stroke="#000" stroke-width="0.20" stroke-dasharray="1.5 1.2"/>
+<text x="105.00" y="80.70" font-size="2.35" font-weight="700" fill="#000">커넥터 B 정면도·측면도 (LISN_MAIN J_CTRL1)</text>
+<text x="105.00" y="83.50" font-size="1.95" fill="#000">61201623021 · 2×8 16핀 IDC 소켓 (키 돌기)</text>
+<path d="M 110.00 88.70 H 124.80 V 86.70 H 131.20 V 88.70 H 146.00 V 97.90 H 110.00 Z" fill="#fff" stroke="#000" stroke-width="0.38"/>
+<rect x="111.40" y="89.80" width="33.20" height="7.00" fill="none" stroke="#000" stroke-width="0.22"/>
+<text x="128.00" y="86.10" text-anchor="middle" font-size="1.75" font-weight="700" fill="#000">키 돌기 (홀수열)</text>
+<polygon points="114.00,88.20 112.80,86.30 115.20,86.30" fill="#000"/>
+<text x="111.80" y="87.60" text-anchor="end" font-size="1.9" font-weight="700" fill="#000">1</text>
+<rect x="113.05" y="90.75" width="1.9" height="1.9" fill="#000" stroke="#000" stroke-width="0.34"/>
+<rect x="113.55" y="91.25" width="0.9" height="0.9" fill="#fff"/>
+<rect x="113.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="114.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">2</text>
+<rect x="117.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="117.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="118.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">4</text>
+<rect x="121.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="121.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="122.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">6</text>
+<rect x="125.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="125.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="126.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">8</text>
+<rect x="129.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="129.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="130.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">10</text>
+<rect x="133.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="133.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="134.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">12</text>
+<rect x="137.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="137.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="138.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">14</text>
+<rect x="141.05" y="90.75" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<rect x="141.05" y="93.95" width="1.9" height="1.9" fill="#fff" stroke="#000" stroke-width="0.22"/>
+<text x="142.00" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">16</text>
+<text x="109.20" y="92.30" text-anchor="end" font-size="1.6" fill="#000">홀</text>
+<text x="109.20" y="95.50" text-anchor="end" font-size="1.6" fill="#000">짝</text>
+<text x="146.80" y="92.30" font-size="1.6" fill="#000">15</text>
+<text x="146.80" y="95.50" font-size="1.6" fill="#000">16</text>
+<text x="128.00" y="103.10" text-anchor="middle" font-size="1.8" fill="#000">정면도 (암소켓 결합면 · 짝수열 2~16)</text>
+<rect x="157.00" y="88.70" width="9.5" height="9.2" fill="#fff" stroke="#000" stroke-width="0.38"/>
+<rect x="166.50" y="89.50" width="3.0" height="7.6" fill="#f0f0f0" stroke="#000" stroke-width="0.30"/>
+<rect x="158.50" y="86.90" width="5.2" height="1.8" fill="#fff" stroke="#000" stroke-width="0.32"/>
+<line x1="169.50" y1="92.70" x2="178.50" y2="92.70" stroke="#000" stroke-width="0.55"/>
+<line x1="169.50" y1="93.70" x2="178.50" y2="93.70" stroke="#000" stroke-width="0.25"/>
+<line x1="152.80" y1="93.30" x2="156.40" y2="93.30" stroke="#000" stroke-width="0.25" marker-end="url(#arr)"/>
+<text x="161.80" y="86.10" text-anchor="middle" font-size="1.7" fill="#000">키 돌기</text>
+<text x="174.20" y="91.50" text-anchor="middle" font-size="1.65" fill="#000">리본</text>
+<text x="163.50" y="100.30" text-anchor="middle" font-size="1.65" fill="#000">릴리프</text>
+<text x="165.50" y="103.10" text-anchor="middle" font-size="1.8" fill="#000">측면도 (B)</text>
+    <line x1="14.0" y1="108.5" x2="186.0" y2="108.5" stroke="#000" stroke-width="0.20" stroke-dasharray="2.0 1.2"/>
+  </g>
+  <g id="notes">
+    <line x1="188.0" y1="27.0" x2="188.0" y2="199.0" stroke="#000" stroke-width="0.25"/>
+    <text x="191.0" y="32.4" font-size="2.8" font-weight="700" fill="#000">주기 (NOTES)</text>
+    <line x1="191.0" y1="33.6" x2="222.0" y2="33.6" stroke="#000" stroke-width="0.30"/>
+    <text x="191.0" y="37.6" font-size="2.35" font-weight="700" fill="#000">1. 일반사항</text>
+    <text x="191.2" y="41.40" font-size="2.08" font-weight="700" fill="#000">가.</text>
+    <text x="195.6" y="41.40" font-size="2.08" fill="#000">1번선(적색 띠)을 양쪽 결합면의 ▲ 1번 위치에 맞춘다. 양쪽 키 돌기는 홀수 핀 열 쪽이다.</text>
+    <text x="191.2" y="45.33" font-size="2.08" font-weight="700" fill="#000">나.</text>
+    <text x="195.6" y="45.33" font-size="2.08" fill="#000">A·B 소켓을 제조사 지침에 따라 압착한다. 케이블을 비틀지 않고 1:1로 연결한 뒤 스트레인</text>
+    <text x="195.6" y="48.51" font-size="2.08" fill="#000">릴리프 체결을 확인한다.</text>
+    <text x="191.2" y="52.44" font-size="2.08" font-weight="700" fill="#000">다.</text>
+    <text x="195.6" y="52.44" font-size="2.08" fill="#000">라벨은 각 소켓의 케이블 출구에서 20~30 mm 떨어진 곳에 부착한다. 케이블 타이는 리본을</text>
+    <text x="195.6" y="55.62" font-size="2.08" fill="#000">손상시키지 않게 고정한다.</text>
+    <text x="191.2" y="59.55" font-size="2.08" font-weight="700" fill="#000">라.</text>
+    <text x="195.6" y="59.55" font-size="2.08" fill="#000">완성품마다 16개 핀의 양 끝 1:1 도통과 서로 다른 핀 120쌍의 단락 여부를 검사한다.</text>
+    <text x="191.2" y="63.48" font-size="2.08" font-weight="700" fill="#000">마.</text>
+    <text x="195.6" y="63.48" font-size="2.08" fill="#000">제어용 5 V DC 회로에 사용한다. USB 전원을 분리한 상태에서 연결한다.</text>
+    <text x="191.2" y="67.41" font-size="2.08" font-weight="700" fill="#000">바.</text>
+    <text x="195.6" y="67.41" font-size="2.08" fill="#000">* 치수는 양쪽 소켓 바깥면 간 길이 가정이다. 케이블을 편 상태에서 측정한다.</text>
+  </g>
+  <g id="wiring-diagram">
+    <text x="16.0" y="114.2" font-size="2.8" font-weight="700" fill="#000">배선도 (WIRING DIAGRAM · 1:1 직결)</text>
+    <line x1="16.0" y1="115.4" x2="77.0" y2="115.4" stroke="#000" stroke-width="0.35"/>
+    <text x="35.0" y="120.4" font-size="2.25" font-weight="700" fill="#000">A · CTRL_1 J2</text>
+    <text x="116.0" y="120.4" text-anchor="end" font-size="2.25" font-weight="700" fill="#000">B · LISN_MAIN J_CTRL1</text>
+    <text x="32.5" y="120.4" text-anchor="end" font-size="1.85" fill="#000">기판 신호</text>
+    <text x="118.5" y="120.4" font-size="1.85" fill="#000">기판 신호</text>
+    <rect x="35.0" y="122.0" width="8.0" height="67.2" rx="2.0" fill="#fff" stroke="#000" stroke-width="0.42"/>
+    <rect x="108.0" y="122.0" width="8.0" height="67.2" rx="2.0" fill="#fff" stroke="#000" stroke-width="0.42"/>
+    <text x="39.0" y="125.98" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">1</text>
+    <text x="112.0" y="125.98" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">1</text>
+    <text x="33.5" y="125.98" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">+5V_VBUS</text>
+    <text x="117.5" y="125.98" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">+5V_VBUS</text>
+    <line x1="43.0" y1="125.23" x2="108.0" y2="125.23" stroke="#000" stroke-width="0.42"/>
+    <text x="75.5" y="124.58" text-anchor="middle" font-size="1.82" font-weight="700" fill="#000">품번 2, 28 AWG, 적색 (1번선)</text>
+    <line x1="35.0" y1="127.25" x2="43.0" y2="127.25" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="127.25" x2="116.0" y2="127.25" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="130.03" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">2</text>
+    <text x="112.0" y="130.03" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">2</text>
+    <text x="33.5" y="130.03" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <text x="117.5" y="130.03" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <line x1="43.0" y1="129.28" x2="108.0" y2="129.28" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="128.62" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="131.30" x2="43.0" y2="131.30" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="131.30" x2="116.0" y2="131.30" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="134.07" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">3</text>
+    <text x="112.0" y="134.07" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">3</text>
+    <text x="33.5" y="134.07" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">+3V3</text>
+    <text x="117.5" y="134.07" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">+3V3</text>
+    <line x1="43.0" y1="133.32" x2="108.0" y2="133.32" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="132.67" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="135.35" x2="43.0" y2="135.35" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="135.35" x2="116.0" y2="135.35" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="138.12" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">4</text>
+    <text x="112.0" y="138.12" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">4</text>
+    <text x="33.5" y="138.12" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <text x="117.5" y="138.12" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <line x1="43.0" y1="137.38" x2="108.0" y2="137.38" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="136.72" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="139.40" x2="43.0" y2="139.40" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="139.40" x2="116.0" y2="139.40" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="142.18" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">5</text>
+    <text x="112.0" y="142.18" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">5</text>
+    <text x="33.5" y="142.18" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_1</text>
+    <text x="117.5" y="142.18" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_1</text>
+    <line x1="43.0" y1="141.43" x2="108.0" y2="141.43" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="140.78" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="143.45" x2="43.0" y2="143.45" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="143.45" x2="116.0" y2="143.45" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="146.22" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">6</text>
+    <text x="112.0" y="146.22" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">6</text>
+    <text x="33.5" y="146.22" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_2</text>
+    <text x="117.5" y="146.22" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_2</text>
+    <line x1="43.0" y1="145.47" x2="108.0" y2="145.47" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="144.82" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="147.50" x2="43.0" y2="147.50" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="147.50" x2="116.0" y2="147.50" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="150.28" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">7</text>
+    <text x="112.0" y="150.28" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">7</text>
+    <text x="33.5" y="150.28" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_3</text>
+    <text x="117.5" y="150.28" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_3</text>
+    <line x1="43.0" y1="149.53" x2="108.0" y2="149.53" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="148.88" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="151.55" x2="43.0" y2="151.55" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="151.55" x2="116.0" y2="151.55" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="154.32" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">8</text>
+    <text x="112.0" y="154.32" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">8</text>
+    <text x="33.5" y="154.32" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_4</text>
+    <text x="117.5" y="154.32" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_4</text>
+    <line x1="43.0" y1="153.57" x2="108.0" y2="153.57" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="152.92" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="155.60" x2="43.0" y2="155.60" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="155.60" x2="116.0" y2="155.60" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="158.38" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">9</text>
+    <text x="112.0" y="158.38" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">9</text>
+    <text x="33.5" y="158.38" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_V</text>
+    <text x="117.5" y="158.38" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_V</text>
+    <line x1="43.0" y1="157.62" x2="108.0" y2="157.62" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="156.97" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="159.65" x2="43.0" y2="159.65" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="159.65" x2="116.0" y2="159.65" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="162.43" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">10</text>
+    <text x="112.0" y="162.43" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">10</text>
+    <text x="33.5" y="162.43" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_I</text>
+    <text x="117.5" y="162.43" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_I</text>
+    <line x1="43.0" y1="161.68" x2="108.0" y2="161.68" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="161.03" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="163.70" x2="43.0" y2="163.70" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="163.70" x2="116.0" y2="163.70" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="166.47" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">11</text>
+    <text x="112.0" y="166.47" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">11</text>
+    <text x="33.5" y="166.47" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T1</text>
+    <text x="117.5" y="166.47" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T1</text>
+    <line x1="43.0" y1="165.72" x2="108.0" y2="165.72" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="165.07" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="167.75" x2="43.0" y2="167.75" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="167.75" x2="116.0" y2="167.75" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="170.53" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">12</text>
+    <text x="112.0" y="170.53" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">12</text>
+    <text x="33.5" y="170.53" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T2</text>
+    <text x="117.5" y="170.53" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T2</text>
+    <line x1="43.0" y1="169.78" x2="108.0" y2="169.78" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="169.12" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="171.80" x2="43.0" y2="171.80" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="171.80" x2="116.0" y2="171.80" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="174.57" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">13</text>
+    <text x="112.0" y="174.57" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">13</text>
+    <text x="33.5" y="174.57" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_5</text>
+    <text x="117.5" y="174.57" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_5</text>
+    <line x1="43.0" y1="173.82" x2="108.0" y2="173.82" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="173.17" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="175.85" x2="43.0" y2="175.85" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="175.85" x2="116.0" y2="175.85" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="178.62" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">14</text>
+    <text x="112.0" y="178.62" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">14</text>
+    <text x="33.5" y="178.62" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_6</text>
+    <text x="117.5" y="178.62" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_6</text>
+    <line x1="43.0" y1="177.88" x2="108.0" y2="177.88" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="177.22" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="179.90" x2="43.0" y2="179.90" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="179.90" x2="116.0" y2="179.90" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="182.68" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">15</text>
+    <text x="112.0" y="182.68" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">15</text>
+    <text x="33.5" y="182.68" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <text x="117.5" y="182.68" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <line x1="43.0" y1="181.93" x2="108.0" y2="181.93" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="181.28" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <line x1="35.0" y1="183.95" x2="43.0" y2="183.95" stroke="#000" stroke-width="0.18"/>
+    <line x1="108.0" y1="183.95" x2="116.0" y2="183.95" stroke="#000" stroke-width="0.18"/>
+    <text x="39.0" y="186.72" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">16</text>
+    <text x="112.0" y="186.72" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">16</text>
+    <text x="33.5" y="186.72" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_7</text>
+    <text x="117.5" y="186.72" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_7</text>
+    <line x1="43.0" y1="185.97" x2="108.0" y2="185.97" stroke="#000" stroke-width="0.22"/>
+    <text x="75.5" y="185.32" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
+    <text x="39.0" y="192.6" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">61201623021</text>
+    <text x="39.0" y="195.2" text-anchor="middle" font-size="1.75" fill="#000">(Würth 2×8 IDC)</text>
+    <text x="112.0" y="192.6" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">61201623021</text>
+    <text x="112.0" y="195.2" text-anchor="middle" font-size="1.75" fill="#000">(Würth 2×8 IDC)</text>
+  </g>
+  <g id="id-table">
+    <text x="138.0" y="163.4" font-size="2.35" font-weight="700" fill="#000">표 1. 식별부호</text>
+    <rect x="138.0" y="165.0" width="48.0" height="23.1" fill="#fff" stroke="#000" stroke-width="0.35"/>
+    <rect x="138.0" y="165.0" width="48.0" height="4.5" fill="#f2f2f2" stroke="#000" stroke-width="0.28"/>
+    <text x="144.5" y="168.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">구분</text>
+    <line x1="151.0" y1="165.0" x2="151.0" y2="188.1" stroke="#000" stroke-width="0.24"/>
+    <text x="155.0" y="168.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">표시</text>
+    <line x1="159.0" y1="165.0" x2="159.0" y2="188.1" stroke="#000" stroke-width="0.24"/>
+    <text x="172.5" y="168.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">식별 부호</text>
+    <text x="144.5" y="173.4" text-anchor="middle" font-size="1.95" font-weight="400" fill="#000">커넥터 A</text>
+    <text x="155.0" y="173.4" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">A</text>
+    <text x="160.2" y="172.1" font-size="1.78" fill="#000">EMCB-W3 / A</text>
+    <text x="160.2" y="174.5" font-size="1.78" fill="#000">CTRL_1 J2</text>
+    <line x1="138.0" y1="175.7" x2="186.0" y2="175.7" stroke="#000" stroke-width="0.22"/>
+    <text x="144.5" y="179.6" text-anchor="middle" font-size="1.95" font-weight="400" fill="#000">커넥터 B</text>
+    <text x="155.0" y="179.6" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">B</text>
+    <text x="160.2" y="178.3" font-size="1.78" fill="#000">EMCB-W3 / B</text>
+    <text x="160.2" y="180.7" font-size="1.78" fill="#000">LISN J_CTRL1</text>
+    <line x1="138.0" y1="181.9" x2="186.0" y2="181.9" stroke="#000" stroke-width="0.22"/>
+    <text x="144.5" y="185.8" text-anchor="middle" font-size="1.95" font-weight="400" fill="#000">케이블</text>
+    <text x="155.0" y="185.8" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">W3</text>
+    <text x="160.2" y="185.8" font-size="1.85" fill="#000">EMCB-W3 (16핀 제어 리본)</text>
+    <rect x="138.0" y="126.0" width="48.0" height="29.0" fill="#fff" stroke="#000" stroke-width="0.28" stroke-dasharray="1.6 1.0"/>
+    <text x="162.0" y="130.2" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">자동 핀맵 검증 요약</text>
+    <line x1="140.0" y1="131.6" x2="184.0" y2="131.6" stroke="#000" stroke-width="0.20"/>
+    <text x="140.2" y="135.0" font-size="1.78" fill="#000">• 두 기판과 배선 정의 16/16 일치</text>
+    <text x="140.2" y="138.0" font-size="1.78" fill="#000">• 출처 · ctrl_common.kicad_pcb</text>
+    <text x="140.2" y="141.0" font-size="1.78" fill="#000">             lisn_main.kicad_pcb</text>
+    <text x="140.2" y="144.0" font-size="1.78" fill="#000">• 기판 신호 이름은 CAD에서 자동 추출</text>
+    <text x="140.2" y="147.0" font-size="1.78" fill="#000">• 양산 전 길이와 승인란 확인</text>
+  </g>
+  <g id="bom-table">
+    <rect x="188.0" y="117.0" width="98.0" height="41.5" fill="#fff" stroke="#000" stroke-width="0.38"/>
+    <rect x="188.0" y="117.0" width="98.0" height="4.2" fill="#f2f2f2" stroke="#000" stroke-width="0.28"/>
+    <text x="237.0" y="120.0" text-anchor="middle" font-size="2.35" font-weight="700" fill="#000">부품 목록 (BILL OF MATERIALS)</text>
+    <line x1="188.0" y1="125.7" x2="286.0" y2="125.7" stroke="#000" stroke-width="0.30"/>
+    <text x="191.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">품번</text>
+    <line x1="195.5" y1="121.2" x2="195.5" y2="158.5" stroke="#000" stroke-width="0.24"/>
+    <text x="205.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">품명</text>
+    <line x1="216.0" y1="121.2" x2="216.0" y2="158.5" stroke="#000" stroke-width="0.24"/>
+    <text x="234.0" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">규격</text>
+    <line x1="252.0" y1="121.2" x2="252.0" y2="158.5" stroke="#000" stroke-width="0.24"/>
+    <text x="259.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">수량</text>
+    <line x1="267.5" y1="121.2" x2="267.5" y2="158.5" stroke="#000" stroke-width="0.24"/>
+    <text x="276.8" y="124.3" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">제조사</text>
+    <text x="191.8" y="130.5" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">1</text>
+    <text x="196.7" y="129.0" font-size="1.88" fill="#000">IDC 암소켓 (16핀·키</text>
+    <text x="196.7" y="131.9" font-size="1.88" fill="#000">돌기)</text>
+    <text x="217.2" y="129.0" font-size="1.82" fill="#000">61201623021 (2×8, 2.54 mm, 금도금, 28</text>
+    <text x="217.2" y="131.9" font-size="1.82" fill="#000">AWG)</text>
+    <text x="259.8" y="130.5" text-anchor="middle" font-size="1.9" fill="#000">2 EA</text>
+    <text x="268.7" y="130.5" font-size="1.88" fill="#000">Würth Elektronik</text>
+    <line x1="188.0" y1="133.9" x2="286.0" y2="133.9" stroke="#000" stroke-width="0.22"/>
+    <text x="191.8" y="138.7" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">2</text>
+    <text x="196.7" y="137.2" font-size="1.88" fill="#000">16심 평면 리본</text>
+    <text x="196.7" y="140.1" font-size="1.88" fill="#000">케이블</text>
+    <text x="217.2" y="137.2" font-size="1.82" fill="#000">63911615521CAB (1.27 mm, 28 AWG,</text>
+    <text x="217.2" y="140.1" font-size="1.82" fill="#000">회색·1번 적색)</text>
+    <text x="259.8" y="137.2" text-anchor="middle" font-size="1.9" fill="#000">0.3 m*</text>
+    <text x="259.8" y="140.1" text-anchor="middle" font-size="1.75" fill="#000">(1 m 단위 구매)</text>
+    <text x="268.7" y="138.7" font-size="1.88" fill="#000">Würth Elektronik</text>
+    <line x1="188.0" y1="142.1" x2="286.0" y2="142.1" stroke="#000" stroke-width="0.22"/>
+    <text x="191.8" y="146.9" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">3</text>
+    <text x="196.7" y="146.9" font-size="1.88" fill="#000">케이블 타이</text>
+    <text x="217.2" y="146.9" font-size="1.82" fill="#000">업체 제안 (폭 2.5 mm 내외, 나일론)</text>
+    <text x="259.8" y="146.9" text-anchor="middle" font-size="1.9" fill="#000">2 EA</text>
+    <text x="268.7" y="146.9" font-size="1.88" fill="#000">업체 제안</text>
+    <line x1="188.0" y1="150.3" x2="286.0" y2="150.3" stroke="#000" stroke-width="0.22"/>
+    <text x="191.8" y="155.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">4</text>
+    <text x="196.7" y="155.1" font-size="1.88" fill="#000">식별 라벨</text>
+    <text x="217.2" y="155.1" font-size="1.82" fill="#000">업체 제안 (플래그형 또는 열수축 라벨)</text>
+    <text x="259.8" y="155.1" text-anchor="middle" font-size="1.9" fill="#000">2 EA</text>
+    <text x="268.7" y="155.1" font-size="1.88" fill="#000">업체 제안</text>
+  </g>
+  <g id="title-block">
+    <rect x="188.0" y="159.0" width="98.0" height="40.0" fill="#fff" stroke="#000" stroke-width="0.50"/>
+    <line x1="236.0" y1="159.0" x2="236.0" y2="199.0" stroke="#000" stroke-width="0.40"/>
+    <rect x="188.0" y="159.0" width="48.0" height="4.5" fill="#f2f2f2" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="163.5" x2="236.0" y2="163.5" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="172.0" x2="236.0" y2="172.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="181.0" x2="236.0" y2="181.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="188.0" y1="190.0" x2="236.0" y2="190.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="204.0" y1="159.0" x2="204.0" y2="190.0" stroke="#000" stroke-width="0.25"/>
+    <line x1="220.0" y1="159.0" x2="220.0" y2="190.0" stroke="#000" stroke-width="0.25"/>
+    <text x="196.0" y="162.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">설계</text>
+    <text x="196.0" y="169.0" text-anchor="middle" font-size="2.35" fill="#000">AI</text>
+    <text x="212.0" y="162.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">검도</text>
+    <text x="212.0" y="169.0" text-anchor="middle" font-size="2.35" fill="#000">-</text>
+    <text x="228.0" y="162.1" text-anchor="middle" font-size="2.0" font-weight="700" fill="#000">승인</text>
+    <text x="228.0" y="169.0" text-anchor="middle" font-size="2.35" fill="#000">-</text>
+    <text x="196.0" y="174.8" text-anchor="middle" font-size="1.75" fill="#000">척도</text>
+    <text x="196.0" y="179.3" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">NS</text>
+    <text x="212.0" y="174.8" text-anchor="middle" font-size="1.75" fill="#000">단위</text>
+    <text x="212.0" y="179.3" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">mm</text>
+    <text x="228.0" y="174.8" text-anchor="middle" font-size="1.75" fill="#000">투상법</text>
+    <text x="228.0" y="179.3" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">제3각법</text>
+    <text x="196.0" y="183.8" text-anchor="middle" font-size="1.75" fill="#000">용지</text>
+    <text x="196.0" y="188.2" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">A4</text>
+    <text x="212.0" y="183.8" text-anchor="middle" font-size="1.75" fill="#000">매수</text>
+    <text x="212.0" y="188.2" text-anchor="middle" font-size="2.25" font-weight="700" fill="#000">1/1</text>
+    <text x="228.0" y="183.8" text-anchor="middle" font-size="1.75" fill="#000">작성일</text>
+    <text x="228.0" y="188.2" text-anchor="middle" font-size="1.95" font-weight="700" fill="#000">2026-12-12</text>
+    <text x="190.0" y="193.0" font-size="1.75" fill="#000">프로젝트</text>
+    <text x="190.0" y="197.2" font-size="2.2" font-weight="700" fill="#000">EMC 벤치 (EMCB)</text>
+    <circle cx="222.5" cy="194.5" r="1.2" fill="none" stroke="#000" stroke-width="0.22"/>
+    <circle cx="222.5" cy="194.5" r="2.3" fill="none" stroke="#000" stroke-width="0.22"/>
+    <polygon points="226.7,193.3 231.7,192.2 231.7,196.8 226.7,195.7" fill="none" stroke="#000" stroke-width="0.22"/>
+    <line x1="236.0" y1="179.0" x2="286.0" y2="179.0" stroke="#000" stroke-width="0.35"/>
+    <text x="238.0" y="162.3" font-size="1.85" font-weight="700" fill="#000">도명 (TITLE)</text>
+    <text x="261.0" y="168.8" text-anchor="middle" font-size="2.85" font-weight="700" fill="#000">제어기 1 ↔ LISN 16핀 리본 케이블</text>
+    <text x="261.0" y="174.2" text-anchor="middle" font-size="1.85" fill="#000">CTRL_1 J2 - LISN_MAIN J_CTRL1 16P IDC RIBBON</text>
+    <text x="238.0" y="182.6" font-size="1.85" font-weight="700" fill="#000">도번 (DWG NO.)</text>
+    <text x="261.0" y="193.2" text-anchor="middle" font-size="5.6" font-weight="700" fill="#000">EMCB-W3</text>
+  </g>
+</svg>

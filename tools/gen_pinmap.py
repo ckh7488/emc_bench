@@ -35,6 +35,7 @@ if str(_REPO_ROOT) not in sys.path:
 from tools import pcb_parasitics as pp
 
 DEFAULT_BOARDS_JSON = Path(__file__).resolve().parent / "vcheck_boards.json"
+DEFAULT_WIRING_YAML = Path(__file__).resolve().parent / "wiring.yaml"
 DEFAULT_OUT_JS = _REPO_ROOT / "doc" / "reports" / "emc-bench-pinmap" / "pinmap-data.js"
 
 # Canonical J_CTRL 16-pin IDC ribbon specification (61201621621, odd-pin -x key notch)
@@ -53,18 +54,18 @@ JCTRL_SPEC: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     ("2", "gnd", "GND", "GND", "GND", "공통 접지(GND)", "전원·제어 신호의 기준 귀환선"),
     ("3", "power", "+3V3", "+3V3", "NC", "3.3 V 센서 전원", "전원선 측정기(LISN)의 전류·온도 센서용 3.3 V 전원 (이더넷 측정기는 미연결)"),
     ("4", "gnd", "GND", "GND", "GND", "공통 접지(GND)", "전원·제어 신호의 기준 귀환선"),
-    ("5", "relay", "RLY_1", "RLY_1", "RLY_1", "릴레이 1 제어", "LISN: 5/50 µH 절환(K1/K2) · 이더넷 측정기: 2쌍/4쌍 절환(K1/K2)"),
-    ("6", "relay", "RLY_2", "RLY_2", "RLY_2", "릴레이 2 제어", "LISN: 공통모드 출력 선택(K3) · 이더넷 측정기: 포트 경로 절환(K3/K4)"),
-    ("7", "relay", "RLY_3", "RLY_3", "RLY_3", "릴레이 3 제어", "LISN: 차동모드 출력 선택(K4) · 이더넷 측정기: 데이터/실드 측정 절환(K5)"),
-    ("8", "relay", "RLY_4", "RLY_4", "NC", "릴레이 4 제어", "LISN: +선/−선 직접 측정 선택(K_PM1) (이더넷 측정기는 미연결)"),
+    ("5", "relay", "RLY_1", "RLY_1", "RLY_1", "릴레이 1 제어", "LISN K1·K2 5/50 µH 모드 / ISN K5 데이터·실드 전환 1"),
+    ("6", "relay", "RLY_2", "RLY_2", "RLY_2", "릴레이 2 제어", "LISN K3 공통모드(CM) 선택 / ISN K6 데이터·실드 전환 2"),
+    ("7", "relay", "RLY_3", "RLY_3", "RLY_3", "릴레이 3 제어", "LISN K4 차동모드(DM) 선택 / ISN K1~K4 2쌍·4쌍 전환"),
+    ("8", "relay", "RLY_4", "RLY_4", "NC", "릴레이 4 제어", "예비 릴레이 출력"),
     ("9", "adc", "ADC_V", "ADC_V", "NC", "전압 측정 신호", "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)"),
     ("10", "adc", "ADC_I", "ADC_I", "NC", "전류 측정 신호", "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)"),
     ("11", "adc", "ADC_T1", "ADC_T1", "NC", "온도 센서 1 신호", "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)"),
     ("12", "adc", "ADC_T2", "ADC_T2", "NC", "온도 센서 2 신호", "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)"),
-    ("13", "relay", "RLY_5", "RLY_5", "NC", "릴레이 5 제어", "LISN: 출력 경로(직접/혼합) 선택(K_OUT1) (이더넷 측정기는 미연결)"),
-    ("14", "relay", "RLY_6", "RLY_6", "NC", "릴레이 6 제어", "LISN: 출력 차단·안전 종단 제어(K_SAFE) (이더넷 측정기는 미연결)"),
+    ("13", "relay", "RLY_5", "RLY_5", "NC", "릴레이 5 제어", "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"),
+    ("14", "relay", "RLY_6", "RLY_6", "NC", "릴레이 6 제어", "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"),
     ("15", "gnd", "GND", "GND", "GND", "공통 접지(GND)", "고속 스위칭·아날로그 신호 기준 접지"),
-    ("16", "relay", "RLY_7", "RLY_7", "NC", "릴레이 7 제어", "LISN: 예비/보조 릴레이 구동 채널 (이더넷 측정기는 미연결)"),
+    ("16", "relay", "RLY_7", "RLY_7", "NC", "릴레이 7 제어", "예비 릴레이 출력"),
 )
 
 BOARD_META_KO: dict[str, dict[str, str]] = {
@@ -253,6 +254,287 @@ def normalize_net(name: str) -> str:
     if pp.is_gnd_net(s):
         return "GND"
     return s.lstrip("/")
+
+
+# ---------------------------------------------------------------------------
+# Zero-dependency stdlib YAML 1.2 subset parser (for tools/wiring.yaml)
+# ---------------------------------------------------------------------------
+
+def _strip_yaml_comment(line: str) -> str:
+    in_s = False
+    in_d = False
+    esc = False
+    for i, ch in enumerate(line):
+        if esc:
+            esc = False
+            continue
+        if in_d and ch == "\\":
+            esc = True
+            continue
+        if ch == "'" and not in_d:
+            in_s = not in_s
+        elif ch == '"' and not in_s:
+            in_d = not in_d
+        elif ch == "#" and not in_s and not in_d:
+            if i == 0 or line[i - 1] in (" ", "\t"):
+                return line[:i].rstrip()
+    return line.rstrip()
+
+
+def _split_yaml_top(text: str, sep: str = ",") -> list[str]:
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    in_s = False
+    in_d = False
+    esc = False
+    for ch in text:
+        if esc:
+            buf.append(ch)
+            esc = False
+            continue
+        if in_d and ch == "\\":
+            buf.append(ch)
+            esc = True
+            continue
+        if ch == "'" and not in_d:
+            in_s = not in_s
+            buf.append(ch)
+        elif ch == '"' and not in_s:
+            in_d = not in_d
+            buf.append(ch)
+        elif not in_s and not in_d:
+            if ch in "[{":
+                depth += 1
+                buf.append(ch)
+            elif ch in "]}":
+                depth -= 1
+                buf.append(ch)
+            elif ch == sep and depth == 0:
+                parts.append("".join(buf).strip())
+                buf = []
+            else:
+                buf.append(ch)
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
+def _find_yaml_colon(text: str) -> int:
+    in_s = False
+    in_d = False
+    esc = False
+    depth = 0
+    for i, ch in enumerate(text):
+        if esc:
+            esc = False
+            continue
+        if in_d and ch == "\\":
+            esc = True
+            continue
+        if ch == "'" and not in_d:
+            in_s = not in_s
+        elif ch == '"' and not in_s:
+            in_d = not in_d
+        elif not in_s and not in_d:
+            if ch in "[{":
+                depth += 1
+            elif ch in "]}":
+                depth -= 1
+            elif ch == ":" and depth == 0:
+                if i + 1 == len(text) or text[i + 1] in (" ", "\t"):
+                    return i
+    return -1
+
+
+def _parse_yaml_scalar(raw: str) -> Any:
+    s = raw.strip()
+    if not s:
+        return None
+    if s.startswith('"') and s.endswith('"') and len(s) >= 2:
+        return json.loads(s)
+    if s.startswith("'") and s.endswith("'") and len(s) >= 2:
+        return s[1:-1].replace("''", "'")
+    if s.startswith("[") and s.endswith("]"):
+        inner = s[1:-1].strip()
+        if not inner:
+            return []
+        return [_parse_yaml_scalar(p) for p in _split_yaml_top(inner, ",")]
+    if s.startswith("{") and s.endswith("}"):
+        inner = s[1:-1].strip()
+        if not inner:
+            return {}
+        out: dict[str, Any] = {}
+        for item in _split_yaml_top(inner, ","):
+            ci = _find_yaml_colon(item)
+            if ci < 0:
+                raise ValueError(f"Invalid flow mapping entry: {item!r}")
+            k = str(_parse_yaml_scalar(item[:ci]))
+            if k in out:
+                raise ValueError(f"Duplicate YAML key: {k}")
+            out[k] = _parse_yaml_scalar(item[ci + 1 :])
+        return out
+    low = s.lower()
+    if low in ("null", "~"):
+        return None
+    if low == "true":
+        return True
+    if low == "false":
+        return False
+    if re.match(r"^[+-]?\d+$", s):
+        return int(s)
+    if re.match(r"^[+-]?(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?$", s):
+        return float(s)
+    return s
+
+
+def parse_yaml_text(text: str) -> Any:
+    """Parse a clean YAML 1.2 document using Python stdlib only."""
+    lines: list[tuple[int, str]] = []
+    for raw in text.splitlines():
+        cleaned = _strip_yaml_comment(raw)
+        if not cleaned.strip():
+            continue
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        lines.append((indent, cleaned[indent:]))
+
+    if not lines:
+        return {}
+
+    def parse_block(idx: int, min_indent: int) -> tuple[Any, int]:
+        if idx >= len(lines):
+            return None, idx
+        cur_indent, cur_text = lines[idx]
+        if cur_indent < min_indent:
+            return None, idx
+        if cur_text == "-" or cur_text.startswith("- "):
+            return parse_seq(idx, cur_indent)
+        return parse_map(idx, cur_indent)
+
+    def parse_seq(idx: int, seq_indent: int) -> tuple[list[Any], int]:
+        out: list[Any] = []
+        n = len(lines)
+        while idx < n:
+            ind, txt = lines[idx]
+            if ind < seq_indent:
+                break
+            if ind != seq_indent or not (txt == "-" or txt.startswith("- ")):
+                break
+            rest = txt[2:].lstrip(" ") if txt.startswith("- ") else ""
+            item_indent = ind + 2
+            if not rest:
+                idx += 1
+                if idx < n and lines[idx][0] > seq_indent:
+                    val, idx = parse_block(idx, lines[idx][0])
+                else:
+                    val = None
+                out.append(val)
+                continue
+            # Nested inline sequence marker: "- - ..."
+            if rest == "-" or rest.startswith("- "):
+                # Synthesize virtual sub-line at item_indent
+                sub_ind = ind + (len(txt) - len(rest))
+                lines[idx] = (sub_ind, rest)
+                val, idx = parse_seq(idx, sub_ind)
+                out.append(val)
+                continue
+            ci = _find_yaml_colon(rest)
+            if ci >= 0 and not rest.startswith(("[", "{", '"', "'")):
+                # Block mapping starting inline after "- "
+                k = str(_parse_yaml_scalar(rest[:ci]))
+                v_str = rest[ci + 1 :].strip()
+                m: dict[str, Any] = {}
+                idx += 1
+                if v_str:
+                    m[k] = _parse_yaml_scalar(v_str)
+                else:
+                    if idx < n and lines[idx][0] > item_indent:
+                        m[k], idx = parse_block(idx, lines[idx][0])
+                    else:
+                        m[k] = None
+                # Consume continuation keys at item_indent
+                if idx < n and lines[idx][0] == item_indent and not (lines[idx][1] == "-" or lines[idx][1].startswith("- ")):
+                    more, idx = parse_map(idx, item_indent)
+                    if k in more:
+                        raise ValueError(f"Duplicate YAML key: {k}")
+                    m.update(more)
+                out.append(m)
+                continue
+            out.append(_parse_yaml_scalar(rest))
+            idx += 1
+        return out, idx
+
+    def parse_map(idx: int, map_indent: int) -> tuple[dict[str, Any], int]:
+        out: dict[str, Any] = {}
+        n = len(lines)
+        while idx < n:
+            ind, txt = lines[idx]
+            if ind < map_indent:
+                break
+            if ind != map_indent:
+                break
+            if txt == "-" or txt.startswith("- "):
+                break
+            ci = _find_yaml_colon(txt)
+            if ci < 0:
+                raise ValueError(f"Expected 'key: value' at line: {txt!r}")
+            k = str(_parse_yaml_scalar(txt[:ci]))
+            if k in out:
+                raise ValueError(f"Duplicate YAML key: {k}")
+            v_str = txt[ci + 1 :].strip()
+            idx += 1
+            if v_str:
+                out[k] = _parse_yaml_scalar(v_str)
+            else:
+                if idx < n and lines[idx][0] > map_indent:
+                    out[k], idx = parse_block(idx, lines[idx][0])
+                elif idx < n and lines[idx][0] == map_indent and (lines[idx][1] == "-" or lines[idx][1].startswith("- ")):
+                    out[k], idx = parse_seq(idx, map_indent)
+                else:
+                    out[k] = None
+        return out, idx
+
+    val, end = parse_block(0, 0)
+    if end != len(lines):
+        raise ValueError(f"Unexpected YAML structure near {lines[end][1]!r}")
+    return val
+
+
+def load_wiring_yaml(path: Path | None = None) -> dict[str, Any]:
+    """Load and parse tools/wiring.yaml with zero external dependencies."""
+    p = Path(path) if path else DEFAULT_WIRING_YAML
+    raw = p.read_text(encoding="utf-8-sig")
+    data = parse_yaml_text(raw)
+    if not isinstance(data, dict):
+        raise ValueError(f"wiring.yaml root must be a mapping: {p}")
+    cables = data.get("cables")
+    if not isinstance(cables, list) or not cables:
+        raise ValueError("wiring.yaml 'cables' must be a non-empty list")
+    cable_ids: set[str] = set()
+    checked_cables = 0
+    for cable in cables:
+        if not isinstance(cable, dict) or not isinstance(cable.get("id"), str) or not cable["id"]:
+            raise ValueError("Each wiring.yaml cable needs a cable ID")
+        cid = cable["id"]
+        if cid in cable_ids:
+            raise ValueError(f"Duplicate wiring.yaml cable ID: {cid}")
+        cable_ids.add(cid)
+        ends = [cable.get(side) for side in ("from", "to")]
+        if any(not isinstance(end, dict) for end in ends):
+            raise ValueError(f"{cid}: from and to must define cable endpoints")
+        pins = cable.get("pins", [])
+        if not isinstance(pins, list):
+            raise ValueError(f"{cid}: pins must be a list")
+        if cable.get("status") == "ready" and all(end.get("board") for end in ends) and not pins:
+            raise ValueError(f"{cid}: release-ready inter-board cable has no pins")
+        if pins:
+            checked_cables += 1
+    if not checked_cables:
+        raise ValueError("wiring.yaml has no cable pin definitions to verify")
+    return data
 
 
 def _pin_sort_key(pin: str) -> tuple[int, int, str]:
@@ -1027,16 +1309,165 @@ def _verify_external_connector_sanity(boards_by_id: dict[str, dict[str, Any]]) -
     return checks
 
 
+def _verify_wiring_yaml(
+    wiring_data: dict[str, Any],
+    extracted: dict[str, dict[str, Any]],
+    target_ids: Sequence[str],
+    check_all: bool,
+) -> dict[str, Any]:
+    """Verify V-check Item 7d: wiring.yaml cable pin tables vs live .kicad_pcb nets on both ends."""
+    errors: list[str] = []
+    cable_results: list[dict[str, Any]] = []
+    total_pins = 0
+    matched_pins = 0
+    target_set = set(target_ids)
+
+    def get_conn(bid: str, ref: str) -> dict[str, Any] | None:
+        b = extracted.get(bid)
+        if not b:
+            return None
+        return next((c for c in b["connectors"] if c["ref"] == ref), None)
+
+    for cable in wiring_data["cables"]:
+        pins_cfg = cable.get("pins", [])
+        if not pins_cfg:
+            continue
+        cid = cable["id"]
+        from_cfg = cable["from"]
+        to_cfg = cable["to"]
+        from_bid = str(from_cfg.get("board", ""))
+        from_ref = str(from_cfg.get("connector", ""))
+        to_bid = str(to_cfg.get("board", ""))
+        to_ref = str(to_cfg.get("connector", ""))
+
+        if not check_all and (from_bid not in target_set and to_bid not in target_set):
+            continue
+
+        c_errs: list[str] = []
+        c_from = get_conn(from_bid, from_ref)
+        c_to = get_conn(to_bid, to_ref)
+        if not c_from:
+            c_errs.append(f"{cid}: from connector not found in PCB: {from_bid}:{from_ref}")
+        if not c_to:
+            c_errs.append(f"{cid}: to connector not found in PCB: {to_bid}:{to_ref}")
+
+        from_map = {p["pin"]: p["net_norm"] for p in c_from["pins"]} if c_from else {}
+        to_map = {p["pin"]: p["net_norm"] for p in c_to["pins"]} if c_to else {}
+
+        seen_from: set[str] = set()
+        seen_to: set[str] = set()
+        seen_wire: set[str] = set()
+        straight_ribbon = (
+            JCTRL_BOARD_REFS.get(from_bid) == from_ref
+            and JCTRL_BOARD_REFS.get(to_bid) == to_ref
+        )
+        c_matched = 0
+        c_total = max(len(pins_cfg), len(from_map), len(to_map))
+
+        for entry in pins_cfg:
+            if not isinstance(entry, dict) or any(
+                not entry.get(field) for field in ("pin", "from_pin", "to_pin", "net")
+            ):
+                c_errs.append(f"{cid}: invalid pin entry {entry!r}")
+                continue
+            p_id = str(entry["pin"])
+            fp = str(entry["from_pin"])
+            tp = str(entry["to_pin"])
+            yaml_net = normalize_net(str(entry["net"]))
+
+            pin_ok = True
+            if p_id in seen_wire:
+                c_errs.append(f"{cid}: duplicate wire pin {p_id}")
+                pin_ok = False
+            seen_wire.add(p_id)
+            if straight_ribbon and (p_id != fp or fp != tp):
+                c_errs.append(f"{cid}: keyed ribbon wire {p_id} is not straight through ({fp} → {tp})")
+                pin_ok = False
+            if fp in seen_from:
+                c_errs.append(f"{cid}: duplicate from_pin {fp}")
+                pin_ok = False
+            seen_from.add(fp)
+            if tp in seen_to:
+                c_errs.append(f"{cid}: duplicate to_pin {tp}")
+                pin_ok = False
+            seen_to.add(tp)
+
+            if c_from:
+                if fp not in from_map:
+                    c_errs.append(f"{cid} pin {p_id}: extra from_pin {fp} not present on {from_bid}:{from_ref}")
+                    pin_ok = False
+                elif from_map[fp] != yaml_net:
+                    c_errs.append(
+                        f"{cid} pin {p_id}: wiring.yaml net={yaml_net!r} != PCB {from_bid}:{from_ref}.{fp}={from_map[fp]!r}"
+                    )
+                    pin_ok = False
+            else:
+                pin_ok = False
+
+            if c_to:
+                if tp not in to_map:
+                    c_errs.append(f"{cid} pin {p_id}: extra to_pin {tp} not present on {to_bid}:{to_ref}")
+                    pin_ok = False
+                elif to_map[tp] != yaml_net:
+                    c_errs.append(
+                        f"{cid} pin {p_id}: wiring.yaml net={yaml_net!r} != PCB {to_bid}:{to_ref}.{tp}={to_map[tp]!r}"
+                    )
+                    pin_ok = False
+            else:
+                pin_ok = False
+
+            if pin_ok:
+                c_matched += 1
+
+        if c_from:
+            missing_from = sorted(set(from_map) - seen_from, key=_pin_sort_key)
+            if missing_from:
+                c_errs.append(f"{cid}: missing from_pins for {from_bid}:{from_ref}: {missing_from}")
+        if c_to:
+            missing_to = sorted(set(to_map) - seen_to, key=_pin_sort_key)
+            if missing_to:
+                c_errs.append(f"{cid}: missing to_pins for {to_bid}:{to_ref}: {missing_to}")
+
+        total_pins += c_total
+        matched_pins += c_matched
+        errors.extend(c_errs)
+        cable_results.append({
+            "id": cid,
+            "drawing_no": str(cable.get("drawing_no", cid)),
+            "from_board": from_bid,
+            "from_connector": from_ref,
+            "to_board": to_bid,
+            "to_connector": to_ref,
+            "matched_pins": c_matched,
+            "total_pins": c_total,
+            "status": "PASS" if not c_errs else "FAIL",
+            "errors": c_errs,
+        })
+
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "cables_checked": len(cable_results),
+        "pins_matched": matched_pins,
+        "pins_total": total_pins,
+        "cables": cable_results,
+        "errors": errors,
+    }
+
+
 def check_connector_pinmaps(
     board_ids: Sequence[str] | None = None,
     repo_root: Path | None = None,
     pcb_overrides: dict[str, Path] | None = None,
     config_path: Path | None = None,
+    wiring_yaml_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run V-check Item 7 connector pinmap verification across selected (or all 9) boards.
 
-    Always runs inter-board J_CTRL 3-way check whenever board_ids is None or intersects
-    {ctrl_common, lisn_main, isn_t8}.
+    Checks:
+      7a: Inter-board J_CTRL 16-pin IDC ribbon 3-way check
+      7b: Schematic (.net.xml) <-> PCB (.kicad_pcb) parity
+      7c: External connector polarity/pair/shield sanity
+      7d: tools/wiring.yaml cable pin tables <-> live .kicad_pcb nets on both ends
     """
     root = Path(repo_root) if repo_root else _REPO_ROOT
     cfg_p = Path(config_path) if config_path else (root / "tools" / "vcheck_boards.json")
@@ -1052,12 +1483,40 @@ def check_connector_pinmaps(
             if bid in boards_cfg and bid not in target_ids:
                 target_ids.append(bid)
 
+    # Resolve wiring.yaml for Check 7d
+    w_explicit = wiring_yaml_path is not None
+    w_path = Path(wiring_yaml_path) if w_explicit else (root / "tools" / "wiring.yaml")
+    wiring_data: dict[str, Any] | None = None
+    wiring_load_err: str | None = None
+    if w_path.exists():
+        try:
+            wiring_data = load_wiring_yaml(w_path)
+        except Exception as exc:
+            wiring_load_err = f"Failed to parse wiring.yaml ({w_path}): {exc}"
+    else:
+        wiring_load_err = f"wiring.yaml not found: {w_path}"
+
     need_jctrl = (board_ids is None) or bool(set(target_ids) & set(JCTRL_BOARD_REFS))
     extract_ids = list(target_ids)
     if need_jctrl:
         for jbid in JCTRL_BOARD_REFS:
             if jbid in boards_cfg and jbid not in extract_ids:
                 extract_ids.append(jbid)
+
+    if wiring_data is not None:
+        target_set = set(target_ids)
+        for c in wiring_data["cables"]:
+            if not c.get("pins"):
+                continue
+            fb = str(c["from"].get("board", ""))
+            tb = str(c["to"].get("board", ""))
+            if fb not in boards_cfg or tb not in boards_cfg:
+                wiring_load_err = f"{c['id']}: unknown board endpoint ({fb!r}, {tb!r})"
+                break
+            if board_ids is None or fb in target_set or tb in target_set:
+                for bid in (fb, tb):
+                    if bid not in extract_ids:
+                        extract_ids.append(bid)
 
     extracted: dict[str, dict[str, Any]] = {}
     for bid in extract_ids:
@@ -1073,6 +1532,24 @@ def check_connector_pinmaps(
         j_ctrl_res = _verify_jctrl_interboard(extracted)
 
     sanity_checks = _verify_external_connector_sanity(checked_boards)
+
+    wiring_res: dict[str, Any] | None = None
+    if wiring_load_err is not None:
+        wiring_res = {
+            "status": "FAIL",
+            "cables_checked": 0,
+            "pins_matched": 0,
+            "pins_total": 0,
+            "cables": [],
+            "errors": [wiring_load_err],
+        }
+    elif wiring_data is not None:
+        wiring_res = _verify_wiring_yaml(
+            wiring_data=wiring_data,
+            extracted=extracted,
+            target_ids=target_ids,
+            check_all=(board_ids is None),
+        )
 
     all_errors: list[str] = []
     if j_ctrl_res and j_ctrl_res["status"] != "PASS":
@@ -1093,6 +1570,9 @@ def check_connector_pinmaps(
     for sc in sanity_checks:
         if sc["status"] != "PASS":
             all_errors.append(f"[7c Sanity] {sc['board_id']} {sc['ref']} ({sc['name']}): {sc['detail']}")
+
+    if wiring_res and wiring_res["status"] != "PASS":
+        all_errors.extend([f"[7d Wiring] {e}" for e in wiring_res["errors"]])
 
     # Build per-board Item 7 breakdown for tools/vcheck.py
     per_board_item7: dict[str, dict[str, Any]] = {}
@@ -1152,6 +1632,45 @@ def check_connector_pinmaps(
             ),
         })
 
+        # 7d
+        if wiring_res is not None:
+            b_cables = [
+                c for c in wiring_res["cables"]
+                if c["from_board"] == bid or c["to_board"] == bid
+            ]
+            if wiring_load_err is not None:
+                b_checks.append({
+                    "id": "7d",
+                    "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
+                    "measured": "wiring.yaml 로드 실패",
+                    "limit": "전 핀 100% 일치",
+                    "status": "FAIL",
+                    "detail": wiring_load_err,
+                })
+            elif b_cables:
+                b_w_fail = [c for c in b_cables if c["status"] != "PASS"]
+                m_sum = sum(c["matched_pins"] for c in b_cables)
+                t_sum = sum(c["total_pins"] for c in b_cables)
+                b_checks.append({
+                    "id": "7d",
+                    "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
+                    "measured": f"{len(b_cables)}종 / {m_sum}/{t_sum}핀 일치",
+                    "limit": "전 핀 100% 일치 (누락·오배선 0건)",
+                    "status": "PASS" if not b_w_fail else "FAIL",
+                    "detail": ", ".join(f"{c['id']}({c['matched_pins']}/{c['total_pins']}):PASS" for c in b_cables)
+                    if not b_w_fail
+                    else "; ".join(e for c in b_w_fail for e in c["errors"][:2]),
+                })
+            else:
+                b_checks.append({
+                    "id": "7d",
+                    "name": "배선 조립도(wiring.yaml) ↔ 기판(.kicad_pcb) 핀 일치",
+                    "measured": "해당 없음 (핀 정의 대상 외)",
+                    "limit": "배선 핀 정의 보드 적용",
+                    "status": "PASS",
+                    "detail": "현재 보드를 참조하는 wiring.yaml 핀 목록 없음",
+                })
+
         b_overall = "PASS" if all(c["status"] == "PASS" for c in b_checks) else "FAIL"
         per_board_item7[bid] = {
             "board_id": bid,
@@ -1165,8 +1684,9 @@ def check_connector_pinmaps(
     sanity_passed = sum(1 for s in sanity_checks if s["status"] == "PASS")
 
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated_at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "passed": overall == "PASS",
         "overall": overall,
         "summary": {
             "boards_total": len(boards_cfg),
@@ -1181,11 +1701,16 @@ def check_connector_pinmaps(
             "parity_mismatches": parity_mismatches,
             "sanity_passed": sanity_passed,
             "sanity_total": len(sanity_checks),
+            "wiring_status": wiring_res["status"] if wiring_res else "N/A",
+            "wiring_cables_checked": wiring_res["cables_checked"] if wiring_res else 0,
+            "wiring_pins_matched": wiring_res["pins_matched"] if wiring_res else 0,
+            "wiring_pins_total": wiring_res["pins_total"] if wiring_res else 0,
             "failure_count": len(all_errors),
         },
         "j_ctrl": j_ctrl_res,
         "parity": parity_list,
         "sanity": sanity_checks,
+        "wiring": wiring_res,
         "per_board_item7": per_board_item7,
         "boards": [checked_boards[bid] for bid in target_ids],
         "errors": all_errors,
@@ -1210,11 +1735,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--check-item7",
         action="store_true",
-        help="Run V-check Item 7 (inter-board J_CTRL, .net.xml parity, external connector sanity)",
+        help="Run V-check Item 7 (7a J_CTRL, 7b .net.xml parity, 7c external sanity, 7d wiring.yaml)",
     )
     parser.add_argument(
         "--boards",
         help="Optional comma-separated board IDs (default: all 9 boards from tools/vcheck_boards.json)",
+    )
+    parser.add_argument(
+        "--wiring-yaml",
+        help=f"Optional wiring.yaml path for Item 7d (default: {DEFAULT_WIRING_YAML})",
     )
     parser.add_argument(
         "--out-js",
@@ -1233,7 +1762,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     board_ids = [x.strip() for x in args.boards.split(",") if x.strip()] if args.boards else None
-    report = check_connector_pinmaps(board_ids=board_ids)
+    w_yaml = Path(args.wiring_yaml) if args.wiring_yaml else None
+    report = check_connector_pinmaps(board_ids=board_ids, wiring_yaml_path=w_yaml)
     s = report["summary"]
 
     if not args.no_write_js:
@@ -1249,7 +1779,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"connectors={s['connectors_total']} | pins={s['pins_total']} | "
         f"J_CTRL={s['jctrl_matched_pins']}/{s['jctrl_total_pins']} ({s['jctrl_status']}) | "
         f"parity_verified={s['parity_boards_verified']}/{s['boards_checked']} (mismatches={s['parity_mismatches']}) | "
-        f"sanity={s['sanity_passed']}/{s['sanity_total']}"
+        f"sanity={s['sanity_passed']}/{s['sanity_total']} | "
+        f"wiring7d={s['wiring_pins_matched']}/{s['wiring_pins_total']} ({s['wiring_status']})"
     )
     if not args.no_write_js:
         print(f"  wrote: {args.out_js}")

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>벤치 연결과 케이블 조립도 | ATLAS</title>
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.v1.css">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header class="top">
+  <a href="../../index.html">← EMC 벤치</a>
+  <span class="review-tag">W3 검토용</span>
+  <nav aria-label="문서 목차"><a href="#visual">3D 배선</a><a href="#evidence">핀 대조</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>벤치 연결과 케이블 조립도</h1>
+    <p class="lead">벤치에서 케이블이나 커넥터를 선택하면 연결 정보와 조립도를 확인할 수 있습니다.</p>
+    <p class="meta"><time id="drawing-date"></time> · 벤치 배치 예시 · W3 케이블 길이 가정</p>
+  </section>
+
+  <section id="visual" class="sheet">
+    <h2 class="section-title">3D 배선</h2>
+    <div class="wiring-layout">
+      <div class="viewer">
+        <div class="viewer-controls">
+          <label class="toggle"><input id="public-mode" type="checkbox" checked> 공개용 센서 모형</label>
+          <button type="button" id="reset-camera">시점 초기화</button>
+        </div>
+        <div class="canvas-host" id="canvas-host" role="group" aria-label="EMC 시험 벤치 3D 모델" aria-describedby="view-help">
+          <p id="scene-loading" role="status">벤치 모델을 불러오는 중입니다.</p>
+        </div>
+        <div class="viewer-info">
+          <output id="hover-name" role="status">W3 · 제어기 1 ↔ 전원선 측정기</output>
+          <span id="view-help">드래그 회전 · 휠 또는 두 손가락으로 확대</span>
+        </div>
+        <div class="cable-list" id="cable-list" role="group" aria-label="케이블 선택"></div>
+      </div>
+
+      <aside class="drawing" aria-label="선택한 케이블과 조립도">
+        <div class="drawing-head">
+          <h3 id="selected-title"></h3>
+          <span class="cable-status" id="selected-status"></span>
+        </div>
+        <p id="selected-endpoints" class="endpoints"></p>
+        <p id="selected-summary"></p>
+        <p id="drawing-length" class="length-note"></p>
+        <div id="drawing-content" hidden>
+          <a id="svg-link" class="paper-frame" target="_blank" rel="noopener" aria-label="W3 조립도 확대"></a>
+          <div class="drawing-actions">
+            <a id="pdf-link" class="primary-action" download>PDF로 받기</a>
+            <a id="show-drawing" target="_blank" rel="noopener">도면 확대</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="evidence" class="sheet">
+    <h2 class="section-title">W3 핀 대조</h2>
+    <p id="pin-result"></p>
+    <details>
+      <summary>16개 핀과 두 기판의 신호 이름</summary>
+      <div class="pin-table-wrap">
+        <table class="pin-table">
+          <thead><tr><th scope="col">핀</th><th scope="col">CTRL_1 J2</th><th scope="col">LISN J_CTRL1</th><th scope="col">배선</th></tr></thead>
+          <tbody id="pin-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>부품 자료와 배치 가정</summary>
+      <p>재사용한 기판 모형의 출처는 <a href="../emc-bench-guide-3d/index.html">3차원 제품 보기 및 사용 안내</a>입니다.</p>
+      <p>벤치 위치와 케이블 경로는 배치 예시입니다. W3의 300 ± 10 mm는 조립 길이 가정입니다.</p>
+      <ul id="part-sources"></ul>
+    </details>
+  </section>
+</main>
+<script src="../emc-bench-guide-3d/vendor/three.min.js"></script>
+<script src="../emc-bench-guide-3d/vendor/OrbitControls.js"></script>
+<script src="../emc-bench-guide-3d/vendor/GLTFLoader.js"></script>
+<script src="../emc-bench-guide-3d/models/manifest.js"></script>
+<script src="../emc-bench-guide-3d/models/ctrl.glb.js"></script>
+<script src="../emc-bench-guide-3d/models/lisn.glb.js"></script>
+<script src="../emc-bench-guide-3d/models/isn-t8.glb.js"></script>
+<script src="../emc-bench-guide-3d/models/bms-isn.glb.js"></script>
+<script src="../emc-bench-guide-3d/models/iec100.glb.js"></script>
+<script src="../emc-bench-guide-3d/parts-lib.js"></script>
+<script src="../emc-bench-guide-3d/glb-loader.js"></script>
+<script src="wiring-data.js"></script>
+<script src="wiring.js"></script>
+</body>
+</html>
