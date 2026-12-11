@@ -37,10 +37,10 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done (Addendum 3 rev) |
 | P4 | Design numbers table (approved 2026-12-11 + Addendum 3 unified ISN_T8) | – | `design/design.md` | Gemini | done |
-| P2 | BOM v2.1 + RFQ (R1 ②안 + Addendum 3 unified ISN_T8, no Opt.B) | G4, P3-rev | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress (v2.1 rev) |
+| P2 | BOM v2.1 + RFQ (R1 ②안 + Addendum 3 unified ISN_T8, no Opt.B) | G4, P3-rev | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (v2.1 rev) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2; v2.1 pending P2-rev2) |
+| D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (v2.1 rev) |
 | D4 | 3D usage guide (Addendum 3 + Update 2: LISN 2 scenes, unified ISN_T8, dual PC, public sensor switch) | – | `doc/reports/emc-bench-guide-3d/` | GPT + Gemini | done (sample rev2; rest after owner check) |
 | H1 | LISN schematic + layout (60 V/2.5 A + 2 oz vs 1 oz calc → R2) | P4, R1 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | blocked (R2 검토 필요: L3 +/−선 선택) |
 | H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | GPT (H2-A) + Gemini (H2-B) | in_progress (split H2-A/H2-B) |
