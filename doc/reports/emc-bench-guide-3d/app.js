@@ -45,9 +45,9 @@
     { id: 'comb', aliases: ['comb', 'comb-gen'], name: '콤 제너레이터 (일정 간격 기준 신호원)', shortName: '콤 제너레이터', sizeMm: '75 × 55 mm', specIds: 'C1–C4, U1–U4', panelNote: '판넬 1 (4층 구리 1 oz · 12월 말 발송)', boards: [{ label: 'COMB 75×55', w: 75, d: 55 }], summary: '일정한 간격의 주파수를 내보내 측정 장비가 제대로 동작하는지 스스로 점검하게 해 주는 신호원입니다.' }
   ];
   var ROADMAP_SCENES = [
-    { id: 'scene-lisn-safety', aliases: ['scene-lisn-safety'], name: '전원선 처음 한 번: 감쇠기 안전 확인', previewProduct: 'lisn', specIds: 'L1, L5, S1', summary: '처음 연결할 때만 20 dB 감쇠기 두 개(합계 40 dB)를 거쳐 순간 과전압이 분석기(LibreVNA) 입력 한도(−5 dBm) 아래인지 확인하는 순서입니다. 외장 리미터는 겹쳐 쓰지 않습니다.' },
-    { id: 'scene-lisn-normal', aliases: ['scene-lisn-normal'], name: '전원선 평소 측정: 측정 포트 직결', previewProduct: 'lisn', specIds: 'L1–L6', summary: '안전 확인을 마친 뒤 평소 측정에서는 전원선 측정기(LISN) 출력 단자에서 분석기(LibreVNA)로 50 Ω 동축 케이블 1개로 직결하고, 측정용 PC 1대가 분석기와 제어 보드를 USB 2가닥으로 함께 제어합니다.' },
-    { id: 'scene-isn', aliases: ['scene-isn', 'scene-isn-t8', 'scene-isnt8'], name: '이더넷 통신선 측정 (크레인 2쌍 모드)', previewProduct: 'isn-t8', specIds: 'I1–I4, I6, S1', summary: '크레인 센서와 크레인 제어반 PC 사이 100메가 이더넷 선에 통합 측정기(ISN_T8)를 2쌍 모드로 끼우고, 측정용 데스크톱 PC 1대가 USB 2가닥으로 분석기와 제어 보드를 함께 제어하며 잡음을 잽니다.' },
+    { id: 'scene-lisn-safety', aliases: ['scene-lisn-safety'], name: '처음 연결 시 감쇠기 안전 확인 (전원선 40 dB)', previewProduct: 'lisn', specIds: 'L1, L5, S1', summary: '처음 연결할 때만 20 dB 감쇠기 두 개(합계 40 dB)를 거쳐 순간 과전압이 분석기(LibreVNA) 입력 한도(−5 dBm) 아래인지 확인하는 순서입니다. 외장 리미터는 겹쳐 쓰지 않습니다.' },
+    { id: 'scene-lisn-normal', aliases: ['scene-lisn-normal'], name: 'LISN 센서 단품 시험 (평소 직결 측정)', previewProduct: 'lisn', specIds: 'L1–L6', summary: '안전 확인을 마친 뒤 평소 측정에서는 전원선 측정기(LISN) 출력 단자에서 분석기(LibreVNA)로 50 Ω 동축 케이블 1개로 직결하고, 측정용 PC 1대가 분석기와 제어 보드를 USB 2가닥으로 함께 제어합니다.' },
+    { id: 'scene-isn', aliases: ['scene-isn', 'scene-isn-t8', 'scene-isnt8'], name: '크레인 시스템 시험 (통합 이더넷 2쌍 · 이중 PC)', previewProduct: 'isn-t8', specIds: 'I1–I4, I6, S1', summary: '크레인 센서와 크레인 제어반 PC 사이 100메가 이더넷 선에 통합 측정기(ISN_T8)를 2쌍 모드로 끼우고, 측정용 데스크톱 PC 1대가 USB 2가닥으로 분석기와 제어 보드를 함께 제어하며 잡음을 잽니다.' },
     { id: 'scene-probe', aliases: ['scene-probe'], name: '근접장 프로브로 위치 찾기', previewProduct: 'probe-preamp', specIds: 'P1–P5', summary: '근접장 탐침(프로브)으로 보드 위를 천천히 훑어 잡음이 가장 센 위치를 찾는 순서입니다.' },
     { id: 'scene-comb', aliases: ['scene-comb'], name: '콤 제너레이터로 자가 점검', previewProduct: 'comb', specIds: 'C1–C4', summary: '측정 전에 일정 간격 기준 신호원(콤 제너레이터)으로 분석기와 케이블 경로가 정상인지 확인하는 순서입니다.' },
     { id: 'scene-coil', aliases: ['scene-coil'], name: '코일 측정 지그로 인덕턴스 확인', previewProduct: 'coil-jig', specIds: 'S2', summary: '지그를 교정한 뒤 공심 코일을 올려 2.25–2.75 µH 범위인지 확인하는 순서입니다.' },
@@ -727,9 +727,18 @@
     if (!ui.stageHead) return;
     var c = state.current;
     var isKicad = !!(result && result.source === 'kicad-gltf');
+    var isSceneKicad = !!(result && result.source === 'scene-kicad');
     if (ui.stageModelPill) {
-      ui.stageModelPill.textContent = isKicad ? '■ KiCad 실물 모델' : '□ 형태 예시 모델';
-      ui.stageModelPill.className = 'stage-pill ' + (isKicad ? 'is-kicad' : 'is-example');
+      if (isKicad) {
+        ui.stageModelPill.textContent = '■ KiCad 실물 모델';
+        ui.stageModelPill.className = 'stage-pill is-kicad';
+      } else if (isSceneKicad) {
+        ui.stageModelPill.textContent = '■ KiCad 실물 보드 포함 장면';
+        ui.stageModelPill.className = 'stage-pill is-kicad';
+      } else {
+        ui.stageModelPill.textContent = state.kind === 'scene' ? '□ 작업대 형태 예시 장면' : '□ 형태 예시 모델';
+        ui.stageModelPill.className = 'stage-pill is-example';
+      }
     }
     if (state.kind === 'product' && c) {
       var st = getBoardStatus(c.def.id);
@@ -763,9 +772,10 @@
     var srcText;
     if (!result) srcText = '3D 그림 없음';
     else if (result.source === 'kicad-gltf') srcText = 'KiCad 10.0 실물 3D 모델 (GLB 메시 ' + (state.lastGlbMeshCount || 0) + '개 · M3 스페이서 15 mm)';
+    else if (result.source === 'scene-kicad') srcText = '작업대 사용 장면 3D (KiCad 실물 보드 메시 ' + (state.lastGlbMeshCount || 0) + '개 포함 · M3 스페이서 15 mm)';
     else if (result.source === 'placeholder') srcText = '설계 전 크기 예시 (M3 스페이서 15 mm)';
-    else srcText = state.kind === 'scene' ? '작업대 형태 예시 3D (코드 생성)' : '형태 예시 3D 모델 (코드 생성)';
-    ui.badge.appendChild(el('span', 'badge-dot', result && result.source === 'kicad-gltf' ? '■' : '□'));
+    else srcText = state.kind === 'scene' ? '작업대 형태 예시 3D (코드 생성 · M3 스페이서 15 mm)' : '형태 예시 3D 모델 (코드 생성 · M3 스페이서 15 mm)';
+    ui.badge.appendChild(el('span', 'badge-dot', result && (result.source === 'kicad-gltf' || result.source === 'scene-kicad') ? '■' : '□'));
     ui.badge.appendChild(doc.createTextNode(' 현재 표시: ' + srcText));
     if (state.kind === 'product') {
       var meta = window.GUIDE3D_GLB && window.GUIDE3D_GLB.getMeta(km.glbId || c.def.id);
@@ -990,7 +1000,17 @@
     var job;
     try {
       if (item.ready && kind === 'product') job = loadBoardModel(item.data, state.preferExample);
-      else if (item.ready) job = Promise.resolve().then(function () { var r = normalizeBuild(item.data.build(THREE, PARTS, { sensorMode: state.sensorMode })); r.source = 'procedural'; r.glbMeshCount = 0; return r; });
+      else if (item.ready) {
+        job = Promise.resolve().then(function () {
+          return item.data.build(THREE, PARTS, { sensorMode: state.sensorMode });
+        }).then(function (raw) {
+          var r = normalizeBuild(raw);
+          r.source = raw.source || 'procedural';
+          r.glbMeshCount = raw.glbMeshCount || 0;
+          r.note = raw.note || '';
+          return r;
+        });
+      }
       else {
         var pdef = kind === 'product' ? item.def : findDef(ROADMAP_PRODUCTS, item.def.previewProduct);
         job = Promise.resolve(buildPlaceholder(pdef || item.def, item.def.name));

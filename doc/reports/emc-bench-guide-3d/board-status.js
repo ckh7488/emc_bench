@@ -12,17 +12,17 @@ window.GUIDE3D_BOARD_STATUS = {
     "lisn": {
       status: "재작업 중",
       modelKind: "kicad",
-      note: "2차 검토 조건부 통과 — +선·−선 개별 선택 릴레이 및 16핀 제어 헤더 재작업 반영 중 (현재 표시는 2차 검토본 실물)"
+      note: "R2 5모드·16핀 헤더·1 oz 적층 완료 — Claude EMC 검토(공심 코일 마디 대지 용량 0.5 pF 이하 구리 금지) 반영 중"
     },
     "isn-t8": {
-      status: "배치 완료",
+      status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "4쌍·2쌍 통합 보드 KiCad 배치·검증 완료 (16핀 제어 헤더 정합 중)"
+      note: "4쌍·2쌍 통합 보드(16핀 제어 헤더 정합 완료) KiCad 배치·검증 및 Claude EMC 검토 통과"
     },
     "bms-isn": {
-      status: "배치 완료",
+      status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "2선 통신선 측정기 KiCad 배치 및 RS-485 직류 부하 검증 완료"
+      note: "2선 통신선 측정기 KiCad 배치·RS-485 직류 부하 검증 및 Claude EMC 검토 통과"
     },
     "limiter": {
       status: "Claude 검토 통과",
@@ -45,19 +45,19 @@ window.GUIDE3D_BOARD_STATUS = {
       note: "판넬 2 교정 지그 2종(L-패드·OSL) Claude 검토 통과 · 판넬 1 발룬/SOLT는 설계 전(형태 예시)"
     },
     "ctrl": {
-      status: "설계 전",
-      modelKind: "example",
-      note: "공통 2층 USB 제어 보드(16핀 제어 헤더) 신규 설계 진행 중"
+      status: "배치 완료",
+      modelKind: "kicad",
+      note: "공통 2층 USB 제어 보드(60×45 mm, 16핀 제어 헤더·TBD62003 7채널) KiCad 실물 배치·ERC/DRC 0건 완료"
     },
     "probe-preamp": {
       status: "설계 전",
       modelKind: "example",
-      note: "판넬 1(12월 말 발송) — 형태 예시 예정"
+      note: "판넬 1(12월 말 발송) — 근접장 프로브 4종·프리앰프·교정 선로·L자 좌표 자 형태 예시 표시 중"
     },
     "comb": {
       status: "설계 전",
       modelKind: "example",
-      note: "판넬 1(12월 말 발송) — 형태 예시 예정"
+      note: "판넬 1(12월 말 발송) — USB-C·버튼·차폐 캔 콤 제너레이터 형태 예시 표시 중"
     }
   }
 };

@@ -118,7 +118,7 @@
 
   const boardSize = { wMm: 175, dMm: 125 };
   const boardSilk = { silkTitle: "LISN MAIN 175×125", silkWarn: "MAX 60 V DC / 2.5 A" };
-  const standoffHeightMm = 8;
+  const standoffHeightMm = 15;
   const pcbThicknessMm = 1.6;
   const boardFront = boardSize.dMm / 20;
   const supplyJackX = -6.35;
@@ -272,7 +272,7 @@
     const top = board.userData.boardTopY || 0.96;
     addFrontSilk(THREE, board, top);
     addPart(PARTS, group, highlightMap, board, "lisn-board", "전원선 노이즈 측정 보드 (LISN_MAIN)",
-      "175 × 125 mm 기판을 접지면과 연결하고 모서리 네 곳에서 8 mm 높이로 지지합니다.", "최대 직류 60 V / 2.5 A");
+      "175 × 125 mm 기판을 접지면과 연결하고 모서리 네 곳에서 15 mm 황동 스페이서로 지지합니다.", "최대 직류 60 V / 2.5 A · 기준판 M3 스페이서 ≥ 15 mm");
     const mounted = (part, x, z, blockId, id, name, role, caution = "", yaw = 0) =>
       addPart(PARTS, group, highlightMap, position(part, x, top, z, yaw), id, name, role, caution, blockId);
 
@@ -533,12 +533,13 @@
       "최대 직류 60 V / 2.5 A");
 
     const psu = instrument({
-      wMm: 112, dMm: 103, hMm: 51, bodyColor: 0x596870, accentColor: 0x172e33, frontText: "직류 전원"
+      wMm: 112, dMm: 103, hMm: 51, bodyColor: 0x596870, accentColor: 0x172e33, frontText: "24 V 전원 LRS-24"
     }, -19.4, -1.0);
     const psuPos = instrumentPort(psu, 0, [3.24, 1.75, 6.35]);
     const psuNeg = instrumentPort(psu, 1, [4.76, 1.75, 6.35]);
-    add(psu, "dc-psu", "직류 전원 장치", "시험 대상 장비에 직류 전원을 공급합니다.",
-      "최대 60 V / 2.5 A입니다. 1월 시험은 24 V로 진행합니다.");
+    add(psu, "dc-psu", "직류 전원 장치 (24 V · LRS-24-350 · 센서와 분리 배치)",
+      "시험 대상 센서와 물리적으로 분리되어 왼쪽에 놓인 외부 직류 전원 장치입니다. LISN을 거쳐 센서에 전원을 공급합니다.",
+      "LISN 정격은 최대 60 V / 2.5 A이며, 1월 시험은 사내 보유 24 V 전원(LRS-24-350)으로 진행합니다.");
 
     add(position(createCraneControlPc(THREE), 12.0, 0, -17.4), "crane-control-pc",
       "크레인 제어반 PC · 충돌방지 PC", "시험 대상 쪽 제어반에 장착해 크레인의 충돌방지 기능을 구동합니다.");
@@ -623,8 +624,8 @@
       ...sensorApproach(-1)
     ], 1.55, colors.black);
     cable("cable-control", "측정 보드 제어 연결선", "전압·전류·온도 신호와 릴레이 제어를 두 기판 사이에 전달합니다.", [
-      [controlX, lisn.top + 0.38, lisnZ + controlZ], [controlX, 1.79, -7.25],
-      [controlX, 1.77, -8.58], [controlX, ctrlTop + 0.38, ctrlZ + 1.79]
+      [controlX, lisn.top + 0.38, lisnZ + controlZ], [controlX, lisn.top + 0.48, -7.25],
+      [controlX, lisn.top + 0.46, -8.58], [controlX, ctrlTop + 0.38, ctrlZ + 1.79]
     ], 1.20, 0x737879);
     const usbColor = 0x455c70;
     const pcCtrlPoint = usbMatingPoint(pc.ctrlUsb);
@@ -699,7 +700,7 @@
 
   window.GUIDE3D_SCENES.push({
     id: "scene-lisn-safety",
-    name: "LISN 처음 한 번: 감쇠기 거쳐 안전 확인",
+    name: "처음 연결 시 감쇠기 안전 확인 (전원선 40 dB)",
     status: "ready",
     specIds: "L1, L5, S1",
     summary: "전원선 노이즈 측정 보드(LISN) 안에서 순간적으로 큰 신호를 제한합니다. 처음 연결할 때만 20 dB 감쇠기 두 개(합계 40 dB)를 거쳐 분석기(LibreVNA)에 들어갈 신호를 확인합니다.",
@@ -741,7 +742,7 @@
 
   window.GUIDE3D_SCENES.push({
     id: "scene-lisn-normal",
-    name: "LISN 평소 측정: 측정 포트 → LibreVNA 직결",
+    name: "LISN 센서 단품 시험 (평소 직결 측정)",
     status: "ready",
     specIds: "L1–L6",
     summary: "전원선 노이즈 측정 보드(LISN)의 나사식 동축 단자(SMA)에서 50 Ω 동축 케이블 하나로 분석기(LibreVNA)에 바로 연결합니다. 순간적으로 큰 신호는 보드 안의 보호 회로에서 제한합니다.",

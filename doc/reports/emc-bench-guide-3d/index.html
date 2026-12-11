@@ -11,7 +11,7 @@
 <body>
 <header class="top">
   <a href="../../index.html" aria-label="목록으로 돌아가기">← EMC 벤치</a>
-  <span class="review-tag">EMC 벤치 · KiCad 실물 1단계 2026-12-11</span>
+  <span class="review-tag">EMC 벤치 · 전체 10제품·7장면 완료 2026-12-11</span>
   <nav aria-label="문서 목차"><a href="#viewer">3D 보기</a><a href="#howto">조작법</a><a href="#detail">교체 방법·근거</a></nav>
 </header>
 <main>
@@ -26,7 +26,7 @@
 <section class="intro">
   <h1>3차원 제품 보기 및 사용 안내</h1>
   <p class="lead">EMC 벤치(전자파 잡음 측정 장비 묶음)의 보드를 돌려 보며 부품과 회로를 확인하고, 실제로 어떤 순서로 연결해 쓰는지 단계별로 따라가는 페이지입니다.</p>
-  <p class="meta">작성 2026-12-11 · 작성 AI · 기준 문서 설계 요구사항(spec/spec.md), 판넬 배치표(ai/work/P3.md), 보드 상태(board-status.js) · 상태: 판넬 2 KiCad 실물 7종 반영 + 사용 장면 3종</p>
+  <p class="meta">작성 2026-12-11 · 작성 AI · 기준 문서 설계 요구사항(spec/spec.md), 판넬 배치표(ai/work/P3.md), 보드 상태(board-status.js) · 상태: 10/10 제품(KiCad 실물 7종 + 형태 예시 3종) + 7/7 사용 장면 전체 반영</p>
 </section>
 
 <section id="viewer" class="sheet">
@@ -173,7 +173,7 @@
     <summary>데이터 상태</summary>
     <ul class="small">
       <li>판넬 2 보드 7종(<code>LISN</code>, <code>ISN_T8</code>, <code>BMS_ISN</code>, <code>Limiter2</code>, <code>IEC100_Term</code>, <code>CoilJig</code>, <code>L-패드·OSL</code>): <strong>KiCad 10.0 실물 3D 내보내기</strong> (LISN은 2차 검토본 실물이며 재작업 중).</li>
-      <li>설계 전 보드 3종(<code>CTRL</code>, <code>근접장 프로브·증폭기</code>, <code>콤 제너레이터</code>) 및 작업대 사용 장면 3종: <span class="unverified">형태 예시</span>.</li>
+      <li>설계 전 보드 3종(<code>CTRL</code>, <code>근접장 프로브·증폭기</code>, <code>콤 제너레이터</code>) 및 작업대 사용 장면 7종(코일 지그·발룬 검증 장면은 KiCad 실물 보드 포함): <span class="unverified">형태 예시</span>.</li>
       <li>측정값: 이 페이지에는 실측 결과가 없습니다. 장비 화면의 그림은 예시이며 실제 제작·측정은 2027년 1월 예정(<span class="unverified">[미검증]</span>)입니다.</li>
     </ul>
   </details>
@@ -192,12 +192,15 @@
 <script src="models/lpad.glb.js"></script>
 <script src="models/osl.glb.js"></script>
 <script src="models/coil-jig.glb.js"></script>
+<script src="models/ctrl.glb.js"></script>
 <script src="parts-lib.js"></script>
 <script src="glb-loader.js"></script>
 <script src="sensor-pala720.js"></script>
 <script src="sample-lisn.js"></script>
 <script src="sample-isn.js"></script>
 <script src="products-panel2.js"></script>
+<script src="products-panel1.js"></script>
+<script src="scenes-extra.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
