@@ -130,7 +130,7 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - The leader's `consolidated_bom.csv` never reached this repo.
 
 **Panels & Assembly (R1 ②안 + Addendum 3 unified ISN confirmed 2026-12-11)**
-- P2 (12/17 send, 2L **2 oz baseline + 1 oz comparison quote per H1 thermal calc**, **shrunk to `304 × 295 mm` via `P3-rev`**, 11 outlines / 9 unique models, **3×3 = 9 panels/980 mm sheet** vs prior 6):
+- P2 (12/17 send, 2L **2 oz / 1 oz owner chooses after seeing vendor quote delta — 1 oz also acceptable at ΔT ≈ 11.06 °C @ 2.5 A per R2**, **shrunk to `304 × 295 mm` via `P3-rev`**, 11 outlines / 9 unique models, **3×3 = 9 panels/980 mm sheet** vs prior 6):
   - **Vendor-assembled left zone (SMT + THT, 5 active units, 4 models)**: `LISN_MAIN` (175×125), **unified `ISN_T8` (145×100 mm, PC-switched 4-pair/2-pair mode; `ISN_T4` and `CTRL_3` DELETED!)**, `BMS_ISN` (80×55), `CTRL_1` (60×45, LISN), `CTRL_2` (60×45, unified ISN).
   - **Bare PCB + loose parts right zone (owner self-solders, 6 passive jig units, 5 models; 3 mm continuous vertical routing gap `x = 194–197 mm`)**: `150_50_LPad_x2`, `OSL_StarJig`, `IEC100_Term` (with baseline 20 dB ×2 attenuators for S1, 2512 2 W resistors + 4 SMA), `Limiter2_1`, `Limiter2_2`, `CoilJig`.
   - **Option A (+injection kit, quote only)**: `324 × 310 mm`, 14 outlines / 12 models, continuous vertical separation `x = 187–190 mm` (left 5 vendor SMT+THT / right 9 bare + loose), ALSO `3×3 = 9 panels/980 mm sheet` (2 mm horizontal margin — confirm with vendor).
@@ -147,8 +147,12 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - Injection kit remains **Option A quote only** (owner decides after quote).
 - Target vendors (owner sends Mon 12/14): **KMT (1st)**, **디바이스마트**, **아이씨뱅큐**. Quote options: (1) P2 active THT loose-parts delta, (2) P2 2 oz vs 1 oz copper prices, (3) Option A injection kit; separate line items for model-count fee, setup fee, and stencil.
 
-**Frozen 2×6 (12-pin, 2.54 mm) `J_CTRL` interface contract (`H1`, `H2`, `CTRL_1/2`)**
-- `1: +5V_VBUS` · `2: GND` · `3: +3V3` · `4: GND` · `5: RLY_1` (LISN G2RL 5/50 µH; ISN G6K_1 data/shield) · `6: RLY_2` (LISN HF3_A CM/DM; ISN G6K_2 data/shield) · `7: RLY_3` (LISN HF3_B +/-; **ISN 4-pair/2-pair mode — 4× DPDT coils parallel, OFF=2-pair**) · `8: RLY_4` (spare) · `9: ADC_V` (LISN 0–70 V) · `10: ADC_I` (LISN INA241A3) · `11: ADC_T1` (LISN NTC1) · `12: ADC_T2` (LISN NTC2). Relay coils wire `+5V_VBUS → RLY_n` (`TBD62003` open-drain sink), so unpowered/unplugged = all coils OFF.
+**Frozen 2×8 (16-pin, 2.54 mm) `J_CTRL` interface contract (upgraded from 2×6 at R2 2026-12-11; pins 1–12 unchanged for `ISN_T8`)**
+- `1: +5V_VBUS` · `2: GND` · `3: +3V3` · `4: GND` · `5: RLY_1` (LISN G2RL 5/50 µH; ISN G6K_1 data/shield) · `6: RLY_2` (LISN HF3_A CM; ISN G6K_2 data/shield) · `7: RLY_3` (LISN HF3_B DM; **ISN 4-pair/2-pair mode — 4× `IM03GR` coils parallel, OFF=2-pair**) · `8: RLY_4` (spare) · `9: ADC_V` (LISN 0–70 V; ISN NC) · `10: ADC_I` (LISN INA241A3; ISN NC) · `11: ADC_T1` (LISN NTC1; ISN NC) · `12: ADC_T2` (LISN NTC2; ISN NC) · **`13: RLY_5` (LISN `LINE_MODE`: `K_LINE` G6K + `K_OUT` HF3 parallel; ISN NC)** · **`14: RLY_6` (LISN `PM_SEL`: `K_PM` G6K +/− select; ISN NC)** · **`15: GND`** · **`16: RLY_7` (spare `TBD62003` ch7; NC on LISN & ISN)**. Relay coils wire `+5V_VBUS → RLY_n` (`TBD62003` open-drain sink), so unpowered/unplugged = all coils OFF.
+
+**Deferred `[보류]` items (R2 2026-12-11)**
+- `[보류]` LISN 60 VDC fuse interrupt rating (`0215005.MXP`) check → defer until 60 V test phase.
+- `[보류]` LISN SMA launch CPWG final trace-width verification → defer until PCB vendor stackup reply.
 
 **Cost estimate (pre-CO-1)**
 - VAT-incl: 2.63–4.38M, mid ≈ 3.50M.
@@ -284,3 +288,10 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
   - **Independent `kicad-cli` 10.0.0 verification**: **0 ERC errors/warnings, 0 DRC errors/warnings, 0 unconnected items, 0 schematic–PCB parity issues**, 0 `.lck` files, `< 0.01 mm` intra-pair breakout skew, local `B.Cu` keepout under `CM_NODE`, and both EUT/AE `"PoE 금지"` silk markings verified in silkscreen plot.
   - **Exact Addendum 3 + G4 compliance**: 4× `IM03GR` in `P3`'s `72×22 mm` zone (`9.50 mm` courtyard spacing) + local `S1B-13-F` on `RLY_3` (Pin 7), 2× `G6K-2F-RF-DC5` data/shield relays (`RLY_1/RLY_2`) with 49.9 Ω unselected termination, unpowered default = **2-pair Data mode**, BOTH modes calculate **`150.5 Ω` / `9.57 dB`** (`Vr/Ve = 0.33223`), and `CTRL_2` VBUS = **`188.9 mA` typ / `223.3 mA` max** (`276.7 mA` headroom under 500 mA).
   - **Flagged for R2/R3**: Check 1 GbE connector grade (`RJHSE5380` rated 100BASE-T, `1984633` rated 100 Mbit/s — verify whether to test in Jan or swap same-footprint Cat5e/Cat6 shielded RJ45 before R3).
+- **D3-rev (v2.1)** (GPT 6.2 sol xhigh via CLI): Updated `doc/reports/emc-bench-bom/` to default to BOM v2.1 (84 rows, 480 pcs, `$720.78`, vendor 184 / `$308.15` vs loose 296 / `$412.63` delivery filter, 0 Option B mentions in v2.1, 700k setup scenarios, preserving v1 & v2 snapshots + diffs). Verified via Python `Decimal`, `node --check`, and Chrome `file://` (0 console errors, 0 external requests, 6 viewport widths).
+- **R2 Conditional Pass (2026-12-11, Claude R2 + 민서)**: `H1(LISN)` passes conditionally once **L3 `+선`/`−선` individual selection** is added (`spec/spec.md` L3 unchanged):
+  1. Add `K_LINE` (`G6K-2F-RF-DC5` DPDT ×1: Pole 1 `+선` NC→Hybrid A / NO→P; Pole 2 `−선` NC→Hybrid B / NO→N; unpowered=Hybrid), `K_PM` (`G6K-2F-RF-DC5` DPDT ×1: selects P or N to Direct Bus while terminating the unselected line in `49.9 Ω`), and `K_OUT` (TE HF3 `1462051-2` ×1: selects Hybrid Bus vs Direct Bus → Limiter → SMA, preserving existing `K3/K4` CM/DM HF3 and unpowered SMA 50 Ω U4). Drive `K_LINE`+`K_OUT` on `RLY_5` (`LINE_MODE`) and `K_PM` on `RLY_6` (`PM_SEL`). Verify 4 modes, unselected 50 Ω, unpowered SMA 50 Ω via netlist + S11 calc, and verify `CTRL_1` worst-case USB VBUS < 500 mA.
+  2. Upgrade common `J_CTRL` header `2×6 (12-pin) → 2×8 (16-pin)` (`RLY_5`, `RLY_6`, `GND`, `RLY_7` on pins 13–16; `ISN_T8` keeps pins 1–12 unchanged, upgrades mating header to 2×8; reflected in new common `CTRL_1/2` board `hw/ctrl/`).
+  3. Panel 2 copper `2 oz / 1 oz`: owner chooses after seeing vendor quote difference (`1 oz` also acceptable at ΔT ≈ `11.06 °C` @ 2.5 A).
+  4. Deferred `[보류]`: 60 VDC fuse interrupt rating (until 60 V test) and SMA launch CPWG (until vendor stackup reply).
+  5. Update BOM (`ai/bom_v2.csv`) & Mon 12/14 RFQ (`ai/work/P2_rfq.txt`) with `+2 G6K-2F-RF-DC5`, `+1 HF3`, `16-pin headers` (≈ `+13만 원`), then refresh `D3` BOM web page.

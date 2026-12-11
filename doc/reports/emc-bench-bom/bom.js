@@ -10,6 +10,11 @@
     inject_kit: "주입 키트"
   };
   const PANELS = { P1: "판넬 1", P2: "판넬 2", BOTH: "양쪽", loose: "별도 구매·미실장" };
+  const DELIVERY = { vendor: "업체 실장", loose: "미실장 동봉" };
+  const VENDOR_BOARDS = { LISN_MAIN: "LISN", CTRL_1: "LISN", ISN_T8: "ISN", BMS_ISN: "ISN", CTRL_2: "ISN" };
+  const PANEL_2_BOARDS = new Set([
+    ...Object.keys(VENDOR_BOARDS), "Limiter2_1", "Limiter2_2", "150_50_LPad_x2", "OSL_StarJig", "IEC100_Term", "CoilJig"
+  ]);
   const FLAGS = {
     fix: { symbol: "!", label: "반드시 수정" },
     check: { symbol: "?", label: "확인 필요" },
@@ -32,55 +37,95 @@
   const won = amount => `${budgetAmount(amount)}만 원`;
   const amountFromUsd = value => Math.round(Number(value) * DOLLAR_SCALE);
   const searchable = value => value.normalize("NFKC").toLowerCase();
+  const parseAllocation = text => text ? Object.fromEntries(text.split(";").filter(Boolean).map(entry => {
+    const [key, count] = entry.split(":");
+    return [key, Number(count)];
+  })) : {};
   const groupCodes = Object.keys(GROUPS);
   const comparisonFields = [
     ["품번", row => row.mpn],
     ["설명", row => row.description],
     ["외형 규격", row => row.package],
     ["실장 방식·판넬", row => row.assembly],
-    ["조달 기록", row => row.source_stock],
+    ["조달 기록", row => row.source_stock.replace(/\s*\[unverified\]/gi, "")],
     ["단가", row => row.price],
     ["규격 수", row => Number(row.n_values)],
     ["묶음별 배정", row => groupCodes.map(group => row.allocation[group] ?? 0).join("/")],
     ["수량", row => row.quantity],
-    ["개당 수삽 핀", row => Number(row.tht_pins_per_unit)]
+    ["개당 수삽 핀", row => Number(row.tht_pins_per_unit)],
+    ["기판별 배정", row => row.board_usage],
+    ["업체 실장", row => row.vendorQty],
+    ["미실장 동봉", row => row.looseQty]
   ];
 
-  function groupAmounts(rows) {
+  function groupQuantity(row, group, delivery) {
+    const total = row.allocation[group] ?? 0;
+    const vendor = row.vendorByGroup[group] ?? 0;
+    if (delivery === "vendor") return vendor;
+    if (delivery === "loose") return total - vendor;
+    return total;
+  }
+
+  function groupAmounts(rows, delivery) {
     return Object.fromEntries(groupCodes.map(group => [
-      group, rows.reduce((amount, row) => amount + (row.allocation[group] ?? 0) * row.price, 0)
+      group, rows.reduce((amount, row) => amount + groupQuantity(row, group, delivery) * row.price, 0)
     ]));
   }
 
   const versions = window.BOM_VERSIONS.map(version => {
     const rows = version.rows.map(row => {
       const reviewNotes = row.notesKo ?? row.notes ?? [];
+      const boardUsage = parseAllocation(row.board_usage);
+      const vendorQty = row.vendor_asm_qty == null ? null : Number(row.vendor_asm_qty);
+      const looseQty = row.loose_qty == null ? null : Number(row.loose_qty);
+      const vendorByGroup = {};
+      const panels = new Set();
+      for (const [name, count] of Object.entries(boardUsage)) {
+        const boards = name.split("+");
+        for (const board of boards) panels.add(PANEL_2_BOARDS.has(board) ? "P2" : "P1");
+        // Board assignments scope group totals. Fully loose rows include the LISN fuse.
+        const vendorGroup = VENDOR_BOARDS[boards[0]];
+        if (vendorQty > 0 && vendorGroup) vendorByGroup[vendorGroup] = (vendorByGroup[vendorGroup] ?? 0) + count;
+      }
+      const historicalPanel = row.assembly === "DNP-Loose" ? "loose" : row.assembly.split("-").at(-1);
       return {
         ...row,
         reviewNotes,
         price: amountFromUsd(row.unit_usd),
         quantity: Number(row.qty_total),
-        allocation: Object.fromEntries(row.qty_by_group.split(";").filter(Boolean).map(entry => {
-          const [group, count] = entry.split(":");
-          return [group, Number(count)];
-        })),
-        panel: row.assembly === "DNP-Loose" ? "loose" : row.assembly.split("-").at(-1),
-        searchText: searchable([row.id, row.mpn, row.nameKo, row.description, ...reviewNotes].join(" "))
+        allocation: parseAllocation(row.qty_by_group),
+        boardUsage,
+        panel: panels.size > 1 ? "BOTH" : [...panels][0] ?? historicalPanel,
+        vendorQty,
+        looseQty,
+        vendorByGroup,
+        searchText: searchable([row.id, row.mpn, row.nameKo, row.description, ...Object.keys(boardUsage), ...reviewNotes].join(" "))
       };
     });
-    const counts = { quantity: 0, total: 0, smt: 0, thtPins: 0, loose: 0 };
+    const counts = {
+      quantity: 0, total: 0, smt: 0, thtPins: 0, loose: 0,
+      vendorQty: 0, vendorTotal: 0, looseQty: 0, looseTotal: 0
+    };
     for (const row of rows) {
       counts.quantity += row.quantity;
       counts.total += row.price * row.quantity;
-      if (row.assembly.startsWith("SMT-")) counts.smt += row.quantity;
-      counts.thtPins += row.quantity * Number(row.tht_pins_per_unit);
-      if (row.panel === "loose") counts.loose += row.quantity;
+      if (row.vendorQty === null) {
+        if (row.assembly.startsWith("SMT-")) counts.smt += row.quantity;
+        counts.thtPins += row.quantity * Number(row.tht_pins_per_unit);
+        if (row.panel === "loose") counts.loose += row.quantity;
+      } else {
+        counts.vendorQty += row.vendorQty;
+        counts.vendorTotal += row.vendorQty * row.price;
+        counts.looseQty += row.looseQty;
+        counts.looseTotal += row.looseQty * row.price;
+      }
     }
     const groupTotals = groupAmounts(rows);
     return {
       ...version,
       rows,
       ...counts,
+      hasDeliverySplit: rows.every(row => row.vendorQty !== null && row.looseQty !== null),
       groupTotals,
       chartMax: Math.max(...Object.values(groupTotals))
     };
@@ -94,10 +139,13 @@
   const groupFilter = byId("group-filter");
   const statusFilter = byId("status-filter");
   const panelFilter = byId("panel-filter");
+  const deliveryFilter = byId("delivery-filter");
   const searchFilter = byId("search-filter");
+  const selectFilters = [groupFilter, statusFilter, panelFilter, deliveryFilter];
   const resetFilters = byId("reset-filters");
   const tableFrame = byId("table-frame");
   const tableBody = byId("part-rows");
+  const splitColumns = document.querySelectorAll(".split-column, .split-heading");
 
   function element(tag, value = "", className = "") {
     const node = document.createElement(tag);
@@ -122,23 +170,58 @@
     return statNode;
   }
 
-  function summaryRow(label, values, detail) {
+  function summaryRow(label, values) {
     const row = element("tr");
     const heading = element("th", label);
     heading.scope = "row";
-    if (detail) heading.append(element("span", detail, "scenario-detail"));
     row.append(heading, ...values.map(value => element("td", value, "numeric")));
     return row;
   }
 
   function renderBudget() {
     const scenarios = current.budgetScenarios ?? [];
+    const scale = current.budgetScale;
     byId("budget").hidden = scenarios.length === 0;
     byId("budget-link").hidden = scenarios.length === 0;
+    byId("budget-scale").hidden = !scale;
+    byId("budget-cue").textContent = scale
+      ? "막대 양끝은 저가와 고가입니다. 제작 총액은 부가세 포함이며 단위는 원입니다."
+      : "견적 전 제작 총액 추정치입니다. 부가세를 포함했으며 단위는 원입니다.";
     byId("budget-note").textContent = current.budgetNote ?? "";
-    byId("budget-rows").replaceChildren(...scenarios.map(({ name, detail, low, mid, high }) =>
-      summaryRow(name, [low, mid, high].map(budgetAmount), detail)
-    ));
+    const list = byId("budget-rows");
+    const position = amount => `${100 * (amount - scale.min) / (scale.max - scale.min)}%`;
+    if (scale) {
+      for (const key of ["min", "max"]) byId(`budget-${key}`).textContent = won(scale[key]);
+      byId("budget-target").textContent = `${won(scale.target)} 목표`;
+      byId("budget-limit").textContent = `${won(scale.limit)} 상한`;
+      list.style.setProperty("--budget-target", position(scale.target));
+      list.style.setProperty("--budget-limit", position(scale.limit));
+    }
+    list.replaceChildren(...scenarios.map(({ name, detail, low, mid, high }) => {
+      const item = element("li", "", "budget-scenario");
+      const heading = element("div", "", "budget-heading");
+      const values = element("dl", "", "budget-values");
+      for (const [label, value] of [["저가", low], ["중간", mid], ["고가", high]]) {
+        const valueBox = element("div");
+        const amount = element("dd", value.toLocaleString("ko-KR"));
+        amount.append(element("span", "원", "budget-unit"));
+        valueBox.append(element("dt", label), amount);
+        values.append(valueBox);
+      }
+      heading.append(element("h3", name), values);
+      item.append(heading);
+      if (scale) {
+        const track = element("div", "", "budget-track");
+        track.setAttribute("aria-hidden", "true");
+        track.style.setProperty("--budget-low", position(low));
+        track.style.setProperty("--budget-mid", position(mid));
+        track.style.setProperty("--budget-high", position(high));
+        track.append(element("span", "", "budget-range"), element("span", "", "budget-mid"));
+        item.append(track);
+      }
+      if (detail) item.append(element("p", detail, "scenario-detail"));
+      return item;
+    }));
   }
 
   function renderEvidence(reported, difference) {
@@ -152,7 +235,9 @@
     }));
 
     const source = byId("reconciliation-source");
-    source.replaceChildren("원본 ", element("code", current.source));
+    const laterVersions = versions.slice(versions.indexOf(current) + 1);
+    const archived = laterVersions.some(version => version.source === current.source);
+    source.replaceChildren(archived ? "보관한 원본 " : "원본 ", element("code", current.source));
     const values = [
       ["품목 수와 수량", `${current.rows.length}행 · 수량 합계 ${current.quantity}개`],
       ["단가 × 수량 합산", usd(current.total)]
@@ -181,6 +266,11 @@
       const amount = toQty * (after?.price ?? 0) - fromQty * (before?.price ?? 0);
       const values = element("div", "", "change-values");
       values.append(element("strong", usdDelta(amount)), element("span", `${fromQty} → ${toQty}개`));
+      for (const [version, snapshot] of [[reference, before], [current, after]]) {
+        if (snapshot?.vendorQty != null) {
+          values.append(element("span", `${version.version} 실장 ${snapshot.vendorQty} · 동봉 ${snapshot.looseQty}개`));
+        }
+      }
       item.append(part, values);
       list.append(item);
     }
@@ -205,7 +295,11 @@
         added.push({ after });
         continue;
       }
-      const fields = comparisonFields.filter(([, value]) => value(before) !== value(after)).map(([label]) => label);
+      const fields = comparisonFields.filter(([, value]) => {
+        const from = value(before);
+        const to = value(after);
+        return from != null && to != null && from !== to;
+      }).map(([label]) => label);
       if (fields.length) modified.push({ before, after, fields });
     }
     const removed = reference.rows.filter(row => !currentIds.has(row.id)).map(before => ({ before }));
@@ -245,14 +339,21 @@
 
     const reported = current.reportedTotalUsd == null ? null : amountFromUsd(current.reportedTotalUsd);
     const difference = reported === null ? 0 : current.total - reported;
+    const split = current.hasDeliverySplit;
     const stats = [
       stat("목록 규모", `${current.rows.length}행 · ${current.quantity}개`,
-        `표면 실장 ${current.smt}점 · 수삽·고주파 단자 ${current.thtPins}핀 · 동봉 ${current.loose}개`),
+        split ? "기본 ②안 부품 1세트" : `표면 실장 ${current.smt}점 · 수삽·고주파 단자 ${current.thtPins}핀 · 동봉 ${current.loose}개`),
       stat("순부품가 (USD)", usd(current.total),
-        reported === null ? "단가 × 수량" : `기존 보고서 ${usd(reported)} · 차이 ${usdDelta(difference)}`)
+        reported === null ? "단가 × 수량" : `기존 보고서 ${usd(reported)} · 차이 ${usdDelta(difference)}`,
+        split ? flag("estimate", "[미검증]") : null)
     ];
     const estimate = current.budgetScenarios?.[0] ?? current.estimateKrw;
-    if (estimate) {
+    if (split) {
+      stats.push(
+        stat(DELIVERY.vendor, `${current.vendorQty}개 · ${usd(current.vendorTotal)}`, "판넬 2 왼쪽 능동 보드 5개"),
+        stat(DELIVERY.loose, `${current.looseQty}개 · ${usd(current.looseTotal)}`, "판넬 2 오른쪽 지그 6개·퓨즈와 판넬 1·여유분")
+      );
+    } else if (estimate) {
       const { low, mid, high } = estimate;
       const range = `${budgetAmount(low)}~${won(high)}`;
       stats.push(stat("부가세 포함 예상액", `약 ${won(mid)}`, range, flag("estimate")));
@@ -266,6 +367,14 @@
     byId("comparison").hidden = others.length === 0;
     byId("document-date").dateTime = current.date;
     byId("document-date").textContent = current.date;
+    byId("assembly").hidden = current.version !== "v2.1";
+    byId("assembly-link").hidden = byId("assembly").hidden;
+    byId("delivery-field").hidden = !split;
+    byId("legacy-loose-option").hidden = split;
+    if (!split) deliveryFilter.value = "";
+    if (split && panelFilter.value === "loose") panelFilter.value = "";
+    tableFrame.classList.toggle("table-frame--split", split);
+    for (const column of splitColumns) column.hidden = !split;
     renderComparison();
     renderBudget();
     renderEvidence(reported, difference);
@@ -293,7 +402,7 @@
     return { group, button, fill, value };
   });
 
-  function renderRow(row, quantity, unitLabel) {
+  function renderRow(row, { count, group, quantityLabel, amountLabel }) {
     const tr = element("tr");
     tr.setAttribute("role", "row");
     const item = tr.appendChild(element("th"));
@@ -308,12 +417,25 @@
       groups.append(element("li", `${GROUPS[group]} ${count}개`));
     }
     usage.append(groups, element("span", PANELS[row.panel], "panel-name"));
+    const boards = Object.entries(row.boardUsage);
+    if (boards.length) {
+      const details = element("details", "", "board-usage");
+      const list = element("ul", "", "group-use");
+      for (const [board, quantity] of boards) list.append(element("li", `${board.replaceAll("+", " + ")} ${quantity}개`));
+      details.append(element("summary", "기판별 배정"), list);
+      usage.append(details);
+    }
 
-    const numbers = [
-      ["수량", `${quantity}개`],
+    const numbers = [[quantityLabel, `${count}개`]];
+    if (current.hasDeliverySplit) {
+      const vendor = group ? groupQuantity(row, group, "vendor") : row.vendorQty;
+      const loose = group ? groupQuantity(row, group, "loose") : row.looseQty;
+      numbers.push([DELIVERY.vendor, `${vendor}개`], [DELIVERY.loose, `${loose}개`]);
+    }
+    numbers.push(
       ["단가", unitFormat.format(row.price / DOLLAR_SCALE)],
-      [unitLabel, usd(quantity * row.price)]
-    ];
+      [amountLabel, usd(count * row.price)]
+    );
     for (const [label, value] of numbers) {
       const cell = tr.insertCell();
       cell.className = "numeric";
@@ -338,12 +460,13 @@
     const { value: group } = groupFilter;
     const { value: status } = statusFilter;
     const { value: panel } = panelFilter;
+    const { value: delivery } = deliveryFilter;
     const terms = searchable(searchFilter.value).trim().split(/\s+/).filter(Boolean);
     const rows = current.rows.filter(row =>
       (!status || row.status === status) && (!panel || row.panel === panel)
       && terms.every(term => row.searchText.includes(term))
     );
-    const amounts = groupAmounts(rows);
+    const amounts = groupAmounts(rows, delivery);
     for (const bar of chartBars) {
       const amount = amounts[bar.group];
       bar.button.setAttribute("aria-pressed", String(group === bar.group));
@@ -351,23 +474,29 @@
       bar.fill.style.width = current.chartMax ? `${amount / current.chartMax * 100}%` : "0%";
     }
 
-    const unitLabel = group ? "묶음 합계" : "행 합계";
-    const visibleRows = group ? rows.filter(row => row.allocation[group] > 0) : rows;
+    const amountLabel = group ? "묶음 합계" : "행 합계";
+    const quantityLabel = delivery ? "선택 수량" : "수량";
+    const visibleRows = [];
     let total = 0;
     let quantity = 0;
-    tableBody.replaceChildren(...visibleRows.map(row => {
-      const count = group ? row.allocation[group] : row.quantity;
+    for (const row of rows) {
+      const count = group ? groupQuantity(row, group, delivery) : delivery ? row[`${delivery}Qty`] : row.quantity;
+      if (!count) continue;
       total += count * row.price;
       quantity += count;
-      return renderRow(row, count, unitLabel);
-    }));
-    byId("amount-heading").textContent = unitLabel;
-    const scope = group ? `${GROUPS[group]} · ` : "";
-    byId("filter-result").textContent = `${scope}${current.rows.length}개 품목 중 ${visibleRows.length}개 · 수량 ${quantity}개 · ${usd(total)}`;
+      visibleRows.push(renderRow(row, { count, group, quantityLabel, amountLabel }));
+    }
+    tableBody.replaceChildren(...visibleRows);
+    byId("amount-heading").textContent = amountLabel;
+    byId("quantity-heading").textContent = quantityLabel;
+    byId("delivery-cue").hidden = !delivery;
+    const scope = [DELIVERY[delivery], GROUPS[group]].filter(Boolean);
+    byId("filter-result").textContent = [...scope, `${current.rows.length}개 품목 중 ${visibleRows.length}개`,
+      `수량 ${quantity}개`, usd(total)].join(" · ");
     byId("empty-result").hidden = visibleRows.length > 0;
     tableFrame.hidden = visibleRows.length === 0;
     tableFrame.scrollTop = 0;
-    resetFilters.disabled = !group && !status && !panel && !searchFilter.value;
+    resetFilters.disabled = !group && !status && !panel && !delivery && !searchFilter.value;
   }
 
   versionSelect.replaceChildren(...versions.map(version => new Option(version.version, version.version)));
@@ -381,10 +510,10 @@
     reference = versions.find(version => version.version === compareSelect.value);
     renderComparison();
   });
-  for (const filter of [groupFilter, statusFilter, panelFilter]) filter.addEventListener("change", renderParts);
+  for (const filter of selectFilters) filter.addEventListener("change", renderParts);
   searchFilter.addEventListener("input", renderParts);
   resetFilters.addEventListener("click", () => {
-    for (const filter of [groupFilter, statusFilter, panelFilter, searchFilter]) filter.value = "";
+    for (const filter of [...selectFilters, searchFilter]) filter.value = "";
     renderParts();
     groupFilter.focus();
   });

@@ -19,6 +19,7 @@
         <a href="#versions">판본</a>
         <a id="budget-link" href="#budget" hidden>예산</a>
         <a href="#parts">부품</a>
+        <a id="assembly-link" href="#assembly" hidden>제작·발주</a>
         <a href="#evidence">근거</a>
       </nav>
     </div>
@@ -65,7 +66,7 @@
           </table>
           <details id="comparison-details">
             <summary id="change-summary">변경 품목</summary>
-            <p>부품 번호를 기준으로 원본 목록의 품번, 설명, 단가, 수량, 배정 등을 대조했습니다.</p>
+            <p>같은 부품 번호의 품번, 설명, 단가, 수량과 용도를 비교합니다. 기판별 배정과 실장·동봉 수량은 v2.1부터 기록했습니다.</p>
             <div id="change-lists"></div>
           </details>
         </div>
@@ -75,20 +76,21 @@
     <section id="budget" class="sheet" aria-labelledby="budget-title" hidden>
       <div class="section-head">
         <h2 id="budget-title">예산 시나리오</h2>
-        <span class="flag flag--estimate"><span class="flag-symbol" aria-hidden="true">≈</span> [추정]</span>
+        <span class="flag flag--estimate"><span class="flag-symbol" aria-hidden="true">≈</span> [미검증]</span>
       </div>
-      <p class="reading-cue" id="budget-cue">부가세를 포함한 제작 총액입니다. 단위는 만 원입니다.</p>
-      <table class="summary-table budget-table" aria-labelledby="budget-title" aria-describedby="budget-cue">
-        <thead>
-          <tr>
-            <th scope="col">시나리오</th>
-            <th scope="col" class="numeric">저가</th>
-            <th scope="col" class="numeric">중간</th>
-            <th scope="col" class="numeric">고가</th>
-          </tr>
-        </thead>
-        <tbody id="budget-rows"></tbody>
-      </table>
+      <p class="reading-cue" id="budget-cue"></p>
+      <div id="budget-scale" class="budget-scale" hidden>
+        <ul class="budget-legend" aria-label="예산 막대 기준">
+          <li><span class="budget-key budget-key--target" aria-hidden="true"></span><strong id="budget-target"></strong></li>
+          <li><span class="budget-key budget-key--limit" aria-hidden="true"></span><strong id="budget-limit"></strong></li>
+          <li><span class="budget-key budget-key--mid" aria-hidden="true"></span>중간값</li>
+        </ul>
+        <div class="budget-axis" aria-hidden="true">
+          <span id="budget-min"></span>
+          <span id="budget-max"></span>
+        </div>
+      </div>
+      <ul id="budget-rows" class="budget-scenarios" aria-labelledby="budget-title" aria-describedby="budget-cue"></ul>
       <p class="caption" id="budget-note"></p>
     </section>
 
@@ -114,23 +116,31 @@
             <option value="ok">정상</option>
           </select>
         </label>
-        <label for="panel-filter">판넬
+        <label for="panel-filter">판넬 배정
           <select id="panel-filter">
             <option value="">전체</option>
             <option value="P1">판넬 1</option>
             <option value="P2">판넬 2</option>
             <option value="BOTH">양쪽</option>
-            <option value="loose">별도 구매·미실장</option>
+            <option id="legacy-loose-option" value="loose">별도 구매·미실장</option>
+          </select>
+        </label>
+        <label id="delivery-field" for="delivery-filter" hidden>납품 방식
+          <select id="delivery-filter">
+            <option value="">전체</option>
+            <option value="vendor">업체 실장</option>
+            <option value="loose">미실장 동봉</option>
           </select>
         </label>
         <label for="search-filter">검색
-          <input id="search-filter" type="search" placeholder="품번, 설명, 부품번호" autocomplete="off">
+          <input id="search-filter" type="search" placeholder="품번, 설명, 부품 번호" autocomplete="off">
         </label>
       </div>
       <div class="table-summary">
         <p id="filter-result" role="status"></p>
-        <p class="caption">상태는 부품 목록 기준입니다. 회로·실물 시험은 <span class="flag flag--check"><span class="flag-symbol" aria-hidden="true">?</span> [미검증]</span>입니다.</p>
+        <p class="caption">상태는 부품 목록 기준입니다. 단가·재고와 회로·실물 시험은 <span class="flag flag--check"><span class="flag-symbol" aria-hidden="true">?</span> [미검증]</span>입니다.</p>
       </div>
+      <p id="delivery-cue" class="caption" hidden>실장·동봉 열은 두 납품 방식의 배정 수량을 함께 보여 줍니다.</p>
 
       <div id="table-frame" class="table-frame" role="region" aria-labelledby="table-title" tabindex="0">
         <table role="table" aria-labelledby="table-title">
@@ -138,6 +148,8 @@
             <col class="part-column">
             <col class="usage-column">
             <col class="quantity-column">
+            <col class="split-column" hidden>
+            <col class="split-column" hidden>
             <col class="price-column">
             <col class="price-column">
             <col class="status-column">
@@ -146,7 +158,9 @@
             <tr role="row">
               <th scope="col" role="columnheader">품목</th>
               <th scope="col" role="columnheader">사용처 · 판넬</th>
-              <th class="numeric" scope="col" role="columnheader">수량</th>
+              <th class="numeric" id="quantity-heading" scope="col" role="columnheader">수량</th>
+              <th class="numeric split-heading" scope="col" role="columnheader" hidden>업체 실장</th>
+              <th class="numeric split-heading" scope="col" role="columnheader" hidden>미실장 동봉</th>
               <th class="numeric" scope="col" role="columnheader">단가</th>
               <th class="numeric" id="amount-heading" scope="col" role="columnheader">행 합계</th>
               <th scope="col" role="columnheader">상태 · 조치</th>
@@ -156,6 +170,33 @@
         </table>
       </div>
       <p id="empty-result" class="empty" hidden>조건에 맞는 품목이 없습니다. 검색어를 줄이거나 필터를 초기화해 보세요.</p>
+    </section>
+
+    <section id="assembly" class="sheet" aria-labelledby="assembly-title" hidden>
+      <h2 id="assembly-title">②안 제작과 발주 조건</h2>
+      <dl class="evidence-list">
+        <dt>판넬 2 · 304 × 295 mm</dt>
+        <dd>12월 17일 제작 도면 발송. 총 4매 중 1매의 왼쪽 능동 보드 5개에만 부품을 표면 실장하고 수삽합니다. 오른쪽 수동 지그 6개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 나머지 3매는 기판만 받습니다. 전원선 측정기의 퓨즈 1개도 동봉합니다. 980 × 980 mm 가용 원판에 9매를 배치하는 계산으로 견적을 받습니다.</dd>
+        <dt>판넬 1 · 245 × 194 mm</dt>
+        <dd>12월 말 제작 도면 발송. 4층 기판 4매는 전량 미실장입니다. 부품 1세트에 제어 칩 <code>STM32F072CBT6</code>와 USB-C 단자 <code>USB4105-GF-A</code> 여유분을 각 2개 포함합니다.</dd>
+        <dt>옵션 A · 324 × 310 mm</dt>
+        <dd>주입 키트 3종 추가 견적입니다. 판넬 2 한 매의 왼쪽 5개 실장은 동일합니다. 오른쪽 지그 9개는 미실장 상태로 받고 부품 1세트를 동봉합니다. 원판당 9매 계산이며 가로 가공 여유 2 mm는 업체에 확인합니다. 키트 부품 31개는 $48.57 추가 예상입니다.</dd>
+        <dt>견적·결제·납품</dt>
+        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. 정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다.</dd>
+      </dl>
+      <details class="assembly-changes">
+        <summary>통합 통신선 측정기와 수동 지그 변경</summary>
+        <p>통신선 측정기 <code>ISN_T8</code> 한 장에서 이더넷 2쌍·4쌍 모드를 전환합니다. <code>IM03GR</code> 릴레이 4개와 보호 다이오드 <code>S1B-13-F</code> 1개를 실장합니다. 기존 <code>ISN_T4</code>와 제어 보드 <code>CTRL_3</code>는 삭제했습니다.</p>
+        <p><code>IEC100_Term</code>에 20 dB 감쇠기 2구간을 포함합니다. <code>CRGP2512F120R</code> 8개와 <code>CRM2512-FX-2490ELF</code> 2개, 입출력 고주파 단자(엣지 SMA) <code>142-0701-851</code> 4개, 250 V 직류 차단용 커패시터(BOM-36) 1개를 추가합니다. 150 Ω과 50 Ω을 잇는 지그에는 330 Ω 저항(BOM-65) 2개를 추가합니다. 모두 동봉합니다.</p>
+      </details>
+      <div class="missing-callout reconciliation-callout">
+        <h3>회로·제작 검토(R2·R3) 후 발주표 대조 <span class="flag flag--check">[미검증]</span></h3>
+        <ul>
+          <li>전원선 측정기(LISN)의 <code>S1B-13-F</code>는 견적 1개, 회로 검토본 5개입니다. 추가 4개와 별도로 추가 표시(ADD)된 보호·고주파 부품 12개를 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
+          <li>통합 통신선 측정기의 랜선 단자 <code>RJHSE5380</code>와 나사 단자 <code>1984633</code>의 공개 등급은 각각 100BASE-T(100 Mbit/s급)와 초당 100메가비트입니다. 두 접속 방식에서 1 GbE(초당 1기가비트 이더넷) 등급과 연결을 확인합니다.</li>
+          <li>판넬 2는 동박 2 oz(약 70 µm)를 기본으로 하고 1 oz(약 35 µm) 비교 견적을 받습니다. 얇은 동박 적용은 실제 두께와 24 V·2.5 A에서 온도가 안정됐을 때의 발열을 확인한 뒤 결정합니다.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="evidence" class="sheet" aria-labelledby="evidence-title">
@@ -196,7 +237,7 @@
           <dt>오차와 감쇠 단위</dt>
           <dd>ppm은 100만분율로, ±20 ppm은 기준값에서 100만분의 20만큼 오르내리는 오차입니다. dB는 신호가 얼마나 커지거나 줄어드는지 나타내는 단위입니다.</dd>
           <dt>판넬</dt>
-          <dd>여러 보드를 함께 제작하기 위한 큰 기판입니다. ‘판넬 1’과 ‘판넬 2’는 한쪽에만 붙이는 품목, ‘양쪽’은 두 판넬에 붙이는 품목입니다. 별도 공급하거나 기판에 붙이지 않는 부품은 ‘별도 구매·미실장’에 표시됩니다.</dd>
+          <dd>여러 보드를 한 번에 만드는 큰 기판입니다. 판넬 필터의 ‘양쪽’은 두 판넬에 쓰는 품목입니다. v2.1의 미실장 동봉은 업체가 부품을 기판에 붙이지 않고 함께 보내는 방식입니다.</dd>
         </dl>
       </details>
     </section>

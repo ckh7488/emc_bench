@@ -36,14 +36,14 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done (Addendum 3 rev) |
-| P4 | Design numbers table (approved 2026-12-11 + Addendum 3 unified ISN_T8) | – | `design/design.md` | Gemini | done |
-| P2 | BOM v2.1 + RFQ (R1 ②안 + Addendum 3 unified ISN_T8, no Opt.B) | G4, P3-rev | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (v2.1 rev) |
+| P4 | Design numbers table (approved 2026-12-11 + Addendum 3 + R2 L3/16-pin J_CTRL) | – | `design/design.md` | Gemini | in_progress (R2 rev3) |
+| P2 | BOM v2.2 + RFQ (R1 ②안 + Addendum 3 + R2 +2 G6K/+1 HF3/16-pin J_CTRL) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 rev3) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (v2.1 rev) |
+| D3 | BOM page (v2.1 done; R2 v2.2 update after P2-rev3) | P2-rev3 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.1; v2.2 pending P2-rev3) |
 | D4 | 3D usage guide (Addendum 3 + Update 2: LISN 2 scenes, unified ISN_T8, dual PC, public sensor switch) | – | `doc/reports/emc-bench-guide-3d/` | GPT + Gemini | done (sample rev2; rest after owner check) |
-| H1 | LISN schematic + layout (60 V/2.5 A + 2 oz vs 1 oz calc → R2) | P4, R1 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | blocked (R2 검토 필요: L3 +/−선 선택) |
-| H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | GPT (H2-A) + Gemini (H2-B) | done |
+| H1 | LISN schematic + layout (R2 rework: +2 G6K +1 HF3 L3 +/−, 16-pin J_CTRL, VBUS check) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 rework) |
+| H2 | Unified ISN_T8 (16-pin J_CTRL mating rev) + 2-wire BMS ISN + Common 2L CTRL_1/2 | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | Gemini (`H2-A-hdr`, `H2-CTRL`) | in_progress (16-pin hdr + CTRL_1/2) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 
@@ -105,6 +105,6 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
 | Gate | When | What Claude checks |
 |---|---|---|
 | R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget — **PASSED (conditional) 2026-12-11** |
-| R2 | H1 done | LISN schematic vs spec and design numbers |
+| R2 | H1 done | LISN schematic vs spec and design numbers — **PASSED (conditional) 2026-12-11 (add L3 +/− G6K×2+HF3×1 & 16-pin J_CTRL)** |
 | R3 | before the 12/17 send | Panel 2 gerbers and BOM, DRC, spec coverage |
 | R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |
