@@ -1,17 +1,18 @@
 * ISN_T8 Unified 4-Pair/2-Pair ISN - 4pair Ethernet Differential Pass-Through (MAX)
+* Revision        : R3 baseline PCB at 0afdf98, no L6 compensation; modeled follow-up, electrical hold.
 * Board PCB      : hw/isn/isn_t8/isn_t8.kicad_pcb (145.00 x 100.00 mm, 2-layer, KiCad 10.0)
 * PCB SHA256     : D9C95B18B5844D16F5EBC139FBE16F784EB1F0FF83A7B50356C1DC34D9075CD7
-* Mode / Corner  : 4pair 100 Ohm Differential Pass-Through (Pairs 1, 2, 4) / MAX parasitics
+* Mode / Corner  : 4pair 100 Ohm Differential Pass-Through (Pairs 1, 2, 3, 4) / MAX parasitics
 * L5 (BOM-97)    : 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
 * Spec Target    : Spec I1 - Ethernet 100M/1G link integrity over 0.15-100 MHz (S_dd21, S_dd11, DM->CM LCL)
-* Sweep          : 150 kHz to 100 MHz (dec 100 150k 100Meg)
+* Sweep          : 150 kHz to 100 MHz (100 points/decade)
 *
 * Parasitic Sources:
 *   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
 *                  with EUT-side B.Cu GND keepout + /SH_EUT shortening/keepout (C_SH_EUT=1.990 pF)
 *                  + 2D-FD unbacked EUT trunk (Z_diff=123.2 Ohm, Z_cm=154.6 Ohm) & breakout (Z_diff=281.0 Ohm)
-*   L1-L4 (744272222): L_CM=2.2m, DCR=0.30 Ohm, k=0.999943, C_w_cm=2*2.50p, R_p_cm=10k/2, C_diff=2*12.50p
-*   K1-K4 (IM03GR)   : C_open=1.00p, C_pole=1.00p, C_coil_gnd=2*1.00p, R_con=50m, L_pin=2.5n
+*   L1-L4 (744272222): L_CM=2.2mH nominal, C_w=0.8pF/w, R_p=10kOhm/w.
+*   K1-K4 (IM03GR): manufacturer open-contact / coil / adjacent caps <=1 / 2 / 2 pF.
 *   K5-K6 (G6K-2F-RF): C_open=0.30p, C_gnd=1.00p, R_con=100m, L_pin=2.5n
 *   C1-C8 (100nF C0G): ESR=30m, ESL=1.2n
 *   R1-R16 (402 Ohm) : L_s=1.2n, C_p=0.12p
@@ -20,10 +21,25 @@
 *   J4 (1729128)     : L_pin=8.0n, C_gnd=1.50p
 *   J10 (142-0701-851): L_pin=1.0n, C_launch=0.50p
 *
+* Input model changes since R3 physical PCB revision:
+*   Wurth 744272222 rev 007.000, p.1: 7.5 kOhm typ at 2.5 MHz, 4 kOhm at 10 MHz,
+*   400 Ohm at 100 MHz, 2.2mH +/-40%. Legacy distributor resonance is 4 MHz.
+*   Paired winding equivalent: L_CM~L_w, C_CM=2*C_w, R_p,CM=R_p,w/2. A 4 MHz
+*   single-pole estimate gives 0.36pF/winding. C_w=0.36..0.8pF/w and R_p=10..20kOhm/w
+*   are the requested engineering sweep, not a fit to the latest vendor curve.
+*   https://www.we-online.com/components/products/datasheet/744272222.pdf
+*   TE IM03GR datasheet 108-98001 p.4: open-contact <=1pF, contact-to-coil
+*   <=2pF, adjacent contacts <=2pF. Coil treated as AC ground for upper bound.
+*   https://www.te.com/en/product-1-1462037-4.html
+*   No PCB geometry change. K3 NC1 is open on this hardware; L5 retains 120nH.
+*   The A and B1 L6 variants have separate PCB-matching archived netlists.
+*
 * Re-run commands:
 *   python -B tools/run_ngspice.py sim/isn_t8/isn_t8_eth_diff_4pair_max.cir
 *   ngspice -b sim/isn_t8/isn_t8_eth_diff_4pair_max.cir
 * --- Component Parasitic Subcircuits (MAX corner) ---
+.param l5_value=120n
+.param choke_lw=2.2m choke_ld=0.1254u choke_cw=0.8p choke_rp=10k
 .subckt cap_100n n1 n2
 R_esr n1 m1 30m
 L_esl m1 m2 1.2n
@@ -44,7 +60,7 @@ R_m m1 n2 50m
 .subckt l5_comp n1 n2
 * L5 (BOM-97, 1206 site): 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
 R_s n1 m1 0.30
-L_m m1 n2 120.0n
+L_m m1 n2 {l5_value}
 C_p n1 n2 0.18p
 .ends l5_comp
 
@@ -63,14 +79,14 @@ C_p n1 n2 0.12p
 .subckt cm_choke_2m2 p_in n_in p_out n_out
 * Wurth WE-SL5 744272222 (2.2 mH CM choke, MAX corner, 1(dot)-2 / 4(dot)-3)
 R_dcp p_in p_i 0.30
-L_wp p_i p_out 2.2m
+L_wp p_i p_out {choke_lw}
 R_dcn n_in n_i 0.30
-L_wn n_i n_out 2.2m
-K_w L_wp L_wn 0.999943
-C_wp p_in p_out 2.50p
-C_wn n_in n_out 2.50p
-R_pp p_in p_out 10k
-R_pn n_in n_out 10k
+L_wn n_i n_out {choke_lw}
+K_w L_wp L_wn {1-choke_ld/choke_lw}
+C_wp p_in p_out {choke_cw}
+C_wn n_in n_out {choke_cw}
+R_pp p_in p_out {choke_rp}
+R_pn n_in n_out {choke_rp}
 C_d1 p_in n_in 12.50p
 C_d2 p_out n_out 12.50p
 .ends cm_choke_2m2
@@ -83,9 +99,9 @@ C_o1 com1 nc1 1.00p
 R_c2 com2 p2m 50m
 L_c2 p2m no2 2.5n
 C_o2 com2 nc2 1.00p
-C_pp com1 com2 1.00p
-C_g1 com1 gnd 1.00p
-C_g2 com2 gnd 1.00p
+C_pp com1 com2 2.00p
+C_g1 com1 gnd 2.00p
+C_g2 com2 gnd 2.00p
 .ends im03gr_sw
 
 * G6K-2F-RF-DC5 HF relay in DE-ENERGIZED (COM->NC closed) state
@@ -897,6 +913,27 @@ Rsh2_rj shrj_2 0 1G
 Rsh2_tb shtb_2 0 1G
 Rrx_2 sma_2 0 50
 
+Vp3_p s3p 0 dc 0 ac 1.0 0
+Vp3_n s3n 0 dc 0 ac 1.0 180
+Rs3_p s3p e3p_3 50
+Rs3_n s3n e3n_3 50
+X_p3 e1p_3 e1n_3 e2p_3 e2n_3 e3p_3 e3n_3 e4p_3 e4n_3 a1p_3 a1n_3 a2p_3 a2n_3 a3p_3 a3n_3 a4p_3 a4n_3 shrj_3 shtb_3 sma_3 cm_3 shn_3 0 isn_t8_board
+Rl3_p a3p_3 am3 50
+Rl3_n a3n_3 am3 50
+Rdc3_a am3 0 1G
+Re31 e1p_3 e1n_3 100
+Re32 e2p_3 e2n_3 100
+Re34 e4p_3 e4n_3 100
+Ra31 a1p_3 a1n_3 100
+Ra32 a2p_3 a2n_3 100
+Ra34 a4p_3 a4n_3 100
+Rdc3_1 e1p_3 0 1G
+Rdc3_2 e2p_3 0 1G
+Rdc3_4 e4p_3 0 1G
+Rsh3_rj shrj_3 0 1G
+Rsh3_tb shtb_3 0 1G
+Rrx_3 sma_3 0 50
+
 Vp4_p s4p 0 dc 0 ac 1.0 0
 Vp4_n s4n 0 dc 0 ac 1.0 180
 Rs4_p s4p e4p_4 50
@@ -918,6 +955,6 @@ Rsh4_rj shrj_4 0 1G
 Rsh4_tb shtb_4 0 1G
 Rrx_4 sma_4 0 50
 
-.save v(e1p_1) v(e1n_1) v(a1p_1) v(a1n_1) v(sma_1) v(e2p_2) v(e2n_2) v(a2p_2) v(a2n_2) v(sma_2) v(e4p_4) v(e4n_4) v(a4p_4) v(a4n_4) v(sma_4)
+.save v(e1p_1) v(e1n_1) v(a1p_1) v(a1n_1) v(sma_1) v(e2p_2) v(e2n_2) v(a2p_2) v(a2n_2) v(sma_2) v(e3p_3) v(e3n_3) v(a3p_3) v(a3n_3) v(sma_3) v(e4p_4) v(e4n_4) v(a4p_4) v(a4n_4) v(sma_4)
 .ac dec 100 150k 100Meg
 .end

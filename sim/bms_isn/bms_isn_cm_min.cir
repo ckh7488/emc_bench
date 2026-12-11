@@ -10,12 +10,21 @@
 *   L1 (ACT1210-101-2P-TL00): L_CM=100uH, DCR=1.0 Ohm, L_leak=0.10uH (k=0.99950),
 *                  C_w_cm=1.2pF (0.60pF/w, SRF~14.5MHz), R_p_cm=6.0k (12k/w), C_diff=1.0pF
 *   L2 (744272222 WE-SL5)   : L_CM=2.2mH, DCR=0.20 Ohm, L_leak=100nH (k=0.999977),
-*                  C_w_cm=1.5pF (0.75pF/w, SRF~2.8MHz), R_p_cm=10.0k (20k/w), C_diff=5.0pF
+*                  C_w_cm=0.72pF (0.36pF/w, single-pole f0~4.00MHz), R_p_cm=10k (20k/w), C_diff=5.0pF
 *   C1, C2 (GRM31C5C2A104JA01L): 100nF C0G, ESL=1.0nH, ESR=15mOhm (datasheet)
 *   C3 (GRM31CR72A105MA01L)    : 1.0uF X7R (0V DC bias), ESL=1.0nH, ESR=15mOhm (datasheet)
 *   R1..R4 (RG3216P-4020-B-T1) : 402 Ohm 0.1%, C_p=0.05pF, L_s=0.6nH (est min)
 *   J1, J2 (1729128)           : L_pin=4.0nH, C_gnd=0.5pF, C_diff=0.3pF (est min)
 *   J3 (142-0701-851 SMA)      : L_pin=0.5nH, C_launch=0.2pF (est min)
+*
+* L2 model references and scope:
+*   https://www.we-online.com/components/products/datasheet/744272222.pdf (Wurth rev 007.000, p.1)
+*   Typical common-mode impedance: 7.5 kOhm at 2.5 MHz, 4 kOhm at 10 MHz, 400 Ohm at 100 MHz.
+*   Legacy distributor data listed 7.5 kOhm at 4 MHz. For the paired port, L_CM~2.2 mH,
+*   C_CM=2*C_w and R_p,CM=R_p,w/2. Engineering sweep C_w=0.36..0.8 pF and
+*   R_p,w=10..20 kOhm brackets the historical resonance and 7.5 kOhm peak magnitude.
+*   This single-pole winding model does not fit the current full manufacturer curve.
+*   Confirm the part/revision on the bench with a VNA; board copper and L1 stay as before.
 *
 * Re-run commands:
 *   python -B tools/run_ngspice.py sim/bms_isn/bms_isn_cm_min.cir
@@ -152,14 +161,14 @@ C_midl_2 mid_l_l2 gnd 1.319p
 
 * --- L2: Wurth WE-SL5 744272222 (2.2mH CM choke, MIN corner) ---
 * L_CM=2.2mH, DCR=0.20 Ohm/w, L_leak=100nH -> k=0.999977
-* C_w_cm=1.5pF (0.75pF/w), R_p_cm=10.0k (20k/w), C_diff=5.0pF (2.5pF each end)
+* C_w_cm=0.72pF (0.36pF/w, single-pole f0~4.00MHz), R_p_cm=10k (20k/w), C_diff=5.0pF (2.5pF each end)
 R_l2h_dc mid_h_l2 l2h_i 0.20
 L_l2h l2h_i ae_h_l2 2.2m
 R_l2l_dc mid_l_l2 l2l_i 0.20
 L_l2l l2l_i ae_l_l2 2.2m
 K_l2 L_l2h L_l2l 0.999977
-C_l2h_w mid_h_l2 ae_h_l2 0.75p
-C_l2l_w mid_l_l2 ae_l_l2 0.75p
+C_l2h_w mid_h_l2 ae_h_l2 0.36p
+C_l2l_w mid_l_l2 ae_l_l2 0.36p
 R_l2h_p mid_h_l2 ae_h_l2 20k
 R_l2l_p mid_l_l2 ae_l_l2 20k
 C_l2_d1 mid_h_l2 mid_l_l2 2.50p

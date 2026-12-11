@@ -1,5 +1,14 @@
 # PCB 자동 V-Check 보고서 (7대 검증 항목)
 
+## 2026-12-12 후속 비교판 V-check 서명
+
+| 비교판 | PCB SHA-256 앞 12자리 | ERC / DRC / 미연결 / 패리티 | 항목 6·7 | 항목 1–5 근거 |
+|---|---|---|---|---|
+| L6 `150 nH` 추가판 | `1463c55306ce` | 0 / 0 / 0 / 0 | PASS / PASS | 48/48 |
+| L6 `100 nH` 및 하부 접지 컷아웃 조정판 | `f92b93b9a369` | 0 / 0 / 0 / 0 | PASS / PASS | 49/49 |
+
+위 비교판의 V-check와 `--check-signoff`를 원본 기판별로 실행했다. 항목별 근거와 원본은 [내부 검토용 소스 묶음](../../hw/panel2/out/emc_bench_panel2_r3_candidate_sources_internal.zip)에 있다. 공통모드 전기 시험 결과로 제작판 확정을 보류한 근거는 [V2](V2.md)에 기록했다. 아래는 12월 11일 R3 기판의 검사 기록이다.
+
 - 생성 도구: `tools/vcheck.py` (기준: `tools/vcheck_boards.json`, `tools/pcb_parasitics.py`, `tools/laplace_3d.py`, `tools/gen_pinmap.py`)
 - 커밋 게이트: `python -B tools/vcheck.py --check-signoff <this_file.md>` (항목 6·항목 7 전 보드 `PASS` 및 항목 1–5 모든 표시 행에 `TODO` 없는 1줄 근거 필수)
 

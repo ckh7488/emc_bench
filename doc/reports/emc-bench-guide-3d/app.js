@@ -18,6 +18,12 @@
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+  var panel2 = (window.GUIDE3D_BOARD_STATUS || {}).panel2;
+  if (panel2) {
+    $('#panel-package-status').textContent = '판넬 2 합판 패키지 · ' + panel2.status;
+    $('#panel-package-items').textContent = panel2.items;
+  }
+
   var THREE = window.THREE;
   var PARTS = window.GUIDE3D_PARTS;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

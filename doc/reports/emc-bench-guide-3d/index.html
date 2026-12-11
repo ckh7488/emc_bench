@@ -18,8 +18,9 @@
 <section class="notice" role="note" aria-label="설계 진행 및 실물·예시 구분 안내">
   <span class="notice-mark" aria-hidden="true">!</span>
   <div>
-    <strong class="notice-title">설계 진행 중 — KiCad 실물(배치 완료 보드)과 형태 예시(설계 전 보드)를 구분해 표시합니다</strong>
-    <p>배치 완료 및 Claude 검토 통과 보드(판넬 2 핵심 7종)는 <code>KiCad 10.0</code> 설계 파일에서 직접 내보낸 <strong>KiCad 실물 3D</strong>로 표시하며, 전원선 측정기(LISN)는 2차 검토 후 재작업(<code>+선·−선</code> 릴레이·16핀 헤더) 진행 중으로 2차 검토본 실물과 재작업 표시를 함께 안내합니다. 설계 전 보드(제어 보드·판넬 1)와 작업대 사용 장면은 형태 예시입니다.</p>
+    <strong class="notice-title" id="panel-package-status">판넬 2 합판 패키지 · 판넬 검토 대기</strong>
+    <p>보드별 ‘Claude 검토 통과’는 12월 11일 개별 보드 R3 검토 결과입니다. 판넬 2 합판의 <span id="panel-package-items">분리 탭, 스텐실, 부품 좌표표(CPL), 최종 이더넷 측정기</span>는 12월 16일 함께 검토합니다.</p>
+    <p>배치 완료 보드는 KiCad 설계 파일에서 내보낸 3D 모델을 사용합니다. 판넬 1의 설계 전 보드와 작업대 사용 장면은 형태 예시입니다.</p>
   </div>
 </section>
 
@@ -129,6 +130,15 @@
   <p class="caption">색만으로 구분하지 않도록 기호를 함께 씁니다: ◆ 장치·커넥터, 〰 케이블, ■ KiCad 실물, □ 형태 예시, ✓ Claude 검토 통과, ● 배치 완료, ↻ 재작업 중, ○ 설계 전.</p>
 </section>
 
+<section id="isn-calibration" class="sheet">
+  <h2>2027년 1월 이더넷 측정기 보정</h2>
+  <ol>
+    <li><code>744272222</code> 초크 1개의 공통모드 임피던스를 VNA로 훑어 공진 주파수와 최대 임피던스를 기록합니다. 이 값과 곡선으로 초크 모델을 맞춥니다.</li>
+    <li>통합 이더넷 측정기의 2쌍·4쌍 모드에서 0.15–80 MHz의 공통모드 임피던스와 전압 분배계수(VDF)를 각각 측정하고 모드별 주파수 표로 저장합니다. 0.15–30 MHz 합격 시험에는 실드 모드도 포함합니다.</li>
+    <li>PC 프로그램은 모드별 측정표로 VDF를 보정합니다. 30 MHz 초과에는 ‘참고 구간’을 표시하고 임피던스가 105–210 Ω 범위를 벗어난 주파수는 회색으로 표시할 예정입니다.</li>
+  </ol>
+</section>
+
 <section id="detail" class="sheet">
   <h2>교체 방법과 근거</h2>
   <details open>
@@ -145,9 +155,9 @@
     <div class="table-wrap"><table>
       <thead><tr><th>제품</th><th>보드 크기</th><th>제작 판넬</th><th>요구사항 번호</th><th>현재 3D · 상태</th></tr></thead>
       <tbody>
-        <tr><td>전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)</td><td>175 × 125 mm</td><td>판넬 2 (2층)</td><td>L1–L6</td><td>■ KiCad 실물 · ↻ 재작업 중</td></tr>
-        <tr><td>통합 이더넷 측정기 (4쌍·2쌍 모드 전환, ISN_T8)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>■ KiCad 실물 · ● 배치 완료</td></tr>
-        <tr><td>2선 통신선 측정기 (산업용 직렬 통신용, BMS_ISN)</td><td>80 × 55 mm</td><td>판넬 2 (2층)</td><td>I4, I5</td><td>■ KiCad 실물 · ● 배치 완료</td></tr>
+        <tr><td>전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)</td><td>175 × 125 mm</td><td>판넬 2 (2층)</td><td>L1–L6</td><td>■ KiCad 모델 · 보드 R3 검토 통과</td></tr>
+        <tr><td>통합 이더넷 측정기 (4쌍·2쌍 모드 전환, ISN_T8)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>■ 보드 R3 모델 · 후속 제작판 확정 보류</td></tr>
+        <tr><td>2선 통신선 측정기 (산업용 직렬 통신용, BMS_ISN)</td><td>80 × 55 mm</td><td>판넬 2 (2층)</td><td>I4, I5</td><td>■ KiCad 모델 · 보드 R3 검토 통과</td></tr>
         <tr><td>외장 리미터 (순간 과전압 보호 보드, Limiter2)</td><td>38 × 55 mm × 2</td><td>판넬 2 (2층)</td><td>S1</td><td>■ KiCad 실물 · ✓ Claude 검토 통과</td></tr>
         <tr><td>감쇠기 포함 IEC100 보드 (20 dB ×2 감쇠기·종단 통합)</td><td>65 × 100 mm</td><td>판넬 2 (2층)</td><td>S1, I4, S3</td><td>■ KiCad 실물 · ✓ Claude 검토 통과</td></tr>
         <tr><td>코일 측정 지그 (공심 코일 유도 용량 확인, CoilJig)</td><td>75 × 40 mm</td><td>판넬 2 (2층)</td><td>S2</td><td>■ KiCad 실물 · ✓ Claude 검토 통과</td></tr>

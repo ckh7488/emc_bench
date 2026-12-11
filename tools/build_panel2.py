@@ -11,13 +11,14 @@ Generates:
   - hw/panel2/out/panel2/panel2_fab_drawing.svg
   - hw/panel2/out/panel2/README_CAM.txt
   - hw/panel2/out/boards/<board>/  (Standalone Gerbers + Drills + CPL for all 9 models)
-  - hw/panel2/out/emc_bench_panel2_r3_gerber.zip
+  - hw/panel2/out/emc_bench_panel2_<revision>_gerber.zip
 
 Read-only with respect to hw/lisn, hw/isn, hw/ctrl, hw/fixtures, ai/bom_v2.csv.
 """
 
 from __future__ import annotations
 
+import argparse
 import copy
 import csv
 import math
@@ -28,20 +29,21 @@ import subprocess
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-ROOT = Path(r"d:\emc_bench")
+ROOT = Path(__file__).resolve().parents[1]
 KICAD_CLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 
 PANEL_DIR = ROOT / "hw" / "panel2"
-OUT_DIR = PANEL_DIR / "out"
-PANEL_OUT_DIR = OUT_DIR / "panel2"
-PANEL_GERBER_DIR = PANEL_OUT_DIR / "gerbers"
-BOARDS_OUT_DIR = OUT_DIR / "boards"
-PANEL_PCB_PATH = PANEL_DIR / "panel2_304x295.kicad_pcb"
-ZIP_PATH = OUT_DIR / "emc_bench_panel2_r3_gerber.zip"
+BOM_V2_PATH = ROOT / "ai" / "bom_v2.csv"
+PACKAGE_STATUS = {
+    "R3": "판넬 패키지 검토 대기",
+    "R3-A": "A안 내부 보관본 · 제작 발송 보류",
+    "R3-B": "B안 비교본 · 전기 검증 중 · 제작 발송 보류",
+    "R3-final": "판넬 패키지 검토 대기",
+}
 
 PANEL_W = 304.0
 PANEL_H = 295.0
@@ -228,6 +230,7 @@ MPN_TO_BOM = {
     "SMCJ85A":              "BOM-95",
     "CC1206DRNPO9BN6R8":    "BOM-96",
     "AISC-1206-R12J-T":     "BOM-97",
+    "AISC-1206-R15J-T":     "BOM-98",
     # BOM-67 (1206 LV MLCC + LEDs)
     "C1206C104K5RACTU":     "BOM-67",
     "C1206C105K3RACTU":     "BOM-67",
@@ -735,18 +738,11 @@ def parse_net_xml(xml_path: Path) -> dict:
     return comps
 
 
-def load_bom_v2_descriptions() -> dict[str, dict]:
+def load_bom_v2_descriptions(bom_path: Path) -> dict[str, dict]:
     info = {}
-    with open(ROOT / "ai" / "bom_v2.csv", encoding="utf-8") as f:
+    with bom_path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             info[row["id"]] = row
-    info["BOM-97"] = {
-        "id": "BOM-97",
-        "mpn": "AISC-1206-R12J-T",
-        "description": "Abracon 120 nH 5% 1206 RF inductor for ISN_T8 L5 (replaced 0R jumper per R3)",
-        "package": "1206 SMD",
-        "assembly": "SMT-P2",
-    }
     return info
 
 
@@ -818,7 +814,8 @@ def is_excluded_component(ref: str, val: str, mpn: str, bom: str, fp_name: str, 
 # Fab Drawing SVG Generator (Standalone CAM Reference Drawing)
 # ---------------------------------------------------------------------------
 
-def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: list[tuple[str, float, float, float]]):
+def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: list[tuple[str, float, float, float]],
+                          units: list[tuple], revision: str, n_cpl: int, n_bom_parts: int, l6: str):
     # Scale: 4 px per mm -> 304*4 = 1216 px wide + margins -> 1520 x 1400 viewBox
     sc = 3.5
     ox, oy = 70.0, 95.0
@@ -843,7 +840,7 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         '</style>',
         f'<rect x="0" y="0" width="{svg_w}" height="{svg_h}" fill="#ffffff"/>',
         # Header
-        '<text x="40" y="34" class="title">EMC_BENCH PANEL 2 Rev1 — CAM Fabrication &amp; Depaneling Drawing (304.00 × 295.00 mm)</text>',
+        f'<text x="40" y="34" class="title">EMC_BENCH PANEL 2 {revision} — CAM Fabrication &amp; Depaneling Drawing (304.00 × 295.00 mm)</text>',
         '<text x="40" y="54" class="sub">2-Layer FR-4 1.6 mm | 1 oz (35 µm) Cu | Green Mask / White Silk | V-CUT 금지 · Ø2.0 mm 밀링 + 마우스바이트(Ø0.5 mm, P0.8 mm) | 좌측 5보드(x&lt;194 mm)만 SMT/THT · 우측 6보드 베어(스텐실 개구 없음)</text>',
     ]
 
@@ -861,7 +858,7 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
     lines.append(f'<text x="{tx(195.5):.1f}" y="{ty(0)-24:.1f}" text-anchor="middle" class="warn">PASTE SPLIT x=194–197 mm (LEFT: SMT/THT | RIGHT: NO PASTE)</text>')
 
     # 11 Boards
-    for uid, uname, bname, px, py, pw, ph, rot, zone in UNITS:
+    for uid, uname, bname, px, py, pw, ph, rot, zone in units:
         fill = "#dbeafe" if zone == "LEFT" else "#dcfce7"
         stroke = "#1d4ed8" if zone == "LEFT" else "#15803d"
         lines.append(f'<rect x="{tx(px):.1f}" y="{ty(py):.1f}" width="{pw*sc:.1f}" height="{ph*sc:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>')
@@ -917,7 +914,8 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
     nx = tx(PANEL_W) + 28
     ny = ty(0) + 14
     notes = [
-        ("CAM 제작 사양 (PANEL 2 Rev1)", True),
+        (f"CAM 제작 사양 (PANEL 2 {revision})", True),
+        (f"• {PACKAGE_STATUS[revision]}", False),
         ("• 외곽: 304.00 × 295.00 mm (좌우 8 mm, 상하 5 mm 레일)", False),
         ("• 기판: FR-4 1.6 mm, 양면(2L), 1 oz (35 µm), HASL/ENIG", False),
         ("• 툴링홀(NPTH Ø3.2 mm ×4):", False),
@@ -929,7 +927,7 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         ("• 전 구간 Ø2.0 mm 밀링 + 마우스바이트 탭(43개)", False),
         ("• 마우스바이트: NPTH Ø0.5 mm, 0.8 mm 피치 (4~6홀)", False),
         ("• 빨간 원 = 엣지 마운트 SMA(142-0701-851) 위치", False),
-        ("• SMA 변 탭 금지 (전 탭↔SMA 최소 이격 ≥ 7.15 mm)", False),
+        ("• ISN_T8 J10 변 탭 0개 · SMA 이격 기준 5 mm", False),
         ("• OSL_StarJig 탭 허용 구간(녹색 점선):", False),
         ("   상변 x=207–237 mm (탭 214, 228 mm)", False),
         ("   하변 x=232–258 mm (탭 236, 250 mm)", False),
@@ -937,8 +935,10 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         ("부분 실장 & 스텐실 규칙", True),
         ("• 좌측 파랑 (x < 194 mm, 5보드·4종):", False),
         ("   LISN_MAIN, ISN_T8, BMS_ISN, CTRL_1, CTRL_2", False),
-        ("   → 1매만 SMT+THT 실장 (260개 자리 / 261개 부품)", False),
+        (f"   → 좌측 {n_cpl}개 자리 / {n_bom_parts}개 부품", False),
         ("   → F1(01110501Z 퓨즈클립×2), L5(AISC-1206-R12J-T)", False),
+        (f"   → L6({l6})" if l6 else "", False),
+        ("   → 엣지 SMA 3개는 분판 후 실장 또는 동봉", False),
         ("   → L7~L10 공심코일/DNP/기구홀 미실장", False),
         ("• 우측 초록 (x ≥ 197 mm, 6보드·5종):", False),
         ("   Limiter2×2, LPad, IEC100, OSL, CoilJig", False),
@@ -974,9 +974,14 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
 # Korean CAM README
 # ---------------------------------------------------------------------------
 
-def write_readme_cam(path: Path, n_cpl: int, n_bom_parts: int, n_tabs: int, n_mb_holes: int):
+def write_readme_cam(path: Path, n_cpl: int, n_bom_parts: int, n_tabs: int, n_mb_holes: int,
+                     revision: str, unit_counts: dict[str, int], l6: str):
+    package_status = PACKAGE_STATUS[revision]
+    counts = " + ".join(f"{unit} {count}" for unit, count in unit_counts.items())
+    l6_note = f"     * ISN_T8 L6      : BOM-98 {l6} 실장\n" if l6 else ""
     text = f"""================================================================================
-EMC_BENCH PANEL 2 Rev1 — PCB 제작 / 부분 SMT+THT 실장 CAM 안내서
+EMC_BENCH PANEL 2 {revision} — PCB 제작 / 부분 SMT+THT 실장 CAM 안내서
+상태: {package_status}
 (대상 업체: KMT / 디바이스마트 / 아이씨뱅큐)
 ================================================================================
 
@@ -992,8 +997,7 @@ EMC_BENCH PANEL 2 Rev1 — PCB 제작 / 부분 SMT+THT 실장 CAM 안내서
 2. ★ 중요 ★ 분리 가공 규칙 (V-CUT 절대 금지)
    - 전 구간 V-CUT 금지! Ø2.0 mm 라우터 밀링 + 마우스바이트 탭({n_tabs}개) 분리.
    - 마우스바이트 홀: NPTH Ø0.5 mm, 0.8 mm 피치, 총 {n_mb_holes}홀 (NPTH.drl 포함).
-   - 엣지 마운트 SMA(142-0701-851) 커넥터 변에는 탭이 전혀 없도록 설계됨.
-   - 전 마우스바이트 홀/탭 ↔ 엣지 SMA 패드 최소 이격 ≥ 7.15 mm 검증 완료.
+   - ISN_T8 엣지 마운트 SMA J10 변에는 탭 0개. 마우스바이트 홀 ↔ SMA 패드 이격 기준은 5.0 mm입니다.
    - OSL_StarJig (x=197–287, y=232–287 mm) 탭 허용 구간:
      * 상변(y=232): x=207–237 mm 내 탭 2개 (x=214, 228 mm) — IEC100_Term 하변 직결
      * 하변(y=287): x=232–258 mm 내 탭 2개 (x=236, 250 mm) — 하단 레일 직결
@@ -1008,15 +1012,21 @@ EMC_BENCH PANEL 2 Rev1 — PCB 제작 / 부분 SMT+THT 실장 CAM 안내서
      * 우측 6보드(x ≥ 197 mm: Limiter2×2, 150_50_LPad_x2, IEC100_Term, OSL_StarJig, CoilJig)는
        F_Paste.gtp 내 페이스트 개구 0건 (스텐실 완전 차폐).
    - 좌측 실장 부품 수량 (panel2_cpl_vendor_left_only.csv / panel2_bom_vendor_left_only.csv):
-     * 실장 좌표(CPL) : {n_cpl}개 자리 (5개 보드 합계: LISN_MAIN 90 + ISN_T8 66 + BMS_ISN 12 + CTRL_1 46 + CTRL_2 46)
+     * 실장 좌표(CPL) : {n_cpl}개 자리 ({counts})
      * 실장 부품(BOM) : {n_bom_parts}개 부품 (LISN_MAIN F1은 01110501Z 퓨즈클립 2개 1조 실장; 0215005.MXP 퓨즈 본체는 별도 동봉)
      * ISN_T8 L5      : BOM-97 AISC-1206-R12J-T (120 nH 1206 인덕터) 실장
-     * 제외 항목(미실장): LISN_MAIN L7~L10 공심코일(DNP), ISN_T8 R25~R32/R41~R56(DNP),
+{l6_note}     * 제외 항목(미실장): LISN_MAIN L7~L10 공심코일(DNP), ISN_T8 R25~R32/R41~R56(DNP),
        BMS_ISN R5~R8(DNP), 전 보드 M3 기구홀(H1~H4), TP1~TP2, NT1, 우측 6개 베어 보드 전체.
    - 주의 사항:
      * LISN_MAIN D3 : 현행 생산품 BZG03C75-M3_A-08 (Vishay 75 V Zener) 실장.
      * CTRL_1/2 C1/C4 : 1206 패드에 10 uF 50 V X7R (CL31B106KBHNNNE) 실장.
      * J_CTRL 2x8 박스헤더(61201621621): 실크 노치(키) 방향 확인 필수.
+     * 분판 후 실장 대상은 LISN_MAIN J5, ISN_T8 J10, BMS_ISN J3입니다.
+       엣지 SMA 142-0701-851 본체가 기판 변에서 9.27–9.78 mm 돌출해 각각 인접 기판,
+       하부 레일, 인접 기판과 겹칩니다. 합판 내 자동·수동 실장 작업에서는 세 자리를 제외해 주세요.
+       판넬 상태 납품 시 세 부품을 미실장 동봉하고, 업체가 실장할 경우 해당 보드 분판 이후 진행합니다.
+       CPL의 AssemblyStep = post_depanel인 세 위치는 실장 참조용입니다.
+       SMA 케이블 결합과 공구 접근 공간은 별도로 검토합니다.
 
 4. 동봉 파일 구성
    - gerbers/                         : 판넬 2 통합 Gerber (Protel 확장자) + Excellon PTH/NPTH 드릴 + 드릴맵
@@ -1107,9 +1117,8 @@ def export_gerbers_and_drills(pcb_path: Path, out_dir: Path, stem_prefix: str, i
             src.rename(dst)
 
 
-def export_standalone_board(bname: str, pcb_rel: str):
-    src_pcb = ROOT / pcb_rel
-    b_dir = BOARDS_OUT_DIR / bname
+def export_standalone_board(bname: str, src_pcb: Path, boards_out_dir: Path):
+    b_dir = boards_out_dir / bname
     g_dir = b_dir / "gerbers"
     export_gerbers_and_drills(src_pcb, g_dir, bname, include_user_drawings=False)
     cpl_path = b_dir / f"{bname}_cpl.csv"
@@ -1128,21 +1137,41 @@ def export_standalone_board(bname: str, pcb_rel: str):
 # Main Panel Build Pipeline
 # ---------------------------------------------------------------------------
 
-def build_panel2():
-    PANEL_DIR.mkdir(parents=True, exist_ok=True)
-    PANEL_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    BOARDS_OUT_DIR.mkdir(parents=True, exist_ok=True)
+def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Path = BOM_V2_PATH,
+                 isn_source_dir: Path | None = None):
+    out_dir = panel_dir / "out"
+    panel_out_dir = out_dir / "panel2"
+    panel_gerber_dir = panel_out_dir / "gerbers"
+    boards_out_dir = out_dir / "boards"
+    panel_pcb_path = panel_dir / "panel2_304x295.kicad_pcb"
+    zip_rev = revision.lower().replace("-", "_")
+    zip_path = out_dir / f"emc_bench_panel2_{zip_rev}_gerber.zip"
 
     # Parse all 9 source PCBs & XMLs once
+    sources = {name: (ROOT / pcb, ROOT / xml) for name, (pcb, xml) in BOARD_MODELS.items()}
+    if isn_source_dir is not None:
+        sources["isn_t8"] = (isn_source_dir / "isn_t8.kicad_pcb", isn_source_dir / "isn_t8.net.xml")
     parsed_pcbs = {}
     parsed_xmls = {}
     board_bboxes = {}
-    for bname, (pcb_rel, xml_rel) in BOARD_MODELS.items():
-        pcb_text = (ROOT / pcb_rel).read_text(encoding="utf-8")
+    for bname, (pcb_path, xml_path) in sources.items():
+        pcb_text = pcb_path.read_text(encoding="utf-8")
         tree = parse_sexp(pcb_text)
         parsed_pcbs[bname] = tree
-        parsed_xmls[bname] = parse_net_xml(ROOT / xml_rel)
+        parsed_xmls[bname] = parse_net_xml(xml_path)
         board_bboxes[bname] = get_edge_bbox(tree)
+
+    # U02 can extend toward the bottom rail while retaining a 3 mm route gap.
+    x0, _, x1, _ = board_bboxes["isn_t8"]
+    isn_width = x1 - x0
+    max_isn_width = 145.0 if revision in ("R3", "R3-A") else 151.0
+    if not 145.0 <= isn_width <= max_isn_width:
+        raise ValueError(f"ISN_T8 width {isn_width:g} mm outside {revision} panel bounds (145–{max_isn_width:g} mm)")
+    units = [
+        (uid, name, board, x, y, w, isn_width if board == "isn_t8" else h, rotation, zone)
+        for uid, name, board, x, y, w, h, rotation, zone in UNITS
+    ]
+    bom_v2_info = load_bom_v2_descriptions(bom_csv)
 
     # Use lisn_main's KiCad 10.0 header/layers/setup as template
     tpl = parsed_pcbs["lisn_main"]
@@ -1156,7 +1185,7 @@ def build_panel2():
         [
             "title_block",
             ["title", quote("EMC_BENCH PANEL 2 Rev1 | 304x295mm | 2L 1oz FR-4 1.6mm")],
-            ["rev", quote("R3")],
+            ["rev", quote(revision)],
             ["comment", "1", quote("V-CUT FORBIDDEN | Milling(2mm) + Mousebites (0.5mm P0.8mm)")],
             ["comment", "2", quote("LEFT 5 BOARDS (x<194mm): SMT+THT | RIGHT 6 BOARDS (x>=197mm): BARE NO PASTE")],
         ],
@@ -1164,12 +1193,11 @@ def build_panel2():
         copy.deepcopy(find_child(tpl, "setup")),
     ]
 
-    bom_v2_info = load_bom_v2_descriptions()
     cpl_rows = []
     sma_markers = []
 
     # Place all 11 units
-    for uid, uname, bname, px, py, pw, ph, rot_cw, zone in UNITS:
+    for uid, uname, bname, px, py, pw, ph, rot_cw, zone in units:
         src_tree = parsed_pcbs[bname]
         xml_comps = parsed_xmls[bname]
         x0, y0, x1, y1 = board_bboxes[bname]
@@ -1230,6 +1258,7 @@ def build_panel2():
                             "PosY_mm": f"{gy:.3f}",
                             "Rotation_deg": f"{grot:.1f}",
                             "Side": side,
+                            "AssemblyStep": "post_depanel" if mtype == "THT-Edge" else "on_panel",
                         })
 
             xformed = transform_board_element(
@@ -1242,7 +1271,7 @@ def build_panel2():
     solid_rects = []
     for _, x1, y1, x2, y2 in SOLID_RAILS_AND_RIBS:
         solid_rects.append((x1, y1, x2, y2))
-    for _, _, _, px, py, pw, ph, _, _ in UNITS:
+    for _, _, _, px, py, pw, ph, _, _ in units:
         solid_rects.append((px, py, px + pw, py + ph))
     for _, _, x1, y1, x2, y2, _ in TABS:
         solid_rects.append((x1, y1, x2, y2))
@@ -1277,24 +1306,23 @@ def build_panel2():
     panel_tree.append(make_gr_line(195.5, 0.0, 195.5, PANEL_H, "Dwgs.User", 0.3, "dwg:split", stroke_type="dash"))
     panel_tree.append(make_gr_text("PASTE SPLIT x=194-197mm | LEFT: SMT/THT | RIGHT: BARE NO PASTE", 195.5, -9.0, 0, "Dwgs.User", 1.5, 0.2, "dwg:split_lbl"))
     panel_tree.append(make_gr_text("OSL_StarJig SAFE TABS: TOP x=207-237mm (214,228) | BOT x=232-258mm (236,250)", 242.0, 299.0, 0, "Dwgs.User", 1.4, 0.2, "dwg:osl_note"))
-    for uid, uname, _, px, py, pw, ph, rot, zone in UNITS:
+    for uid, uname, _, px, py, pw, ph, rot, zone in units:
         panel_tree.append(make_gr_text(f"{uid}:{uname} ({zone})", px + pw / 2.0, py + ph / 2.0, 0, "Dwgs.User", 1.6, 0.22, f"dwg:u:{uid}"))
 
     panel_tree.append(["embedded_fonts", "no"])
 
-    # Write panel2_304x295.kicad_pcb
-    PANEL_PCB_PATH.write_text(serialize_sexp(panel_tree) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {PANEL_PCB_PATH} ({len(edge_segments)} Edge.Cuts segs, {len(all_mb_holes)} mousebite drills)")
-
-    # Write Left-Only Vendor CPL CSV
     cpl_rows.sort(key=lambda r: (["LISN_MAIN", "ISN_T8", "BMS_ISN", "CTRL_1", "CTRL_2"].index(r["Unit"]), r["RefDes"]))
-    cpl_path = PANEL_OUT_DIR / "panel2_cpl_vendor_left_only.csv"
-    cpl_fields = ["Unit", "RefDes", "Value", "MPN", "BOM_ID", "Footprint", "MountType", "PosX_mm", "PosY_mm", "Rotation_deg", "Side"]
-    with open(cpl_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cpl_fields)
-        w.writeheader()
-        w.writerows(cpl_rows)
-    print(f"[OK] Wrote {cpl_path} ({len(cpl_rows)} placements across 5 left-zone boards)")
+    l6_rows = [row for row in cpl_rows if row["Unit"] == "ISN_T8" and row["RefDes"] == "L6"]
+    if revision == "R3":
+        if l6_rows:
+            raise ValueError("ISN_T8 L6 is present. Select a follow-up revision and its BOM.")
+        l6 = ""
+    else:
+        if len(l6_rows) != 1 or l6_rows[0]["BOM_ID"] != "BOM-98" or (
+            l6_rows[0]["MPN"] != bom_v2_info.get("BOM-98", {}).get("mpn")
+        ):
+            raise ValueError("ISN_T8 L6 must appear once and match BOM-98 before CAM export.")
+        l6 = l6_rows[0]["MPN"]
 
     # Write Left-Only Vendor BOM CSV (aggregated by BOM_ID + MPN + MountType, matching CPL 1:1 with F1 = 2 clips)
     bom_agg = defaultdict(lambda: {"qty": 0, "cpl_sites": 0, "refs": [], "units": defaultdict(int), "value": "", "fp": "", "mtype": ""})
@@ -1312,7 +1340,29 @@ def build_panel2():
             rec["fp"] = r["Footprint"]
             rec["mtype"] = r["MountType"]
 
-    bom_path = PANEL_OUT_DIR / "panel2_bom_vendor_left_only.csv"
+    placed_by_id = Counter()
+    for (bid, _, _), record in bom_agg.items():
+        placed_by_id[bid] += record["qty"]
+    expected_by_id = {bid: int(row["vendor_asm_qty"]) for bid, row in bom_v2_info.items()
+                      if int(row["vendor_asm_qty"])}
+    if placed_by_id != expected_by_id:
+        differences = {bid: (placed_by_id[bid], expected_by_id.get(bid, 0))
+                       for bid in sorted(placed_by_id.keys() | expected_by_id.keys())
+                       if placed_by_id[bid] != expected_by_id.get(bid, 0)}
+        raise ValueError(f"Panel 2 CPL vs BOM quantity mismatch (placed, expected): {differences}")
+
+    panel_out_dir.mkdir(parents=True, exist_ok=True)
+    panel_pcb_path.write_text(serialize_sexp(panel_tree) + "\n", encoding="utf-8")
+    print(f"[OK] Wrote {panel_pcb_path} ({len(edge_segments)} Edge.Cuts segs, {len(all_mb_holes)} mousebite drills)")
+
+    cpl_path = panel_out_dir / "panel2_cpl_vendor_left_only.csv"
+    with cpl_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(cpl_rows[0]))
+        writer.writeheader()
+        writer.writerows(cpl_rows)
+    print(f"[OK] Wrote {cpl_path} ({len(cpl_rows)} placements across 5 left-zone boards)")
+
+    bom_path = panel_out_dir / "panel2_bom_vendor_left_only.csv"
     bom_fields = ["BOM_ID", "MPN", "Description", "Package_Footprint", "MountType", "Qty", "CPL_Sites", "Board_Breakdown", "Designators"]
     total_bom_qty = 0
     with open(bom_path, "w", newline="", encoding="utf-8") as f:
@@ -1336,49 +1386,54 @@ def build_panel2():
     print(f"[OK] Wrote {bom_path} ({len(bom_agg)} line items, {total_bom_qty} total vendor-assembled parts)")
 
     # Write Fab Drawing SVG & Korean CAM README
-    fab_svg_path = PANEL_OUT_DIR / "panel2_fab_drawing.svg"
-    write_fab_drawing_svg(fab_svg_path, sma_markers, all_mb_holes)
+    fab_svg_path = panel_out_dir / "panel2_fab_drawing.svg"
+    write_fab_drawing_svg(fab_svg_path, sma_markers, all_mb_holes, units, revision,
+                          len(cpl_rows), total_bom_qty, l6)
     print(f"[OK] Wrote {fab_svg_path}")
 
-    readme_path = PANEL_OUT_DIR / "README_CAM.txt"
-    write_readme_cam(readme_path, len(cpl_rows), total_bom_qty, len(TABS), len(all_mb_holes))
+    readme_path = panel_out_dir / "README_CAM.txt"
+    unit_counts = Counter(row["Unit"] for row in cpl_rows)
+    write_readme_cam(readme_path, len(cpl_rows), total_bom_qty, len(TABS), len(all_mb_holes),
+                     revision, unit_counts, l6)
     print(f"[OK] Wrote {readme_path}")
 
     # Export Panel 2 Gerbers + Excellon Drills via kicad-cli
     print("[RUN] Exporting Panel 2 Gerbers & Drills via kicad-cli...")
-    export_gerbers_and_drills(PANEL_PCB_PATH, PANEL_GERBER_DIR, "panel2", include_user_drawings=True)
-    print(f"[OK] Exported Panel 2 Gerbers/Drills to {PANEL_GERBER_DIR}")
+    export_gerbers_and_drills(panel_pcb_path, panel_gerber_dir, "panel2", include_user_drawings=True)
+    print(f"[OK] Exported Panel 2 Gerbers/Drills to {panel_gerber_dir}")
 
     # Export all 9 standalone board models
     print("[RUN] Exporting 9 standalone board models (Gerbers + Drills + CPL)...")
-    for bname, (pcb_rel, _) in BOARD_MODELS.items():
-        export_standalone_board(bname, pcb_rel)
+    for bname, (pcb_path, _) in sources.items():
+        export_standalone_board(bname, pcb_path, boards_out_dir)
         print(f"  [OK] {bname}")
 
-    # Build vendor submission ZIP archive
-    if ZIP_PATH.exists():
-        ZIP_PATH.unlink()
-    with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        # Panel files at root of ZIP
-        for rel_file in [
-            PANEL_OUT_DIR / "panel2_cpl_vendor_left_only.csv",
-            PANEL_OUT_DIR / "panel2_bom_vendor_left_only.csv",
-            PANEL_OUT_DIR / "panel2_fab_drawing.svg",
-            PANEL_OUT_DIR / "README_CAM.txt",
-        ]:
+    # Keep a previous complete package in place until the new ZIP is closed.
+    zip_tmp = zip_path.with_suffix(".zip.tmp")
+    with zipfile.ZipFile(zip_tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for rel_file in (cpl_path, bom_path, fab_svg_path, readme_path):
             zf.write(rel_file, arcname=rel_file.name)
-        for p in sorted(PANEL_GERBER_DIR.rglob("*")):
+        for p in sorted(panel_gerber_dir.rglob("*")):
             if p.is_file():
-                zf.write(p, arcname=f"gerbers/{p.relative_to(PANEL_GERBER_DIR).as_posix()}")
-        for p in sorted(BOARDS_OUT_DIR.rglob("*")):
+                zf.write(p, arcname=f"gerbers/{p.relative_to(panel_gerber_dir).as_posix()}")
+        for p in sorted(boards_out_dir.rglob("*")):
             if p.is_file():
-                zf.write(p, arcname=f"boards/{p.relative_to(BOARDS_OUT_DIR).as_posix()}")
-    print(f"[OK] Built vendor ZIP: {ZIP_PATH} ({ZIP_PATH.stat().st_size / 1024:.1f} KB)")
+                zf.write(p, arcname=f"boards/{p.relative_to(boards_out_dir).as_posix()}")
+    zip_tmp.replace(zip_path)
+    print(f"[OK] Built package ZIP: {zip_path} ({zip_path.stat().st_size / 1024:.1f} KB)")
 
     # Remove any KiCad lock files in hw/panel2/
-    for lck in PANEL_DIR.rglob("*.lck"):
+    for lck in panel_dir.rglob("*.lck"):
         lck.unlink()
 
 
 if __name__ == "__main__":
-    build_panel2()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", choices=PACKAGE_STATUS, default="R3")
+    parser.add_argument("--panel-dir", type=Path, default=PANEL_DIR,
+                        help="Write the panel PCB and out/ tree here.")
+    parser.add_argument("--bom-csv", type=Path, default=BOM_V2_PATH)
+    parser.add_argument("--isn-source-dir", type=Path,
+                        help="Use the ISN_T8 PCB and XML from an isolated candidate directory.")
+    args = parser.parse_args()
+    build_panel2(args.revision, args.panel_dir.resolve(), args.bom_csv.resolve(), args.isn_source_dir)
