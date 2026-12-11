@@ -2,7 +2,7 @@
 // Do not hand-edit; regenerate from KiCad .kicad_pcb + .net.xml sources.
 window.PINMAP_DATA = {
   "schema_version": "1.0",
-  "generated_at": "2026-12-11 23:17",
+  "generated_at": "2026-12-11 23:33",
   "overall": "PASS",
   "summary": {
     "boards_total": 9,

@@ -194,6 +194,9 @@
     const summary = byId("budget-summary");
     summary.textContent = current.budgetSummary ?? "";
     summary.hidden = !summary.textContent;
+    const fallback = byId("budget-fallback");
+    fallback.textContent = current.budgetFallback ?? "";
+    fallback.hidden = !fallback.textContent;
     byId("budget-note").textContent = current.budgetNote ?? "";
     byId("budget-more").hidden = moreScenarios.length === 0;
     const position = amount => `${100 * (amount - scale.min) / (scale.max - scale.min)}%`;

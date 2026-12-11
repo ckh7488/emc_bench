@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="../../assets/theme.v1.css">
   <link rel="stylesheet" href="report.css">
   <link rel="icon" href="../../assets/favicon.svg">
-  <script src="data.js" defer></script>
-  <script src="bom.js?v=20261211-rfq" defer></script>
+  <script src="data.js?v=20261211-l5" defer></script>
+  <script src="bom.js?v=20261211-l5" defer></script>
 </head>
 <body>
   <header class="top">
@@ -80,6 +80,7 @@
       </div>
       <p class="reading-cue" id="budget-cue"></p>
       <p id="budget-summary" hidden></p>
+      <p id="budget-fallback" class="missing-callout" hidden></p>
       <p class="caption" id="budget-note"></p>
       <div id="budget-scale" class="budget-scale" hidden>
         <ul class="budget-legend" aria-label="예산 막대 기준">
@@ -218,7 +219,8 @@
       <details id="pcb-changes" class="assembly-changes" data-assembly-version="v2.2" hidden>
         <summary>PCB 대조로 확정한 실장·동봉 수량</summary>
         <p>LISN_MAIN의 보호 부품 <code>D3</code>·<code>C1</code>·<code>R2</code>·<code>D4</code>·<code>D7</code>·<code>D6</code>와 6.8 pF 보상 커패시터 <code>C14</code>를 BOM-90~96에 반영했습니다. RFQ의 D3 한 자리는 <code>BZG03C75-M3_A-08</code>로 요청합니다. BOM-70의 <code>S1B-13-F</code>는 LISN 8개와 ISN_T8 1개를 실장합니다.</p>
-        <p>BOM-65는 LISN_MAIN 23개, ISN_T8 18개, CTRL 각 16개로 총 73개를 실장합니다. ISN_T8의 0 Ω 링크는 R17–R24·R33–R40과 <code>L5</code>입니다. R25–R32·R41–R56은 미실장으로 지정했습니다.</p>
+        <p>BOM-65는 LISN_MAIN 23개, ISN_T8 17개, CTRL 각 16개로 총 72개를 실장합니다. ISN_T8의 17개는 R17–R24·R33–R40의 0 Ω 링크 16개와 R59의 49.9 Ω 저항 1개입니다. R25–R32·R41–R56은 미실장으로 지정했습니다.</p>
+        <p>ISN_T8의 <code>L5</code>에는 BOM-97 Abracon <code>AISC-1206-R12J-T</code> 120 nH ±5% 1206 세라믹 권선 RF 인덕터 1개를 실장합니다. 2쌍 모드 시뮬레이션 4개 조건에서 임피던스는 141.00–160.69 Ω, 부품 공차를 포함하면 140.10–161.56 Ω입니다. 공칭 전압 분배 계수(VDF)는 9.54–9.66 dB입니다.</p>
         <p>BOM-67은 총 41개를 실장합니다. LISN_MAIN C12·C13과 ISN_T8 C9는 <code>+5V_VBUS</code>용입니다. CTRL의 <code>C16</code>(100 nF / 50 V X7R)은 U3 핀 5(<code>/VBUS_RAW</code>)에 각 1개씩 총 2개를 실장합니다.</p>
         <p>각 CTRL은 4핀 SWD 단자와 6핀 예비 단자를 수삽하고 프로그램 입력 버튼(BOM-79)을 표면 실장합니다. 제어 단자 <code>J_CTRL</code>(BOM-89)은 Würth Elektronik <code>61201621621</code>입니다. 키 달린 2×8 16핀 박스 헤더를 LISN_MAIN, ISN_T8, 두 CTRL에 1개씩 수삽합니다.</p>
         <p><code>IEC100_Term</code>은 25개, <code>CoilJig</code>는 4개를 동봉합니다. IEC100_Term의 R3·R8은 274 Ω·2 W <code>CRGH2512F274R</code> 각 1개입니다. 두 감쇠 구간을 직렬 연결한 시뮬레이션에서 0.15–500 MHz 전 대역 40 dB 이상, ±1% 최악 조건 40.103 dB를 확인했습니다. 1월 시제품에서 실측합니다.</p>

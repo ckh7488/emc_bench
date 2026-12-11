@@ -1,0 +1,26 @@
+Drill report for bms_isn.kicad_pcb
+Created on 2026-12-11T23:29:59
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'bms_isn-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.350mm  0.0138"  (2 holes))
+    T2  0.400mm  0.0157"  (13 holes))
+    T3  0.400mm  0.0157"  (6 holes))
+    T4  1.300mm  0.0512"  (4 holes))
+    T5  3.200mm  0.1260"  (4 holes))
+
+    Total plated holes count 29
+
+
+Drill file 'bms_isn-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+
+    Total unplated holes count 0

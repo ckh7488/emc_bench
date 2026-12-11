@@ -1,0 +1,43 @@
+Drill report for panel2_304x295.kicad_pcb
+Created on 2026-12-11T23:29:56
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  B.Cu                      back
+
+
+Drill file 'panel2_304x295-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (485 holes))
+    T2  0.350mm  0.0138"  (373 holes))
+    T3  0.400mm  0.0157"  (13 holes))
+    T4  0.400mm  0.0157"  (156 holes))
+    T5  0.500mm  0.0197"  (192 holes))
+    T6  0.600mm  0.0236"  (2 holes))
+    T7  0.600mm  0.0236"  (8 holes)  (with 8 slots)
+    T8  0.890mm  0.0350"  (24 holes))
+    T9  1.000mm  0.0394"  (96 holes))
+    T10  1.170mm  0.0461"  (4 holes))
+    T11  1.200mm  0.0472"  (16 holes))
+    T12  1.300mm  0.0512"  (28 holes))
+    T13  1.570mm  0.0618"  (6 holes))
+    T14  1.600mm  0.0630"  (9 holes))
+    T15  1.800mm  0.0709"  (14 holes))
+    T16  2.200mm  0.0866"  (2 holes))
+    T17  3.200mm  0.1260"  (44 holes))
+
+    Total plated holes count 1472
+
+
+Drill file 'panel2_304x295-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  0.500mm  0.0197"  (296 holes))
+    T2  0.650mm  0.0256"  (4 holes))
+    T3  3.200mm  0.1260"  (4 holes))
+    T4  3.250mm  0.1280"  (6 holes))
+    T5  9.550mm  0.3760"  (2 holes))
+
+    Total unplated holes count 312

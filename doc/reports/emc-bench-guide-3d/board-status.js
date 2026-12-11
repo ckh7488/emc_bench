@@ -10,44 +10,44 @@ window.GUIDE3D_BOARD_STATUS = {
   statusOrder: ["설계 전", "회로도", "배치 완료", "재작업 중", "Claude 검토 통과"],
   boards: {
     "lisn": {
-      status: "배치 완료",
+      status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "R2 EUT 탭·RF 대칭 + Claude DFM(+5V_VBUS C12/C13·J5 외곽 0.25 mm·ERC/DRC 0건) 반영 KiCad 실물 완료"
+      note: "R3 통과 · 판넬 2 거버 완료 (C14 6.8 pF 5 µH 8코너 통과·대기 모드 60 V 과도 안전·키 달린 16핀 박스 헤더·ERC/DRC 0건)"
     },
     "isn-t8": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "4쌍·2쌍 통합 보드(16핀 헤더 + Claude DFM C9 +5V_VBUS·J10 0.25 mm·ERC/DRC 0건) KiCad 실물 완료"
+      note: "R3 통과 · 판넬 2 거버 완료 (744272222 1-2/4-3 수정·EUT 킵아웃·/SH_EUT 1.99 pF·L5 120 nH 확정·ERC/DRC 0건)"
     },
     "bms-isn": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "2선 통신선 측정기 KiCad 배치·RS-485 직류 부하 검증 및 Claude EMC 검토 통과"
+      note: "R3 통과 · 판넬 2 거버 완료 (L2 744272222 1-2/4-3 수정·차동 0.000 mm·RS-485 60 Ω·ERC/DRC 0건)"
     },
     "limiter": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "외장 리미터 KiCad 배치 및 Claude 독립 검토 통과 (판넬 2 직접 납땜)"
+      note: "R3 통과 · 판넬 2 거버 완료 (실크 겹침 0건·NUP2114 기호 교정·C6 통째 접지 유지·판넬 2 직접 납땜)"
     },
     "iec100": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "IEC 100 Ω 및 20 dB 감쇠기 2구간 KiCad 배치·2 W 발열 검증 및 Claude 독립 검토 통과"
+      note: "R3 통과 · 판넬 2 거버 완료 (R3/R8 274 Ω 500 MHz ≥40.1 dB·실크 겹침 0건·판넬 2 직접 납땜)"
     },
     "coil-jig": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "코일 측정 지그 KiCad 배치 및 Claude 독립 검토 통과 (판넬 2 직접 납땜)"
+      note: "R3 통과 · 판넬 2 거버 완료 (J3 크래들 양면 GND 컷아웃 S2 통과·실크 겹침 0건·판넬 2 직접 납땜)"
     },
     "balun-cal": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "판넬 2 교정 지그 2종(L-패드·OSL) Claude 검토 통과 · 판넬 1 발룬/SOLT는 설계 전(형태 예시)"
+      note: "판넬 2 교정 지그 2종(L-패드·OSL) R3 통과·실크 0건·거버 완료 · 판넬 1 발룬/SOLT는 설계 전(형태 예시)"
     },
     "ctrl": {
-      status: "배치 완료",
+      status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "공통 2층 USB 제어 보드(60×45 mm, 16핀 제어 헤더·TBD62003 7채널) KiCad 실물 배치·ERC/DRC 0건 완료"
+      note: "R3 통과 · 판넬 2 거버 완료 (60×45 mm 공통 USB 제어 보드·U3.5 C16 100 nF 추가·16핀 키 달린 박스 헤더·ERC/DRC 0건)"
     },
     "probe-preamp": {
       status: "설계 전",
