@@ -1,0 +1,9 @@
+# {"format_version":"0.1-proposal","data_kind":"synthetic_example","measured_at":"2026-12-12T09:00:00+09:00","adapter":"ISN_T8","mode":{"signal_path":"2쌍"},"board_serial":"EXAMPLE-ISN-001","board_revision":"C","receiver":"LibreVNA","detector":"positive_peak","rbw_hz":9000,"raw_unit":"dBµV","corrected_unit":"dBµV","calibration":{"id":"EXAMPLE-ISN-2PAIR-VDF","version":"example-01"},"usage_limits":{"table_version":"2026-12-12","bands":[{"min_hz":150000,"max_hz":30000000,"min_inclusive":true,"max_inclusive":true,"reliability":"판정"},{"min_hz":30000000,"max_hz":80000000,"min_inclusive":false,"max_inclusive":true,"reliability":"참고"}],"outside_reliability":"금지"}}
+frequency_hz,raw_value,corrected_value,reliability
+140000,38.14,,금지
+150000,39.20,48.70,판정
+1000000,42.34,51.84,판정
+30000000,35.24,44.64,판정
+30100000,36.83,46.29,참고
+80000000,30.11,40.21,참고
+80500000,29.95,,금지
