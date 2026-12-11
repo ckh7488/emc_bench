@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일정표와 발송 계획 | ATLAS</title>
+<link rel="stylesheet" href="../../assets/theme.v1.css">
+<link rel="stylesheet" href="report.css">
+<link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a href="../../index.html" aria-label="목록으로 돌아가기">← EMC 벤치</a>
+  <span class="review-tag">EMC 벤치 · 일정 · 갱신 2026-12-11</span>
+  <nav aria-label="문서 목차"><a href="#visual">날짜별 표</a><a href="#compare">발송 비교</a><a href="#fallback">예산·검토</a><a href="#detail">근거</a></nav>
+</header>
+<main>
+<section class="intro">
+  <h1>일정표와 발송 계획</h1>
+  <p class="lead">12월 11일부터 2027년 1월까지, <strong>누가 언제 무엇을 하는지</strong>를 하루 단위로 보여 줍니다. 제작 업체에 기판 설계 파일을 <strong>12월 17일(목)</strong>에 먼저 보내는 계획도 함께 나옵니다.</p>
+  <p class="meta">작성 2026-12-11 · 작성 AI · 기준 문서 spec/spec.md, ai/STATE.md §8</p>
+  <div class="notice" role="note">
+    <span class="badge badge-proposal">[제안 · 미확정]</span>
+    <p>“판넬 2는 12월 17일, 판넬 1은 12월 말에 나눠 보내기”는 <strong>AI가 낸 제안</strong>입니다. 아직 정해진 것이 아닙니다. 민서가 AI의 계획 검토 결과와 판넬 재분할 결과를 보고 <strong>직접 결정</strong>합니다.</p>
+  </div>
+  <p class="terms"><strong>먼저 알아둘 말</strong> ·
+    <b>판넬</b> = 기판 여러 개를 큰 판 한 장에 모아 한꺼번에 만드는 묶음 (판넬 1: 프로브·콤 제너레이터 쪽, 판넬 2: 전원선·통신선 측정기 쪽) ·
+    <b>거버</b> = 업체가 기판을 찍어 내는 데 쓰는 설계 파일 묶음 ·
+    <b>후불 발주</b> = 물건을 받은 뒤에 돈을 내는 주문 ·
+    <b>가견적</b> = 정식 주문 전에 받아 보는 대략적인 가격표 ·
+    <b>LISN</b> = 전원선 노이즈 측정기 ·
+    <b>ISN</b> = 통신선 노이즈 측정기 (T4는 랜선 2쌍용, T8은 4쌍용) ·
+    <b>검토 관문 R1~R4</b> = 다음 단계로 넘어가기 전에 검토 담당 AI(Claude)가 점검하는 네 번의 확인 지점. (더 많은 용어는 맨 아래 접힌 칸)</p>
+</section>
+
+<section id="visual" class="sheet">
+  <p class="eyebrow">핵심 시각화 · 날짜별 담당 표</p>
+  <h2>누가 어느 날 무엇을 하나</h2>
+  <p class="cue">위에서 아래로 날짜가 흐르고, 세로 칸은 담당자(● 민서 · ◆ 인공지능 · ■ 국내 제작 업체)입니다. 주황 점선 테두리와 ⚑ 표시가 붙은 카드는 아직 정해지지 않은 제안이니 그것부터 보세요. 필터를 바꾸면 해당하는 카드만 남고, 카드를 누르면 아래에 이유가 나옵니다.</p>
+
+  <div class="controls" role="group" aria-label="보기 설정">
+    <div class="ctl">
+      <span class="ctl-label" id="lbl-scen">발송 방식</span>
+      <div class="seg" id="ctl-scen" role="group" aria-labelledby="lbl-scen"></div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label" id="lbl-owner">담당자</span>
+      <div class="seg" id="ctl-owner" role="group" aria-labelledby="lbl-owner"></div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label" id="lbl-panel">판넬</span>
+      <div class="seg" id="ctl-panel" role="group" aria-labelledby="lbl-panel"></div>
+    </div>
+    <label class="ctl gate-toggle"><input type="checkbox" id="ctl-gates" checked> ◈ 검토 관문(AI 점검 지점 R1~R4) 표시</label>
+  </div>
+
+  <div class="legend" aria-label="범례">
+    <span class="lg lg-minseo">● 민서</span>
+    <span class="lg lg-ai">◆ 인공지능</span>
+    <span class="lg lg-vendor">■ 국내 제작 업체</span>
+    <span class="lg">왼쪽 띠: <i class="sw sw-p2"></i>판넬 2 <i class="sw sw-p1"></i>판넬 1 <i class="sw sw-common"></i>공통</span>
+    <span class="lg">꼬리표: ✓ [확정] 정해짐 · ▶ [진행] 지금 하는 중 · ○ [예정] 계획 · <b class="lg-prop">⚑ [제안 · 미확정]</b> 민서가 아직 안 정함 · △ [가정] 동시 발송을 고르면 생기는 일</span>
+  </div>
+  <p id="count" class="count" aria-live="polite"></p>
+  <div id="timeline" class="timeline"></div>
+  <div id="detailbox" class="detailbox" aria-live="polite"><p>카드를 누르면 “왜 이 날인지”와 근거가 여기에 나옵니다.</p></div>
+</section>
+
+<section id="compare" class="sheet">
+  <p class="eyebrow">비교 · <span class="badge badge-proposal">[제안 · 미확정]</span></p>
+  <h2>판넬 2만 먼저 보낼까, 둘 다 같이 보낼까</h2>
+  <p class="cue">두 방식을 한 줄씩 나란히 놓은 표입니다. 버튼을 누르면 고른 쪽 칸이 초록 바탕과 ✓ 표시로 강조되고, 위 날짜별 표의 “발송 방식”도 같이 바뀝니다.</p>
+  <div class="seg seg-wide" id="cmp-btns" role="group" aria-label="발송 방식 비교"></div>
+  <div class="cmp-wrap"><table class="cmp" id="cmp-table"></table></div>
+  <p class="caption" id="cmp-note"></p>
+  <div class="decision"><strong>결정 방법</strong> · 결정자는 민서입니다. 판단 재료는 ① AI가 쓴 계획 검토(작업 P1)와 ② 판넬 재분할 결과(작업 P3)입니다. 이 둘이 나오기 전에는 어느 쪽도 확정이 아닙니다.</div>
+</section>
+
+<section id="fallback" class="sheet">
+  <p class="eyebrow">근거와 대비책</p>
+  <h2>돈이 넘치면 무엇부터 줄이나, 검토는 어디서 하나</h2>
+  <p class="cue">아래 막대에서 초록 선은 목표(370만 원), 주황 선은 넘으면 안 되는 상한(400만 원)입니다. 옅은 띠가 두 선을 넘어선다는 점, 즉 지금 추정으로는 목표를 넘을 수도 있다는 점을 보세요.</p>
+  <div class="budget" id="budget" role="img" aria-label="예산 막대: 변경 전 추정 범위 263만 원에서 438만 원, 중간값 약 350만 원, 목표 370만 원, 상한 400만 원"></div>
+  <p class="caption">[추정 · 변경 전 견적] 범위 263만~438만 원, 중간값 약 350만 원(부가세 포함). 그 뒤 부품 조사에서 전원선 측정기 60 V 상향(+13.54달러), 프리앰프·콤 제너레이터 USB 추가(+79.01달러), 작은 부품을 손납땜 크기로 교체(+약 5.3달러)가 나와 부품값만 약 98달러(부가세·조립비 제외) 늘어납니다. 원화 합계는 부품 목록 2판에서 다시 계산합니다. [미검증]</p>
+
+  <h3>예산이 목표(370만 원)를 넘을 때 줄이는 순서</h3>
+  <p class="cue">1번부터 차례로 빼며 다시 계산하고, 목표 아래로 내려오면 멈춥니다.</p>
+  <ol class="cuts" id="cuts"></ol>
+  <p class="caption">상한 400만 원은 어떤 경우에도 넘지 않습니다. 목표 370만 원을 넘으면 위 순서대로 하나씩 빼며 다시 계산합니다.</p>
+
+  <h3>검토 관문 R1~R4 (민서가 부르면 검토 담당 AI Claude가 점검)</h3>
+  <p class="cue">카드 하나가 확인 지점 하나입니다. 위쪽 날짜별 표에도 같은 ◈ 표시로 그날 줄 아래에 나옵니다.</p>
+  <div class="gates-list" id="gates-list"></div>
+
+  <h3>발송이 틀어질 때의 대비책</h3>
+  <ul class="plain">
+    <li><strong>12/17에 판넬 1이 준비되지 않으면</strong> 판넬 2만 먼저 보냅니다. (AI 작업 기록 일정표에 이미 적힌 대비책)</li>
+    <li><strong>판넬 2도 발송 전 점검(R3)을 통과하지 못하면</strong> 발송일을 미룰지는 민서가 정합니다. [미정]</li>
+    <li>기판 수정 2차는 업체가 아니라 민서가 따로 해외 업체(JLCPCB 등)에 직접 주문하므로, 1차는 자리만 남겨 둘 수 있습니다.</li>
+  </ul>
+</section>
+
+<section id="detail" class="sheet">
+  <h3>근거와 상세</h3>
+  <details><summary>자료 출처</summary>
+    <ul class="plain">
+      <li>날짜와 순서: <code>ai/STATE.md</code> §8 “일정”, §6 “판넬”, §7 “민서에게 물을 것”</li>
+      <li>목표 370만 원, 상한 400만 원, 줄이는 순서: <code>ai/STATE.md</code> §1, §8</li>
+      <li>검토 관문 R1~R4: <code>ai/TASKS.md</code> “Claude review gates”</li>
+      <li>보드 목록과 요구: <code>spec/spec.md</code></li>
+    </ul>
+  </details>
+  <details><summary>가정과 아직 확인 안 된 것</summary>
+    <ul class="plain">
+      <li><span class="unverified">[미검증]</span> 12/12~13(주말)에 부품 목록 2판을 쓰는 것은 12/14 오전 마감에서 거꾸로 계산한 계획입니다.</li>
+      <li><span class="unverified">[미검증]</span> R2·R3 관문의 날짜(12/15, 12/16 저녁)는 “설계가 끝난 뒤”, “발송 전”이라는 조건을 날짜로 옮긴 예상입니다.</li>
+      <li><span class="unverified">[미검증]</span> 제작 기간과 납품일은 업체 견적서를 받아야 압니다. 1월 수령은 목표일 뿐입니다.</li>
+      <li><span class="unverified">[미검증]</span> 판 두 장을 따로 주문할 때 추가 비용이 드는지(최소 주문·배송비)는 모릅니다.</li>
+      <li><span class="unverified">[미검증]</span> 판넬 2에 넣을 보드 목록은 재분할(작업 P3)에서 바뀔 수 있습니다. 지금은 제어 보드 3개와 교정 보드가 판넬 1에 적혀 있는데 납기는 12/17이라 서로 어긋납니다.</li>
+      <li>아직 작업이 끝나지 않아 이 페이지 숫자는 <code>ai/STATE.md</code>가 바뀌면 같이 고쳐야 합니다.</li>
+    </ul>
+  </details>
+  <details><summary>표시 약속: [확정] [진행] [예정] [제안] [가정]</summary>
+    <ul class="plain">
+      <li><strong>[확정]</strong> 이미 정해졌거나 끝난 일</li>
+      <li><strong>[진행]</strong> 지금 하고 있는 일</li>
+      <li><strong>[예정]</strong> 계획에 있지만 아직 안 한 일</li>
+      <li><strong>[제안]</strong> AI가 제안했고 민서가 아직 정하지 않은 것</li>
+      <li><strong>[가정]</strong> “둘 다 같이 보내기”를 고르면 필요해지는 일(추정)</li>
+      <li><strong>[미검증]</strong> 확인할 자료가 아직 없는 사실</li>
+    </ul>
+  </details>
+  <details><summary>용어 풀이</summary>
+    <dl class="glossary">
+      <dt>전원선 노이즈 측정기 (LISN)</dt><dd>장비의 전원선에서 새어 나오는 전기 잡음을 일정한 조건으로 재는 상자.</dd>
+      <dt>통신선 노이즈 측정기 (ISN)</dt><dd>랜선이나 CAN 같은 통신선의 잡음을, 통신을 끊지 않고 재는 상자. T4는 선 2쌍, T8은 선 4쌍용.</dd>
+      <dt>거버</dt><dd>기판 제작 업체가 구리선 모양과 구멍 위치를 읽는 설계 파일 묶음.</dd>
+      <dt>후불 발주</dt><dd>돈을 먼저 내지 않고 물건을 받은 뒤 세금계산서로 결제하는 주문. 이 프로젝트는 선불·계약금이 안 됩니다.</dd>
+      <dt>가견적</dt><dd>정식 주문 전에 업체에서 받는 대략적인 가격과 납기.</dd>
+      <dt>판넬 1·2</dt><dd>기판을 모아 한 번에 제작하는 큰 판. 판넬 1은 프로브·콤·제어 보드 쪽, 판넬 2는 전원선·통신선 측정기 쪽입니다(재분할 전 기준).</dd>
+      <dt>2선 통신선 측정기</dt><dd>선 두 가닥으로 통신하는 CAN(자동차·기계용)이나 RS-422/485(산업용) 선의 잡음을 재는 보드.</dd>
+      <dt>보호 회로 · 리미터</dt><dd>큰 신호나 잘못된 전원이 들어와도 측정 장비와 보드가 망가지지 않게 막는 부분.</dd>
+      <dt>USB 제어 보드</dt><dd>측정기를 PC에서 USB 선 하나로 켜고 끄고 모드를 바꾸게 해 주는 작은 보드.</dd>
+      <dt>발룬</dt><dd>두 선이 서로 반대로 흔들리는 신호를 측정 장비가 읽는 한 선짜리 신호로 바꿔 주는 부품.</dd>
+      <dt>검토 관문 · Claude</dt><dd>다음 단계로 넘어가기 전에 확인하는 지점. 민서가 부르면 검토 담당 AI인 Claude가 점검합니다.</dd>
+      <dt>근접장 프로브</dt><dd>기판 위를 훑으며 잡음이 나는 위치를 찾는 작은 센서.</dd>
+      <dt>프리앰프</dt><dd>약한 신호를 키워 주는 증폭기.</dd>
+      <dt>콤 제너레이터</dt><dd>일정 간격으로 촘촘히 늘어선 주파수 신호를 내보내 측정 경로가 멀쩡한지 확인하는 장치.</dd>
+      <dt>교정 보드 · 교정 선로</dt><dd>측정값을 믿을 수 있는 기준으로 맞추는 데 쓰는 보드와 선.</dd>
+      <dt>LibreVNA</dt><dd>이미 갖고 있는 측정 장비. 완성된 보드가 제대로 동작하는지 확인하는 데 씁니다.</dd>
+      <dt>권선</dt><dd>전선을 감아 코일을 만드는 일. 5 µH 코일은 직접 감습니다.</dd>
+      <dt>부가세 포함</dt><dd>세금(10 %)까지 더한 금액.</dd>
+    </dl>
+  </details>
+</section>
+</main>
+<script src="schedule.js"></script>
+</body>
+</html>
