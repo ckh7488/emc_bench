@@ -60,25 +60,25 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet; V-cut 금지·밀링+탭) | – | `ai/work/P3.md` | GPT + Gemini | done (DFM 탭 금지 변) |
-| P4 | Design numbers table (approved 2026-12-11 + 첫 제작 기본 검사·40 dB 과도 규칙 반영) | – | `design/design.md` | Gemini | done (basic rev8) |
-| P2 | BOM v2.2 + RFQ (1 oz + EMC v2 + DFM + BOM-89 61201621621 박스 헤더 · $792.03) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (box rev7; 판넬 1 금액 고정 문안 대기) |
+| P4 | Design numbers table (approved 2026-12-11 + 최종 V-check·L3 분리도·대기 모드 규칙·SW 백로그) | – | `design/design.md` | Gemini | done (final rev9) |
+| P2 | BOM v2.2 + RFQ (1 oz + H1 ADD 전량·C14·L5·C16·274Ω 정합: 92행·557개·$815.34 + 판넬 1 금액 고정 원문) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (final rev8 · 월요일 발송 준비 완료) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.2 1 oz + BOM-89 61201621621 sync: 492 pcs / $792.03) | P2-box | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (box rev6) |
-| D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs refreshed → Gate R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (GLB 4종 재갱신 완료 · R4 ready) |
-| H1 | LISN schematic + layout (기본 검사 완료: 28/28 핀 일치·D4 DDZ9699S-7·61201621621·60 V 과도 해석 · 0 ERC/DRC) | R2 | `hw/lisn/`, `sim/lisn/lisn_transient_60v.cir` | GPT + Gemini | done (기본 검사 완료 · 0 ERC/DRC) |
-| H2 | Unified ISN_T8 (744272222 1-2/4-3 수정·J9 61201621621) + BMS_ISN (L2 744272222 수정) + CTRL_COMMON (J2 61201621621) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (기본 검사·핀 수정 완료 · 0 ERC/DRC) |
-| H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (C6 GND 통째 유지 확정) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · A1/A3/C6 기록 완료) |
+| D3 | BOM page (v2.2 최종 정합: 92행·557개·$815.34 + 판넬 1 금액 고정 원문 + 400만 초과 4건 강조) | P2-final | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (final rev7) |
+| D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs refreshed → Gate R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (GLB 5종 재갱신 완료 · R4 ready) |
+| H1 | LISN schematic + layout (C14 6.8 pF 5µH 8코너 통과 · 60V U4/1ms 과도 통과 · 0 ERC/DRC) | R2 | `hw/lisn/`, `sim/lisn/` | GPT + Gemini | done (R3 검토 대기 · 0 ERC/DRC) |
+| H2 | Unified ISN_T8 (I4 킵아웃·/SH_EUT 1.99pF·L5 0Ω) + BMS_ISN (L2 수정) + CTRL_COMMON (C16 100nF) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (R3 검토·744272222 육안 확인 대기 · 0 ERC/DRC) |
+| H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω (274Ω 500MHz 통과), CoilJig (양면 컷아웃 S2 통과) | P4, R1 | `hw/fixtures/` | Gemini | done (위반 0건 · R3 실크 정리 대기) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 | V0 | Shared ngspice-45.2 CLI runner + standalone KiCad 10.0 PCB parasitic extractor | – | `tools/run_ngspice.py`, `tools/pcb_parasitics.py`, `ai/work/V0.md` | Gemini | done |
-| V1 | LISN parasitic-extracted ngspice verification (5/50 µH, L3 4-mode, U4, min/max) | V0, H1 | `sim/lisn/`, `ai/work/V1.md` | GPT 6.2 sol xhigh (CLI) | done (위반 1건 확정: 5µH −선 DIRECT_BUS + 1건 조건부: 50µH +10% 150kHz) |
-| V2 | Unified ISN_T8 parasitic-extracted ngspice verification (4P/2P CM, Shield, 100 MHz Eth, U4, min/max) | V0, H2 | `sim/isn_t8/`, `ai/work/V2.md` | Opus xhigh + Gemini | done (위반 4건: I4 4P/2P/실드·U4 무전원 50Ω) |
+| V1 | LISN parasitic-extracted ngspice verification (C14 6.8pF 반영 5µH 8/8 통과·60V U4/1ms 통과) | V0, H1 | `sim/lisn/`, `ai/work/V1.md` | GPT 6.2 + Gemini | done (위반 0건 · 50µH 1월 실측 선별) |
+| V2 | Unified ISN_T8 parasitic-extracted ngspice verification (I4 킵아웃·L5 재시뮬: 실드 4/4·2P 110nH 4/4 통과) | V0, H2 | `sim/isn_t8/`, `ai/work/V2.md` | Opus xhigh + Gemini | done (재시뮬 완료 · U4 예외 확정) |
 | V3 | 2-wire BMS_ISN parasitic-extracted ngspice verification (CM 30 MHz, Diff CAN/RS-485, min/max) | V0, H2 | `sim/bms_isn/`, `ai/work/V3.md` | Gemini | done (위반 0건) |
-| V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100, Limiter2, LPad, OSL/Star, CoilJig, min/max) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | done (위반 2건: CoilJig S2·IEC100 500M S1) |
+| V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100 274Ω·CoilJig 2L 컷아웃 재시뮬) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | done (5/5 위반 0건) |
 | VC0 | Migrate `laplace.py` 3D solver + build `tools/vcheck.py` 6-rule gate & `vcheck_boards.json` | V0 | `tools/laplace_3d.py`, `tools/vcheck.py`, `tools/vcheck_boards.json`, `ai/work/VC0.md` | Gemini | done |
-| VC1 | Run V-check (`--run-3d`) & signoff for `H1` (`LISN_MAIN`) | VC0, H1, V1 | `ai/work/H1_vcheck.md` | Gemini | done (Item6 PASS · 46/46 signed · L2 수정 대기) |
-| VC2 | Run V-check & signoff for `H2` (`ISN_T8`, `BMS_ISN`, `CTRL_COMMON`) | VC0, H2, V2, V3 | `ai/work/H2_isn_t8_vcheck.md`, `ai/work/H2_bms_vcheck.md`, `ai/work/H2_ctrl_vcheck.md` | Gemini | done (3/3 Item6 PASS · 83/83 signed · ISN_T8 수정 대기) |
-| VC3 | Run V-check (`--run-3d` CoilJig) & signoff for `H3` (Panel 2 fixtures 5종) | VC0, H3, V4 | `ai/work/H3_vcheck.md` | Gemini | done (5/5 Item6 PASS · 44/44 signed · CoilJig/IEC100 수정 대기) |
+| VC1 | Run V-check (`--run-3d`) & signoff for `H1` (`LISN_MAIN`) | VC0, H1, V1 | `ai/work/H1_vcheck.md` | Gemini | done (Item6 PASS · 45/45 signed · 보류 0건) |
+| VC2 | Run V-check & signoff for `H2` (`ISN_T8`, `BMS_ISN`, `CTRL_COMMON`) | VC0, H2, V2, V3 | `ai/work/H2_isn_t8_vcheck.md`, `ai/work/H2_bms_vcheck.md`, `ai/work/H2_ctrl_vcheck.md` | Gemini | done (3/3 Item6 PASS · 82/82 signed · 보류 0건) |
+| VC3 | Run V-check (`--run-3d` CoilJig) & signoff for `H3` (Panel 2 fixtures 5종) | VC0, H3, V4 | `ai/work/H3_vcheck.md` | Gemini | done (5/5 Item6 PASS · 44/44 signed · 보류 0건) |
 
 ## Task details
 

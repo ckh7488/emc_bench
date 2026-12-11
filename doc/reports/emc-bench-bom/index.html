@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="report.css">
   <link rel="icon" href="../../assets/favicon.svg">
   <script src="data.js" defer></script>
-  <script src="bom.js?v=20261211-box" defer></script>
+  <script src="bom.js?v=20261211-rfq" defer></script>
 </head>
 <body>
   <header class="top">
@@ -80,6 +80,7 @@
       </div>
       <p class="reading-cue" id="budget-cue"></p>
       <p id="budget-summary" hidden></p>
+      <p class="caption" id="budget-note"></p>
       <div id="budget-scale" class="budget-scale" hidden>
         <ul class="budget-legend" aria-label="예산 막대 기준">
           <li><span class="budget-key budget-key--target" aria-hidden="true"></span><strong id="budget-target"></strong></li>
@@ -92,9 +93,8 @@
         </div>
       </div>
       <ul id="budget-rows" class="budget-scenarios" aria-labelledby="budget-title" aria-describedby="budget-cue"></ul>
-      <p class="caption" id="budget-note"></p>
       <details id="budget-more" hidden>
-        <summary id="budget-more-title">다른 셋업·실장 조합</summary>
+        <summary id="budget-more-title">보관본 셋업 조합 8건</summary>
         <ul id="budget-more-rows" class="budget-scenarios" aria-labelledby="budget-more-title" aria-describedby="budget-cue"></ul>
       </details>
     </section>
@@ -192,7 +192,7 @@
         <dt data-assembly-version="v2.2" hidden>판넬 2 분리 가공</dt>
         <dd data-assembly-version="v2.2" hidden>V-cut 금지, 밀링 + 탭(마우스바이트) 방식입니다. 기판 가장자리의 고주파 단자(엣지 SMA)가 있는 변에는 탭을 두지 않습니다. 판넬 2 엣지 SMA 보드 8종의 <strong>구리-외곽 간격을 0.25 mm 이상</strong>으로 통일했습니다. 옵션 A에도 같은 분리 가공 조건을 적용합니다.</dd>
         <dt data-assembly-version="v2.2" hidden>동박 1 oz 선정 근거</dt>
-        <dd data-assembly-version="v2.2" hidden>2.5 A를 계속 흘리는 계산에서 동박의 최고 온도 상승은 11.06 °C로 15 °C 기준 이내입니다. 5 µH 모드에서 동박 왕복 전압 강하는 약 0.43 V입니다. <code>IEC100_Term</code>의 20 dB 감쇠기는 주변 25 °C에서 2 W를 계속 넣으면 저항 최고 온도가 약 76 °C로 계산됩니다. 저항에 걸리는 전력은 이 온도에서의 허용 범위 이내입니다. 1 oz는 핀 간격이 좁은 48핀 제어 칩(LQFP-48)과 USB-C 단자 가공에도 유리합니다.</dd>
+        <dd data-assembly-version="v2.2" hidden>2.5 A를 계속 흘리는 계산에서 동박의 최고 온도 상승은 11.06 °C로 15 °C 기준 이내입니다. 5 µH 모드의 동박 전압 강하는 약 0.43 V입니다. <code>IEC100_Term</code>의 20 dB 감쇠기는 주변 25 °C에서 2 W를 계속 넣으면 저항 최고 온도가 약 76.7 °C로 계산됩니다.</dd>
         <dt>판넬 1 · 245 × 194 mm</dt>
         <dd>12월 말 제작 도면 발송. 4층 기판 4매는 전량 미실장입니다.<span data-assembly-version="v2.2" hidden> FR-4 1.6 mm, 11개 윤곽·10종입니다. 외층은 1 oz이며, 내층 0.5 oz를 견적에 가정했습니다.</span> 부품 1세트에 제어 칩 <code>STM32F072CBT6</code>와 USB-C 단자 <code>USB4105-GF-A</code> 여유분을 각 2개 포함합니다.</dd>
         <dt>옵션 A · 324 × 310 mm</dt>
@@ -205,26 +205,35 @@
           </ol>
         </dd>
         <dt>견적·결제·납품</dt>
-        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. <span data-assembly-version="v2.2" hidden>판넬별 제작·부품·실장 비용, 판넬 2 적층 자료와 차수별 출하·납품일을 요청합니다. 기판은 판넬 상태로 받습니다. </span>정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다. <span data-assembly-version="v2.2" hidden>민서의 「판넬 1 금액 고정 조건」 문구를 받으면 견적 요청서에 원문 그대로 넣습니다.</span></dd>
+        <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. <span data-assembly-version="v2.2" hidden>판넬별 제작·부품·실장 비용과 견적 유효기간, 판넬 2 적층 자료와 차수별 출하·납품일을 요청합니다. 기판은 판넬 상태로 받습니다. </span>정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다.</dd>
       </dl>
-      <details id="r2-changes" class="assembly-changes" data-assembly-version="v2.2" hidden>
-        <summary>전원선 전환 회로, 16핀 제어 단자와 5 V 전원 보강</summary>
-        <p>R2에서 전원선 측정기에 <code>K_LINE</code>과 <code>K_PM</code>용 <code>G6K-2F-RF-DC5</code> 2개, <code>K_OUT</code>용 HF3 <code>1462051-2</code> 1개를 추가합니다. 선택하지 않은 선을 종단하는 49.9 Ω 저항과 릴레이 환류용 <code>S1B-13-F</code>를 각 2개 추가합니다.</p>
-        <p>제어 단자 <code>J_CTRL</code>(BOM-89)은 Würth Elektronik의 <code>61201621621</code>입니다. 키 달린 2×8 16핀 수직 박스 헤더이며 핀 간격은 2.54 mm입니다. <code>LISN_MAIN</code>, <code>ISN_T8</code>, <code>CTRL_1</code>, <code>CTRL_2</code>에 각 1개를 수삽합니다. 제어 단자 4개가 12핀에서 16핀으로 바뀌어 수삽 견적은 16핀 늘어난 총 173핀입니다.</p>
-        <p id="r2-costs">R2 변경의 순증은 7개·+$69.98입니다. 부가세를 포함한 저가 / 중간 / 고가 순으로 부품비는 128,919 / 137,513 / 147,336원, 표면 실장과 수삽비까지 포함하면 141,153 / 154,386 / 168,849원 늘어납니다 [미검증].</p>
-        <p>Claude EMC v2 검토에 따라 <code>LISN_MAIN</code>의 2.5 µH 공급측 공심 코일 <code>L7</code>과 <code>L9</code> 양단에 1 kΩ(1%, 1206) 댐핑 저항 <code>RC1206FR-071KL</code>을 각각 <code>R32</code>와 <code>R33</code>으로 병렬 실장합니다. BOM-65에 실장 2개와 순부품가 $0.22가 추가됩니다.</p>
-        <p>5 V 전원(<code>+5V_VBUS</code>)을 안정시키는 <code>C1206C104</code>(100 nF / 50 V, 1206 X7R)는 <code>LISN_MAIN</code>에 2개, <code>ISN_T8</code>에 1개를 표면 실장합니다. 기존 BOM-67에 합산합니다. 전원선 측정기의 60 V 전원에는 사용 금지입니다.</p>
+      <div id="rfq" class="assembly-changes" data-assembly-version="v2.2" hidden>
+        <h3>판넬 1 금액 고정 조건</h3>
+        <p id="rfq-panel-1-terms" class="rfq-content"></p>
+        <details id="rfq-document">
+          <summary>12/14 견적 요청서 전문</summary>
+          <pre id="rfq-text" class="rfq-content"></pre>
+        </details>
+      </div>
+      <details id="pcb-changes" class="assembly-changes" data-assembly-version="v2.2" hidden>
+        <summary>PCB 대조로 확정한 실장·동봉 수량</summary>
+        <p>LISN_MAIN의 보호 부품 <code>D3</code>·<code>C1</code>·<code>R2</code>·<code>D4</code>·<code>D7</code>·<code>D6</code>와 6.8 pF 보상 커패시터 <code>C14</code>를 BOM-90~96에 반영했습니다. RFQ의 D3 한 자리는 <code>BZG03C75-M3_A-08</code>로 요청합니다. BOM-70의 <code>S1B-13-F</code>는 LISN 8개와 ISN_T8 1개를 실장합니다.</p>
+        <p>BOM-65는 LISN_MAIN 23개, ISN_T8 18개, CTRL 각 16개로 총 73개를 실장합니다. ISN_T8의 0 Ω 링크는 R17–R24·R33–R40과 <code>L5</code>입니다. R25–R32·R41–R56은 미실장으로 지정했습니다.</p>
+        <p>BOM-67은 총 41개를 실장합니다. LISN_MAIN C12·C13과 ISN_T8 C9는 <code>+5V_VBUS</code>용입니다. CTRL의 <code>C16</code>(100 nF / 50 V X7R)은 U3 핀 5(<code>/VBUS_RAW</code>)에 각 1개씩 총 2개를 실장합니다.</p>
+        <p>각 CTRL은 4핀 SWD 단자와 6핀 예비 단자를 수삽하고 프로그램 입력 버튼(BOM-79)을 표면 실장합니다. 제어 단자 <code>J_CTRL</code>(BOM-89)은 Würth Elektronik <code>61201621621</code>입니다. 키 달린 2×8 16핀 박스 헤더를 LISN_MAIN, ISN_T8, 두 CTRL에 1개씩 수삽합니다.</p>
+        <p><code>IEC100_Term</code>은 25개, <code>CoilJig</code>는 4개를 동봉합니다. IEC100_Term의 R3·R8은 274 Ω·2 W <code>CRGH2512F274R</code> 각 1개입니다. 두 감쇠 구간을 직렬 연결한 시뮬레이션에서 0.15–500 MHz 전 대역 40 dB 이상, ±1% 최악 조건 40.103 dB를 확인했습니다. 1월 시제품에서 실측합니다.</p>
       </details>
       <details class="assembly-changes">
         <summary>통합 통신선 측정기와 수동 지그 변경</summary>
         <p>통신선 측정기 <code>ISN_T8</code> 한 장에서 이더넷 2쌍·4쌍 모드를 전환합니다. <code>IM03GR</code> 릴레이 4개와 보호 다이오드 <code>S1B-13-F</code> 1개를 실장합니다. 기존 <code>ISN_T4</code>와 제어 보드 <code>CTRL_3</code>는 삭제했습니다.</p>
-        <p><code>IEC100_Term</code>에 20 dB 감쇠기 2구간을 포함합니다. <code>CRGP2512F120R</code> 8개와 <code>CRM2512-FX-2490ELF</code> 2개, 입출력 고주파 단자(엣지 SMA) <code>142-0701-851</code> 4개, 250 V 직류 차단용 커패시터(BOM-36) 1개를 추가합니다. 150 Ω과 50 Ω을 잇는 지그에는 330 Ω 저항(BOM-65) 2개를 추가합니다. 모두 동봉합니다.</p>
+        <p><code>IEC100_Term</code>에 20 dB 감쇠기 2구간을 포함합니다. <code>CRGP2512F120R</code> 8개와 <code id="iec-series-resistor"></code> 2개, 입출력 고주파 단자(엣지 SMA) <code>142-0701-851</code> 4개, 250 V 직류 차단용 커패시터(BOM-36) 1개를 추가합니다. 150 Ω과 50 Ω을 잇는 지그에는 330 Ω 저항(BOM-65) 2개를 추가합니다. 모두 동봉합니다.</p>
       </details>
       <div class="missing-callout reconciliation-callout">
-        <h3>회로·제작 검토(R2·R3) 후 발주표 대조 <span class="flag flag--check">[미검증]</span></h3>
+        <h3 data-assembly-version="v2.1" hidden>회로·제작 검토(R2·R3) 후 발주표 대조 <span class="flag flag--check">[미검증]</span></h3>
+        <h3 data-assembly-version="v2.2" hidden>업체·시제품 확인 항목 <span class="flag flag--check">[미검증]</span></h3>
         <ul>
           <li data-assembly-version="v2.1" hidden>전원선 측정기(LISN)의 <code>S1B-13-F</code>는 견적 1개, 회로 검토본 5개입니다. 추가 4개와 별도로 추가 표시(ADD)된 보호·고주파 부품 12개를 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
-          <li data-assembly-version="v2.2" hidden><code>S1B-13-F</code> 견적은 전원선 측정기 3개(D5와 R2 환류용 2개), 통합 통신선 측정기 1개입니다. R2 이전 환류 다이오드 4개(D8–D11)의 유지 여부와 추가 표시(ADD)된 보호·고주파 부품 12개를 최종 발주표와 대조합니다. <code>BAV99-QR</code>, <code>1729128</code>, <code>1581-02</code> 수량도 확인합니다.</li>
+          <li data-assembly-version="v2.2" hidden>60 V 직류 시험에서 퓨즈 <code>0215005.MXP</code>의 60 VDC 차단 정격을 확인합니다. 엣지 SMA의 전송선(CPWG) 선폭은 제작사 적층 자료를 받은 뒤 확정합니다.</li>
           <li>통합 통신선 측정기의 랜선 단자 <code>RJHSE5380</code>와 나사 단자 <code>1984633</code>의 공개 등급은 각각 100BASE-T(100 Mbit/s급)와 초당 100메가비트입니다. 두 접속 방식에서 1 GbE(초당 1기가비트 이더넷) 등급과 연결을 확인합니다.</li>
         </ul>
       </div>

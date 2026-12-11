@@ -5020,131 +5020,136 @@ window.BOM_VERSIONS = [
   },
   {
     "version": "v2.2",
-    "label": "2.2판 · 판넬 2 양면 1 oz 확정",
+    "label": "2.2판 · 12/14 견적 요청 최종본",
     "date": "2026-12-11",
     "source": "ai/bom_v2.csv",
+    "smtTypes": 60,
     "optionA": {
       "qty": 31,
       "addUsd": "48.57"
     },
     "budgetScale": {
       "min": 2000000,
-      "max": 4200000,
+      "max": 4400000,
       "target": 3700000,
       "limit": 4000000
     },
-    "budgetSummary": "공개 실장 준비비(셋업) 70만 원과 9매 배분을 적용해 표면 실장과 수삽을 맡기면 두 안의 중간값은 370만 원 목표 이내입니다.",
+    "budgetSummary": "공개 셋업에서 표면 실장과 수삽을 모두 맡길 때 고가 4건이 4,000,000원을 넘습니다. 수삽·엣지 SMA를 미실장 동봉하면 119,900 / 198,220 / 287,540원(저가 / 중간 / 고가)이 절감돼 4건 모두 한도 이내입니다.",
     "budgetScenarios": [
       {
-        "name": "기본 ②안 · 공개 셋업 70만 원 (9매 배분)",
-        "low": 2952541,
-        "mid": 3407469,
-        "high": 3898736,
-        "detail": "고가는 400만 원 상한까지 101,264원 남습니다."
+        "name": "기본 ②안 · 공개 셋업 70만 원 · SMT+THT (9매 배분)",
+        "low": 3073238,
+        "mid": 3543221,
+        "high": 4049952,
+        "detail": "고가는 한도를 49,952원 넘습니다. 수삽·엣지 SMA 동봉 시 고가는 3,762,412원이며 한도까지 237,588원 남습니다."
       },
       {
-        "name": "옵션 A · 공개 셋업 70만 원 (9매 배분)",
-        "low": 3042018,
-        "mid": 3502911,
-        "high": 4000996,
-        "detail": "고가는 400만 원 상한을 996원 넘습니다."
+        "name": "기본 ②안 · 공개 셋업 70만 원 · SMT만 · 수삽 동봉 (9매 배분)",
+        "low": 2953338,
+        "mid": 3345001,
+        "high": 3762412
       },
       {
-        "name": "기본 ②안 · 공개 셋업 70만 원 (원판 1장)",
-        "low": 3013653,
-        "mid": 3499136,
-        "high": 4027070,
-        "detail": "고가는 400만 원 상한을 27,070원 넘습니다."
+        "name": "기본 ②안 · 공개 셋업 70만 원 · SMT+THT (원판 1장)",
+        "low": 3134349,
+        "mid": 3634888,
+        "high": 4178285,
+        "detail": "고가는 한도를 178,285원 넘습니다. 수삽·엣지 SMA 동봉 시 고가는 3,890,745원이며 한도까지 109,255원 남습니다."
       },
       {
-        "name": "옵션 A · 공개 셋업 70만 원 (원판 1장)",
-        "low": 3103129,
-        "mid": 3594578,
-        "high": 4129329,
-        "detail": "고가는 400만 원 상한을 129,329원 넘습니다."
+        "name": "기본 ②안 · 공개 셋업 70만 원 · SMT만 · 수삽 동봉 (원판 1장)",
+        "low": 3014449,
+        "mid": 3436668,
+        "high": 3890745
       },
       {
-        "name": "기본 ②안 · 공개 셋업 70만 원 · 표면 실장만 (9매 배분)",
-        "low": 2834291,
-        "mid": 3212219,
-        "high": 3615486,
-        "detail": "수삽 부품과 기판 가장자리 고주파 단자(엣지 SMA)를 동봉하면 저가 / 중간 / 고가에서 118,250 / 195,250 / 283,250원 절감됩니다. 공개 셋업에서 원판 1장을 청구해도 표면 실장만 맡기면 고가는 기본 ②안 3,743,820원, 옵션 A 3,846,079원으로 두 안 모두 상한 이내입니다."
+        "name": "옵션 A · 공개 셋업 70만 원 · SMT+THT (9매 배분)",
+        "low": 3162715,
+        "mid": 3638663,
+        "high": 4152211,
+        "detail": "고가는 한도를 152,211원 넘습니다. 수삽·엣지 SMA 동봉 시 고가는 3,864,671원이며 한도까지 135,329원 남습니다."
       },
       {
-        "name": "기본 ②안 · 보관본 셋업 (9매 배분)",
-        "low": 2292541,
-        "mid": 2857469,
-        "high": 3458736
+        "name": "옵션 A · 공개 셋업 70만 원 · SMT만 · 수삽 동봉 (9매 배분)",
+        "low": 3042815,
+        "mid": 3440443,
+        "high": 3864671
       },
       {
-        "name": "옵션 A · 보관본 셋업 (9매 배분)",
-        "low": 2382018,
-        "mid": 2952911,
-        "high": 3560996
+        "name": "옵션 A · 공개 셋업 70만 원 · SMT+THT (원판 1장)",
+        "low": 3223826,
+        "mid": 3730330,
+        "high": 4280545,
+        "detail": "고가는 한도를 280,545원 넘습니다. 수삽·엣지 SMA 동봉 시 고가는 3,993,005원이며 한도까지 6,995원 남습니다."
+      },
+      {
+        "name": "옵션 A · 공개 셋업 70만 원 · SMT만 · 수삽 동봉 (원판 1장)",
+        "low": 3103926,
+        "mid": 3532110,
+        "high": 3993005
       }
     ],
     "budgetMoreScenarios": [
       {
-        "name": "옵션 A · 공개 셋업 70만 원 · 표면 실장만 (9매 배분)",
-        "low": 2923768,
-        "mid": 3307661,
-        "high": 3717746
+        "name": "기본 ②안 · 보관본 셋업 · SMT+THT (9매 배분)",
+        "low": 2413238,
+        "mid": 2993221,
+        "high": 3609952
       },
       {
-        "name": "기본 ②안 · 공개 셋업 70만 원 · 표면 실장만 (원판 1장)",
-        "low": 2895403,
-        "mid": 3303886,
-        "high": 3743820
+        "name": "기본 ②안 · 보관본 셋업 · SMT만 · 수삽 동봉 (9매 배분)",
+        "low": 2293338,
+        "mid": 2795001,
+        "high": 3322412
       },
       {
-        "name": "옵션 A · 공개 셋업 70만 원 · 표면 실장만 (원판 1장)",
-        "low": 2984879,
-        "mid": 3399328,
-        "high": 3846079
+        "name": "기본 ②안 · 보관본 셋업 · SMT+THT (원판 1장)",
+        "low": 2474349,
+        "mid": 3084888,
+        "high": 3738285
       },
       {
-        "name": "기본 ②안 · 보관본 셋업 (원판 1장)",
-        "low": 2353653,
-        "mid": 2949136,
-        "high": 3587070
+        "name": "기본 ②안 · 보관본 셋업 · SMT만 · 수삽 동봉 (원판 1장)",
+        "low": 2354449,
+        "mid": 2886668,
+        "high": 3450745
       },
       {
-        "name": "옵션 A · 보관본 셋업 (원판 1장)",
-        "low": 2443129,
-        "mid": 3044578,
-        "high": 3689329
+        "name": "옵션 A · 보관본 셋업 · SMT+THT (9매 배분)",
+        "low": 2502715,
+        "mid": 3088663,
+        "high": 3712211
       },
       {
-        "name": "기본 ②안 · 보관본 셋업 · 표면 실장만 (9매 배분)",
-        "low": 2174291,
-        "mid": 2662219,
-        "high": 3175486
+        "name": "옵션 A · 보관본 셋업 · SMT만 · 수삽 동봉 (9매 배분)",
+        "low": 2382815,
+        "mid": 2890443,
+        "high": 3424671
       },
       {
-        "name": "옵션 A · 보관본 셋업 · 표면 실장만 (9매 배분)",
-        "low": 2263768,
-        "mid": 2757661,
-        "high": 3277746
+        "name": "옵션 A · 보관본 셋업 · SMT+THT (원판 1장)",
+        "low": 2563826,
+        "mid": 3180330,
+        "high": 3840545
       },
       {
-        "name": "기본 ②안 · 보관본 셋업 · 표면 실장만 (원판 1장)",
-        "low": 2235403,
-        "mid": 2753886,
-        "high": 3303820
-      },
-      {
-        "name": "옵션 A · 보관본 셋업 · 표면 실장만 (원판 1장)",
-        "low": 2324879,
-        "mid": 2849328,
-        "high": 3406079
+        "name": "옵션 A · 보관본 셋업 · SMT만 · 수삽 동봉 (원판 1장)",
+        "low": 2443926,
+        "mid": 2982110,
+        "high": 3553005
       }
     ],
-    "budgetNote": "보관본의 단면 실장 준비비(셋업) 10만·20만·30만 원을 공개표의 70만 원으로 바꾸면 부가세 포함 총액이 저가 660,000원, 중간 550,000원, 고가 440,000원 늘어납니다.",
+    "budgetNote": "판넬 2 양면 완성 동박 1 oz(35 µm) 기준입니다. 공개 셋업 70만 원·9매 배분의 SMT+THT 중간값은 기본 ②안 3,543,221원, 옵션 A 3,638,663원으로 목표 3,700,000원 이내입니다.",
+    "rfq": {
+      "text": "제목 [견적 요청] EMC 사전시험용 PCB 2종 제작 및 부분 실장\r\n\r\n안녕하세요. EMC 사전시험용 PCB 제작, 자재 조달 및 부분 실장 견적을 요청드립니다.\r\n발주 품목명은 「BMS 테스트 보드(PCBA 시제품 제작 일식)」입니다. 첨부 BOM v2.2의 vendor_asm_qty는 업체 실장 수량, loose_qty는 미실장 동봉 수량입니다. 보드별 배정은 board_usage를 참고해 주세요. 공용품의 세부 품번과 실장 좌표는 각 차수 거버 제출 때 전달드리겠습니다.\r\n\r\n1. 기본안 ②안 실장 분리\r\n\r\n[1차 | 2026년 12월 17일(목) 거버 발송 | 판넬 2]\r\n- 양면 FR-4, 두께 1.6 mm, 외곽 304 × 295 mm, 좌우 8 mm·상하 5 mm 레일, 11개 윤곽·9종 모델입니다. 양면 완성 동박 1 oz(35 µm)입니다.\r\n- 판넬 2 분리 가공은 V-cut 금지, 밀링 + 탭(마우스바이트) 방식으로 제작해 주세요.\r\n- 엣지 SMA 커넥터가 있는 변에는 탭(마우스바이트)을 두지 말아 주세요. 판넬 2 엣지 SMA 보드 8종 모두 구리-외곽 간격을 0.25 mm 이상으로 통일했습니다.\r\n- 총 4매를 제작해 1매의 왼쪽 능동 보드 5개·4종에만 단면 SMT와 THT(엣지 SMA 포함)를 실장해 주세요. 실장 대상은 LISN_MAIN, 통합 ISN_T8, BMS_ISN, CTRL_1(LISN), CTRL_2(통합 ISN)입니다. CTRL 두 개와 리미터 두 개는 각각 동일 모델 반복입니다. 업체 SMT 실장은 232점·60종입니다.\r\n- 판넬 2 SMT에 +5V_VBUS 디커플링용 100 nF / 50 V 1206 X7R 3개(LISN_MAIN C12·C13, ISN_T8 C9)를 포함해 주세요. CTRL_1과 CTRL_2의 U3 5번 핀(/VBUS_RAW)에는 100 nF / 50 V 1206 X7R를 각 1개(C16, 총 2개) 실장해 주세요. LISN_MAIN C14(6.8 pF)와 보조 보호 다이오드·저항, IEC100_Term 20 dB 감쇠기 직렬 저항(274 Ω 2 W, R3·R8 미실장 동봉)을 BOM에 반영했습니다.\r\n- LISN_MAIN, ISN_T8, CTRL_COMMON(CTRL_1·CTRL_2 2장)의 J_CTRL은 2×8(16핀), 2.54 mm 키 달린 수직 박스 헤더(슈라우드, Würth Elektronik 61201621621)입니다. 각 보드에 1개씩 총 4개를 THT로 실장해 주세요.\r\n- ISN_T8의 0 Ω 링크는 R17–R24와 R33–R40 16개 및 L5 1개를 실장해 주세요. R25–R32와 R41–R56은 미실장 지정입니다.\r\n- 오른쪽 수동 지그 6개(Limiter2_1, Limiter2_2, 150_50_LPad_x2, OSL_StarJig, IEC100_Term, CoilJig)는 스텐실 개구 없이 베어 상태로 두고 부품 1세트를 동봉해 주세요. 좌우 실장 구역 사이에는 x = 194–197 mm의 3 mm 직선 통로가 있습니다.\r\n- IEC100_Term 부품에는 20 dB 감쇠기 2구간과 입출력 SMA 4개를 포함합니다. 나머지 3매는 전체 베어 PCB로 부탁드립니다. 980 × 980 mm 가용 원판에 판넬 9매를 배치할 수 있는지, 제작 4매분과 원판 1장 중 어느 기준으로 청구하는지도 알려 주세요.\r\n\r\n[2차 | 2026년 12월 말 거버 발송 | 판넬 1]\r\n- 4층 FR-4, 두께 1.6 mm, 외층 동박 1 oz, 외곽 245 × 194 mm, 11개 윤곽·10종 모델입니다. 내층 동박 0.5 oz를 가정했으니 견적에 적용할 적층을 알려 주세요.\r\n- 전량 베어 PCB 4매와 미실장 부품 1세트를 요청드립니다. 부품에는 STM32F072CBT6 여유분 +2개와 USB4105-GF-A 여유분 +2개를 포함해 주세요. L자 좌표 자 2개는 기판 및 실크 가공만 필요합니다.\r\n\r\n판넬 상태로 납품해 주세요. LibreVNA용 SMA 케이블, SMA 수-수 어댑터, USB-C 케이블과 외부 전원 공급장치 등은 견적에서 제외해 주세요. PCB용 엣지 SMA는 BOM에 포함됩니다. LISN 공심 코일은 사내에서 권선·장착하며 MCU 기록도 사내에서 진행합니다.\r\n\r\n2. 별도 견적 2건\r\n\r\n1) 판넬 2의 능동 5개 보드를 SMT만 하고 THT 및 엣지 SMA 부품을 미실장 동봉할 때의 차액을 알려 주세요. USB-C 표면 단자는 업체 실장으로 두고, 스루홀 셸 앵커 수삽의 작업 범위와 비용을 구분해 주세요.\r\n2) 옵션 A(주입 키트 3종 추가)는 견적용입니다. 판넬 2를 324 × 310 mm, 14개 윤곽·12종 모델로 제작합니다. 기본안과 같은 양면 1 oz 동박과 분리 가공 조건(밀링 + 탭, 엣지 SMA 커넥터가 있는 변은 탭 금지)을 적용해 주세요. 총 4매 중 1매의 왼쪽 5개만 동일하게 실장합니다. 오른쪽 9개는 베어 PCB와 부품 1세트 동봉, 나머지 3매는 전체 베어입니다. 전원 CDN, DPI, 6 dB 2 W 패드 각 1개를 추가할 때 부품비·제작비·모델 추가비 차액과 총액을 알려 주세요. 980 × 980 mm 가용 원판에 3 × 3 = 9매(판넬 간격 3 mm, 가로 잔여 2 mm)를 배치할 수 있는지도 확인 부탁드립니다.\r\n   · 전원 CDN은 744834405 ×1, 5943002701 ×2, SMCJ36CA-13-F ×1, BOM-42/53/54/59/63 각 ×2, BOM-60 ×1입니다.\r\n   · DPI는 CGA5H2C0G2A682J115AA ×2, BOM-12/20/60/63 각 ×1, BOM-65/68 각 ×2입니다.\r\n   · 6 dB 2 W 패드는 BOM-46/60 각 ×2, BOM-49/50 각 ×1입니다.\r\n\r\n3. 견적 및 납기 회신\r\n\r\n판넬 1(4층, 245 × 194 mm, 부품 실장 없이 PCB 제작만)은 12월 말에 거버를 보내드릴 예정입니다.\r\n이번 견적에 판넬 1 금액도 함께 적어 주시고, 견적서에 적힌 사양(층수·크기·두께·동박·표면처리·수량) 그대로 12월 31일까지 발주하면 견적 금액을 그대로 적용해 주실 수 있는지 알려 주세요.\r\n사양이 바뀌면 바뀐 항목만 다시 견적을 받겠습니다. 납기는 2027년 1월 중 희망합니다.\r\n\r\n- PCB 제작, 모델 수 추가비, SMT 셋업비, 스텐실비, SMT 실장비, THT·엣지 SMA 실장비, AOI 비용, 동일 판넬 부분 실장 추가비, 부품 조달·동봉비, 포장·배송비를 판넬별로 분리해 주세요. 공급가액·부가세·총액과 견적 유효기간을 함께 부탁드립니다.\r\n- G6K-2F-RF-DC5 ×4, 1462051-2 총 ×5(판넬 2 ×3, 판넬 1 ×2), IM03GR ×4(주문 품번 1-1462037-4), TT1-6-KK81+ ×2, SER2918H-153KL ×6, MC10EPT20DG ×1의 확보 수량과 입고 예정일을 확인해 주세요. 수급이 어려운 품목은 대체 품번·납기·차액을 제안해 주세요. 변경 품목은 적용 전에 확인 부탁드립니다.\r\n- LISN_MAIN D3(BOM-90)는 회로도 품번 BZG03C75-M3_A-08로 1개 견적 부탁드립니다. R2(BOM-92) CRM2512-FX-2001ELF도 1개 조달 가능한지 알려 주세요.\r\n- 12/17 판넬 2, 12월 말 판넬 1 순으로 거버를 받으실 수 있는지, 동일 판넬 부분 실장과 엣지 SMA 작업이 가능한지 회신 부탁드립니다. 차수별 예상 출하·납품일과 판넬 2 적층 자료도 함께 부탁드립니다.\r\n- 국내 전자세금계산서 발행 후 계좌이체 또는 연구비 카드 결제가 가능합니다. 정상 발주 후 결제할 수 있으며, 미확정 작업에 대한 선예치금은 지급할 수 없습니다.\r\n- 2027년 1월 내 실물 납품 및 사진 증빙 완료가 필수입니다. 차수별 납품품을 확인할 수 있는 실물 사진 제공 가능 여부를 함께 회신해 주세요.\r\n\r\n감사합니다.\r\n",
+      "panel1Terms": "판넬 1(4층, 245 × 194 mm, 부품 실장 없이 PCB 제작만)은 12월 말에 거버를 보내드릴 예정입니다.\r\n이번 견적에 판넬 1 금액도 함께 적어 주시고, 견적서에 적힌 사양(층수·크기·두께·동박·표면처리·수량) 그대로 12월 31일까지 발주하면 견적 금액을 그대로 적용해 주실 수 있는지 알려 주세요.\r\n사양이 바뀌면 바뀐 항목만 다시 견적을 받겠습니다. 납기는 2027년 1월 중 희망합니다."
+    },
     "reconciliationNotes": [
       "업체 실장과 미실장 동봉은 원본의 두 수량 열을 합산했습니다. 기판별 배정에 +가 붙은 경우는 여러 기판이 나눠 쓰는 공용 수량입니다.",
-      "원화 예상액은 작업 기록 ai/work/P2.md의 견적 전 계산입니다. 부품가에 달러당 1,450원, 여유 10%, 조달·배송비 5%·12%·20%를 적용했습니다. 제작비와 실장비를 더한 뒤 부가세 10%를 한 번 적용했습니다.",
-      "공개표의 단면 셋업 비교 구간은 70종 미만·300점 미만입니다. 능동부 표면 실장은 46종·164점, 수삽은 173핀 기준입니다. 표면 실장만 맡길 경우 USB-C의 표면 단자는 업체가 실장하고 셸 고정핀은 민서가 납땜하는 것으로 계산했습니다. 부분 실장, 자동 광학 검사, 밀링·탭 가공, 모델 추가에 드는 비용과 납기는 업체 회신으로 확인합니다.",
-      "판넬 2 양면 완성 동박 1 oz의 미실장 기판 4매 공급가는 부가세 별도입니다. 9매 배분은 111,111 / 166,667 / 233,333원, 원판 1장 청구는 166,667 / 250,000 / 350,000원입니다. 보관본 공급가에 5/6을 곱했고, 4매분 배분 청구에는 원판 비용의 6/9를 적용했습니다."
+      "원화 예상액은 작업 기록 ai/work/P2.md의 견적 전 계산입니다. 부품가에 달러당 1,450원, 여유 10%, 조달·배송비 5%·12%·20%를 적용했습니다. 기판 제작비와 실장비를 더한 뒤 부가세 10%를 적용하고 원 단위로 반올림했습니다.",
+      "보관본 셋업 공급가는 100,000 / 200,000 / 300,000원이며 공개표는 70종 미만·300점 미만에서 단면 700,000원입니다. 능동부 표면 실장은 주문 품번 기준 60종·232점, 수삽·엣지 SMA는 29개·179핀입니다. 179핀에는 엣지 SMA 3개 납땜점 15개와 USB-C 셸 앵커 8핀이 포함됩니다.",
+      "표면 실장만 맡기면 USB-C 표면 단자는 업체가 실장하고 셸 앵커는 민서가 납땜합니다. 셸 앵커 작업 범위·비용, 모델 추가비, 부분 실장, 자동 광학 검사와 급행료는 업체에 확인합니다.",
+      "판넬 2 양면 완성 동박 1 oz의 베어 PCB 4매 공급가는 부가세 별도입니다. 9매 배분은 111,111 / 166,667 / 233,333원, 원판 1장 청구는 166,667 / 250,000 / 350,000원입니다. 보관본 공급가에 5/6을 곱했고, 4매분 배분 청구에는 원판 비용의 6/9를 적용했습니다."
     ],
     "rows": [
       {
@@ -5864,7 +5869,7 @@ window.BOM_VERSIONS = [
         "nameKo": "과전류가 일정 시간 흐르면 끊어지는 5 A 퓨즈",
         "status": "check",
         "notesKo": [
-          "업체가 퓨즈 클립을 실장하고 퓨즈 1개를 따로 동봉합니다. 전원선에서 60 V 직류를 끊을 수 있는지 회로 검토에서 확인합니다."
+          "업체가 퓨즈 클립을 실장하고 퓨즈 1개를 따로 동봉합니다. 60 V 직류 시험 단계에서 퓨즈의 60 VDC 차단 정격을 확인합니다."
         ]
       },
       {
@@ -5942,25 +5947,25 @@ window.BOM_VERSIONS = [
       {
         "id": "BOM-37",
         "mpn": "BAV99-QR",
-        "description": "Nexperia 100V <=1.5pF 4ns Dual Diode (LISN 1 + Lim2 2)",
+        "description": "Nexperia 100 V low-capacitance dual switching diode (LISN x2 and Limiter2 x2)",
         "package": "SOT-23-3",
         "assembly": "SMT-P2",
         "source_stock": "DK(63000) [unverified]",
         "unit_usd": "0.14",
         "n_values": "1",
-        "qty_by_group": "LISN:1;balun_cal_pads:2",
-        "qty_total": "3",
+        "qty_by_group": "LISN:2;balun_cal_pads:2",
+        "qty_total": "4",
         "tht_pins_per_unit": "0",
-        "change_vs_v1": "Retained",
-        "notes": "LISN x1 + external limiter x2 per v1. Confirm ADC clamp vs RF limiter use and add separate device if both need a BAV99 at H1.",
-        "line_usd": "0.42",
-        "board_usage": "LISN_MAIN:1;Limiter2_1:1;Limiter2_2:1",
-        "vendor_asm_qty": "1",
+        "change_vs_v1": "P2-final: LISN x1 to x2.",
+        "notes": "LISN D12 ADC clamp and D13 RF limiter. One diode per Limiter2 supplied loose.",
+        "line_usd": "0.56",
+        "board_usage": "LISN_MAIN:2;Limiter2_1:1;Limiter2_2:1",
+        "vendor_asm_qty": "2",
         "loose_qty": "2",
         "nameKo": "전원선 측정기와 리미터에 쓰는 빠른 이중 다이오드",
-        "status": "check",
+        "status": "ok",
         "notesKo": [
-          "견적은 전원선 측정기에 1개 실장, 리미터용 2개 동봉입니다. 회로 검토본은 전원선 측정기에 2개를 쓰므로 최종 발주표에서 대조합니다."
+          "LISN의 ADC 클램프 D12와 고주파 리미터 D13에 각 1개를 실장합니다. 수동 리미터 보드 2장에 쓸 2개는 동봉합니다."
         ]
       },
       {
@@ -6542,73 +6547,75 @@ window.BOM_VERSIONS = [
       {
         "id": "BOM-63",
         "mpn": "1729128",
-        "description": "Phoenix Contact 2-pos 5.08 mm terminal (LISN x1 + unified ISN shield x2 + BMS x2)",
+        "description": "Phoenix Contact 2-pos 5.08 mm screw terminal (LISN x2, ISN_T8 x2, BMS_ISN x2)",
         "package": "THT 2P",
         "assembly": "THT-P2",
         "source_stock": "DK(29687) [unverified]",
         "unit_usd": "0.95",
         "n_values": "1",
-        "qty_by_group": "LISN:1;ISN:4",
-        "qty_total": "5",
+        "qty_by_group": "LISN:2;ISN:4",
+        "qty_total": "6",
         "tht_pins_per_unit": "2",
-        "change_vs_v1": "G2/P3/Addendum 3: Preamp -1; Option A -3; unified Ethernet shield x2",
-        "notes": "",
-        "line_usd": "4.75",
-        "board_usage": "LISN_MAIN:1;ISN_T8:2;BMS_ISN:2",
-        "vendor_asm_qty": "5",
+        "change_vs_v1": "G2/P3/Addendum 3: Preamp -1 and Option A separate. P2-final: LISN x1 to x2.",
+        "notes": "LISN J2 SUP and J4 EUT. ISN_T8 J4/J8 shield terminals. BMS_ISN J1/J2.",
+        "line_usd": "5.70",
+        "board_usage": "LISN_MAIN:2;ISN_T8:2;BMS_ISN:2",
+        "vendor_asm_qty": "6",
         "loose_qty": "0",
         "nameKo": "전선 두 가닥을 나사로 고정하는 2칸 단자대",
-        "status": "check",
+        "status": "ok",
         "notesKo": [
-          "전원선 측정기 1개와 통신선 측정기 4개를 업체가 실장합니다. 회로 검토본의 전원선 측정기 배정은 2개이며 최종 발주표에서 대조합니다."
+          "LISN의 전원 입력 J2와 시험 장비 출력 J4에 각 1개, ISN_T8의 차폐 J4·J8과 BMS_ISN J1·J2에 각 1개를 실장합니다. 총 6개입니다."
         ]
       },
       {
         "id": "BOM-64",
         "mpn": "1581-02",
-        "description": "Pomona 15A Turret Banana Jack Pair R/B (LISN:1 + OSL Jig:1)",
+        "description": "Pomona 1581-02 15 A red/black turret banana jack set (LISN x2 and OSL jig x1)",
         "package": "THT Pair",
         "assembly": "THT-P2",
-        "source_stock": "DK/M(InStk) [unverified]",
+        "source_stock": "Mouser 1581-02 red/black set [unverified]",
         "unit_usd": "6.79",
         "n_values": "1",
-        "qty_by_group": "LISN:1;balun_cal_pads:1",
-        "qty_total": "2",
+        "qty_by_group": "LISN:2;balun_cal_pads:1",
+        "qty_total": "3",
         "tht_pins_per_unit": "2",
-        "change_vs_v1": "Retained",
-        "notes": "LISN pair assembled; OSL pair bagged. Check turret mounting and baseplate clearance.",
-        "line_usd": "13.58",
-        "board_usage": "LISN_MAIN:1;OSL_StarJig:1",
-        "vendor_asm_qty": "1",
+        "change_vs_v1": "P2-final: LISN x1 to x2 red/black sets.",
+        "notes": "One unit is one red jack plus one black jack (two solder terminations). Fit J1 SUP and J3 EUT. Bag one OSL_StarJig set. Check under-board nut clearance.",
+        "line_usd": "20.37",
+        "board_usage": "LISN_MAIN:2;OSL_StarJig:1",
+        "vendor_asm_qty": "2",
         "loose_qty": "1",
         "nameKo": "빨강·검정 바나나 플러그를 꽂는 15 A 단자 쌍",
         "status": "check",
         "notesKo": [
-          "전원선 측정기 1쌍은 업체 실장, 교정 지그 1쌍은 동봉입니다. 회로 검토본의 전원선 측정기 배정은 2쌍이며 최종 발주표에서 대조합니다."
+          "LISN의 전원 입력 J1과 시험 장비 출력 J3에 적·흑 각 1쌍을 실장합니다. 교정 지그용 1쌍을 동봉합니다. 한 쌍은 납땜점 2개이며 기판 아래 너트 여유를 확인합니다."
         ]
       },
       {
         "id": "BOM-65",
-        "mpn": "RC1206FR-07(34R8/49R9/71R5/97R6/330R/470R/1K/5K1/10K)",
-        "description": "Yageo 1206 1% resistor family and shared quote allowances",
+        "mpn": "RC1206FR-07(0R/23R7/24R9/34R8/49R9/71R5/97R6/221R/330R/470R/1K/2K2/4K7/5K1/10K)L + RC1206JR-070RL",
+        "description": "Yageo 1206 1% thick-film resistors and 0-ohm jumpers",
         "package": "1206 SMD",
         "assembly": "SMT-BOTH",
         "source_stock": "DK(HighStk) [unverified]",
         "unit_usd": "0.11",
-        "n_values": "9",
-        "qty_by_group": "LISN:28;ISN:10;balun_cal_pads:10;probe_preamp:12;comb:25",
-        "qty_total": "85",
+        "n_values": "16",
+        "qty_by_group": "LISN:39;ISN:34;balun_cal_pads:10;probe_preamp:12;comb:25",
+        "qty_total": "120",
         "tht_pins_per_unit": "0",
-        "change_vs_v1": "G2/H3/Addendum 3: H3 L-pad +2. Deleted-board allowance -8 [unverified]. R2: LISN +2. Claude EMC v2: LISN SMT +2.",
-        "notes": "LISN_MAIN x4: R2 49.9 ohm x2 (RC1206FR-0749R9L at R_TERM_P/R_TERM_N for K_PM's unselected line). Claude EMC v2 1 kohm x2 (RC1206FR-071KL, R32 across L7 and R33 across L9 for parallel damping of the supply-side air coils, RF voltage only). H3 loose: 34.8 ohm x6 and 49.9 ohm x1 (OSL), 330 ohm x2 (L-pad, RC1206FR-07330RL), 10 kohm x1 (IEC100). Remaining active allowance and per-value RefDes [unverified].",
-        "line_usd": "9.35",
-        "board_usage": "LISN_MAIN+CTRL_1:24;LISN_MAIN:4;ISN_T8+BMS_ISN+CTRL_2:10;150_50_LPad_x2:2;OSL_StarJig:7;IEC100_Term:1;Preamp_GALI74:12;CombGen:25",
-        "vendor_asm_qty": "38",
+        "change_vs_v1": "P2-final: replace active quote allowances with PCB quantities. H3 L-pad +2 retained.",
+        "notes": "LISN_MAIN: 1k x2 (RC1206FR-071KL, R32 across L7 and R33 across L9, RF voltage only), 330R x6 (R13-R18), 49.9R x5 (R21/R24/R26/R30/R31 including R_TERM_P/R_TERM_N), 71.5R x4 (R19/R20/R22/R23), 4.7k (R9), 2.2k (R10), 24.9R (R25), 221R x2 (R27/R29), 23.7R (R28). Each CTRL: RC1206FR-070RL x1 (R3), 1k x3, 5.1k x2, 10k x10. ISN_T8: RC1206JR-070RL x17 (R17-R24, R33-R40 and L5) plus RC1206FR-0749R9L x1 (R59). DNP: R25-R32 and R41-R56. BMS_ISN: 0 in this family. H3 loose: 34.8R x6 and 49.9R x1 (OSL), RC1206FR-07330RL x2 (L-pad), 10k x1 (IEC100). Panel 1 37 loose allowances retained. Dedicated precision resistors and thermistors have their own BOM rows.",
+        "line_usd": "13.20",
+        "board_usage": "LISN_MAIN:23;CTRL_1:16;ISN_T8:18;CTRL_2:16;150_50_LPad_x2:2;OSL_StarJig:7;IEC100_Term:1;Preamp_GALI74:12;CombGen:25",
+        "vendor_asm_qty": "73",
         "loose_qty": "47",
-        "nameKo": "보드 여러 곳에 공용으로 쓰는 1206 저항 9종",
+        "nameKo": "보드 여러 곳에 쓰는 1206 저항과 0 Ω 점퍼",
         "status": "check",
         "notesKo": [
-          "LISN_MAIN에는 K_PM 미선택 선로의 49.9 Ω 종단 저항 RC1206FR-0749R9L 2개와 1 kΩ(1%, 1206) 댐핑 저항 RC1206FR-071KL 2개를 실장합니다. 댐핑용 R32는 공급측 2.5 µH 공심 코일 L7 양단에, R33은 L9 양단에 병렬로 연결해 RF 전압을 감쇠합니다. 동봉 지그용에는 개방·단락·부하 교정용 7개, RC1206FR-07330RL 2개, IEC100_Term용 1개가 들어갑니다. 나머지 공용 수량은 저항값별로 확인합니다."
+          "LISN_MAIN 23개, ISN_T8 18개, CTRL 2장에 각 16개를 실장합니다. LISN의 R32·R33은 공심 코일 L7·L9에 병렬로 붙이는 1 kΩ 댐핑 저항입니다.",
+          "ISN_T8의 R17–R24·R33–R40 16개와 L5에 0 Ω RC1206JR-070RL을, R59에는 49.9 Ω을 씁니다. R25–R32·R41–R56 24자리는 미실장입니다.",
+          "동봉 47개는 수동 지그 10개와 판넬 1 기존 배정 37개입니다."
         ]
       },
       {
@@ -6637,52 +6644,53 @@ window.BOM_VERSIONS = [
       },
       {
         "id": "BOM-67",
-        "mpn": "C1206C(104/474) + CC1210(106) + LED(LTST-C230)",
-        "description": "Low-voltage decoupling capacitors and 1206 LED family; shared quote allowance",
-        "package": "1206/1210",
+        "mpn": "C1206C104K5RACTU + C1206C105K3RACTU + C1206C475K5RACAUTO + CL31B106KBHNNNE + LTST-C230KGKT + LTST-C230KSKT + C1206C(474) + CC1210(106)",
+        "description": "1206 low-voltage X7R MLCCs and LEDs for Panel 2 with Panel 1 loose cap/LED allowances",
+        "package": "1206 SMD (P1 loose allowance: 1206/1210)",
         "assembly": "SMT-BOTH",
         "source_stock": "DK(HighStk) [unverified]",
         "unit_usd": "0.35",
-        "n_values": "4",
-        "qty_by_group": "LISN:14;ISN:9;probe_preamp:17;comb:18",
-        "qty_total": "58",
+        "n_values": "8",
+        "qty_by_group": "LISN:22;ISN:19;probe_preamp:17;comb:18",
+        "qty_total": "76",
         "tht_pins_per_unit": "0",
-        "change_vs_v1": "G2/Addendum 3: Preamp/Comb additions; deleted-board allowance -8 [unverified]. Claude DFM: +5V_VBUS decoupling +2 LISN_MAIN and +1 ISN_T8.",
-        "notes": "Shared cap/LED allowance; remaining voltage, ESR and refdes [unverified]. Claude DFM: existing C1206C104 (100 nF/50 V 1206 X7R), Panel 2 vendor SMT: LISN_MAIN +2 (J_CTRL1 pin 1 and K3/K4/K_OUT1 relay cluster), ISN_T8 +1 (J9 pin 1). Keep off the LISN 60 V bus.",
-        "line_usd": "20.30",
-        "board_usage": "LISN_MAIN+CTRL_1:12;LISN_MAIN:2;ISN_T8+CTRL_2:8;ISN_T8:1;Preamp_GALI74:17;CombGen:18",
-        "vendor_asm_qty": "23",
+        "change_vs_v1": "P2-final: replace active allowances with exact board quantities including one new C16 per CTRL.",
+        "notes": "LISN_MAIN C6/C9/C12/C13 x4 and ISN_T8 C9 x1 are C1206C104K5RACTU. Each CTRL: 100 nF 50 V x11 (including C16 at U3.5 /VBUS_RAW), 1 uF 25 V x2 (C3/C10), 4.7 uF 50 V x1 (C9), 10 uF 50 V x2 (C1/C4, quote CL31B106KBHNNNE, 1206 per PCB), and LTST-C230KGKT (D1) plus LTST-C230KSKT (D2). The three +5V_VBUS additions are LISN C12/C13 and ISN C9. Keep off the LISN 60 V bus. Six Panel 2 ordering types. Panel 1 loose x35 retain the legacy allowance including 470 nF and 1210 10 uF.",
+        "line_usd": "26.60",
+        "board_usage": "LISN_MAIN:4;CTRL_1:18;ISN_T8:1;CTRL_2:18;Preamp_GALI74:17;CombGen:18",
+        "vendor_asm_qty": "41",
         "loose_qty": "35",
-        "nameKo": "전원 안정화용 커패시터와 상태 표시등 4종",
-        "status": "check",
+        "nameKo": "전원 안정화용 커패시터와 상태 표시등",
+        "status": "ok",
         "notesKo": [
-          "5 V 전원(+5V_VBUS) 안정화용 C1206C104(100 nF / 50 V, 1206 X7R)를 전원선 측정기(LISN_MAIN)의 J_CTRL1 1번 핀과 릴레이 묶음(K3/K4/K_OUT1) 근처에 각 1개, 통신선 측정기(ISN_T8)의 J9 1번 핀 근처에 1개 실장합니다.",
-          "기존 품목에서 3개를 추가해 순부품가가 $1.05 늘고 실장 준비비 추가는 0원입니다. 전원선 측정기의 60 V 전원에는 사용 금지입니다.",
-          "나머지 공용 커패시터와 표시등의 정격·내부 저항·기판의 부품 번호를 확인합니다."
+          "LISN_MAIN C6·C9·C12·C13과 ISN_T8 C9에 100 nF / 50 V X7R를 실장합니다. 이 중 C12·C13과 ISN_T8 C9는 +5V_VBUS용이며 LISN 60 V 전원에는 사용하지 않습니다.",
+          "CTRL 한 장에 100 nF 11개(C16 포함), 1 µF 2개, 4.7 µF 1개, 10 µF 2개와 LED 2개를 실장합니다. C16은 두 CTRL의 U3 핀 5(/VBUS_RAW)에 각 1개, C1·C4는 1206 CL31B106KBHNNNE입니다.",
+          "판넬 2 실장은 41개·6종이며 판넬 1 동봉은 35개입니다."
         ]
       },
       {
         "id": "BOM-68",
-        "mpn": "61300211121 + SPC02SYAN + Tactile",
-        "description": "Shared headers, shunts and legacy CTRL DFU switch; quote allowance",
-        "package": "THT/SMD",
+        "mpn": "61300411121 + 61300611121 + 61300211121 + SPC02SYAN + Tactile",
+        "description": "CTRL SWD and spare THT headers with legacy loose header/shunt/switch allowance",
+        "package": "2.54 mm THT headers (legacy loose kit mixed)",
         "assembly": "THT-BOTH",
         "source_stock": "DK(HighStk) [unverified]",
         "unit_usd": "0.25",
-        "n_values": "3",
-        "qty_by_group": "LISN:6;ISN:3;balun_cal_pads:6;probe_preamp:4;comb:5",
-        "qty_total": "24",
-        "tht_pins_per_unit": "2",
-        "change_vs_v1": "G2/Addendum 3: Preamp/Comb additions. Deleted-board allowance -5 [unverified]. R2: -4 J_CTRL.",
-        "notes": "Moved two header units from each active board pool to BOM-89. Confirm the remaining header, shunt and DFU allocations and two-pin labor allowance [unverified].",
-        "line_usd": "6.00",
-        "board_usage": "LISN_MAIN+CTRL_1:6;ISN_T8+CTRL_2:3;IEC100_Term:1;OSL_StarJig:5;Preamp_GALI74:4;CombGen:5",
-        "vendor_asm_qty": "9",
+        "n_values": "5",
+        "qty_by_group": "LISN:2;ISN:2;balun_cal_pads:6;probe_preamp:4;comb:5",
+        "qty_total": "19",
+        "tht_pins_per_unit": "5",
+        "change_vs_v1": "P2-final: actual CTRL headers x4. J_CTRL is BOM-89 and CTRL DFU is BOM-79.",
+        "notes": "Each CTRL has 61300411121 J3 (4 pins) and 61300611121 J4 (6 pins). tht_pins_per_unit is the vendor labor average: 5 pins per fitted unit x4 = 20 solder joints. IEC100_Term J9 is a loose 61300211121 (2 pins). Other loose allowances retained.",
+        "line_usd": "4.75",
+        "board_usage": "CTRL_1:2;CTRL_2:2;IEC100_Term:1;OSL_StarJig:5;Preamp_GALI74:4;CombGen:5",
+        "vendor_asm_qty": "4",
         "loose_qty": "15",
-        "nameKo": "핀 단자, 핀을 잇는 점퍼, 제어 칩 프로그램 입력 버튼",
-        "status": "check",
+        "nameKo": "제어 보드의 SWD·예비 핀 단자와 동봉 부품",
+        "status": "ok",
         "notesKo": [
-          "J_CTRL 4개를 BOM-89로 옮겼습니다. 나머지 공용 핀 단자·점퍼·버튼은 실제 품번과 실장 형식, 수삽 핀 수를 확인합니다."
+          "CTRL마다 4핀 SWD 단자 J3(61300411121)와 6핀 예비 단자 J4(61300611121)를 실장합니다. 업체 수삽은 4개·20핀입니다.",
+          "IEC100_Term J9의 2핀 단자 61300211121은 동봉합니다. J_CTRL은 BOM-89, CTRL 프로그램 입력 버튼은 BOM-79입니다."
         ]
       },
       {
@@ -6718,19 +6726,19 @@ window.BOM_VERSIONS = [
         "source_stock": "DK(G1: 664578) [unverified]",
         "unit_usd": "0.26",
         "n_values": "1",
-        "qty_by_group": "LISN:3;ISN:1",
-        "qty_total": "4",
+        "qty_by_group": "LISN:8;ISN:1",
+        "qty_total": "9",
         "tht_pins_per_unit": "0",
-        "change_vs_v1": "G1/G4: LISN x1 and ISN flyback x1. R2: LISN +2.",
-        "notes": "LISN D5 x1 and local RLY_5/RLY_6 flybacks x2. ISN_T8 relay bank flyback x1. Reconcile the earlier H1 flyback count at R3 [unverified].",
-        "line_usd": "1.04",
-        "board_usage": "LISN_MAIN:3;ISN_T8:1",
-        "vendor_asm_qty": "4",
+        "change_vs_v1": "G1/G4/R2 and P2-final: LISN x8 plus ISN_T8 x1.",
+        "notes": "LISN D5 LTC4359 auxiliary diode, D8-D11 and D14-D16 relay flybacks. ISN_T8 D1 relay flyback.",
+        "line_usd": "2.34",
+        "board_usage": "LISN_MAIN:8;ISN_T8:1",
+        "vendor_asm_qty": "9",
         "loose_qty": "0",
         "nameKo": "전원 역접속과 전원선·통신선 릴레이를 보호하는 100 V · 1 A 다이오드",
-        "status": "check",
+        "status": "ok",
         "notesKo": [
-          "전원선 측정기에 역접속 보호용 D5 1개와 RLY_5·RLY_6 환류용 2개, 통합 통신선 측정기에 릴레이 환류용 1개를 실장합니다. R2 이전 회로 검토의 환류 다이오드 4개는 최종 발주표에서 대조합니다."
+          "LISN D5는 역접속 보호 제어 칩의 보조 다이오드입니다. LISN D8–D11·D14–D16과 ISN_T8 D1은 릴레이 환류용입니다. LISN 8개와 ISN 1개를 실장합니다."
         ]
       },
       {
@@ -6928,25 +6936,25 @@ window.BOM_VERSIONS = [
       {
         "id": "BOM-79",
         "mpn": "PTS645SM43SMTR92 LFS",
-        "description": "C&K 6 mm tactile button: Preamp DFU x1, Comb x4",
+        "description": "C&K 6 mm SMT tactile button (CTRL DFU x2, Preamp DFU x1, Comb x4)",
         "package": "6 x 6 mm SMD",
-        "assembly": "SMT-P1",
+        "assembly": "SMT-BOTH",
         "source_stock": "DK(G2: 119371+) [unverified]",
         "unit_usd": "0.36",
         "n_values": "1",
-        "qty_by_group": "probe_preamp:1;comb:4",
-        "qty_total": "5",
+        "qty_by_group": "LISN:1;ISN:1;probe_preamp:1;comb:4",
+        "qty_total": "7",
         "tht_pins_per_unit": "0",
-        "change_vs_v1": "G2: add five tactile switches; Comb DIP BOM-29 removed",
-        "notes": "Comb output, spacing, waveform and DFU; Preamp DFU.",
-        "line_usd": "1.80",
-        "board_usage": "Preamp_GALI74:1;CombGen:4",
-        "vendor_asm_qty": "0",
+        "change_vs_v1": "G2: five loose tactile switches. P2-final: two vendor CTRL switches mapped here from PCB label BOM-68.",
+        "notes": "Fit SW1 on each CTRL. Bag Preamp DFU and the four Comb buttons.",
+        "line_usd": "2.52",
+        "board_usage": "CTRL_1:1;CTRL_2:1;Preamp_GALI74:1;CombGen:4",
+        "vendor_asm_qty": "2",
         "loose_qty": "5",
-        "nameKo": "프리앰프·콤의 6 mm 누름 버튼",
+        "nameKo": "CTRL·프리앰프·콤의 6 mm 누름 버튼",
         "status": "ok",
         "notesKo": [
-          "프리앰프 프로그램 입력 1개와 콤 출력·간격·파형·프로그램 입력 각 1개입니다."
+          "두 CTRL의 프로그램 입력 버튼(SW1)은 각 1개를 표면 실장합니다. 프리앰프 프로그램 입력 1개와 콤 출력·간격·파형·프로그램 입력 버튼 4개는 동봉합니다."
         ]
       },
       {
@@ -7143,26 +7151,27 @@ window.BOM_VERSIONS = [
       },
       {
         "id": "BOM-88",
-        "mpn": "CRM2512-FX-2490ELF",
-        "description": "Bourns 249 ohm 1% 2 W series resistor, one per 20 dB section",
+        "mpn": "CRGH2512F274R",
+        "description": "TE Connectivity 274 ohm 1% 2 W 2512 thick-film series resistor for the IEC100 20 dB attenuator",
         "package": "2512 SMD",
         "assembly": "SMT-P2",
-        "source_stock": "H3 estimate; DigiKey/Mouser [unverified]",
+        "source_stock": "TE 4-1879524-0 / DigiKey / Mouser [unverified]",
         "unit_usd": "0.64",
         "n_values": "1",
         "qty_by_group": "balun_cal_pads:2",
         "qty_total": "2",
         "tht_pins_per_unit": "0",
-        "change_vs_v1": "H3: IEC100 attenuator series resistors +2",
-        "notes": "CRGP2512F240R is the E24 footprint-compatible backup; confirm measured >=40 dB before adoption.",
+        "change_vs_v1": "H3-final: IEC100 R3/R8 changed from 249 ohm to 274 ohm.",
+        "notes": "Bag R3 and R8. H3 simulation verifies two cascaded stages >=40 dB from 0.15 to 500 MHz (worst 1% tolerance: 40.103 dB). Backup candidates: RMCP2512FT274R or CRM2512-FX-2740ELF. Confirm orderability and obtain approval before substitution.",
         "line_usd": "1.28",
         "board_usage": "IEC100_Term:2",
         "vendor_asm_qty": "0",
         "loose_qty": "2",
-        "nameKo": "20 dB 감쇠기의 249 Ω · 2 W 직렬 저항",
+        "nameKo": "20 dB 감쇠기의 274 Ω · 2 W 직렬 저항",
         "status": "check",
         "notesKo": [
-          "IEC100_Term의 20 dB 감쇠기 2구간에 각 1개를 쓰며, 총 2개를 동봉합니다. 240 Ω 대체품은 적용 전에 두 구간이 40 dB 이상인지 측정합니다."
+          "IEC100_Term R3·R8에 각 1개를 동봉합니다. 두 구간을 직렬로 연결한 시뮬레이션은 0.15–500 MHz에서 40 dB 이상이며 ±1% 최악 조건은 40.103 dB입니다. 1월 시제품에서 실측합니다.",
+          "대체 후보는 RMCP2512FT274R와 CRM2512-FX-2740ELF입니다. 변경 전에 재고와 대체 승인을 확인합니다."
         ]
       },
       {
@@ -7178,7 +7187,7 @@ window.BOM_VERSIONS = [
         "qty_total": "4",
         "tht_pins_per_unit": "16",
         "change_vs_v1": "R2: four explicit 16-pin headers replace four BOM-68 units. Claude 2026-12-11: keyed box header (−USD 1.60).",
-        "notes": "키 달린 2×8 16핀 박스 헤더(3종 보드, CTRL 2장 포함 실물 4개). Pins 1-2=+5V_VBUS, 3-4/15=GND, 5-8=RLY_1..4, 9-12=ADC_V/I/T1/T2, 13=RLY_5, 14=RLY_6, 16=RLY_7.",
+        "notes": "Keyed 2x8 16-pin box header. Fit LISN_MAIN J_CTRL1, ISN_T8 J9, and J2 on both CTRL boards. Use the per-board pin assignments and key orientation.",
         "line_usd": "2.40",
         "board_usage": "LISN_MAIN:1;ISN_T8:1;CTRL_1:1;CTRL_2:1",
         "vendor_asm_qty": "4",
@@ -7186,8 +7195,176 @@ window.BOM_VERSIONS = [
         "nameKo": "제어 보드 연결용 J_CTRL 키 달린 2×8 16핀 박스 헤더",
         "status": "ok",
         "notesKo": [
-          "핀 간격 2.54 mm의 Würth Elektronik 수직 단자입니다. 키와 외벽을 맞춰 올바른 방향으로 꽂습니다. LISN_MAIN, ISN_T8, CTRL_1, CTRL_2에 각 1개씩 총 4개를 수삽합니다.",
-          "2026년 12월 11일 기록에 있는 DigiKey 732-2095-ND의 낱개 단가를 적용해 헤더 4개 값이 $1.60 줄었습니다. Mouser 주문 번호는 710-61201621621입니다. 업체 견적은 [미검증]입니다."
+          "LISN_MAIN J_CTRL1, ISN_T8 J9와 두 CTRL의 J2에 각 1개를 수삽합니다. 핀 간격은 2.54 mm이며 보드별 핀 배정과 키 방향을 맞춥니다.",
+          "DigiKey 732-2095-ND의 낱개 단가 $0.60을 적용했습니다. Mouser 주문 번호는 710-61201621621입니다. 업체 견적은 [미검증]입니다."
+        ]
+      },
+      {
+        "id": "BOM-90",
+        "mpn": "BZG03C75-M3-08",
+        "description": "Vishay 75 V Zener diode",
+        "package": "SMA / DO-214AC",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey: BZG03C75-M3-08 obsolete with residual stock. BZG03C75-M3_A-08 active/in stock [unverified]",
+        "unit_usd": "1.34",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN D3 from PCB ADD.",
+        "notes": "D3: PCB/XML MPN BZG03C75-M3_A-08 is Vishay's recommended active successor. Quote the PCB MPN for this one site. The requested BZG03C75-M3-08 and USD 1.34 are retained as the cost-model reference.",
+        "line_usd": "1.34",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN D3의 75 V 제너 다이오드",
+        "status": "check",
+        "notesKo": [
+          "D3 한 자리를 표면 실장합니다. 견적은 회로도 품번 BZG03C75-M3_A-08로 1개를 요청합니다. 예산은 단종·잔여 재고로 표기된 BZG03C75-M3-08의 요청 단가 $1.34를 사용합니다."
+        ]
+      },
+      {
+        "id": "BOM-91",
+        "mpn": "C1206C473K2RACTU",
+        "description": "KEMET 47 nF 200 V X7R ceramic capacitor",
+        "package": "1206 SMD",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey 399-14692-1-ND: active, in stock [unverified]",
+        "unit_usd": "0.65",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN C1 from PCB ADD.",
+        "notes": "C1: LISN reverse-polarity protection capacitor.",
+        "line_usd": "0.65",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN C1의 47 nF · 200 V 보호 커패시터",
+        "status": "ok",
+        "notesKo": [
+          "전원 역접속 보호 회로에 1개를 표면 실장합니다."
+        ]
+      },
+      {
+        "id": "BOM-92",
+        "mpn": "CRM2512-FX-2001ELF",
+        "description": "Bourns 2.0 kohm 1% 2 W thick-film resistor",
+        "package": "2512 SMD",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey/Mouser exact ordering availability to confirm [unverified]",
+        "unit_usd": "0.64",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN R2 from PCB ADD.",
+        "notes": "R2: LISN protection-stage series resistor. If unavailable, quote TE CRGH2512F2K0 separately for approval.",
+        "line_usd": "0.64",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN R2의 2.0 kΩ · 2 W 보호 저항",
+        "status": "check",
+        "notesKo": [
+          "전원 보호 회로에 1개를 표면 실장합니다. 업체에 CRM2512-FX-2001ELF 확보 가능 여부를 확인합니다. 확보가 어려우면 CRGH2512F2K0의 별도 견적을 받아 승인 후 적용합니다."
+        ]
+      },
+      {
+        "id": "BOM-93",
+        "mpn": "DDZ9699S-7",
+        "description": "Diodes Inc. 12 V 200 mW +/-5% Zener diode",
+        "package": "SOD-323",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey/Mouser/DeviceMart [unverified]",
+        "unit_usd": "0.30",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN D4 from PCB ADD.",
+        "notes": "D4: LISN gate clamp. Fit the SOD-323 revision DDZ9699S-7.",
+        "line_usd": "0.30",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN D4의 12 V 제너 다이오드",
+        "status": "ok",
+        "notesKo": [
+          "게이트 전압 제한용 DDZ9699S-7을 SOD-323 자리 1곳에 실장합니다."
+        ]
+      },
+      {
+        "id": "BOM-94",
+        "mpn": "SMAT70A-13-F",
+        "description": "Diodes Inc. 70 V 400 W unidirectional TVS",
+        "package": "SMA / DO-214AC",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey/Mouser [unverified]",
+        "unit_usd": "0.40",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN D7 from PCB ADD.",
+        "notes": "D7: LISN auxiliary protection TVS.",
+        "line_usd": "0.40",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN D7의 70 V · 400 W 과도전압 보호 다이오드",
+        "status": "ok",
+        "notesKo": [
+          "보조 보호 회로에 단방향 SMAT70A-13-F를 1개 실장합니다."
+        ]
+      },
+      {
+        "id": "BOM-95",
+        "mpn": "SMCJ85A",
+        "description": "Littelfuse/Bourns 85 V 1500 W unidirectional TVS",
+        "package": "SMC / DO-214AB",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey/Mouser [unverified]",
+        "unit_usd": "1.03",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN D6 from PCB ADD.",
+        "notes": "D6: LISN auxiliary protection TVS.",
+        "line_usd": "1.03",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN D6의 85 V · 1500 W 과도전압 보호 다이오드",
+        "status": "ok",
+        "notesKo": [
+          "보조 보호 회로에 단방향 SMCJ85A를 1개 실장합니다."
+        ]
+      },
+      {
+        "id": "BOM-96",
+        "mpn": "CC1206DRNPO9BN6R8",
+        "description": "Yageo 6.8 pF 50 V C0G +/-0.5 pF ceramic capacitor",
+        "package": "1206 SMD",
+        "assembly": "SMT-P2",
+        "source_stock": "DigiKey 311-1220-1-ND [unverified]",
+        "unit_usd": "0.15",
+        "n_values": "1",
+        "qty_by_group": "LISN:1",
+        "qty_total": "1",
+        "tht_pins_per_unit": "0",
+        "change_vs_v1": "P2-final: LISN_MAIN C14 from PCB ADD.",
+        "notes": "C14: K_OUT1.14 /DIRECT_BUS to GND, 5 uH negative-line compensation. Alternate KEMET C1206C689D5GACTU.",
+        "line_usd": "0.15",
+        "board_usage": "LISN_MAIN:1",
+        "vendor_asm_qty": "1",
+        "loose_qty": "0",
+        "nameKo": "LISN C14의 6.8 pF 보상 커패시터",
+        "status": "ok",
+        "notesKo": [
+          "5 µH 모드의 음극 선로를 보상하도록 K_OUT1 핀 14(/DIRECT_BUS)와 접지 사이에 1개 실장합니다. 대체 후보는 C1206C689D5GACTU입니다."
         ]
       }
     ]

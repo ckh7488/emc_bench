@@ -110,8 +110,8 @@
       counts.quantity += row.quantity;
       counts.total += row.price * row.quantity;
       if (row.assembly.startsWith("SMT-")) counts.smt += row.vendorQty ?? row.quantity;
+      counts.thtPins += (row.vendorQty ?? row.quantity) * Number(row.tht_pins_per_unit);
       if (row.vendorQty === null) {
-        counts.thtPins += row.quantity * Number(row.tht_pins_per_unit);
         if (row.panel === "loose") counts.loose += row.quantity;
       } else {
         counts.vendorQty += row.vendorQty;
@@ -210,10 +210,11 @@
       const heading = element("div", "", "budget-heading");
       const values = element("dl", "", "budget-values");
       for (const [label, value] of [["저가", low], ["중간", mid], ["고가", high]]) {
-        const valueBox = element("div");
+        const overLimit = scale && value > scale.limit;
+        const valueBox = element("div", "", overLimit ? "budget-over-limit" : "");
         const amount = element("dd", value.toLocaleString("ko-KR"));
         amount.append(element("span", "원", "budget-unit"));
-        valueBox.append(element("dt", label), amount);
+        valueBox.append(element("dt", overLimit ? `${label} · 한도 초과` : label), amount);
         values.append(valueBox);
       }
       heading.append(element("h3", name), values);
@@ -270,7 +271,9 @@
       const part = element("div");
       part.append(element("span", row.id, "part-id"), element("strong", row.nameKo));
       if (fields) part.append(element("p", fields.join(" · "), "change-note"));
-      const partNumber = before && after && before.mpn !== after.mpn ? `${before.mpn} → ${after.mpn}` : row.mpn;
+      // Use the selected quote's part number when a historical part was superseded.
+      const showPriorMpn = !current.rfq && before && after && before.mpn !== after.mpn;
+      const partNumber = showPriorMpn ? `${before.mpn} → ${after.mpn}` : row.mpn;
       part.append(element("p", partNumber, "change-note"));
       const fromQty = before?.quantity ?? 0;
       const toQty = after?.quantity ?? 0;
@@ -293,6 +296,7 @@
     byId("comparison-content").hidden = !reference;
     if (!reference) {
       result.textContent = "";
+      byId("change-lists").replaceChildren();
       return;
     }
 
@@ -360,8 +364,8 @@
     ];
     const estimate = current.budgetScenarios?.[0] ?? current.estimateKrw;
     if (split) {
-      const vendorNote = current.version === "v2.2"
-        ? `능동 보드 5개 · 표면 실장 ${current.smt}점 · 수삽·엣지 SMA ${current.vendorQty - current.smt}개`
+      const vendorNote = current.smtTypes
+        ? `능동 보드 5개 · 표면 실장 ${current.smt}점·${current.smtTypes}종 · 수삽·엣지 SMA ${current.vendorQty - current.smt}개 · 납땜 ${current.thtPins}핀`
         : "판넬 2 왼쪽 능동 보드 5개";
       stats.push(
         stat(DELIVERY.vendor, `${current.vendorQty}개 · ${usd(current.vendorTotal)}`, vendorNote),
@@ -384,11 +388,15 @@
     assembly.hidden = !split;
     byId("assembly-link").hidden = assembly.hidden;
     for (const note of assemblyNotes) note.hidden = note.dataset.assemblyVersion !== current.version;
+    const iecSeries = current.rows.find(row => row.id === "BOM-88");
+    byId("iec-series-resistor").textContent = iecSeries?.mpn ?? "";
+    byId("rfq-panel-1-terms").textContent = current.rfq?.panel1Terms ?? "";
+    byId("rfq-text").textContent = current.rfq?.text ?? "";
     const optionA = current.optionA;
     if (optionA) {
       const addOn = amountFromUsd(optionA.addUsd);
       byId("option-a-parts").textContent =
-        `키트 부품 ${optionA.qty}개 동봉분은 ${usdDelta(addOn)}입니다. 옵션 A 포함 예상 합계는 ${current.quantity + optionA.qty}개 · ${usd(current.total + addOn)}입니다.`;
+        `키트 부품 ${optionA.qty}개 동봉분은 ${usdDelta(addOn)}입니다. 옵션 A 포함 예상 합계는 ${current.quantity + optionA.qty}개 · ${usd(current.total + addOn)}이며, 이 중 동봉은 ${current.looseQty + optionA.qty}개 · ${usd(current.looseTotal + addOn)}입니다.`;
     } else {
       byId("option-a-parts").textContent = "키트 부품 31개는 $48.57 추가 예상입니다.";
     }
