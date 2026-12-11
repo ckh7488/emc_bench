@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:10",
+  updatedAt: "2026-12-11 20:17",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:17",
+      title: "승인 설계 수치표 Claude 구조 노이즈·DFM 검토 반영 완료 (P4-dfm)",
+      actor: "Gemini 실행기",
+      detail: "승인 설계 수치표(design/design.md)에 Claude 구조 노이즈·DFM 통과 사항(표준 공정 0.2~0.25 mm·0.18/0.25 mm·0.3/0.6 mm 비아, 60 V–GND 0.25 mm)과 R3 전 2건(+5V_VBUS 100 nF 1206 X7R 디커플링 3개 BOM-67, V-cut 금지·밀링+탭 SMA 변 제외, LISN J5 외곽 0.25 mm 이상)을 반영하고 28개 요구사항 일치를 검증 완료함."
+    },
     {
       time: "2026-12-11 20:10",
       title: "통합 이더넷 측정기(V2: ISN_T8) 숨은 부품 포함 ngspice 검증 완료 — 4개 보드군 34종 넷리스트 전량 완료",
