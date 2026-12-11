@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 18:20",
+  updatedAt: "2026-12-11 18:22",
   currentStage: 2,
   stages: [
     {
@@ -298,12 +298,18 @@ window.FLOW = {
     {
       id: "문서 검토",
       when: "수시",
-      status: "검토 요청 준비 (D1~D4 전체 완료)",
+      status: "검토 요청됨 (R4 — D1~D4 및 실물 GLB 9종 완료)",
       stage: "layout",
-      target: "문서 페이지 4종(진행 흐름·일정표·부품 목록 2.2판 1 oz·3차원 전체 10제품 7장면)이 디자인 규칙에 맞고 민서 님이 바로 이해할 수 있는지 확인"
+      target: "문서 페이지 4종(진행 흐름·일정표·부품 목록 2.2판 1 oz·3차원 전체 10제품 7장면·판넬 2 실물 GLB 9종)이 디자인 규칙에 맞고 민서 님이 바로 이해할 수 있는지 확인"
     }
   ],
   log: [
+    {
+      time: "2026-12-11 18:22",
+      title: "최종 LISN 실물 GLB 재내보내기 및 3차원 상태 배지 갱신 — R2/EMC 최종 확인·R4 문서 검토 요청",
+      actor: "오케스트레이터",
+      detail: "EMC v2가 반영된 최종 LISN_MAIN을 tools/export_3d.py로 재내보내기해 3차원 안내의 판넬 2 9종 실물 GLB와 상태 배지(LISN·CTRL 배치 완료, ISN_T8·BMS_ISN·H3 5종 Claude 검토 통과)를 최신화함. R2/EMC 최종 확인(LISN + CTRL_COMMON) 및 4차 문서 검토(R4)를 요청하고 대기함."
+    },
     {
       time: "2026-12-11 18:20",
       title: "전원선 측정기 EMC v2 보완 완료(H1) — LISN + CTRL_COMMON 최종 검토 요청 준비",

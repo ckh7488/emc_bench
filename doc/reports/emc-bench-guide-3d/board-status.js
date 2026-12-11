@@ -10,9 +10,9 @@ window.GUIDE3D_BOARD_STATUS = {
   statusOrder: ["설계 전", "회로도", "배치 완료", "재작업 중", "Claude 검토 통과"],
   boards: {
     "lisn": {
-      status: "재작업 중",
+      status: "배치 완료",
       modelKind: "kicad",
-      note: "R2 5모드·16핀 헤더·1 oz 적층 완료 — Claude EMC 검토(공심 코일 마디 대지 용량 0.5 pF 이하 구리 금지) 반영 중"
+      note: "R2 5모드·16핀 제어 헤더·1 oz 적층·Claude EMC v2(L7/L9 1 kΩ 댐핑·+10 mm 구리 금지·EUT 대칭) KiCad 실물 완료 — R2 최종 검토 대기"
     },
     "isn-t8": {
       status: "Claude 검토 통과",
