@@ -1,0 +1,177 @@
+# emc_bench: AI working state
+
+Last updated: 2026-12-11. Read this file plus `spec/spec.md` before doing anything.
+
+- Authority: `spec/spec.md` (Korean, owner-approved) > `design/` (owner-approved numbers, empty for now) > this file.
+- This file replaces the 7 earlier AI documents. Originals: `git show f989cea:<path>` (commit "초기 구조").
+- Owner-facing pages live in `doc/` (ATLAS style, see `doc/STYLE.md`); the flow page mirrors this file.
+- If this file contradicts the spec, the spec wins. Report the contradiction; do not silently "fix" the spec.
+
+---
+
+## 1. Hard constraints (fixed by owner)
+
+- Budget: KRW 4.0M **incl. VAT**, all of it spent as "PCB" (turnkey PCBA is allowed). Target ~3.7M; the rest is price buffer.
+- Not purchasable: cables, power supplies, modules, metal enclosures, M12 connectors, anything that is not a PCB. No disguising non-PCB items as PCB.
+- Payment: no prepayment or deposit. Post-paid domestic e-tax invoice only.
+- Evidence: photos of delivered hardware within Jan 2027. Self-soldered is acceptable.
+- Rev 2 fixes are paid privately by the owner (JLCPCB etc.), so Rev 1 may leave footprints/options.
+- Packages: no 0402, QFN, BGA, CSP. Use hand-solderable parts only (SOIC, TSSOP, LQFP-48, SOT-23/89, 1206, 2512, THT). Every part must be orderable at DigiKey/Mouser.
+- Equipment on hand: LibreVNA (2-port, ~100 kHz–6 GHz; SA input max ≈ −5 dBm, absolute max +10 dBm; generator is CW only, no AM; SCPI over TCP), 500 MHz scope, function generator, Mean Well LRS-24-350, 3D printer, 1.5 sq solid wire (Cu ≈ 1.4 mm) for air coils.
+
+## 2. Use case
+
+- Pre-compliance with relative before/after comparison. This bench does not replace certification.
+- First target is a crane sensor: a 13–20 m 8-core cable carries 2× 100BASE-TX pairs plus 24 V power pairs, with M12 at the sensor end. Load is ~24 V / 1 A, design max 2.5 A. Cable shield is unknown, so support both.
+- Long term this is a general bench for all products (12/24/48 V DC, Ethernet, CAN, RS-422/485).
+- Every board must be PC/AI-controllable over USB. Software comes later, but the hardware must not block it.
+
+## 3. Boards in Rev 1
+
+| Board | Spec IDs | Qty | Panel | Notes |
+|---|---|---|---|---|
+| LISN, dual (+/−), 5/50 µH, CM/DM hybrid, USB | L1–L6 | 1 | P2 | needs CO-1 §1 (60 V) |
+| Ethernet ISN T4 (2-pair) | I1–I4, I6 | 1 | P2 | crane target |
+| Ethernet ISN T8 (4-pair) | I1 | 1 | P2 | reviewer: per-line R must be 804 Ω (2×402), not 402 Ω |
+| 2-wire ISN (CAN / CAN-FD / RS-422/485) | I5 | 1 | P2 | needs CO-1 §2 (DC block) |
+| USB control boards | U1–U4 | 3 | P1 | LISN ×1, ISN ×2 |
+| Near-field probes H20/H10/H5/E + probe cal line | P1, P2, P4, P5 | 1 set | P1 | |
+| Preamp GALI-74+ with bypass | P3 | 1 | P1 | needs CO-1 §3 (USB, relays) |
+| Comb generator | C1–C4 | 1 | P1 | needs CO-1 §4 (USB, buttons) |
+| Limiter | S1 | 2 | P2 | see §4 limiter note |
+| Coil / part measurement jig | S2 | 1 | ? | not found as a separate unit in BOM |
+| 1:2 balun + 100 Ω diff SOLT / 2x-thru | S3 | 1 | P1 | |
+| Aux passives (150↔50 L-pads, IEC 100 Ω, OSL jig, 17.4 Ω star splitter, attenuators, DC block) | support L2, I4, S3 | set | P2 | |
+| Passive injection kit (power CDN, DPI, 6 dB 2 W pad) | outside spec scope | 1 | P2 | owner decision pending |
+
+Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V reference noise boards, balun auto-switch board, M12 adapter.
+
+## 4. Design decisions to carry forward
+
+**LISN**
+- Chain from supply to EUT: fuse → bidirectional TVS → reverse-polarity ideal diode (controller + MOSFET) → supply filter → 45 µH bank (3× Coilcraft SER2918H-153KL, 330 Ω parallel damping each) → G2RL relay (bypasses the bank in 5 µH mode) → 5 µH air core → EUT.
+- The 5 µH air core is 2× 2.5 µH coils placed orthogonally, hand-wound, with DNP pads only. A single 5 µH coil would resonate near 87 MHz.
+- Coil build: Ø20 mm bobbin, ~16 turns, 1.4 mm Cu. Reviewer: Wheeler gives ~2.2 µH at 43 mm winding length and ~2.9 µH at 30 mm, so tune by pitch. Verify on the S2 jig (2.5 µH ±10 %, SRF ≥ 120 MHz).
+- CM/DM split: 2× TT1-6-KK81+ hybrid. It runs simultaneously because SA mode has no phase. Reaching −45 dB needs ≤ 0.1 dB amplitude and ≤ 0.64° phase balance; measure it.
+- Output select: HF3 RF relays, with unselected ports on 49.9 Ω. Do not use solid-state RF switches (weak below 150 kHz and to transients).
+
+**ISN**
+- Network: 0.1 % 402 Ω (Susumu RG3216P) + 100 nF C0G. AE-side CM choke is Würth 744272222; keep a 0 Ω bypass site for comparison.
+- Shield mode uses a G6K-2F-RF relay and switches only with RF off.
+- Connectors: RJ45 + terminal block + shield terminal on both sides. Symmetric 0 Ω links choose which connector is active.
+- Targets: CM impedance 150 ± 20 Ω, division factor ≈ 9.5 dB. LCL 45–55 dB is a goal, not a requirement.
+
+**Limiter**
+- Reviewer: 2 W is +33 dBm; a 9 dB pad alone still leaves +24 dBm.
+- The LibreVNA SA input is −5 dBm, so the first connection goes through ≥ 40 dB (spec S1: two attenuators).
+- Measure transient peaks into a 50 Ω dummy before connecting the instrument.
+
+**Comb**
+- Chain: 16 MHz XO (≤ ±50 ppm) → SN74LV393 → MC10EPT20 level shift → MC10EP16 (LVPECL) → 50 Ω to Vcc−2 V → DC block → SMA.
+- A mux selects 16/8/4/2/1 MHz spacing. Use a narrow pulse when all harmonics are needed.
+
+**Preamp**
+- GALI-74+ needs ~4.8 V / 80 mA bias, through a 3-stage damped bias tee.
+- Gain below 50 MHz is unverified, so the bypass path is mandatory (spec P3).
+
+**USB common (spec U1–U4)**
+- STM32F072CBT6: crystal-less USB, flashed in-house over DFU, USB CDC.
+- Line-based text commands. UID is readable. One status command returns relay states and sensor values together.
+- DFU button. Spare ADC/GPIO on a 2.54 mm header.
+- Relay driver is TBD62003 (not ULN2003: its ~0.9 V drop is too much at USB 5 V).
+- Relay coils stay off before enumeration and on USB loss. Check worst-case VBUS (LISN coils ≈ 216 mA).
+
+**Mechanical**
+- Full bottom ground, M3 holes at 4 corners for a metal reference plate, connectors on one edge, a few standard outlines.
+
+## 5. Change order CO-1 (sent to leader 12/11, no reply in repo yet)
+
+**§1 LISN: raise to 60 V DC / 2.5 A**
+- TVS: SMCJ36CA → SMCJ58CA (or equivalent).
+- Reverse-polarity controller: 65 V class → 100 V class (LTC4359, LM5050-1). The TVS clamps at ~94 V, and a 65 V part fails first.
+- MOSFET: keep 100 V if the margin against the ~94 V clamp is enough, otherwise move to 150 V.
+- Current amplifier: high-side, CM ≥ 80 V (INA240 / INA290).
+- Capacitors: all supply-side and port coupling caps ≥ 100 V.
+- Mode relay: check that G2RL can break 60 V DC / 2.5 A. If it cannot, firmware rejects a mode switch when I > 0.1 A.
+- Sensors, all on the supply side: voltage divider for 0–70 V, shunt with ≤ 0.1 V drop at 2.5 A, 2 NTCs (one near the air coil, one near the 45 µH bank).
+- Silk: "MAX 60 V DC / 2.5 A".
+- Pass: 2.5 A continuous at 60 V with no TVS leakage or heating, and an unchanged port impedance. V/I/T read within ±3 % of a DMM.
+
+**§2 ISN**
+- No PoE (silk "PoE 금지"). T4/T8 are transformer-coupled and stay unchanged.
+- 2-wire ISN: add a series DC-block cap (≥ 1 µF, ≥ 100 V) between the common node and the receiver.
+- Report the bus load with the ISN inserted (CAN min ≈ 45 Ω, RS-485 min 54 Ω).
+- Pass: CM 150 ± 20 Ω and 9.5 dB unchanged; CAN 500 kbps and RS-485 error counts equal to direct connection; line DC unchanged.
+
+**§3 Probe / preamp**
+- Silk a name + QR per probe (H20-1, H10-1, H05-1, E-1). The name equals the calibration file name.
+- Preamp/bypass switches on 2 HF3 relays; unpowered = bypass.
+- Single USB cable. Add a boost converter if 5 V is short for the GALI bias.
+- USB connection: option 1 is its own USB-C, option 2 is a cable to another board's spare GPIO. Report the cost difference.
+- Add 2 L-shaped coordinate ruler boards (5 mm grid, A/B/C × 1/2/3) in spare panel space. Spacers stay as before.
+
+**§4 Comb**
+- Own USB-C; runs from a power bank.
+- USB control of on/off, spacing and waveform.
+- Buttons + LEDs for standalone use. Output is OFF at power-up.
+- Regulated ECL supply. Store the first measured spectrum as the reference.
+
+**§5 Default state** (unpowered or before enumeration): ports at 50 Ω, preamp bypassed, comb off, relay coils off.
+
+**Report per item**
+- Part changes (MPN, qty, Δprice) and affected boards/panels.
+- How each pass criterion gets measured.
+- Updated VAT-incl total (target 3.7M, cap 4.0M) and impact on 12/17.
+
+## 6. BOM status
+
+- `ai/bom_v1.csv` has 68 rows extracted from the leader report and is **pre-CO-1**.
+- The leader reported $676.67 net. Recomputing unit × qty from the rows gives $694.71, so recheck.
+- The leader's `consolidated_bom.csv` never reached this repo.
+
+**Panels**
+- P1: 4L 1 oz, 254×194 mm. Holds Balun2P, SOLT_100R, Preamp_GALI74, NearFieldProbes4, ProbeCalLine, CTRL_1/2/3, CombGen.
+- P2: 2L 2 oz, 339×310 mm. Holds LISN_MAIN, ISN_T4, ISN_T8, BMS_ISN, Limiter2, DPI+6dBPad, 150_50_LPad_x2, PowerCDN_M2, OSL_StarJig, IEC100_Term.
+- Each panel: 4 bare boards, 1 fully assembled.
+
+**Cost estimate (pre-CO-1)**
+- VAT-incl: 2.63–4.38M, mid ≈ 3.50M.
+- Mid per group (만원): LISN 62.3 · ISN 98.1 · balun/SOLT/pads 88.1 · probe/preamp/cal 62.1 · comb 14.6 · injection kit 24.4.
+
+**RFQ draft**
+- Lives in git (`f989cea`, BOM report §4).
+- Regenerate it after CO-1. The old draft also dates final gerbers to 12/29–31, which conflicts with the 12/17 core-gerber plan.
+
+**Known gaps vs spec**
+1. L1: LISN protection parts are 36 V class.
+2. P3, C2, C3: no MCU/USB for the preamp or comb (MCU qty 3 = LISN 1 + ISN 2).
+3. P4: the L-shaped rulers are on no panel.
+4. S2: no separate coil measurement jig unit is visible.
+5. S1: the limiter is a 9 dB design.
+6. The injection kit is in the BOM but outside the spec scope.
+7. Panel vs dates: CTRL_1/2/3 and Balun/SOLT are due 12/17 but share P1 with probes and comb, which are due late Dec.
+8. BOM-66 uses 0805 parts; confirm they are acceptable under the package rule.
+
+## 7. Open questions for owner
+
+1. Is the crane cable shielded? (Hardware supports both either way.)
+2. Are SMA cables, USB-C cables and 24/48/60 V supplies available in-house? None can be bought with this budget.
+3. Keep the injection kit in this purchase?
+4. Keep ISN T8? The reviewer says the first crane test does not need it.
+
+Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
+
+## 8. Schedule
+
+| When | What |
+|---|---|
+| 12/14–16 | quotes from 2–3 domestic vendors |
+| 12/14–15 | LISN, ISN T4, protection, placement |
+| 12/16 | USB control, 2-wire ISN, cal boards |
+| 12/17 (Thu) | core gerbers: LISN, ISN T4, protection, USB control, 2-wire ISN, cal boards |
+| week of 12/14 | PO (post-paid) |
+| late Dec | probes, comb, probe cal line gerbers |
+| Jan 2027 | delivery, photos, coil winding, LibreVNA acceptance |
+
+- Fallback: if P1 is not ready on 12/17, send P2 first.
+- If the total exceeds 3.7M, cut in this order: injection kit → T8 → comb → preamp.

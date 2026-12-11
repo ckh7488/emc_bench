@@ -1,0 +1,111 @@
+# Task board (for the orchestrator)
+
+An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs` allow. The `suggest` column is a hint; the orchestrator may reassign. Claude only reviews, at gates R1–R4, when the owner calls it.
+
+## Conflict rules
+
+1. **Exclusive write paths.**
+   - Each task may write only the paths in its `writes` column, plus `temp/<ID>/` for scratch.
+   - No two open tasks share a write path.
+   - Everything else is read-only for that task.
+2. **Single-writer files.** Only the orchestrator writes:
+   - `ai/STATE.md`, `ai/TASKS.md`, `README.md`
+   - `doc/index.html`, `doc/reports.json`
+   - `doc/reports/emc-bench-flow/flow-data.js`
+3. **Handoff instead of shared edits.**
+   - A task records its results, its facts for STATE, and its open issues in its own `ai/work/<ID>.md`.
+   - The orchestrator merges these into `ai/STATE.md` and the status column here.
+   - Once merged, the orchestrator may delete the `ai/work/` file.
+4. **Git: only the orchestrator commits.**
+   - Workers never run `checkout`, `reset`, `stash`, `pull` or `commit` in the shared working copy.
+   - If workers need branches, the orchestrator gives each its own `git worktree`.
+5. **Never edit** `spec/` (owner only), `doc/assets/` or `doc/_template/`.
+6. **Reading order.**
+   - Every worker reads `spec/spec.md`, `ai/STATE.md` and its task row first.
+   - Doc tasks also read `doc/STYLE.md`.
+   - Mark unverified facts `[unverified]`.
+7. **When to stop.** Stop and report in `ai/work/<ID>.md` only if the spec contradicts itself or the task cannot proceed.
+
+## Tasks
+
+| ID | Task | Needs | Writes (exclusive) | Suggest | Status |
+|---|---|---|---|---|---|
+| G1 | Sourcing for LISN 60 V (CO-1 §1) | – | `ai/work/G1.md` | Gemini | todo |
+| G2 | Sourcing for preamp/comb USB and review fixes | – | `ai/work/G2.md` | Gemini | todo |
+| G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | todo |
+| P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT | todo |
+| P3 | Panel re-split | – | `ai/work/P3.md` | GPT | todo |
+| P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT | todo |
+| P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT | todo |
+| D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT | todo |
+| D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | GPT | todo |
+| D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT | todo |
+| D4 | 3D usage guide | – | `doc/reports/emc-bench-guide-3d/` | GPT | todo |
+| H1 | LISN schematic + layout | P4, R1 | `hw/lisn/` | GPT | todo |
+| H2 | ISN T4 + 2-wire ISN schematic + layout | P4, R1 | `hw/isn/` | GPT | todo |
+| H3 | Limiter, L-pads, OSL jig, IEC 100 Ω term, coil jig (Panel 2 fixtures) | P4, R1 | `hw/fixtures/` | GPT | todo |
+| H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
+
+## Task details
+
+**G1 · LISN 60 V sourcing.** Candidates for each item:
+- TVS SMCJ58CA (or equivalent)
+- 100 V reverse-polarity controller: LM5050-1 (SOT-23-6) or LTC4359 (MSOP-8)
+- MOSFET ≥ 150 V DPAK as a fallback
+- High-side current amp with CM ≥ 80 V: INA240 (TSSOP-8) or INA290
+- NTC in 1206
+- ≥ 100 V caps in the existing footprints
+
+Also check that the G2RL-1-E can break 60 V DC / 2.5 A.
+
+For every candidate give: MPN, package, key rating with the datasheet page, DigiKey/Mouser stock and price, link. No 0402, QFN, BGA or CSP.
+
+**G2 · Preamp/comb USB and review fixes.** Same format as G1. Items:
+- STM32F072 USB block parts for the preamp and the comb
+- Boost converter for the GALI-74+ bias from USB 5 V
+- 2× HF3 for the preamp bypass
+- Mux for comb spacing
+- MC10EPT20 level shifter (reviewer fix: it is missing in BOM v1)
+
+**G3 · 1206 replacements.** For BOM-13, 19, 20, 57 and 66 in `ai/bom_v1.csv`, find a 1206 part with equal or better RF behaviour. If no 1206 part works, say why.
+
+**P1 · Review.** Read `ai/STATE.md` and this file, then answer:
+- Is the plan workable?
+- Is sending only Panel 2 on 12/17 (Panel 1 in late Dec) right?
+- How much of the schematic and layout work can AI realistically finish by 12/17, and with which tool (KiCad scripting, SKiDL, …)?
+- What did the plan miss?
+
+**P3 · Panel re-split.**
+- Panel 2 is the 12/17 send and Panel 1 the late-Dec send.
+- Add the coil measurement jig (spec S2) and 2 L-shaped coordinate rulers (spec P4).
+- Check that each panel still fits its size.
+- Output: unit list with x, y, w×h per panel.
+
+**P4 · design.md.**
+- One table covering every spec ID: spec ID → design number(s) → board → test method and pass value.
+- Use STATE §4 and CO-1 (STATE §5).
+- Header line: "DRAFT, not binding until owner approves".
+
+**P2 · BOM v2.**
+- Apply the G1–G3 picks, CO-1 and the P3 panels.
+- Reconcile the v1 total: the leader reported $676.67, but the rows sum to $694.71.
+- `P2_rfq.txt`: vendor quote request in Korean, based on the RFQ in git `f989cea` (BOM report §4), with the two-date gerber plan.
+
+**D1–D4 · doc pages.** Follow `doc/STYLE.md`.
+- D1: landing (`doc/index.html` and `reports.json`). Ask the orchestrator to write these, or write them once if it has assigned them to D1. Also builds the flow page.
+  - Flow page shows: the current stage out of 6 (요구사항 확정 → BOM·견적 → 회로·배치 → 거버·발주 → 제작·수령 → 검증), next actions with owners, and a log of events.
+  - Its data comes from `flow-data.js` (`window.FLOW = {...}`), which the orchestrator maintains.
+- D2: schedule from STATE §8, showing who does what each day, with the panel-2-first proposal clearly marked as a proposal.
+- D3: BOM page with a version history that grows over time (v1, v2, …), the current table filterable by board group, and flags for rows that must change or need checking.
+- D4: interactive three.js scenes (vendored, no CDN) for 4 uses: LISN power-line test, ISN Ethernet test, near-field probe scan, comb self-check.
+  - Each scene: realistic boards and cables on a metal reference plate, a step list beside it, and part names on hover.
+  - It is a usage guide, not the final hardware.
+
+## Claude review gates (the owner calls Claude)
+
+| Gate | When | What Claude checks |
+|---|---|---|
+| R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget |
+| R2 | H1 done | LISN schematic vs spec and design numbers |
+| R3 | before the 12/17 send | Panel 2 gerbers and BOM, DRC, spec coverage |
+| R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |

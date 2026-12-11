@@ -1,34 +1,40 @@
 # emc_bench
 
-사내 EMC 사전시험 벤치입니다. 정식 인증 전에 자체적으로 측정하기 위한 장비이며, 모두 PCB로 만듭니다.
+In-house EMC pre-compliance bench, built entirely as PCBs. Measuring instrument: LibreVNA.
 
-- 본체: LISN, ISN, 근접장 프로브 + 프리앰프, 콤 제너레이터
-- 받침 보드: 리미터, 코일·부품 측정 지그, 발룬 + 교정 보드
-- 측정기: LibreVNA
+## Layout
 
-## 폴더 규칙
-
-| 폴더 | 내용 | 기준 여부 |
+| Path | Content | Authority |
 |---|---|---|
-| `spec/` | 최상위 요구사항(사람이 정하고 고정) | **기준** |
-| `design/` | 설계 숫자 표: 최상위 ID → 숫자 → 담당 보드 → 시험 방법(사람 승인본) | **기준** |
-| `ai/instructions/` | AI 에이전트에게 준 지시서 | 참고 |
-| `ai/reports/` | AI 검토 결과, 검토자 피드백(틀린 제안이 섞여 있음) | 참고 |
-| `hw/` | 보드별 회로와 배치(lisn, isn, probe, comb, fixtures) | 산출물 |
-| `fw/` | USB 공통 펌웨어 | 산출물 |
-| `sw/` | LibreVNA 데이터 수집(나중에 작성) | 산출물 |
-| `test/` | 실물 시험 결과 | 산출물 |
+| `spec/spec.md` | top-level requirements (Korean, owner only) | **binding** |
+| `design/` | numbers table: spec ID → value → board → test (owner-approved) | **binding** |
+| `ai/STATE.md` | constraints, decisions, pending change order, gaps, open questions | reference |
+| `ai/bom_v1.csv` | BOM draft, pre-CO-1 | reference |
+| `ai/TASKS.md` | task board for the orchestrator: tasks, exclusive write paths, review gates | reference |
+| `ai/work/` | one handoff file per task (`<ID>.md`), merged into STATE by the orchestrator | reference |
+| `doc/` | owner-facing pages in ATLAS style; rules in `doc/STYLE.md` | reference |
+| `temp/` | AI scratch space; git-ignored, owner deletes it at any time | none |
+| `hw/{lisn,isn,probe,comb,fixtures}` | schematics and layouts | output |
+| `fw/` | shared USB firmware | output |
+| `sw/` | LibreVNA automation (later) | output |
+| `test/` | real measurement results | output |
 
-## AI 에이전트 규칙
+## Rules for AI agents
 
-- 기준은 `spec/`과 `design/`만 따릅니다. `ai/`는 참고용입니다.
-- 기준끼리 모순되거나 진행이 불가능할 때만 멈추고 사람에게 묻습니다.
-- 우선순위가 서로 어긋나면 `spec/`이 `design/`보다 우선합니다.
+1. Read `spec/spec.md`, `ai/STATE.md` and `ai/TASKS.md` first.
+2. Only `spec/` and `design/` are binding. `spec/` overrides `design/`.
+3. Stop and ask the owner only when the binding docs contradict each other or work cannot proceed.
+4. Keep docs few. Do not add new report files: results go to your task's `ai/work/<ID>.md`, and the orchestrator merges them into `ai/STATE.md`. Raw logs and scratch work go in `temp/`.
+5. Do not edit `spec/`. Follow the conflict rules at the top of `ai/TASKS.md` (exclusive write paths, single-writer files, only the orchestrator commits).
+6. `doc/`: owner-facing pages. Follow `doc/STYLE.md` (ATLAS design) exactly.
+7. `temp/`: put all scratch work here (logs, test scripts, downloads, half-done files). Create it if missing.
+   - Nothing outside `temp/` may depend on it; the owner will delete the whole folder.
+   - Never leave scratch files anywhere else.
 
-## 일정
+## Schedule
 
-| 시점 | 할 일 |
+| Date | Milestone |
 |---|---|
-| 2026-12-17 | 핵심 보드 거버 발송(LISN, ISN T4, 보호 회로, USB 제어, 2선 ISN, 교정 보드) |
-| 2026-12 말 | 프로브, 콤 제너레이터, 교정 선로 거버 발송 |
-| 2027-01 | 실물 수령, 사진 증빙 |
+| 2026-12-17 | core gerbers: LISN, ISN T4, protection, USB control, 2-wire ISN, cal boards |
+| late 2026-12 | probes, comb, probe cal line |
+| 2027-01 | delivery, photo evidence, acceptance tests |
