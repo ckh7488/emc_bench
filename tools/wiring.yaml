@@ -291,7 +291,7 @@ cables:
       connector_mfr: "Würth Elektronik"
       connector_desc: "2×8 16핀 IDC 소켓 (키 돌기)"
       connector_style: "idc_16"
-    summary_ko: "16핀 리본의 같은 번호끼리 직결합니다. 제어기에서 릴레이를 제어하고 전원선 측정기의 전압·전류·온도 값을 읽습니다."
+    summary_ko: "16핀 리본의 같은 번호끼리 직결합니다. D판에서 아날로그 11–14번의 양옆은 접지 10·15번입니다."
     waypoints_mm:
       - [-120.2, 42.0, -108.0]
       - [-123.0, 46.0, -76.0]
@@ -304,15 +304,15 @@ cables:
       - {pin: 5,  from_pin: 5,  to_pin: 5,  net: "RLY_1",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "5/50 µH 모드 릴레이(K1·K2)"}
       - {pin: 6,  from_pin: 6,  to_pin: 6,  net: "RLY_2",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "공통모드(CM) 선택 릴레이(K3)"}
       - {pin: 7,  from_pin: 7,  to_pin: 7,  net: "RLY_3",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "차동모드(DM) 선택 릴레이(K4)"}
-      - {pin: 8,  from_pin: 8,  to_pin: 8,  net: "RLY_4",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "예비 릴레이 출력"}
-      - {pin: 9,  from_pin: 9,  to_pin: 9,  net: "ADC_V",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "입력 전압 측정 신호"}
-      - {pin: 10, from_pin: 10, to_pin: 10, net: "ADC_I",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "부하 전류 측정 신호"}
-      - {pin: 11, from_pin: 11, to_pin: 11, net: "ADC_T1",   bom_item: 2, awg: "28 AWG", color: "회색", desc: "온도 센서 1 신호"}
-      - {pin: 12, from_pin: 12, to_pin: 12, net: "ADC_T2",   bom_item: 2, awg: "28 AWG", color: "회색", desc: "온도 센서 2 신호"}
-      - {pin: 13, from_pin: 13, to_pin: 13, net: "RLY_5",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "LINE_MODE (하이브리드↔단독선)"}
-      - {pin: 14, from_pin: 14, to_pin: 14, net: "RLY_6",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "PM_SEL (+선↔−선 단독 선택)"}
-      - {pin: 15, from_pin: 15, to_pin: 15, net: "GND",      bom_item: 2, awg: "28 AWG", color: "회색", desc: "기준 접지"}
-      - {pin: 16, from_pin: 16, to_pin: 16, net: "RLY_7",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "예비 릴레이 출력"}
+      - {pin: 8,  from_pin: 8,  to_pin: 8,  net: "RLY_5",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "전원선 측정 모드 선택"}
+      - {pin: 9,  from_pin: 9,  to_pin: 9,  net: "RLY_6",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "+선·−선 단독 선택"}
+      - {pin: 10, from_pin: 10, to_pin: 10, net: "GND",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "아날로그 경계 접지"}
+      - {pin: 11, from_pin: 11, to_pin: 11, net: "ADC_V",   bom_item: 2, awg: "28 AWG", color: "회색", desc: "입력 전압 측정 신호"}
+      - {pin: 12, from_pin: 12, to_pin: 12, net: "ADC_I",   bom_item: 2, awg: "28 AWG", color: "회색", desc: "부하 전류 측정 신호"}
+      - {pin: 13, from_pin: 13, to_pin: 13, net: "ADC_T1",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "온도 센서 1 신호"}
+      - {pin: 14, from_pin: 14, to_pin: 14, net: "ADC_T2",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "온도 센서 2 신호"}
+      - {pin: 15, from_pin: 15, to_pin: 15, net: "GND",      bom_item: 2, awg: "28 AWG", color: "회색", desc: "아날로그 경계 접지"}
+      - {pin: 16, from_pin: 16, to_pin: 16, net: "RLY_4",    bom_item: 2, awg: "28 AWG", color: "회색", desc: "예비 릴레이 출력"}
     bom:
       - {item: 1, name: "IDC 암소켓 (16핀·키 돌기)", spec: "61201623021 (2×8, 2.54 mm, 금도금, 28 AWG)", qty: "2 EA", mfr: "Würth Elektronik"}
       - {item: 2, name: "16심 평면 리본 케이블", spec: "63911615521CAB (1.27 mm, 28 AWG, 회색·1번 적색)", qty: "0.5 m* (1 m 단위 구매)", mfr: "Würth Elektronik"}
@@ -330,8 +330,9 @@ cables:
       - "마. 제어용 5 V DC 회로에 사용한다. USB 전원을 분리한 상태에서 연결한다."
       - "바. * 치수는 양쪽 소켓 바깥면 간 길이 가정이다. 케이블을 편 상태에서 측정한다."
     revisions:
-      - {rev: "1", desc: "W3 원안 승인 및 1 m 구매 품번", date: "2026-12-12", by: "AI", approved: "민서"}
+      - {rev: "3", desc: "D판 핀 재배치", date: "2026-12-12", by: "AI", approved: "민서"}
       - {rev: "2", desc: "완성 길이 0.5 m 가정값 반영", date: "2026-12-12", by: "AI", approved: "-"}
+      - {rev: "1", desc: "W3 원안 승인 및 1 m 구매 품번", date: "2026-12-12", by: "AI", approved: "민서"}
     title_block:
       designed: "AI"
       checked: "-"
@@ -358,7 +359,7 @@ cables:
     assumed: true
     from: {device: "CTRL_2", board: "ctrl_common", connector: "J2", display: "CTRL_2 J2", connector_style: "idc_16", connector_mpn: "61201623021", connector_desc: "2×8 16핀 IDC 소켓 (키 돌기)", label: "A", pc_board_connector: "J2"}
     to: {device: "ISN_T8", board: "isn_t8", connector: "J9", display: "ISN_T8 J9", connector_style: "idc_16", connector_mpn: "61201623021", connector_desc: "2×8 16핀 IDC 소켓 (키 돌기)", label: "B", pc_board_connector: "J9"}
-    summary_ko: "최종 이더넷 측정기 J9와 제어기 2를 16핀 직결한다. 통합 이더넷 측정기에서 1·2·4·5·6·7·15번을 쓴다."
+    summary_ko: "D판 이더넷 측정기 J9와 제어기 2를 16핀 직결한다. 이더넷 측정기에서 1·2·4·5·6·7·10·15번을 쓴다."
     outline: "키 달린 16핀 직결 리본"
     pins:
       - {pin: 1, from_pin: 1, to_pin: 1, net: "+5V_VBUS", bom_item: 2, awg: "28 AWG", color: "적색", desc: "USB 5 V 릴레이 코일 전원"}
@@ -368,21 +369,23 @@ cables:
       - {pin: 5, from_pin: 5, to_pin: 5, net: "RLY_1", bom_item: 2, awg: "28 AWG", color: "회색", desc: "실드 모드 릴레이 1"}
       - {pin: 6, from_pin: 6, to_pin: 6, net: "RLY_2", bom_item: 2, awg: "28 AWG", color: "회색", desc: "실드 모드 릴레이 2"}
       - {pin: 7, from_pin: 7, to_pin: 7, net: "RLY_3", bom_item: 2, awg: "28 AWG", color: "회색", desc: "2쌍·4쌍 선택"}
-      - {pin: 8, from_pin: 8, to_pin: 8, net: "RLY_4", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 9, from_pin: 9, to_pin: 9, net: "ADC_V", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 10, from_pin: 10, to_pin: 10, net: "ADC_I", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 11, from_pin: 11, to_pin: 11, net: "ADC_T1", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 12, from_pin: 12, to_pin: 12, net: "ADC_T2", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 13, from_pin: 13, to_pin: 13, net: "RLY_5", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 14, from_pin: 14, to_pin: 14, net: "RLY_6", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
-      - {pin: 15, from_pin: 15, to_pin: 15, net: "GND", bom_item: 2, awg: "28 AWG", color: "회색", desc: "기준 접지"}
-      - {pin: 16, from_pin: 16, to_pin: 16, net: "RLY_7", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 8, from_pin: 8, to_pin: 8, net: "RLY_5", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 9, from_pin: 9, to_pin: 9, net: "RLY_6", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 10, from_pin: 10, to_pin: 10, net: "GND", bom_item: 2, awg: "28 AWG", color: "회색", desc: "아날로그 경계 접지"}
+      - {pin: 11, from_pin: 11, to_pin: 11, net: "ADC_V", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 12, from_pin: 12, to_pin: 12, net: "ADC_I", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 13, from_pin: 13, to_pin: 13, net: "ADC_T1", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 14, from_pin: 14, to_pin: 14, net: "ADC_T2", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
+      - {pin: 15, from_pin: 15, to_pin: 15, net: "GND", bom_item: 2, awg: "28 AWG", color: "회색", desc: "아날로그 경계 접지"}
+      - {pin: 16, from_pin: 16, to_pin: 16, net: "RLY_4", bom_item: 2, awg: "28 AWG", color: "회색", desc: "이더넷 기판 미연결", to_net: "NC"}
     waypoints_mm: [[161, 39, -112], [176, 42, -62], [184, 38, -23]]
     bom:
       - {item: 1, name: "IDC 암소켓 (16핀·키 돌기)", spec: "61201623021 (2×8, 2.54 mm, 금도금, 28 AWG)", qty: "2 EA", mfr: "Würth Elektronik"}
       - {item: 2, name: "16심 평면 리본 케이블", spec: "63911615521CAB (1.27 mm, 28 AWG, 회색·1번 적색)", qty: "0.5 m* (1 m 단위 구매)", mfr: "Würth Elektronik"}
       - {item: 3, name: "케이블 타이", spec: "업체 제안 (폭 2.5 mm 내외, 나일론)", qty: "2 EA", mfr: "업체 제안"}
       - {item: 4, name: "식별 라벨", spec: "업체 제안 (플래그형 또는 열수축 라벨)", qty: "2 EA", mfr: "업체 제안"}
+    revisions:
+      - {rev: "1", desc: "D판 10번 접지 반영", date: "2026-12-12", by: "AI", approved: "-"}
     notes:
       - "가. 1번선(적색 띠)을 양쪽 결합면의 ▲ 1번 위치에 맞춘다. 양쪽 키 돌기는 홀수 핀 열 쪽이다."
       - "나. A·B 소켓을 제조사 지침에 따라 압착한다. 케이블을 비틀지 않고 1:1로 연결한 뒤 스트레인 릴리프 체결을 확인한다."

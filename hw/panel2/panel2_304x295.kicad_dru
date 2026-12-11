@@ -1,0 +1,6 @@
+(version 1)
+
+# Use the finished mill outline. Audit sacrificial tab overlap separately.
+(rule "Panel breakout holes to copper"
+  (condition "A.memberOfFootprint('MB_PANEL') || B.memberOfFootprint('MB_PANEL')")
+  (constraint hole_clearance (min 0.50mm)))

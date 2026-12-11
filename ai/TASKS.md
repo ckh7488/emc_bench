@@ -38,7 +38,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
   4. **외부 유입선(USB, 리본, 전원)**: 커넥터 입구 **5 mm 이내 커패시터 유무**, 측정 경로와 **1 mm 이내로 5 mm 이상 병행** → 표시.
   5. **짝 선(`+/−`, `P/N`, `H/L`) 대칭**: 길이 차 **> 2 mm** 또는 용량 차 **> 0.5 pF** → 표시.
   6. **제작(DFM) 자동 실패**: 선폭·간격 **< 0.15 mm**, 판 가장자리 **< 0.25 mm**, 판넬 분리 방식과 엣지 커넥터 충돌 → **실패**.
-  7. **커넥터 핀맵 일치 검사 (`tools/gen_pinmap.py` 자동 연동, 2026-12-11 추가)**: 보드 간 `J_CTRL` 16핀(`CTRL J2` ↔ `LISN J_CTRL1` ↔ `ISN_T8 J9`) 신호·키 홈 정합, 전 9종 보드 회로도(`.net.xml`)↔기판(`.kicad_pcb`) 커넥터 핀 일치, 외부 단자(USB-C/RJ45/SMA/전원) 무결성 — **불일치 1건 이상 시 하드 실패(커밋 금지)**.
+  7. **커넥터 핀 배치 검사 (`tools/gen_pinmap.py`)**: 세 보드 `J_CTRL` 16핀 신호와 키 홈, 9종 기판의 회로도–기판 커넥터 연결, 외부 단자 극성을 대조한다. 리본 번호에서 `ADC_*`의 앞뒤 핀에 `RLY_*`가 오거나 핀 대조가 한 건이라도 다르면 실패한다.
 - **판정·커밋 규칙**:
   - **6번 또는 7번 실패 시 커밋 금지** (`--check-signoff` 비정상 종료).
   - **1~5번 표시 항목**은 빠짐없이 `"spec 합격 조건 대입 결과"` 또는 `"영향 없음 근거 한 줄"` 중 하나를 `ai/work/<ID>_vcheck.md`에 적어야 커밋 가능(`TODO`/공란 잔존 시 `--check-signoff` 실패).
@@ -68,9 +68,9 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D3 | BOM page (v2.2 R3 정합: 93행·557개·$815.94 + BOM-97 L5 + R3 §5 전환 기준 + 원문 RFQ) | P2-L5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (R3 rev8) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs refreshed · R3 상태 반영 → Gate R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (GLB 5종 재갱신 완료 · R4 ready) |
 | D5 핀맵 | 기판에서 자동 추출한 9보드 54커넥터 204핀 2방향 안내와 V-check 항목 7 | R3 | `doc/reports/emc-bench-pinmap/` | Gemini | 완료 (항목 7 통과 · Chrome 6폭 0오류) |
-| D5 배선 | 최종 기판 3차원 연결도, W1–W10 및 분기 포함 조립도·A4 PDF 14장 | D5 핀맵 | `tools/wiring.yaml`, `doc/reports/emc-bench-wiring/`, `ai/work/D5.md` | GPT | 84/84행 대조 · 크롬 6개 폭 오류 0건 · 장치 결합품·길이 실측 대기 |
+| D5 배선 | 작업대 3차원 연결도와 조립도·A4 PDF 14장 | D5 핀맵 | `tools/wiring.yaml`, `doc/reports/emc-bench-wiring/`, `ai/work/D5.md` | GPT | W3·W4 D판 반영, 84/84행 일치, 크롬 6개 폭 오류 0건. 장치 결합품·길이 실측 대기 |
 | 사용 한계 지도 | 판정·참고·사용 금지 구간, A4 한계표 8장, 1월 교정과 컴퓨터 화면 표시 제안 | 명세 v1.1 | `design/design.md`, `doc/reports/emc-bench-adapter-limits/` | GPT | 문서 완료 · 실물 교정은 1월 |
-| R3 | 판넬 2 C판 (`304×295 mm`, 11개 윤곽·9종, 분리 탭 39개, 실장 좌표 262자리) | H1–H3 | `hw/panel2/`, `tools/build_panel2.py`, `ai/work/R3.md` | GPT | 판넬 2 최종 확정(Claude 판넬 검토 통과) · 12/17 제작 |
+| R3 | 판넬 2 D판 (`304×295 mm`, 11개 윤곽·9종, 분리 탭 39개, 실장 좌표 262자리) | H1–H3 | `hw/panel2/`, `tools/build_panel2.py`, `ai/work/R3.md` | GPT | D판 생성 완료, Claude 재검토 대기. 12/17 제작 승인본 C판 |
 | H1 | LISN schematic + layout (C14 6.8 pF 5µH 8코너 통과 · 60V U4/1ms 과도 통과 · 0 ERC/DRC) | R2 | `hw/lisn/`, `sim/lisn/` | GPT + Gemini | done (R3 통과 · 거버 출력 완료) |
 | H2 | Unified ISN_T8 (L5 120 nH 확정·744272222 보류 해제) + BMS_ISN + CTRL_COMMON (C16 100 nF) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (R3 통과 · 거버 출력 완료) |
 | H3 | Limiter2 (NUP2114 교정), L-pads, OSL jig, IEC 100 Ω (274 Ω), CoilJig (양면 컷아웃) — 5/5 실크 0건 | P4, R1 | `hw/fixtures/` | Gemini | done (R3 통과 · 실크 0건 · 거버 출력 완료) |

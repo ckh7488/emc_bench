@@ -938,14 +938,14 @@
     place(PARTS.createIC(10.0, 4.0, 1.75, 8), 1.05, -0.25, Math.PI / 2, {
       id: 'ctrl-tbd62003',
       name: '7채널 릴레이 구동 칩 (TBD62003AFWG)',
-      role: '7개의 오픈드레인 출력(RLY_1~RLY_7)으로 전원선·이더넷 측정기의 5 V 릴레이 코일을 안전하게 구동합니다.',
+      role: '16핀 헤더에서 RLY_1~RLY_6을 제공합니다. 16번의 RLY_4는 예비 출력입니다.',
       caution: '전원이 꺼지면 모든 출력이 끊어져(OFF) 측정기가 안전 기본 상태로 돌아갑니다.',
       blockId: 'ctrl-io'
     });
     var jCtrl = place(createHeader2x8(THREE), 2.30, 0.0, Math.PI / 2, {
       id: 'ctrl-jctrl',
       name: '공통 16핀 제어 헤더 (J_CTRL · 2×8 · 2.54 mm)',
-      role: '전원(+5V, +3.3V, GND), 릴레이 7채널(RLY_1~7), 계측 4채널(전압·전류·온도 2개)을 한 케이블로 측정 보드에 연결합니다.',
+      role: '전원과 릴레이 6채널을 전달합니다. 11–14번 계측선 양쪽에 10·15번 접지를 둡니다.',
       caution: 'LISN(+선·−선 개별 선택 포함 16핀)과 통합 ISN_T8(1~12핀 호환) 모두 같은 케이블로 연결합니다.',
       blockId: 'ctrl-io'
     });
@@ -1173,15 +1173,15 @@
   );
 
   SCHEM['ctrl-io'] = svgWrap('ctrl-io', '7채널 릴레이 구동기(TBD62003) · 16핀 공통 헤더(2×8)', 'CTRL_1(LISN) · CTRL_2(ISN_T8) 공용',
-    'TBD62003 7채널 오픈드레인 싱크 드라이버로 16핀 2×8 공통 헤더의 RLY_1~RLY_7을 구동합니다. 무전원·미접속 시 모든 코일이 꺼짐(OFF)으로 유지됩니다.',
+    'TBD62003으로 16핀 공통 헤더의 RLY_1~RLY_6을 구동합니다. 무전원·미접속 시 모든 코일이 꺼집니다.',
     svgBox(14, 44, 116, 84, ['TBD62003AFWG', '7채널 싱크 구동', '+5V → RLY_n 방식', '무전원 시 모두 OFF'], { accent: true }) +
-    svgBox(146, 44, 134, 84, ['공통 2×8 16핀 헤더', '1–4: +5V/GND/+3V3', '5–8: RLY_1..4', '9–12: ADC_V/I/T1/T2', '13–16: RLY_5/6/GND/7'], { dark: true }) +
+    svgBox(146, 44, 134, 84, ['공통 2×8 16핀 헤더', '1–4: 전원/접지', '5–9: RLY_1/2/3/5/6', '11–14: ADC, 10·15: GND', '16: RLY_4 (예비)'], { dark: true }) +
     svgBox(296, 44, 130, 40, ['CTRL_1 → LISN', '5/50 µH · CM/DM/+/-'], { warn: true }) +
     svgBox(296, 90, 130, 38, ['CTRL_2 → ISN_T8', '4쌍/2쌍 · 데이터/실드'], { accent: true }) +
     svgArrow('ctrl-io', 'M130 86H144') +
     svgArrow('ctrl-io', 'M280 68H294') +
     svgArrow('ctrl-io', 'M280 106H294') +
-    svgBanner(148, 'ISN_T8은 핀 1–12 계약을 유지하며 16핀 헤더로 결합 — 전원·통신 측정기 2종에 동일 보드 사용', false)
+    svgBanner(148, '이더넷 측정기는 1·2·4·5·6·7·10·15번 핀 사용', false)
   );
 
   // balun-cal 의 판넬 1 회로도도 한층 선명하게 보강
@@ -1348,9 +1348,10 @@
     partMap: {
       'J1': { id: 'ctrl-k-usb', name: 'USB-C 단자 (USB4105)', role: 'PC와 USB-C로 연결해 5 V 전원과 직렬 명령을 주고받습니다.', blockId: 'ctrl-usb' },
       'U1': { id: 'ctrl-k-mcu', name: '주 제어 칩 (STM32F072CBT6)', role: '드라이버 없는 USB 직렬 통신과 4채널 ADC, 96비트 UID를 처리합니다.', blockId: 'ctrl-mcu' },
-      'U2': { id: 'ctrl-k-ldo', name: '3.3 V 정전압기 (AP2112K-3.3)', role: 'USB 5 V를 안정적인 3.3 V로 낮춥니다.', blockId: 'ctrl-usb' },
-      'U3': { id: 'ctrl-k-drv', name: '7채널 릴레이 구동 칩 (TBD62003AFWG)', role: '16핀 헤더의 RLY_1~RLY_7 오픈드레인 싱크 출력을 구동합니다.', blockId: 'ctrl-io' },
-      'J_CTRL': { id: 'ctrl-k-hdr', name: '공통 16핀 제어 헤더 (2×8 · 2.54 mm)', role: '전원, 릴레이 7채널, ADC 4채널을 측정 보드로 전달합니다.', blockId: 'ctrl-io' }
+      'U2': { id: 'ctrl-k-drv', name: '7채널 릴레이 구동 칩 (TBD62003AFWG)', role: '16핀 헤더의 RLY_1~RLY_6을 구동합니다.', blockId: 'ctrl-io' },
+      'U3': { id: 'ctrl-k-esd', name: 'USB 정전기 보호 소자 (USBLC6-2SC6)', role: 'USB 전원과 데이터선의 정전기 과도 전압을 제한합니다.', blockId: 'ctrl-usb' },
+      'U4': { id: 'ctrl-k-ldo', name: '3.3 V 정전압기 (AP2112K-3.3)', role: 'USB 5 V를 3.3 V로 낮춥니다.', blockId: 'ctrl-usb' },
+      'J2': { id: 'ctrl-k-hdr', name: '공통 16핀 제어 헤더 (2×8 · 2.54 mm)', role: 'D판은 접지 10·15번 사이에 아날로그 계측선 4개를 배치합니다.', blockId: 'ctrl-io' }
     },
     hitZones: [
       { id: 'kzone-ctrl-usb', blockId: 'ctrl-usb', name: 'USB-C · 정전기 보호 · 3.3 V 정전압기 구역', role: 'USB4105 단자, 5.1 kΩ 저항, USBLC6 보호, 필터, AP2112K 3.3 V 구역입니다.', xMm: -20, zMm: 0, wMm: 18, dMm: 34, hMm: 4.5, color: 0x577c96 },
@@ -1378,7 +1379,7 @@
     blocks: [
       { id: 'ctrl-usb', name: 'USB-C · 보호 · 3.3 V 전원', role: 'USB4105 양면 인식, 정전기 보호, 잡음 필터, AP2112K 3.3 V 정전압기입니다.', camera: { pos: [-5.2, 6.2, 5.8], target: [-2.0, 1.7, 0] } },
       { id: 'ctrl-mcu', name: 'STM32F072 · DFU · 계측', role: '드라이버 없는 USB 직렬 통신, 96비트 고유 번호, 펌웨어 버튼, 4채널 계측입니다.', camera: { pos: [0.5, 6.4, 6.0], target: [-0.2, 1.7, 0.2] } },
-      { id: 'ctrl-io',  name: 'TBD62003 7채널 · 16핀 헤더', role: '7개 릴레이 싱크 구동기와 LISN·ISN 공용 2×8 16핀 헤더입니다.', camera: { pos: [5.4, 6.5, 6.2], target: [1.8, 1.8, 0] } }
+      { id: 'ctrl-io',  name: 'TBD62003 7채널 · 16핀 헤더', role: '릴레이 출력 6개를 공통 제어 헤더에 연결합니다.', camera: { pos: [5.4, 6.5, 6.2], target: [1.8, 1.8, 0] } }
     ],
     build: function (THREE, PARTS) {
       var group = new THREE.Group();

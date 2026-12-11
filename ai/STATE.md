@@ -9,7 +9,13 @@ Last updated: 2026-12-12. Read this file plus `spec/spec.md` before doing anythi
 
 ---
 
-## 2026-12-12 판넬 2 최종 확정 및 W3 승인
+## 2026-12-12 판넬 2 D판 재검토 대기
+
+- 공통 제어 단자 재배치 완료. 접지 10·15번, 아날로그 계측 11–14번, 예비 릴레이 16번이다. 도면·회로도·기판 대조 16/16핀, 기판 9종 규칙 위반 0건. [핀 배치와 케이블](work/D5.md) · [검사 근거](work/R3_D_vcheck.md)
+- D판 ZIP과 합판 원본 생성 완료. Claude 재검토 후 제작용 이름으로 교체한다. 12/17 제작 승인본은 C판이다. 견적은 수량 변경이 없어 기존 ZIP을 쓴다. [D판 제작 검토와 C판 승인 기록](work/R3.md)
+- 측정 파일 형식은 민서 승인 전 제안이다. [측정 조건·신뢰 등급·CSV 예시](../doc/measurement-data-format.md)
+
+## 2026-12-12 C판 제작 승인 및 W3 승인 이력
 
 - **판넬 2 최종 확정(Claude 판넬 검토 통과).** 12/17 시제품용 C판은 `304 × 295 mm`, 통합 이더넷 측정기는 `145 × 111 mm`다. 시제품의 통신 오류 수를 1월에 측정한다. 비교판의 이전 전기 검증과 판넬은 이력으로 보관한다. [최종 제작 ZIP과 검토 수치](work/R3.md) · [시뮬레이션](work/V2.md)
 - 12/14 견적에 초크 **11개(실장 9개, 미실장 동봉 2개)**를 반영했다. [견적 ZIP과 예산](work/P2.md)
@@ -156,8 +162,7 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - Injection kit remains **Option A quote only** (owner decides after quote).
 - Target vendors (owner sends Mon 12/14): **KMT (1st)**, **디바이스마트**, **아이씨뱅큐**. Quote options (updated 2026-12-11 — Panel 2 1 oz confirmed, 2 oz comparison deleted): (1) P2 active THT loose-parts delta, (2) Option A injection kit; separate line items for model-count fee, setup fee, and stencil.
 
-**Frozen 2×8 (16-pin, 2.54 mm) `J_CTRL` interface contract (upgraded from 2×6 at R2 2026-12-11; pins 1–12 unchanged for `ISN_T8`)**
-- `1: +5V_VBUS` · `2: GND` · `3: +3V3` · `4: GND` · `5: RLY_1` (LISN G2RL 5/50 µH; ISN G6K_1 data/shield) · `6: RLY_2` (LISN HF3_A CM; ISN G6K_2 data/shield) · `7: RLY_3` (LISN HF3_B DM; **ISN 4-pair/2-pair mode — 4× `IM03GR` coils parallel, OFF=2-pair**) · `8: RLY_4` (spare) · `9: ADC_V` (LISN 0–70 V; ISN NC) · `10: ADC_I` (LISN INA241A3; ISN NC) · `11: ADC_T1` (LISN NTC1; ISN NC) · `12: ADC_T2` (LISN NTC2; ISN NC) · **`13: RLY_5` (LISN `LINE_MODE`: `K_LINE` G6K + `K_OUT` HF3 parallel; ISN NC)** · **`14: RLY_6` (LISN `PM_SEL`: `K_PM` G6K +/− select; ISN NC)** · **`15: GND`** · **`16: RLY_7` (spare `TBD62003` ch7; NC on LISN & ISN)**. Relay coils wire `+5V_VBUS → RLY_n` (`TBD62003` open-drain sink), so unpowered/unplugged = all coils OFF.
+**2×8 (16핀, 2.54 mm) 공통 제어 단자 D판.** 전체 핀 번호와 이더넷 측정기 연결은 [설계 표](../design/design.md#2026-12-12-판넬-2-d판-공통-제어-단자)에 있다. 릴레이 코일은 `+5V_VBUS → RLY_n`으로 연결하며 무전원 또는 미접속 상태에서 꺼진다.
 
 **Deferred `[보류]` items (R2 2026-12-11)**
 - `[보류]` LISN 60 VDC fuse interrupt rating (`0215005.MXP`) check → defer until **before purchasing a 60 V PSU** (`60 V 전원 구매 전 해결`, confirmed 2026-12-11; Jan acceptance uses in-house 24 V `LRS-24-350`).

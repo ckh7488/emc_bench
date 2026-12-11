@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>D:\emc_bench\temp\R3-handoff-update\double\hw\isn\isn_t8\isn_t8.kicad_sch</source>
-    <date>2026-12-12T01:14:56</date>
+    <source>hw/isn/isn_t8/isn_t8.kicad_sch</source>
+    <date>2026-12-12T03:06:42</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -2801,9 +2801,9 @@
         <pin num="5" name="RLY_1" type="passive"/>
         <pin num="6" name="RLY_2" type="passive"/>
         <pin num="7" name="RLY_3" type="passive"/>
-        <pin num="8" name="RLY_4" type="passive"/>
+        <pin num="8" name="NC" type="passive"/>
         <pin num="9" name="NC" type="passive"/>
-        <pin num="10" name="NC" type="passive"/>
+        <pin num="10" name="GND" type="passive"/>
         <pin num="11" name="NC" type="passive"/>
         <pin num="12" name="NC" type="passive"/>
         <pin num="13" name="NC" type="passive"/>
@@ -3167,6 +3167,7 @@
       <node ref="J5" pin="SH" pinfunction="Shield_SH" pintype="passive"/>
       <node ref="J8" pin="1" pinfunction="Shield_1" pintype="passive"/>
       <node ref="J8" pin="2" pinfunction="Return_2" pintype="passive"/>
+      <node ref="J9" pin="10" pinfunction="GND_10" pintype="passive"/>
       <node ref="J9" pin="15" pinfunction="GND_15" pintype="passive"/>
       <node ref="J9" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="J9" pin="4" pinfunction="GND_4" pintype="passive"/>
@@ -3309,11 +3310,11 @@
     <net code="93" name="unconnected-(J9-+3V3-Pad3)" class="Default">
       <node ref="J9" pin="3" pinfunction="+3V3_3" pintype="passive+no_connect"/>
     </net>
-    <net code="94" name="unconnected-(J9-NC-Pad9)" class="Default">
-      <node ref="J9" pin="9" pinfunction="NC_9" pintype="passive+no_connect"/>
+    <net code="94" name="unconnected-(J9-NC-Pad8)" class="Default">
+      <node ref="J9" pin="8" pinfunction="NC_8" pintype="passive+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(J9-NC-Pad10)" class="Default">
-      <node ref="J9" pin="10" pinfunction="NC_10" pintype="passive+no_connect"/>
+    <net code="95" name="unconnected-(J9-NC-Pad9)" class="Default">
+      <node ref="J9" pin="9" pinfunction="NC_9" pintype="passive+no_connect"/>
     </net>
     <net code="96" name="unconnected-(J9-NC-Pad11)" class="Default">
       <node ref="J9" pin="11" pinfunction="NC_11" pintype="passive+no_connect"/>
@@ -3330,34 +3331,31 @@
     <net code="100" name="unconnected-(J9-NC-Pad16)" class="Default">
       <node ref="J9" pin="16" pinfunction="NC_16" pintype="passive+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(J9-RLY_4-Pad8)" class="Default">
-      <node ref="J9" pin="8" pinfunction="RLY_4_8" pintype="passive+no_connect"/>
-    </net>
-    <net code="102" name="unconnected-(K3-NC2-Pad7)" class="Default">
+    <net code="101" name="unconnected-(K3-NC2-Pad7)" class="Default">
       <node ref="K3" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(K4-NC1-Pad2)" class="Default">
+    <net code="102" name="unconnected-(K4-NC1-Pad2)" class="Default">
       <node ref="K4" pin="2" pinfunction="NC1_2" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(K4-NC2-Pad7)" class="Default">
+    <net code="103" name="unconnected-(K4-NC2-Pad7)" class="Default">
       <node ref="K4" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(K5-COM2-Pad6)" class="Default">
+    <net code="104" name="unconnected-(K5-COM2-Pad6)" class="Default">
       <node ref="K5" pin="6" pinfunction="COM2_6" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(K5-NC2-Pad7)" class="Default">
+    <net code="105" name="unconnected-(K5-NC2-Pad7)" class="Default">
       <node ref="K5" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(K5-NO2-Pad5)" class="Default">
+    <net code="106" name="unconnected-(K5-NO2-Pad5)" class="Default">
       <node ref="K5" pin="5" pinfunction="NO2_5" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(K6-COM2-Pad6)" class="Default">
+    <net code="107" name="unconnected-(K6-COM2-Pad6)" class="Default">
       <node ref="K6" pin="6" pinfunction="COM2_6" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(K6-NC2-Pad7)" class="Default">
+    <net code="108" name="unconnected-(K6-NC2-Pad7)" class="Default">
       <node ref="K6" pin="7" pinfunction="NC2_7" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(K6-NO2-Pad5)" class="Default">
+    <net code="109" name="unconnected-(K6-NO2-Pad5)" class="Default">
       <node ref="K6" pin="5" pinfunction="NO2_5" pintype="passive+no_connect"/>
     </net>
   </nets>

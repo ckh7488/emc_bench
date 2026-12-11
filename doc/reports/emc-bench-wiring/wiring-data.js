@@ -946,7 +946,7 @@ window.WIRING_DATA = {
         "connector_desc": "2×8 16핀 IDC 소켓 (키 돌기)",
         "connector_style": "idc_16"
       },
-      "summary_ko": "16핀 리본의 같은 번호끼리 직결합니다. 제어기에서 릴레이를 제어하고 전원선 측정기의 전압·전류·온도 값을 읽습니다.",
+      "summary_ko": "16핀 리본의 같은 번호끼리 직결합니다. D판에서 아날로그 11–14번의 양옆은 접지 10·15번입니다.",
       "waypoints_mm": [
         [
           -120.2,
@@ -1039,16 +1039,36 @@ window.WIRING_DATA = {
           "pin": 8,
           "from_pin": 8,
           "to_pin": 8,
-          "net": "RLY_4",
+          "net": "RLY_5",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
-          "desc": "예비 릴레이 출력"
+          "desc": "전원선 측정 모드 선택"
         },
         {
           "pin": 9,
           "from_pin": 9,
           "to_pin": 9,
+          "net": "RLY_6",
+          "bom_item": 2,
+          "awg": "28 AWG",
+          "color": "회색",
+          "desc": "+선·−선 단독 선택"
+        },
+        {
+          "pin": 10,
+          "from_pin": 10,
+          "to_pin": 10,
+          "net": "GND",
+          "bom_item": 2,
+          "awg": "28 AWG",
+          "color": "회색",
+          "desc": "아날로그 경계 접지"
+        },
+        {
+          "pin": 11,
+          "from_pin": 11,
+          "to_pin": 11,
           "net": "ADC_V",
           "bom_item": 2,
           "awg": "28 AWG",
@@ -1056,9 +1076,9 @@ window.WIRING_DATA = {
           "desc": "입력 전압 측정 신호"
         },
         {
-          "pin": 10,
-          "from_pin": 10,
-          "to_pin": 10,
+          "pin": 12,
+          "from_pin": 12,
+          "to_pin": 12,
           "net": "ADC_I",
           "bom_item": 2,
           "awg": "28 AWG",
@@ -1066,9 +1086,9 @@ window.WIRING_DATA = {
           "desc": "부하 전류 측정 신호"
         },
         {
-          "pin": 11,
-          "from_pin": 11,
-          "to_pin": 11,
+          "pin": 13,
+          "from_pin": 13,
+          "to_pin": 13,
           "net": "ADC_T1",
           "bom_item": 2,
           "awg": "28 AWG",
@@ -1076,34 +1096,14 @@ window.WIRING_DATA = {
           "desc": "온도 센서 1 신호"
         },
         {
-          "pin": 12,
-          "from_pin": 12,
-          "to_pin": 12,
+          "pin": 14,
+          "from_pin": 14,
+          "to_pin": 14,
           "net": "ADC_T2",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
           "desc": "온도 센서 2 신호"
-        },
-        {
-          "pin": 13,
-          "from_pin": 13,
-          "to_pin": 13,
-          "net": "RLY_5",
-          "bom_item": 2,
-          "awg": "28 AWG",
-          "color": "회색",
-          "desc": "LINE_MODE (하이브리드↔단독선)"
-        },
-        {
-          "pin": 14,
-          "from_pin": 14,
-          "to_pin": 14,
-          "net": "RLY_6",
-          "bom_item": 2,
-          "awg": "28 AWG",
-          "color": "회색",
-          "desc": "PM_SEL (+선↔−선 단독 선택)"
         },
         {
           "pin": 15,
@@ -1113,13 +1113,13 @@ window.WIRING_DATA = {
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
-          "desc": "기준 접지"
+          "desc": "아날로그 경계 접지"
         },
         {
           "pin": 16,
           "from_pin": 16,
           "to_pin": 16,
-          "net": "RLY_7",
+          "net": "RLY_4",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1185,8 +1185,8 @@ window.WIRING_DATA = {
       ],
       "revisions": [
         {
-          "rev": "1",
-          "desc": "W3 원안 승인 및 1 m 구매 품번",
+          "rev": "3",
+          "desc": "D판 핀 재배치",
           "date": "2026-12-12",
           "by": "AI",
           "approved": "민서"
@@ -1197,6 +1197,13 @@ window.WIRING_DATA = {
           "date": "2026-12-12",
           "by": "AI",
           "approved": "-"
+        },
+        {
+          "rev": "1",
+          "desc": "W3 원안 승인 및 1 m 구매 품번",
+          "date": "2026-12-12",
+          "by": "AI",
+          "approved": "민서"
         }
       ],
       "title_block": {
@@ -1286,7 +1293,7 @@ window.WIRING_DATA = {
         "label": "B",
         "pc_board_connector": "J9"
       },
-      "summary_ko": "최종 이더넷 측정기 J9와 제어기 2를 16핀 직결한다. 통합 이더넷 측정기에서 1·2·4·5·6·7·15번을 쓴다.",
+      "summary_ko": "D판 이더넷 측정기 J9와 제어기 2를 16핀 직결한다. 이더넷 측정기에서 1·2·4·5·6·7·10·15번을 쓴다.",
       "outline": "키 달린 16핀 직결 리본",
       "pins": [
         {
@@ -1364,7 +1371,7 @@ window.WIRING_DATA = {
           "pin": 8,
           "from_pin": 8,
           "to_pin": 8,
-          "net": "RLY_4",
+          "net": "RLY_5",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1375,7 +1382,7 @@ window.WIRING_DATA = {
           "pin": 9,
           "from_pin": 9,
           "to_pin": 9,
-          "net": "ADC_V",
+          "net": "RLY_6",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1386,18 +1393,17 @@ window.WIRING_DATA = {
           "pin": 10,
           "from_pin": 10,
           "to_pin": 10,
-          "net": "ADC_I",
+          "net": "GND",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
-          "desc": "이더넷 기판 미연결",
-          "to_net": "NC"
+          "desc": "아날로그 경계 접지"
         },
         {
           "pin": 11,
           "from_pin": 11,
           "to_pin": 11,
-          "net": "ADC_T1",
+          "net": "ADC_V",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1408,7 +1414,7 @@ window.WIRING_DATA = {
           "pin": 12,
           "from_pin": 12,
           "to_pin": 12,
-          "net": "ADC_T2",
+          "net": "ADC_I",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1419,7 +1425,7 @@ window.WIRING_DATA = {
           "pin": 13,
           "from_pin": 13,
           "to_pin": 13,
-          "net": "RLY_5",
+          "net": "ADC_T1",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1430,7 +1436,7 @@ window.WIRING_DATA = {
           "pin": 14,
           "from_pin": 14,
           "to_pin": 14,
-          "net": "RLY_6",
+          "net": "ADC_T2",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1445,13 +1451,13 @@ window.WIRING_DATA = {
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
-          "desc": "기준 접지"
+          "desc": "아날로그 경계 접지"
         },
         {
           "pin": 16,
           "from_pin": 16,
           "to_pin": 16,
-          "net": "RLY_7",
+          "net": "RLY_4",
           "bom_item": 2,
           "awg": "28 AWG",
           "color": "회색",
@@ -1504,6 +1510,15 @@ window.WIRING_DATA = {
           "spec": "업체 제안 (플래그형 또는 열수축 라벨)",
           "qty": "2 EA",
           "mfr": "업체 제안"
+        }
+      ],
+      "revisions": [
+        {
+          "rev": "1",
+          "desc": "D판 10번 접지 반영",
+          "date": "2026-12-12",
+          "by": "AI",
+          "approved": "-"
         }
       ],
       "notes": [
@@ -3396,7 +3411,7 @@ window.WIRING_DATA = {
         "pages": 1,
         "width_pt": 841.92,
         "height_pt": 594.96,
-        "bytes": 112649
+        "bytes": 112344
       },
       "live_pins": [
         {
@@ -3502,13 +3517,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "예비 릴레이 출력",
+          "desc": "전원선 측정 모드 선택",
           "from_pin": "8",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "RLY_4",
+          "net_from_pcb": "RLY_5",
           "to_pin": "8",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "RLY_4",
+          "net_to_pcb": "RLY_5",
           "matched": true
         },
         {
@@ -3516,13 +3531,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "입력 전압 측정 신호",
+          "desc": "+선·−선 단독 선택",
           "from_pin": "9",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "ADC_V",
+          "net_from_pcb": "RLY_6",
           "to_pin": "9",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "ADC_V",
+          "net_to_pcb": "RLY_6",
           "matched": true
         },
         {
@@ -3530,13 +3545,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "부하 전류 측정 신호",
+          "desc": "아날로그 경계 접지",
           "from_pin": "10",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "ADC_I",
+          "net_from_pcb": "GND",
           "to_pin": "10",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "ADC_I",
+          "net_to_pcb": "GND",
           "matched": true
         },
         {
@@ -3544,13 +3559,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "온도 센서 1 신호",
+          "desc": "입력 전압 측정 신호",
           "from_pin": "11",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "ADC_T1",
+          "net_from_pcb": "ADC_V",
           "to_pin": "11",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "ADC_T1",
+          "net_to_pcb": "ADC_V",
           "matched": true
         },
         {
@@ -3558,13 +3573,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "온도 센서 2 신호",
+          "desc": "부하 전류 측정 신호",
           "from_pin": "12",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "ADC_T2",
+          "net_from_pcb": "ADC_I",
           "to_pin": "12",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "ADC_T2",
+          "net_to_pcb": "ADC_I",
           "matched": true
         },
         {
@@ -3572,13 +3587,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "LINE_MODE (하이브리드↔단독선)",
+          "desc": "온도 센서 1 신호",
           "from_pin": "13",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "RLY_5",
+          "net_from_pcb": "ADC_T1",
           "to_pin": "13",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "RLY_5",
+          "net_to_pcb": "ADC_T1",
           "matched": true
         },
         {
@@ -3586,13 +3601,13 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "PM_SEL (+선↔−선 단독 선택)",
+          "desc": "온도 센서 2 신호",
           "from_pin": "14",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "RLY_6",
+          "net_from_pcb": "ADC_T2",
           "to_pin": "14",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "RLY_6",
+          "net_to_pcb": "ADC_T2",
           "matched": true
         },
         {
@@ -3600,7 +3615,7 @@ window.WIRING_DATA = {
           "leg": "W3",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "기준 접지",
+          "desc": "아날로그 경계 접지",
           "from_pin": "15",
           "from_label": "CTRL_1 J2",
           "net_from_pcb": "GND",
@@ -3617,10 +3632,10 @@ window.WIRING_DATA = {
           "desc": "예비 릴레이 출력",
           "from_pin": "16",
           "from_label": "CTRL_1 J2",
-          "net_from_pcb": "RLY_7",
+          "net_from_pcb": "RLY_4",
           "to_pin": "16",
           "to_label": "LISN_MAIN J_CTRL1",
-          "net_to_pcb": "RLY_7",
+          "net_to_pcb": "RLY_4",
           "matched": true
         }
       ]
@@ -3633,7 +3648,7 @@ window.WIRING_DATA = {
         "pages": 1,
         "width_pt": 841.92,
         "height_pt": 594.96,
-        "bytes": 111767
+        "bytes": 112190
       },
       "live_pins": [
         {
@@ -3742,7 +3757,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "8",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "RLY_4",
+          "net_from_pcb": "RLY_5",
           "to_pin": "8",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -3756,7 +3771,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "9",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "ADC_V",
+          "net_from_pcb": "RLY_6",
           "to_pin": "9",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -3767,13 +3782,13 @@ window.WIRING_DATA = {
           "leg": "W4",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "이더넷 기판 미연결",
+          "desc": "아날로그 경계 접지",
           "from_pin": "10",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "ADC_I",
+          "net_from_pcb": "GND",
           "to_pin": "10",
           "to_label": "ISN_T8 J9",
-          "net_to_pcb": "NC",
+          "net_to_pcb": "GND",
           "matched": true
         },
         {
@@ -3784,7 +3799,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "11",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "ADC_T1",
+          "net_from_pcb": "ADC_V",
           "to_pin": "11",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -3798,7 +3813,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "12",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "ADC_T2",
+          "net_from_pcb": "ADC_I",
           "to_pin": "12",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -3812,7 +3827,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "13",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "RLY_5",
+          "net_from_pcb": "ADC_T1",
           "to_pin": "13",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -3826,7 +3841,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "14",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "RLY_6",
+          "net_from_pcb": "ADC_T2",
           "to_pin": "14",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -3837,7 +3852,7 @@ window.WIRING_DATA = {
           "leg": "W4",
           "color": "회색",
           "awg": "28 AWG",
-          "desc": "기준 접지",
+          "desc": "아날로그 경계 접지",
           "from_pin": "15",
           "from_label": "CTRL_2 J2",
           "net_from_pcb": "GND",
@@ -3854,7 +3869,7 @@ window.WIRING_DATA = {
           "desc": "이더넷 기판 미연결",
           "from_pin": "16",
           "from_label": "CTRL_2 J2",
-          "net_from_pcb": "RLY_7",
+          "net_from_pcb": "RLY_4",
           "to_pin": "16",
           "to_label": "ISN_T8 J9",
           "net_to_pcb": "NC",
@@ -4894,13 +4909,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "예비 릴레이 출력",
+              "desc": "전원선 측정 모드 선택",
               "from_pin": "8",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "RLY_4",
+              "net_from_pcb": "RLY_5",
               "to_pin": "8",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "RLY_4",
+              "net_to_pcb": "RLY_5",
               "matched": true
             },
             {
@@ -4908,13 +4923,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "입력 전압 측정 신호",
+              "desc": "+선·−선 단독 선택",
               "from_pin": "9",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "ADC_V",
+              "net_from_pcb": "RLY_6",
               "to_pin": "9",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "ADC_V",
+              "net_to_pcb": "RLY_6",
               "matched": true
             },
             {
@@ -4922,13 +4937,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "부하 전류 측정 신호",
+              "desc": "아날로그 경계 접지",
               "from_pin": "10",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "ADC_I",
+              "net_from_pcb": "GND",
               "to_pin": "10",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "ADC_I",
+              "net_to_pcb": "GND",
               "matched": true
             },
             {
@@ -4936,13 +4951,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "온도 센서 1 신호",
+              "desc": "입력 전압 측정 신호",
               "from_pin": "11",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "ADC_T1",
+              "net_from_pcb": "ADC_V",
               "to_pin": "11",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "ADC_T1",
+              "net_to_pcb": "ADC_V",
               "matched": true
             },
             {
@@ -4950,13 +4965,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "온도 센서 2 신호",
+              "desc": "부하 전류 측정 신호",
               "from_pin": "12",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "ADC_T2",
+              "net_from_pcb": "ADC_I",
               "to_pin": "12",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "ADC_T2",
+              "net_to_pcb": "ADC_I",
               "matched": true
             },
             {
@@ -4964,13 +4979,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "LINE_MODE (하이브리드↔단독선)",
+              "desc": "온도 센서 1 신호",
               "from_pin": "13",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "RLY_5",
+              "net_from_pcb": "ADC_T1",
               "to_pin": "13",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "RLY_5",
+              "net_to_pcb": "ADC_T1",
               "matched": true
             },
             {
@@ -4978,13 +4993,13 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "PM_SEL (+선↔−선 단독 선택)",
+              "desc": "온도 센서 2 신호",
               "from_pin": "14",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "RLY_6",
+              "net_from_pcb": "ADC_T2",
               "to_pin": "14",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "RLY_6",
+              "net_to_pcb": "ADC_T2",
               "matched": true
             },
             {
@@ -4992,7 +5007,7 @@ window.WIRING_DATA = {
               "leg": "W3",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "기준 접지",
+              "desc": "아날로그 경계 접지",
               "from_pin": "15",
               "from_label": "CTRL_1 J2",
               "net_from_pcb": "GND",
@@ -5009,10 +5024,10 @@ window.WIRING_DATA = {
               "desc": "예비 릴레이 출력",
               "from_pin": "16",
               "from_label": "CTRL_1 J2",
-              "net_from_pcb": "RLY_7",
+              "net_from_pcb": "RLY_4",
               "to_pin": "16",
               "to_label": "LISN_MAIN J_CTRL1",
-              "net_to_pcb": "RLY_7",
+              "net_to_pcb": "RLY_4",
               "matched": true
             }
           ]
@@ -5136,7 +5151,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "8",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "RLY_4",
+              "net_from_pcb": "RLY_5",
               "to_pin": "8",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",
@@ -5150,7 +5165,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "9",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "ADC_V",
+              "net_from_pcb": "RLY_6",
               "to_pin": "9",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",
@@ -5161,13 +5176,13 @@ window.WIRING_DATA = {
               "leg": "W4",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "이더넷 기판 미연결",
+              "desc": "아날로그 경계 접지",
               "from_pin": "10",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "ADC_I",
+              "net_from_pcb": "GND",
               "to_pin": "10",
               "to_label": "ISN_T8 J9",
-              "net_to_pcb": "NC",
+              "net_to_pcb": "GND",
               "matched": true
             },
             {
@@ -5178,7 +5193,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "11",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "ADC_T1",
+              "net_from_pcb": "ADC_V",
               "to_pin": "11",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",
@@ -5192,7 +5207,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "12",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "ADC_T2",
+              "net_from_pcb": "ADC_I",
               "to_pin": "12",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",
@@ -5206,7 +5221,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "13",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "RLY_5",
+              "net_from_pcb": "ADC_T1",
               "to_pin": "13",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",
@@ -5220,7 +5235,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "14",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "RLY_6",
+              "net_from_pcb": "ADC_T2",
               "to_pin": "14",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",
@@ -5231,7 +5246,7 @@ window.WIRING_DATA = {
               "leg": "W4",
               "color": "회색",
               "awg": "28 AWG",
-              "desc": "기준 접지",
+              "desc": "아날로그 경계 접지",
               "from_pin": "15",
               "from_label": "CTRL_2 J2",
               "net_from_pcb": "GND",
@@ -5248,7 +5263,7 @@ window.WIRING_DATA = {
               "desc": "이더넷 기판 미연결",
               "from_pin": "16",
               "from_label": "CTRL_2 J2",
-              "net_from_pcb": "RLY_7",
+              "net_from_pcb": "RLY_4",
               "to_pin": "16",
               "to_label": "ISN_T8 J9",
               "net_to_pcb": "NC",

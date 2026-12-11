@@ -46,6 +46,7 @@ PACKAGE_STATUS = {
     "R3-B": "B안 비교본 · 전기 검증 중 · 제작 발송 보류",
     "R3-C": "이중 초크 검토용 · 제작 발송 보류",
     "R3-final": "판넬 2 최종 확정(Claude 판넬 검토 통과)",
+    "D": "D판 제어 단자 핀 재배치 · Claude 판넬 재검토 대기",
 }
 
 PANEL_W = 304.0
@@ -1198,6 +1199,9 @@ def write_readme_cam(path: Path, n_cpl: int, n_bom_parts: int, n_tabs: int, n_mb
     package_status = PACKAGE_STATUS[revision]
     counts = " + ".join(f"{unit} {count}" for unit, count in unit_counts.items())
     l6_note = f"     * ISN_T8 L6      : BOM-98 {l6} 실장\n" if l6 else ""
+    test_points = "TP1" if revision == "D" else "TP1~TP2"
+    d_note = ("     * D판 제어 단자는 10·15번이 접지, 11–14번이 아날로그 측정, 16번이 예비 릴레이입니다.\n"
+              "     * 744272222는 ISN_T8에 8개와 BMS_ISN에 1개를 실장하고, 2개를 미실장 동봉합니다.\n") if revision == "D" else ""
     text = f"""================================================================================
 EMC_BENCH PANEL 2 {revision} — PCB 제작 / 부분 SMT+THT 실장 CAM 안내서
 상태: {package_status}
@@ -1237,8 +1241,8 @@ EMC_BENCH PANEL 2 {revision} — PCB 제작 / 부분 SMT+THT 실장 CAM 안내�
      * 실장 부품(BOM) : {n_bom_parts}개 부품 (LISN_MAIN F1은 01110501Z 퓨즈클립 2개 1조 실장; 0215005.MXP 퓨즈 본체는 별도 동봉)
      * SMT만 실장하는 견적 옵션은 {n_cpl-smt_sites}개 자리를 동봉으로 옮깁니다. SMT 실장은 {smt_sites}자리입니다.
      * ISN_T8 L5      : BOM-97 AISC-1206-R12J-T (120 nH 1206 인덕터) 실장
-{l6_note}     * 제외 항목(미실장): LISN_MAIN L7~L10 공심코일(DNP), ISN_T8 R25~R32/R41~R56(DNP),
-       BMS_ISN R5~R8(DNP), 전 보드 M3 기구홀(H1~H4), TP1~TP2, NT1, 우측 6개 베어 보드 전체.
+{l6_note}{d_note}     * 제외 항목(미실장): LISN_MAIN L7~L10 공심코일(DNP), ISN_T8 R25~R32/R41~R56(DNP),
+       BMS_ISN R5~R8(DNP), 전 보드 M3 기구홀(H1~H4), {test_points}, NT1, 우측 6개 베어 보드 전체.
    - 주의 사항:
      * LISN_MAIN D3 : 현행 생산품 BZG03C75-M3_A-08 (Vishay 75 V Zener) 실장.
      * CTRL_1/2 C1/C4 : 1206 패드에 10 uF 50 V X7R (CL31B106KBHNNNE) 실장.
@@ -1383,18 +1387,19 @@ def export_standalone_board(bname: str, src_pcb: Path, boards_out_dir: Path):
 # Main Panel Build Pipeline
 # ---------------------------------------------------------------------------
 
-def build_panel2(revision: str = "R3-final", panel_dir: Path = PANEL_DIR, bom_csv: Path = BOM_V2_PATH,
-                 isn_source_dir: Path | None = None, quote_only: bool = False):
+def build_panel2(revision: str = "D", panel_dir: Path = PANEL_DIR, bom_csv: Path = BOM_V2_PATH,
+                 isn_source_dir: Path | None = None, quote_only: bool = False,
+                 source_root: Path = ROOT):
     out_dir = panel_dir / "out"
     panel_out_dir = out_dir / "panel2"
     panel_gerber_dir = panel_out_dir / "gerbers"
     boards_out_dir = out_dir / "boards"
     panel_pcb_path = panel_dir / "panel2_304x295.kicad_pcb"
-    zip_rev = revision.lower().replace("-", "_")
+    zip_rev = revision if revision == "D" else revision.lower().replace("-", "_")
     zip_path = out_dir / f"emc_bench_panel2_{zip_rev}_gerber.zip"
 
     # Parse all 9 source PCBs & XMLs once
-    sources = {name: (ROOT / pcb, ROOT / xml) for name, (pcb, xml) in BOARD_MODELS.items()}
+    sources = {name: (source_root / pcb, source_root / xml) for name, (pcb, xml) in BOARD_MODELS.items()}
     if isn_source_dir is not None:
         sources["isn_t8"] = (isn_source_dir / "isn_t8.kicad_pcb", isn_source_dir / "isn_t8.net.xml")
     parsed_pcbs = {}
@@ -1407,11 +1412,30 @@ def build_panel2(revision: str = "R3-final", panel_dir: Path = PANEL_DIR, bom_cs
         parsed_xmls[bname] = parse_net_xml(xml_path)
         board_bboxes[bname] = get_edge_bbox(tree)
 
+    ctrl_header = next(
+        fp for fp in find_children(parsed_pcbs["ctrl_common"], "footprint")
+        if any(fields[1:3] == ['"Reference"', '"J2"'] for fields in find_children(fp, "property"))
+    )
+    pad_16 = next(pad for pad in find_children(ctrl_header, "pad") if unquote(pad[1]) == "16")
+    is_d_pinmap = unquote(find_child(pad_16, "net")[-1]) == "/RLY_4"
+    if (revision == "D") != is_d_pinmap:
+        raise ValueError("The controller header pin map does not match the requested panel revision.")
+    if revision == "D":
+        try:
+            from . import gen_pinmap
+        except ImportError:
+            import gen_pinmap
+        pinmap = gen_pinmap.check_connector_pinmaps(pcb_overrides={key: paths[0] for key, paths in sources.items()})
+        if not pinmap["passed"]:
+            raise ValueError("Panel 2 D connector verification failed: " + "; ".join(pinmap["errors"]))
+
     # A longitudinal extension uses the space toward the bottom rail. The
     # second choke row extends the orthogonal dimension and moves the jigs.
     x0, y0, x1, y1 = board_bboxes["isn_t8"]
     isn_width, isn_height = x1-x0, y1-y0
     wide = abs(isn_height - 111.0) < 1e-3
+    if revision == "D" and not (wide and abs(isn_width - 145.0) < 1e-3):
+        raise ValueError("Panel 2 D requires the 145 × 111 mm ISN_T8 board from C.")
     if not wide and abs(isn_height - 100.0) > 1e-3:
         raise ValueError(f"ISN_T8 depth {isn_height:g} mm has no verified panel layout")
     max_isn_width = 145.0 if revision in ("R3", "R3-A") else 151.0
@@ -1688,12 +1712,15 @@ def build_panel2(revision: str = "R3-final", panel_dir: Path = PANEL_DIR, bom_cs
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--revision", choices=PACKAGE_STATUS, default="R3-final")
+    parser.add_argument("--revision", choices=PACKAGE_STATUS, default="D")
     parser.add_argument("--panel-dir", type=Path, default=PANEL_DIR,
                         help="Write the panel PCB and out/ tree here.")
     parser.add_argument("--bom-csv", type=Path, default=BOM_V2_PATH)
+    parser.add_argument("--source-root", type=Path, default=ROOT,
+                        help="Read board projects from the hw/ tree under this directory.")
     parser.add_argument("--isn-source-dir", type=Path,
                         help="Use the ISN_T8 PCB and XML from an isolated candidate directory.")
     parser.add_argument("--quote-only", action="store_true", help="Export the two BOM/CPL sets and loose SMA list.")
     args = parser.parse_args()
-    build_panel2(args.revision, args.panel_dir.resolve(), args.bom_csv.resolve(), args.isn_source_dir, args.quote_only)
+    build_panel2(args.revision, args.panel_dir.resolve(), args.bom_csv.resolve(),
+                 args.isn_source_dir, args.quote_only, args.source_root.resolve())

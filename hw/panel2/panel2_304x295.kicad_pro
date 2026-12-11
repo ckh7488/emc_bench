@@ -1,0 +1,15 @@
+{
+  "board": {
+    "design_settings": {
+      "meta": {"version": 2},
+      "rule_severities": {},
+      "rules": {
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.25,
+        "min_hole_clearance": 0.20,
+        "min_track_width": 0.15
+      }
+    }
+  },
+  "meta": {"filename": "panel2_304x295.kicad_pro", "version": 1}
+}

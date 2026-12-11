@@ -1,0 +1,552 @@
+{
+  "C_zip_sha256": "f06d7ef8e2e84034ed9162da752734d0a25346a9755539f7d4bf6e40f29d2e8d",
+  "D_zip_sha256": "714802902950956d8dc1486c426c1e18e48a4c9f7fbc1ececf9fbf68450718c1",
+  "files": 157,
+  "tabs": 39,
+  "breakout_holes": 296,
+  "hole_to_copper_mm": {
+    "F.Cu": 0.5561154865454466,
+    "B.Cu": 0.5561154865454466
+  },
+  "hole_to_sma_pad_mm": 6.204843142943123,
+  "passive_paste_apertures": 0,
+  "component_removed": [
+    {
+      "ref": "TP2",
+      "x_mm": 18.25,
+      "y_mm": 246.0,
+      "rotation_deg": 0.0
+    }
+  ],
+  "component_added_or_moved": [],
+  "stencil_flashes": 868,
+  "plated_drill_changes": {
+    "added": [
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 19.75,
+        "y_mm": 255.087,
+        "count": 1
+      },
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 22.062,
+        "y_mm": 251.712,
+        "count": 1
+      },
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 26.5,
+        "y_mm": 260.462,
+        "count": 1
+      },
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 26.562,
+        "y_mm": 256.025,
+        "count": 1
+      }
+    ],
+    "removed": [
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 21.5,
+        "y_mm": 250.0,
+        "count": 1
+      },
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 21.5,
+        "y_mm": 260.0,
+        "count": 1
+      },
+      {
+        "unit": "LISN_MAIN",
+        "diameter_mm": 0.3,
+        "x_mm": 23.75,
+        "y_mm": 252.25,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_2",
+        "diameter_mm": 0.3,
+        "x_mm": 58.75,
+        "y_mm": 24.0,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_2",
+        "diameter_mm": 0.3,
+        "x_mm": 58.75,
+        "y_mm": 27.0,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_1",
+        "diameter_mm": 0.3,
+        "x_mm": 58.75,
+        "y_mm": 72.0,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_1",
+        "diameter_mm": 0.3,
+        "x_mm": 58.75,
+        "y_mm": 75.0,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_2",
+        "diameter_mm": 0.3,
+        "x_mm": 60.5,
+        "y_mm": 22.125,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_1",
+        "diameter_mm": 0.3,
+        "x_mm": 60.5,
+        "y_mm": 70.125,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_2",
+        "diameter_mm": 0.3,
+        "x_mm": 62.875,
+        "y_mm": 25.625,
+        "count": 1
+      },
+      {
+        "unit": "CTRL_1",
+        "diameter_mm": 0.3,
+        "x_mm": 62.875,
+        "y_mm": 73.625,
+        "count": 1
+      }
+    ]
+  },
+  "changed_manufacturing_files": [
+    "boards/ctrl_common/gerbers/B_Cu.gbl",
+    "boards/ctrl_common/gerbers/F_Cu.gtl",
+    "boards/ctrl_common/gerbers/PTH.drl",
+    "boards/isn_t8/gerbers/B_Cu.gbl",
+    "boards/isn_t8/gerbers/F_Cu.gtl",
+    "boards/lisn_main/gerbers/B_Cu.gbl",
+    "boards/lisn_main/gerbers/F_Cu.gtl",
+    "boards/lisn_main/gerbers/F_Mask.gts",
+    "boards/lisn_main/gerbers/F_Silkscreen.gto",
+    "boards/lisn_main/gerbers/PTH.drl",
+    "gerbers/B_Cu.gbl",
+    "gerbers/F_Cu.gtl",
+    "gerbers/F_Mask.gts",
+    "gerbers/F_Silkscreen.gto",
+    "gerbers/PTH.drl"
+  ],
+  "changed_documentation_files": [
+    "README_CAM.txt",
+    "boards/ctrl_common/gerbers/ctrl_common-PTH-drl_map.svg",
+    "boards/ctrl_common/gerbers/ctrl_common-drl_report.rpt",
+    "boards/lisn_main/gerbers/lisn_main-PTH-drl_map.svg",
+    "boards/lisn_main/gerbers/lisn_main-drl_report.rpt",
+    "gerbers/panel2-PTH-drl_map.svg",
+    "gerbers/panel2-drl_report.rpt",
+    "panel2_assembly_polarity.pdf",
+    "panel2_bom_smt_only.csv",
+    "panel2_bom_vendor_left_only.csv",
+    "panel2_fab_drawing.svg"
+  ],
+  "identical_artwork_after_aperture_normalization": [
+    "gerbers/F_Paste.gtp",
+    "gerbers/B_Silkscreen.gbo",
+    "gerbers/B_Mask.gbs",
+    "gerbers/Edge_Cuts.gm1"
+  ],
+  "export_metadata_or_encoding_only": [
+    "boards/bms_isn/gerbers/B_Cu.gbl",
+    "boards/bms_isn/gerbers/B_Mask.gbs",
+    "boards/bms_isn/gerbers/B_Silkscreen.gbo",
+    "boards/bms_isn/gerbers/Edge_Cuts.gm1",
+    "boards/bms_isn/gerbers/F_Cu.gtl",
+    "boards/bms_isn/gerbers/F_Mask.gts",
+    "boards/bms_isn/gerbers/F_Paste.gtp",
+    "boards/bms_isn/gerbers/F_Silkscreen.gto",
+    "boards/bms_isn/gerbers/NPTH.drl",
+    "boards/bms_isn/gerbers/PTH.drl",
+    "boards/bms_isn/gerbers/bms_isn-NPTH-drl_map.svg",
+    "boards/bms_isn/gerbers/bms_isn-PTH-drl_map.svg",
+    "boards/bms_isn/gerbers/bms_isn-drl_report.rpt",
+    "boards/bms_isn/gerbers/bms_isn-job.gbrjob",
+    "boards/coil_jig/gerbers/B_Cu.gbl",
+    "boards/coil_jig/gerbers/B_Mask.gbs",
+    "boards/coil_jig/gerbers/B_Silkscreen.gbo",
+    "boards/coil_jig/gerbers/Edge_Cuts.gm1",
+    "boards/coil_jig/gerbers/F_Cu.gtl",
+    "boards/coil_jig/gerbers/F_Mask.gts",
+    "boards/coil_jig/gerbers/F_Paste.gtp",
+    "boards/coil_jig/gerbers/F_Silkscreen.gto",
+    "boards/coil_jig/gerbers/NPTH.drl",
+    "boards/coil_jig/gerbers/PTH.drl",
+    "boards/coil_jig/gerbers/coil_jig-NPTH-drl_map.svg",
+    "boards/coil_jig/gerbers/coil_jig-PTH-drl_map.svg",
+    "boards/coil_jig/gerbers/coil_jig-drl_report.rpt",
+    "boards/coil_jig/gerbers/coil_jig-job.gbrjob",
+    "boards/ctrl_common/gerbers/B_Mask.gbs",
+    "boards/ctrl_common/gerbers/B_Silkscreen.gbo",
+    "boards/ctrl_common/gerbers/Edge_Cuts.gm1",
+    "boards/ctrl_common/gerbers/F_Mask.gts",
+    "boards/ctrl_common/gerbers/F_Paste.gtp",
+    "boards/ctrl_common/gerbers/F_Silkscreen.gto",
+    "boards/ctrl_common/gerbers/NPTH.drl",
+    "boards/ctrl_common/gerbers/ctrl_common-NPTH-drl_map.svg",
+    "boards/ctrl_common/gerbers/ctrl_common-job.gbrjob",
+    "boards/iec100_term/gerbers/B_Cu.gbl",
+    "boards/iec100_term/gerbers/B_Mask.gbs",
+    "boards/iec100_term/gerbers/B_Silkscreen.gbo",
+    "boards/iec100_term/gerbers/Edge_Cuts.gm1",
+    "boards/iec100_term/gerbers/F_Cu.gtl",
+    "boards/iec100_term/gerbers/F_Mask.gts",
+    "boards/iec100_term/gerbers/F_Paste.gtp",
+    "boards/iec100_term/gerbers/F_Silkscreen.gto",
+    "boards/iec100_term/gerbers/NPTH.drl",
+    "boards/iec100_term/gerbers/PTH.drl",
+    "boards/iec100_term/gerbers/iec100_term-NPTH-drl_map.svg",
+    "boards/iec100_term/gerbers/iec100_term-PTH-drl_map.svg",
+    "boards/iec100_term/gerbers/iec100_term-drl_report.rpt",
+    "boards/iec100_term/gerbers/iec100_term-job.gbrjob",
+    "boards/isn_t8/gerbers/B_Mask.gbs",
+    "boards/isn_t8/gerbers/B_Silkscreen.gbo",
+    "boards/isn_t8/gerbers/Edge_Cuts.gm1",
+    "boards/isn_t8/gerbers/F_Mask.gts",
+    "boards/isn_t8/gerbers/F_Paste.gtp",
+    "boards/isn_t8/gerbers/F_Silkscreen.gto",
+    "boards/isn_t8/gerbers/NPTH.drl",
+    "boards/isn_t8/gerbers/PTH.drl",
+    "boards/isn_t8/gerbers/isn_t8-NPTH-drl_map.svg",
+    "boards/isn_t8/gerbers/isn_t8-PTH-drl_map.svg",
+    "boards/isn_t8/gerbers/isn_t8-drl_report.rpt",
+    "boards/isn_t8/gerbers/isn_t8-job.gbrjob",
+    "boards/limiter2/gerbers/B_Cu.gbl",
+    "boards/limiter2/gerbers/B_Mask.gbs",
+    "boards/limiter2/gerbers/B_Silkscreen.gbo",
+    "boards/limiter2/gerbers/Edge_Cuts.gm1",
+    "boards/limiter2/gerbers/F_Cu.gtl",
+    "boards/limiter2/gerbers/F_Mask.gts",
+    "boards/limiter2/gerbers/F_Paste.gtp",
+    "boards/limiter2/gerbers/F_Silkscreen.gto",
+    "boards/limiter2/gerbers/NPTH.drl",
+    "boards/limiter2/gerbers/PTH.drl",
+    "boards/limiter2/gerbers/limiter2-NPTH-drl_map.svg",
+    "boards/limiter2/gerbers/limiter2-PTH-drl_map.svg",
+    "boards/limiter2/gerbers/limiter2-drl_report.rpt",
+    "boards/limiter2/gerbers/limiter2-job.gbrjob",
+    "boards/lisn_main/gerbers/B_Mask.gbs",
+    "boards/lisn_main/gerbers/B_Silkscreen.gbo",
+    "boards/lisn_main/gerbers/Edge_Cuts.gm1",
+    "boards/lisn_main/gerbers/F_Paste.gtp",
+    "boards/lisn_main/gerbers/NPTH.drl",
+    "boards/lisn_main/gerbers/lisn_main-NPTH-drl_map.svg",
+    "boards/lisn_main/gerbers/lisn_main-job.gbrjob",
+    "boards/lpad_150_50/gerbers/B_Cu.gbl",
+    "boards/lpad_150_50/gerbers/B_Mask.gbs",
+    "boards/lpad_150_50/gerbers/B_Silkscreen.gbo",
+    "boards/lpad_150_50/gerbers/Edge_Cuts.gm1",
+    "boards/lpad_150_50/gerbers/F_Cu.gtl",
+    "boards/lpad_150_50/gerbers/F_Mask.gts",
+    "boards/lpad_150_50/gerbers/F_Paste.gtp",
+    "boards/lpad_150_50/gerbers/F_Silkscreen.gto",
+    "boards/lpad_150_50/gerbers/NPTH.drl",
+    "boards/lpad_150_50/gerbers/PTH.drl",
+    "boards/lpad_150_50/gerbers/lpad_150_50-NPTH-drl_map.svg",
+    "boards/lpad_150_50/gerbers/lpad_150_50-PTH-drl_map.svg",
+    "boards/lpad_150_50/gerbers/lpad_150_50-drl_report.rpt",
+    "boards/lpad_150_50/gerbers/lpad_150_50-job.gbrjob",
+    "boards/osl_starjig/gerbers/B_Cu.gbl",
+    "boards/osl_starjig/gerbers/B_Mask.gbs",
+    "boards/osl_starjig/gerbers/B_Silkscreen.gbo",
+    "boards/osl_starjig/gerbers/Edge_Cuts.gm1",
+    "boards/osl_starjig/gerbers/F_Cu.gtl",
+    "boards/osl_starjig/gerbers/F_Mask.gts",
+    "boards/osl_starjig/gerbers/F_Paste.gtp",
+    "boards/osl_starjig/gerbers/F_Silkscreen.gto",
+    "boards/osl_starjig/gerbers/NPTH.drl",
+    "boards/osl_starjig/gerbers/PTH.drl",
+    "boards/osl_starjig/gerbers/osl_starjig-NPTH-drl_map.svg",
+    "boards/osl_starjig/gerbers/osl_starjig-PTH-drl_map.svg",
+    "boards/osl_starjig/gerbers/osl_starjig-drl_report.rpt",
+    "boards/osl_starjig/gerbers/osl_starjig-job.gbrjob",
+    "gerbers/B_Mask.gbs",
+    "gerbers/B_Silkscreen.gbo",
+    "gerbers/Edge_Cuts.gm1",
+    "gerbers/F_Paste.gtp",
+    "gerbers/NPTH.drl",
+    "gerbers/panel2-NPTH-drl_map.svg",
+    "gerbers/panel2_304x295-job.gbrjob"
+  ],
+  "placements_compared": {
+    "vendor_left_only": 262,
+    "smt_only": 235,
+    "sma_post_depanel": 3
+  },
+  "legacy_C_default_DRC_by_type": {
+    "hole_clearance": 6,
+    "courtyards_overlap": 13,
+    "pth_inside_courtyard": 33,
+    "npth_inside_courtyard": 7,
+    "copper_edge_clearance": 151,
+    "track_width": 199,
+    "lib_footprint_mismatch": 69,
+    "lib_footprint_issues": 118,
+    "silk_over_copper": 5
+  },
+  "panel_DRC_with_panel_rules": {
+    "baseline": {
+      "courtyards_overlap": 13,
+      "lib_footprint_issues": 8,
+      "lib_footprint_mismatch": 95,
+      "npth_inside_courtyard": 1,
+      "pth_inside_courtyard": 33
+    },
+    "baseline_tab_overlaps": {
+      "npth_inside_courtyard": 6,
+      "silk_over_copper": 5
+    },
+    "baseline_unconnected": 0,
+    "candidate": {
+      "courtyards_overlap": 13,
+      "lib_footprint_issues": 8,
+      "lib_footprint_mismatch": 95,
+      "npth_inside_courtyard": 1,
+      "pth_inside_courtyard": 33
+    },
+    "candidate_tab_overlaps": {
+      "npth_inside_courtyard": 6,
+      "silk_over_copper": 5
+    },
+    "candidate_unconnected": 0,
+    "new_candidate_issues": {},
+    "removed_candidate_issues": {}
+  },
+  "standalone_board_checks": {
+    "ctrl_common": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "lisn_main": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "isn_t8": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "bms_isn": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "limiter2": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "lpad_150_50": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "osl_starjig": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "iec100_term": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    },
+    "coil_jig": {
+      "erc": 0,
+      "drc": 0,
+      "unconnected": 0,
+      "parity": 0
+    }
+  },
+  "simulation_replay": [
+    {
+      "file": "sim/lisn/lisn_50uh_max.cir",
+      "points": 231,
+      "vectors": 4,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_50uh_min.cir",
+      "points": 231,
+      "vectors": 4,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_5uh_max.cir",
+      "points": 286,
+      "vectors": 4,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_5uh_min.cir",
+      "points": 286,
+      "vectors": 4,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_l3_modes_max.cir",
+      "points": 286,
+      "vectors": 40,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_l3_modes_min.cir",
+      "points": 286,
+      "vectors": 40,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_transient_60v.cir",
+      "points": 5991,
+      "vectors": 18,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_transient_60v_1ms.cir",
+      "points": 1112,
+      "vectors": 16,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_u4_unpowered_max.cir",
+      "points": 286,
+      "vectors": 4,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/lisn/lisn_u4_unpowered_min.cir",
+      "points": 286,
+      "vectors": 4,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_cm_2pair_max.cir",
+      "points": 283,
+      "vectors": 8,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_cm_2pair_min.cir",
+      "points": 283,
+      "vectors": 8,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_cm_4pair_max.cir",
+      "points": 283,
+      "vectors": 8,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_cm_4pair_min.cir",
+      "points": 283,
+      "vectors": 8,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_eth_diff_2pair_max.cir",
+      "points": 283,
+      "vectors": 20,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_eth_diff_2pair_min.cir",
+      "points": 283,
+      "vectors": 20,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_eth_diff_4pair_max.cir",
+      "points": 283,
+      "vectors": 20,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_eth_diff_4pair_min.cir",
+      "points": 283,
+      "vectors": 20,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_shield_max.cir",
+      "points": 283,
+      "vectors": 10,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_shield_min.cir",
+      "points": 283,
+      "vectors": 10,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_u4_max.cir",
+      "points": 283,
+      "vectors": 6,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    },
+    {
+      "file": "sim/isn_t8/isn_t8_u4_min.cir",
+      "points": 283,
+      "vectors": 6,
+      "max_numeric_difference": 0.0,
+      "input_model_equal": true
+    }
+  ],
+  "power_line_capacitance_pF_at_1_mm_grid": {
+    "POS_2U5": 1.6731,
+    "NEG_2U5": 1.5403
+  },
+  "quote_zip_sha256": "1f0025eab31a73ff70ea6f90dd14961092c8d778c1559fdfae777138c5577bb5"
+}

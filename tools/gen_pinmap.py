@@ -57,15 +57,15 @@ JCTRL_SPEC: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     ("5", "relay", "RLY_1", "RLY_1", "RLY_1", "릴레이 1 제어", "LISN K1·K2 5/50 µH 모드 / ISN K5 데이터·실드 전환 1"),
     ("6", "relay", "RLY_2", "RLY_2", "RLY_2", "릴레이 2 제어", "LISN K3 공통모드(CM) 선택 / ISN K6 데이터·실드 전환 2"),
     ("7", "relay", "RLY_3", "RLY_3", "RLY_3", "릴레이 3 제어", "LISN K4 차동모드(DM) 선택 / ISN K1~K4 2쌍·4쌍 전환"),
-    ("8", "relay", "RLY_4", "RLY_4", "NC", "릴레이 4 제어", "예비 릴레이 출력"),
-    ("9", "adc", "ADC_V", "ADC_V", "NC", "전압 측정 신호", "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)"),
-    ("10", "adc", "ADC_I", "ADC_I", "NC", "전류 측정 신호", "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)"),
-    ("11", "adc", "ADC_T1", "ADC_T1", "NC", "온도 센서 1 신호", "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)"),
-    ("12", "adc", "ADC_T2", "ADC_T2", "NC", "온도 센서 2 신호", "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)"),
-    ("13", "relay", "RLY_5", "RLY_5", "NC", "릴레이 5 제어", "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"),
-    ("14", "relay", "RLY_6", "RLY_6", "NC", "릴레이 6 제어", "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"),
-    ("15", "gnd", "GND", "GND", "GND", "공통 접지(GND)", "고속 스위칭·아날로그 신호 기준 접지"),
-    ("16", "relay", "RLY_7", "RLY_7", "NC", "릴레이 7 제어", "예비 릴레이 출력"),
+    ("8", "relay", "RLY_5", "RLY_5", "NC", "릴레이 5 제어", "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"),
+    ("9", "relay", "RLY_6", "RLY_6", "NC", "릴레이 6 제어", "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"),
+    ("10", "gnd", "GND", "GND", "GND", "아날로그 경계 접지", "리본에서 릴레이 가닥과 아날로그 가닥 사이의 접지선"),
+    ("11", "adc", "ADC_V", "ADC_V", "NC", "전압 측정 신호", "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)"),
+    ("12", "adc", "ADC_I", "ADC_I", "NC", "전류 측정 신호", "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)"),
+    ("13", "adc", "ADC_T1", "ADC_T1", "NC", "온도 센서 1 신호", "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)"),
+    ("14", "adc", "ADC_T2", "ADC_T2", "NC", "온도 센서 2 신호", "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)"),
+    ("15", "gnd", "GND", "GND", "GND", "아날로그 경계 접지", "리본에서 아날로그 가닥과 예비 릴레이 가닥 사이의 접지선"),
+    ("16", "relay", "RLY_4", "RLY_4", "NC", "릴레이 4 제어", "예비 릴레이 출력. 전원선 측정기의 TP1에서 확인"),
 )
 
 BOARD_META_KO: dict[str, dict[str, str]] = {
@@ -1068,6 +1068,7 @@ def _verify_jctrl_interboard(boards_by_id: dict[str, dict[str, Any]]) -> dict[st
     errors: list[str] = []
     conn_objs: dict[str, dict[str, Any] | None] = {}
     conn_meta: dict[str, dict[str, Any]] = {}
+    adjacent_pairs: list[dict[str, Any]] = []
 
     for bid, ref in JCTRL_BOARD_REFS.items():
         bdata = boards_by_id.get(bid)
@@ -1104,6 +1105,15 @@ def _verify_jctrl_interboard(boards_by_id: dict[str, dict[str, Any]]) -> dict[st
             errors.append(f"J_CTRL {bid}:{ref} key_notch_side={found['key_notch_side']!r} != {JCTRL_KEY_NOTCH_EXPECTED!r}")
         if not geom_ok:
             errors.append(f"J_CTRL {bid}:{ref} 2x8 Pin1/Pin2 geometry mismatch (expected Pin1=(0,0) square, Pin2=(2.54,0))")
+
+        # Ribbon conductors are ordered by pin number, including across the two header rows.
+        actual_pins = {p["pin"]: p["net_norm"] for p in found["pins"]}
+        for left in range(1, 16):
+            right = left + 1
+            a, b = actual_pins.get(str(left), ""), actual_pins.get(str(right), "")
+            if (a.startswith("ADC_") and b.startswith("RLY_")) or (a.startswith("RLY_") and b.startswith("ADC_")):
+                adjacent_pairs.append({"board": bid, "ref": ref, "pins": [left, right], "nets": [a, b]})
+                errors.append(f"J_CTRL {bid}:{ref} ribbon adjacent ADC/relay: {left} {a}, {right} {b}")
 
         conn_meta[bid] = {
             "board_id": bid,
@@ -1184,6 +1194,7 @@ def _verify_jctrl_interboard(boards_by_id: dict[str, dict[str, Any]]) -> dict[st
         "key_notch_expected": JCTRL_KEY_NOTCH_EXPECTED,
         "matched_pins": matched_count,
         "total_pins": len(JCTRL_SPEC),
+        "adc_relay_adjacent_pairs": adjacent_pairs,
         "connectors": conn_meta,
         "pins": rows,
         "errors": errors,
@@ -1592,7 +1603,7 @@ def check_connector_pinmaps(
                 "measured": f"{j_ctrl_res['matched_pins']}/{j_ctrl_res['total_pins']} 일치, 키 홈={j_ctrl_res['connectors'].get(bid, {}).get('key_notch_side', 'N/A')}",
                 "limit": "16/16 일치 + 61201621621 홀수핀(-x) 키 홈",
                 "status": j_ctrl_res["status"],
-                "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합"
+                "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합 · 인접 아날로그/릴레이 0쌍"
                 if j_ctrl_res["status"] == "PASS"
                 else "; ".join(j_ctrl_res["errors"][:3]),
             })

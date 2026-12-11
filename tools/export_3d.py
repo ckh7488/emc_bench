@@ -33,7 +33,7 @@ MODELS_DIR = REPO_ROOT / "doc" / "reports" / "emc-bench-guide-3d" / "models"
 # Registry of all 9 KiCad boards in emc_bench (live hw/ paths)
 BOARD_REGISTRY: list[dict[str, object]] = [
     {"id": "lisn",     "path": "hw/lisn/lisn_main.kicad_pcb",              "widthMm": 175, "heightMm": 125},
-    {"id": "isn-t8",   "path": "hw/isn/isn_t8/isn_t8.kicad_pcb",           "widthMm": 145, "heightMm": 100},
+    {"id": "isn-t8",   "path": "hw/isn/isn_t8/isn_t8.kicad_pcb",           "widthMm": 145, "heightMm": 111},
     {"id": "bms-isn",  "path": "hw/isn/bms_isn/bms_isn.kicad_pcb",         "widthMm": 80,  "heightMm": 55},
     {"id": "ctrl",     "path": "hw/ctrl/ctrl_common/ctrl_common.kicad_pcb","widthMm": 60,  "heightMm": 45},
     {"id": "limiter",  "path": "hw/fixtures/limiter2/limiter2.kicad_pcb",  "widthMm": 38,  "heightMm": 55},

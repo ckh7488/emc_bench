@@ -2,7 +2,7 @@
 // Do not hand-edit; regenerate from KiCad .kicad_pcb + .net.xml sources.
 window.PINMAP_DATA = {
   "schema_version": "1.1",
-  "generated_at": "2026-12-12 02:46",
+  "generated_at": "2026-12-12 03:35",
   "passed": true,
   "overall": "PASS",
   "summary": {
@@ -31,6 +31,7 @@ window.PINMAP_DATA = {
     "key_notch_expected": "left_odd_x_neg",
     "matched_pins": 16,
     "total_pins": 16,
+    "adc_relay_adjacent_pairs": [],
     "connectors": {
       "ctrl_common": {
         "board_id": "ctrl_common",
@@ -207,48 +208,48 @@ window.PINMAP_DATA = {
         "signal_class": "relay",
         "signal_label_ko": "릴레이 제어",
         "signal_symbol": "⇄",
-        "ctrl_net": "RLY_4",
-        "lisn_net": "RLY_4",
+        "ctrl_net": "RLY_5",
+        "lisn_net": "RLY_5",
         "isn_net": "NC",
-        "ctrl_raw": "/RLY_4",
-        "lisn_raw": "/RLY_4",
-        "isn_raw": "unconnected-(J9-RLY_4-Pad8)",
-        "label_ko": "릴레이 4 제어",
-        "desc_ko": "예비 릴레이 출력",
+        "ctrl_raw": "/RLY_5",
+        "lisn_raw": "/RLY_5",
+        "isn_raw": "unconnected-(J9-NC-Pad8)",
+        "label_ko": "릴레이 5 제어",
+        "desc_ko": "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)",
         "status": "PASS",
         "errors": []
       },
       {
         "pin": "9",
         "side": "odd_left",
-        "signal_class": "adc",
-        "signal_label_ko": "센서 측정",
-        "signal_symbol": "∿",
-        "ctrl_net": "ADC_V",
-        "lisn_net": "ADC_V",
+        "signal_class": "relay",
+        "signal_label_ko": "릴레이 제어",
+        "signal_symbol": "⇄",
+        "ctrl_net": "RLY_6",
+        "lisn_net": "RLY_6",
         "isn_net": "NC",
-        "ctrl_raw": "/ADC_V",
-        "lisn_raw": "/ADC_V",
+        "ctrl_raw": "/RLY_6",
+        "lisn_raw": "/RLY_6",
         "isn_raw": "unconnected-(J9-NC-Pad9)",
-        "label_ko": "전압 측정 신호",
-        "desc_ko": "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)",
+        "label_ko": "릴레이 6 제어",
+        "desc_ko": "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)",
         "status": "PASS",
         "errors": []
       },
       {
         "pin": "10",
         "side": "even_right",
-        "signal_class": "adc",
-        "signal_label_ko": "센서 측정",
-        "signal_symbol": "∿",
-        "ctrl_net": "ADC_I",
-        "lisn_net": "ADC_I",
-        "isn_net": "NC",
-        "ctrl_raw": "/ADC_I",
-        "lisn_raw": "/ADC_I",
-        "isn_raw": "unconnected-(J9-NC-Pad10)",
-        "label_ko": "전류 측정 신호",
-        "desc_ko": "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)",
+        "signal_class": "gnd",
+        "signal_label_ko": "접지(GND)",
+        "signal_symbol": "⏚",
+        "ctrl_net": "GND",
+        "lisn_net": "GND",
+        "isn_net": "GND",
+        "ctrl_raw": "GND",
+        "lisn_raw": "/GND",
+        "isn_raw": "/GND",
+        "label_ko": "아날로그 경계 접지",
+        "desc_ko": "리본에서 릴레이 가닥과 아날로그 가닥 사이의 접지선",
         "status": "PASS",
         "errors": []
       },
@@ -258,14 +259,14 @@ window.PINMAP_DATA = {
         "signal_class": "adc",
         "signal_label_ko": "센서 측정",
         "signal_symbol": "∿",
-        "ctrl_net": "ADC_T1",
-        "lisn_net": "ADC_T1",
+        "ctrl_net": "ADC_V",
+        "lisn_net": "ADC_V",
         "isn_net": "NC",
-        "ctrl_raw": "/ADC_T1",
-        "lisn_raw": "/ADC_T1",
+        "ctrl_raw": "/ADC_V",
+        "lisn_raw": "/ADC_V",
         "isn_raw": "unconnected-(J9-NC-Pad11)",
-        "label_ko": "온도 센서 1 신호",
-        "desc_ko": "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)",
+        "label_ko": "전압 측정 신호",
+        "desc_ko": "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)",
         "status": "PASS",
         "errors": []
       },
@@ -275,48 +276,48 @@ window.PINMAP_DATA = {
         "signal_class": "adc",
         "signal_label_ko": "센서 측정",
         "signal_symbol": "∿",
-        "ctrl_net": "ADC_T2",
-        "lisn_net": "ADC_T2",
+        "ctrl_net": "ADC_I",
+        "lisn_net": "ADC_I",
         "isn_net": "NC",
-        "ctrl_raw": "/ADC_T2",
-        "lisn_raw": "/ADC_T2",
+        "ctrl_raw": "/ADC_I",
+        "lisn_raw": "/ADC_I",
         "isn_raw": "unconnected-(J9-NC-Pad12)",
-        "label_ko": "온도 센서 2 신호",
-        "desc_ko": "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)",
+        "label_ko": "전류 측정 신호",
+        "desc_ko": "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)",
         "status": "PASS",
         "errors": []
       },
       {
         "pin": "13",
         "side": "odd_left",
-        "signal_class": "relay",
-        "signal_label_ko": "릴레이 제어",
-        "signal_symbol": "⇄",
-        "ctrl_net": "RLY_5",
-        "lisn_net": "RLY_5",
+        "signal_class": "adc",
+        "signal_label_ko": "센서 측정",
+        "signal_symbol": "∿",
+        "ctrl_net": "ADC_T1",
+        "lisn_net": "ADC_T1",
         "isn_net": "NC",
-        "ctrl_raw": "/RLY_5",
-        "lisn_raw": "/RLY_5",
+        "ctrl_raw": "/ADC_T1",
+        "lisn_raw": "/ADC_T1",
         "isn_raw": "unconnected-(J9-NC-Pad13)",
-        "label_ko": "릴레이 5 제어",
-        "desc_ko": "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)",
+        "label_ko": "온도 센서 1 신호",
+        "desc_ko": "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)",
         "status": "PASS",
         "errors": []
       },
       {
         "pin": "14",
         "side": "even_right",
-        "signal_class": "relay",
-        "signal_label_ko": "릴레이 제어",
-        "signal_symbol": "⇄",
-        "ctrl_net": "RLY_6",
-        "lisn_net": "RLY_6",
+        "signal_class": "adc",
+        "signal_label_ko": "센서 측정",
+        "signal_symbol": "∿",
+        "ctrl_net": "ADC_T2",
+        "lisn_net": "ADC_T2",
         "isn_net": "NC",
-        "ctrl_raw": "/RLY_6",
-        "lisn_raw": "/RLY_6",
+        "ctrl_raw": "/ADC_T2",
+        "lisn_raw": "/ADC_T2",
         "isn_raw": "unconnected-(J9-NC-Pad14)",
-        "label_ko": "릴레이 6 제어",
-        "desc_ko": "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)",
+        "label_ko": "온도 센서 2 신호",
+        "desc_ko": "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)",
         "status": "PASS",
         "errors": []
       },
@@ -332,8 +333,8 @@ window.PINMAP_DATA = {
         "ctrl_raw": "GND",
         "lisn_raw": "/GND",
         "isn_raw": "/GND",
-        "label_ko": "공통 접지(GND)",
-        "desc_ko": "고속 스위칭·아날로그 신호 기준 접지",
+        "label_ko": "아날로그 경계 접지",
+        "desc_ko": "리본에서 아날로그 가닥과 예비 릴레이 가닥 사이의 접지선",
         "status": "PASS",
         "errors": []
       },
@@ -343,14 +344,14 @@ window.PINMAP_DATA = {
         "signal_class": "relay",
         "signal_label_ko": "릴레이 제어",
         "signal_symbol": "⇄",
-        "ctrl_net": "RLY_7",
-        "lisn_net": "RLY_7",
+        "ctrl_net": "RLY_4",
+        "lisn_net": "RLY_4",
         "isn_net": "NC",
-        "ctrl_raw": "/RLY_7",
-        "lisn_raw": "/RLY_7",
+        "ctrl_raw": "/RLY_4",
+        "lisn_raw": "/RLY_4",
         "isn_raw": "unconnected-(J9-NC-Pad16)",
-        "label_ko": "릴레이 7 제어",
-        "desc_ko": "예비 릴레이 출력",
+        "label_ko": "릴레이 4 제어",
+        "desc_ko": "예비 릴레이 출력. 전원선 측정기의 TP1에서 확인",
         "status": "PASS",
         "errors": []
       }
@@ -1091,13 +1092,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "예비 릴레이 출력",
+            "desc": "전원선 측정 모드 선택",
             "from_pin": "8",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "RLY_4",
+            "net_from_pcb": "RLY_5",
             "to_pin": "8",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "RLY_4",
+            "net_to_pcb": "RLY_5",
             "matched": true
           },
           {
@@ -1105,13 +1106,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "입력 전압 측정 신호",
+            "desc": "+선·−선 단독 선택",
             "from_pin": "9",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "ADC_V",
+            "net_from_pcb": "RLY_6",
             "to_pin": "9",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "ADC_V",
+            "net_to_pcb": "RLY_6",
             "matched": true
           },
           {
@@ -1119,13 +1120,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "부하 전류 측정 신호",
+            "desc": "아날로그 경계 접지",
             "from_pin": "10",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "ADC_I",
+            "net_from_pcb": "GND",
             "to_pin": "10",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "ADC_I",
+            "net_to_pcb": "GND",
             "matched": true
           },
           {
@@ -1133,13 +1134,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "온도 센서 1 신호",
+            "desc": "입력 전압 측정 신호",
             "from_pin": "11",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "ADC_T1",
+            "net_from_pcb": "ADC_V",
             "to_pin": "11",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "ADC_T1",
+            "net_to_pcb": "ADC_V",
             "matched": true
           },
           {
@@ -1147,13 +1148,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "온도 센서 2 신호",
+            "desc": "부하 전류 측정 신호",
             "from_pin": "12",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "ADC_T2",
+            "net_from_pcb": "ADC_I",
             "to_pin": "12",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "ADC_T2",
+            "net_to_pcb": "ADC_I",
             "matched": true
           },
           {
@@ -1161,13 +1162,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "LINE_MODE (하이브리드↔단독선)",
+            "desc": "온도 센서 1 신호",
             "from_pin": "13",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "RLY_5",
+            "net_from_pcb": "ADC_T1",
             "to_pin": "13",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "RLY_5",
+            "net_to_pcb": "ADC_T1",
             "matched": true
           },
           {
@@ -1175,13 +1176,13 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "PM_SEL (+선↔−선 단독 선택)",
+            "desc": "온도 센서 2 신호",
             "from_pin": "14",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "RLY_6",
+            "net_from_pcb": "ADC_T2",
             "to_pin": "14",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "RLY_6",
+            "net_to_pcb": "ADC_T2",
             "matched": true
           },
           {
@@ -1189,7 +1190,7 @@ window.PINMAP_DATA = {
             "leg": "W3",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "기준 접지",
+            "desc": "아날로그 경계 접지",
             "from_pin": "15",
             "from_label": "CTRL_1 J2",
             "net_from_pcb": "GND",
@@ -1206,10 +1207,10 @@ window.PINMAP_DATA = {
             "desc": "예비 릴레이 출력",
             "from_pin": "16",
             "from_label": "CTRL_1 J2",
-            "net_from_pcb": "RLY_7",
+            "net_from_pcb": "RLY_4",
             "to_pin": "16",
             "to_label": "LISN_MAIN J_CTRL1",
-            "net_to_pcb": "RLY_7",
+            "net_to_pcb": "RLY_4",
             "matched": true
           }
         ]
@@ -1333,7 +1334,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "8",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "RLY_4",
+            "net_from_pcb": "RLY_5",
             "to_pin": "8",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -1347,7 +1348,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "9",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "ADC_V",
+            "net_from_pcb": "RLY_6",
             "to_pin": "9",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -1358,13 +1359,13 @@ window.PINMAP_DATA = {
             "leg": "W4",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "이더넷 기판 미연결",
+            "desc": "아날로그 경계 접지",
             "from_pin": "10",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "ADC_I",
+            "net_from_pcb": "GND",
             "to_pin": "10",
             "to_label": "ISN_T8 J9",
-            "net_to_pcb": "NC",
+            "net_to_pcb": "GND",
             "matched": true
           },
           {
@@ -1375,7 +1376,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "11",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "ADC_T1",
+            "net_from_pcb": "ADC_V",
             "to_pin": "11",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -1389,7 +1390,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "12",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "ADC_T2",
+            "net_from_pcb": "ADC_I",
             "to_pin": "12",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -1403,7 +1404,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "13",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "RLY_5",
+            "net_from_pcb": "ADC_T1",
             "to_pin": "13",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -1417,7 +1418,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "14",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "RLY_6",
+            "net_from_pcb": "ADC_T2",
             "to_pin": "14",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -1428,7 +1429,7 @@ window.PINMAP_DATA = {
             "leg": "W4",
             "color": "회색",
             "awg": "28 AWG",
-            "desc": "기준 접지",
+            "desc": "아날로그 경계 접지",
             "from_pin": "15",
             "from_label": "CTRL_2 J2",
             "net_from_pcb": "GND",
@@ -1445,7 +1446,7 @@ window.PINMAP_DATA = {
             "desc": "이더넷 기판 미연결",
             "from_pin": "16",
             "from_label": "CTRL_2 J2",
-            "net_from_pcb": "RLY_7",
+            "net_from_pcb": "RLY_4",
             "to_pin": "16",
             "to_label": "ISN_T8 J9",
             "net_to_pcb": "NC",
@@ -2136,7 +2137,7 @@ window.PINMAP_DATA = {
           "measured": "16/16 일치, 키 홈=left_odd_x_neg",
           "limit": "16/16 일치 + 61201621621 홀수핀(-x) 키 홈",
           "status": "PASS",
-          "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합"
+          "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합 · 인접 아날로그/릴레이 0쌍"
         },
         {
           "id": "7b",
@@ -2176,7 +2177,7 @@ window.PINMAP_DATA = {
           "measured": "16/16 일치, 키 홈=left_odd_x_neg",
           "limit": "16/16 일치 + 61201621621 홀수핀(-x) 키 홈",
           "status": "PASS",
-          "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합"
+          "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합 · 인접 아날로그/릴레이 0쌍"
         },
         {
           "id": "7b",
@@ -2256,7 +2257,7 @@ window.PINMAP_DATA = {
           "measured": "16/16 일치, 키 홈=left_odd_x_neg",
           "limit": "16/16 일치 + 61201621621 홀수핀(-x) 키 홈",
           "status": "PASS",
-          "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합"
+          "detail": "CTRL J2 ↔ LISN J_CTRL1 ↔ ISN_T8 J9 전 핀 정합 · 인접 아날로그/릴레이 0쌍"
         },
         {
           "id": "7b",
@@ -2496,7 +2497,7 @@ window.PINMAP_DATA = {
       "group_ko": "제어·주 측정 보드",
       "role_ko": "직류 60 V / 2.5 A 전원선에 흐르는 고주파 잡음을 표준 임피던스(5 µH / 50 µH)로 안정화해 측정기로 내보내는 주 측정 보드입니다.",
       "pcb_path": "hw/lisn/lisn_main.kicad_pcb",
-      "pcb_sha256": "8118fb9d49a4",
+      "pcb_sha256": "f2491df2f95a",
       "size_mm": [
         175.0,
         125.0
@@ -3328,8 +3329,8 @@ window.PINMAP_DATA = {
             },
             {
               "pin": "8",
-              "net": "/RLY_4",
-              "net_norm": "RLY_4",
+              "net": "/RLY_5",
+              "net_norm": "RLY_5",
               "net_conflict": false,
               "shape": "circle",
               "is_pin1_square": false,
@@ -3346,10 +3347,54 @@ window.PINMAP_DATA = {
               "signal_class": "relay",
               "signal_label_ko": "릴레이 제어",
               "signal_symbol": "⇄",
-              "desc_ko": "예비 릴레이 출력"
+              "desc_ko": "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"
             },
             {
               "pin": "9",
+              "net": "/RLY_6",
+              "net_norm": "RLY_6",
+              "net_conflict": false,
+              "shape": "circle",
+              "is_pin1_square": false,
+              "tech": "thru_hole",
+              "local_xy": [
+                0.0,
+                10.16
+              ],
+              "board_xy": [
+                10.0,
+                26.16
+              ],
+              "pad_count": 1,
+              "signal_class": "relay",
+              "signal_label_ko": "릴레이 제어",
+              "signal_symbol": "⇄",
+              "desc_ko": "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"
+            },
+            {
+              "pin": "10",
+              "net": "/GND",
+              "net_norm": "GND",
+              "net_conflict": false,
+              "shape": "circle",
+              "is_pin1_square": false,
+              "tech": "thru_hole",
+              "local_xy": [
+                2.54,
+                10.16
+              ],
+              "board_xy": [
+                12.54,
+                26.16
+              ],
+              "pad_count": 1,
+              "signal_class": "gnd",
+              "signal_label_ko": "접지(GND)",
+              "signal_symbol": "⏚",
+              "desc_ko": "기준 접지 (GND)"
+            },
+            {
+              "pin": "11",
               "net": "/ADC_V",
               "net_norm": "ADC_V",
               "net_conflict": false,
@@ -3358,11 +3403,11 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 0.0,
-                10.16
+                12.7
               ],
               "board_xy": [
                 10.0,
-                26.16
+                28.7
               ],
               "pad_count": 1,
               "signal_class": "adc",
@@ -3371,7 +3416,7 @@ window.PINMAP_DATA = {
               "desc_ko": "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)"
             },
             {
-              "pin": "10",
+              "pin": "12",
               "net": "/ADC_I",
               "net_norm": "ADC_I",
               "net_conflict": false,
@@ -3380,11 +3425,11 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 2.54,
-                10.16
+                12.7
               ],
               "board_xy": [
                 12.54,
-                26.16
+                28.7
               ],
               "pad_count": 1,
               "signal_class": "adc",
@@ -3393,7 +3438,7 @@ window.PINMAP_DATA = {
               "desc_ko": "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)"
             },
             {
-              "pin": "11",
+              "pin": "13",
               "net": "/ADC_T1",
               "net_norm": "ADC_T1",
               "net_conflict": false,
@@ -3402,11 +3447,11 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 0.0,
-                12.7
+                15.24
               ],
               "board_xy": [
                 10.0,
-                28.7
+                31.24
               ],
               "pad_count": 1,
               "signal_class": "adc",
@@ -3415,7 +3460,7 @@ window.PINMAP_DATA = {
               "desc_ko": "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)"
             },
             {
-              "pin": "12",
+              "pin": "14",
               "net": "/ADC_T2",
               "net_norm": "ADC_T2",
               "net_conflict": false,
@@ -3424,61 +3469,17 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 2.54,
-                12.7
+                15.24
               ],
               "board_xy": [
                 12.54,
-                28.7
+                31.24
               ],
               "pad_count": 1,
               "signal_class": "adc",
               "signal_label_ko": "센서 측정",
               "signal_symbol": "∿",
               "desc_ko": "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)"
-            },
-            {
-              "pin": "13",
-              "net": "/RLY_5",
-              "net_norm": "RLY_5",
-              "net_conflict": false,
-              "shape": "circle",
-              "is_pin1_square": false,
-              "tech": "thru_hole",
-              "local_xy": [
-                0.0,
-                15.24
-              ],
-              "board_xy": [
-                10.0,
-                31.24
-              ],
-              "pad_count": 1,
-              "signal_class": "relay",
-              "signal_label_ko": "릴레이 제어",
-              "signal_symbol": "⇄",
-              "desc_ko": "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"
-            },
-            {
-              "pin": "14",
-              "net": "/RLY_6",
-              "net_norm": "RLY_6",
-              "net_conflict": false,
-              "shape": "circle",
-              "is_pin1_square": false,
-              "tech": "thru_hole",
-              "local_xy": [
-                2.54,
-                15.24
-              ],
-              "board_xy": [
-                12.54,
-                31.24
-              ],
-              "pad_count": 1,
-              "signal_class": "relay",
-              "signal_label_ko": "릴레이 제어",
-              "signal_symbol": "⇄",
-              "desc_ko": "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"
             },
             {
               "pin": "15",
@@ -3504,8 +3505,8 @@ window.PINMAP_DATA = {
             },
             {
               "pin": "16",
-              "net": "/RLY_7",
-              "net_norm": "RLY_7",
+              "net": "/RLY_4",
+              "net_norm": "RLY_4",
               "net_conflict": false,
               "shape": "circle",
               "is_pin1_square": false,
@@ -3522,7 +3523,7 @@ window.PINMAP_DATA = {
               "signal_class": "relay",
               "signal_label_ko": "릴레이 제어",
               "signal_symbol": "⇄",
-              "desc_ko": "예비 릴레이 출력"
+              "desc_ko": "예비 릴레이 출력. 전원선 측정기의 TP1에서 확인"
             }
           ],
           "pads": [
@@ -3691,8 +3692,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_4",
-              "net_norm": "RLY_4"
+              "net": "/RLY_5",
+              "net_norm": "RLY_5"
             },
             {
               "pin": "9",
@@ -3712,8 +3713,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_V",
-              "net_norm": "ADC_V"
+              "net": "/RLY_6",
+              "net_norm": "RLY_6"
             },
             {
               "pin": "10",
@@ -3733,8 +3734,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_I",
-              "net_norm": "ADC_I"
+              "net": "/GND",
+              "net_norm": "GND"
             },
             {
               "pin": "11",
@@ -3754,8 +3755,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_T1",
-              "net_norm": "ADC_T1"
+              "net": "/ADC_V",
+              "net_norm": "ADC_V"
             },
             {
               "pin": "12",
@@ -3775,8 +3776,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_T2",
-              "net_norm": "ADC_T2"
+              "net": "/ADC_I",
+              "net_norm": "ADC_I"
             },
             {
               "pin": "13",
@@ -3796,8 +3797,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_5",
-              "net_norm": "RLY_5"
+              "net": "/ADC_T1",
+              "net_norm": "ADC_T1"
             },
             {
               "pin": "14",
@@ -3817,8 +3818,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_6",
-              "net_norm": "RLY_6"
+              "net": "/ADC_T2",
+              "net_norm": "ADC_T2"
             },
             {
               "pin": "15",
@@ -3859,8 +3860,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_7",
-              "net_norm": "RLY_7"
+              "net": "/RLY_4",
+              "net_norm": "RLY_4"
             }
           ],
           "mounting_holes": []
@@ -3885,7 +3886,7 @@ window.PINMAP_DATA = {
       "group_ko": "제어·주 측정 보드",
       "role_ko": "이더넷(100 Mbps 2쌍 / 1 Gbps 4쌍)과 차폐 피복(실드)의 공통모드 잡음을 통신을 끊지 않고 측정하는 보드입니다.",
       "pcb_path": "hw/isn/isn_t8/isn_t8.kicad_pcb",
-      "pcb_sha256": "96394d67cbc9",
+      "pcb_sha256": "269afcddb4bb",
       "size_mm": [
         145.0,
         111.0
@@ -6033,7 +6034,7 @@ window.PINMAP_DATA = {
             },
             {
               "pin": "8",
-              "net": "unconnected-(J9-RLY_4-Pad8)",
+              "net": "unconnected-(J9-NC-Pad8)",
               "net_norm": "NC",
               "net_conflict": false,
               "shape": "circle",
@@ -6077,8 +6078,8 @@ window.PINMAP_DATA = {
             },
             {
               "pin": "10",
-              "net": "unconnected-(J9-NC-Pad10)",
-              "net_norm": "NC",
+              "net": "/GND",
+              "net_norm": "GND",
               "net_conflict": false,
               "shape": "circle",
               "is_pin1_square": false,
@@ -6092,10 +6093,10 @@ window.PINMAP_DATA = {
                 68.54
               ],
               "pad_count": 1,
-              "signal_class": "nc",
-              "signal_label_ko": "미연결(NC)",
-              "signal_symbol": "○",
-              "desc_ko": "연결하지 않음 (빈 핀)"
+              "signal_class": "gnd",
+              "signal_label_ko": "접지(GND)",
+              "signal_symbol": "⏚",
+              "desc_ko": "기준 접지 (GND)"
             },
             {
               "pin": "11",
@@ -6396,7 +6397,7 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "unconnected-(J9-RLY_4-Pad8)",
+              "net": "unconnected-(J9-NC-Pad8)",
               "net_norm": "NC"
             },
             {
@@ -6438,8 +6439,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "unconnected-(J9-NC-Pad10)",
-              "net_norm": "NC"
+              "net": "/GND",
+              "net_norm": "GND"
             },
             {
               "pin": "11",
@@ -7462,7 +7463,7 @@ window.PINMAP_DATA = {
       "group_ko": "제어·주 측정 보드",
       "role_ko": "PC의 USB 연결을 받아 릴레이 7채널을 켜고 끄며, 전원선 측정기(LISN)의 전압·전류·온도를 읽는 보드입니다. 같은 기판 2장을 각각 LISN용(CTRL_1)과 이더넷 측정기용(CTRL_2)으로 사용합니다.",
       "pcb_path": "hw/ctrl/ctrl_common/ctrl_common.kicad_pcb",
-      "pcb_sha256": "edfb4f6286b3",
+      "pcb_sha256": "e32ef7637214",
       "size_mm": [
         60.0,
         45.0
@@ -8502,8 +8503,8 @@ window.PINMAP_DATA = {
             },
             {
               "pin": "8",
-              "net": "/RLY_4",
-              "net_norm": "RLY_4",
+              "net": "/RLY_5",
+              "net_norm": "RLY_5",
               "net_conflict": false,
               "shape": "circle",
               "is_pin1_square": false,
@@ -8520,10 +8521,54 @@ window.PINMAP_DATA = {
               "signal_class": "relay",
               "signal_label_ko": "릴레이 제어",
               "signal_symbol": "⇄",
-              "desc_ko": "예비 릴레이 출력"
+              "desc_ko": "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"
             },
             {
               "pin": "9",
+              "net": "/RLY_6",
+              "net_norm": "RLY_6",
+              "net_conflict": false,
+              "shape": "circle",
+              "is_pin1_square": false,
+              "tech": "thru_hole",
+              "local_xy": [
+                0.0,
+                10.16
+              ],
+              "board_xy": [
+                53.5,
+                23.76
+              ],
+              "pad_count": 1,
+              "signal_class": "relay",
+              "signal_label_ko": "릴레이 제어",
+              "signal_symbol": "⇄",
+              "desc_ko": "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"
+            },
+            {
+              "pin": "10",
+              "net": "GND",
+              "net_norm": "GND",
+              "net_conflict": false,
+              "shape": "circle",
+              "is_pin1_square": false,
+              "tech": "thru_hole",
+              "local_xy": [
+                2.54,
+                10.16
+              ],
+              "board_xy": [
+                56.04,
+                23.76
+              ],
+              "pad_count": 1,
+              "signal_class": "gnd",
+              "signal_label_ko": "접지(GND)",
+              "signal_symbol": "⏚",
+              "desc_ko": "기준 접지 (GND)"
+            },
+            {
+              "pin": "11",
               "net": "/ADC_V",
               "net_norm": "ADC_V",
               "net_conflict": false,
@@ -8532,11 +8577,11 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 0.0,
-                10.16
+                12.7
               ],
               "board_xy": [
                 53.5,
-                23.76
+                26.3
               ],
               "pad_count": 1,
               "signal_class": "adc",
@@ -8545,7 +8590,7 @@ window.PINMAP_DATA = {
               "desc_ko": "LISN 입력 전압(최대 60 V 분압)을 제어 보드로 전달 (이더넷 측정기는 미연결)"
             },
             {
-              "pin": "10",
+              "pin": "12",
               "net": "/ADC_I",
               "net_norm": "ADC_I",
               "net_conflict": false,
@@ -8554,11 +8599,11 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 2.54,
-                10.16
+                12.7
               ],
               "board_xy": [
                 56.04,
-                23.76
+                26.3
               ],
               "pad_count": 1,
               "signal_class": "adc",
@@ -8567,7 +8612,7 @@ window.PINMAP_DATA = {
               "desc_ko": "LISN 부하 전류(최대 2.5 A 증폭기 출력)를 제어 보드로 전달 (이더넷 측정기는 미연결)"
             },
             {
-              "pin": "11",
+              "pin": "13",
               "net": "/ADC_T1",
               "net_norm": "ADC_T1",
               "net_conflict": false,
@@ -8576,11 +8621,11 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 0.0,
-                12.7
+                15.24
               ],
               "board_xy": [
                 53.5,
-                26.3
+                28.84
               ],
               "pad_count": 1,
               "signal_class": "adc",
@@ -8589,7 +8634,7 @@ window.PINMAP_DATA = {
               "desc_ko": "LISN 발열 감시용 온도 센서 1번 출력 (이더넷 측정기는 미연결)"
             },
             {
-              "pin": "12",
+              "pin": "14",
               "net": "/ADC_T2",
               "net_norm": "ADC_T2",
               "net_conflict": false,
@@ -8598,61 +8643,17 @@ window.PINMAP_DATA = {
               "tech": "thru_hole",
               "local_xy": [
                 2.54,
-                12.7
+                15.24
               ],
               "board_xy": [
                 56.04,
-                26.3
+                28.84
               ],
               "pad_count": 1,
               "signal_class": "adc",
               "signal_label_ko": "센서 측정",
               "signal_symbol": "∿",
               "desc_ko": "LISN 발열 감시용 온도 센서 2번 출력 (이더넷 측정기는 미연결)"
-            },
-            {
-              "pin": "13",
-              "net": "/RLY_5",
-              "net_norm": "RLY_5",
-              "net_conflict": false,
-              "shape": "circle",
-              "is_pin1_square": false,
-              "tech": "thru_hole",
-              "local_xy": [
-                0.0,
-                15.24
-              ],
-              "board_xy": [
-                53.5,
-                28.84
-              ],
-              "pad_count": 1,
-              "signal_class": "relay",
-              "signal_label_ko": "릴레이 제어",
-              "signal_symbol": "⇄",
-              "desc_ko": "LISN LINE_MODE (K_LINE1·K_OUT1, 하이브리드 ↔ 단독선)"
-            },
-            {
-              "pin": "14",
-              "net": "/RLY_6",
-              "net_norm": "RLY_6",
-              "net_conflict": false,
-              "shape": "circle",
-              "is_pin1_square": false,
-              "tech": "thru_hole",
-              "local_xy": [
-                2.54,
-                15.24
-              ],
-              "board_xy": [
-                56.04,
-                28.84
-              ],
-              "pad_count": 1,
-              "signal_class": "relay",
-              "signal_label_ko": "릴레이 제어",
-              "signal_symbol": "⇄",
-              "desc_ko": "LISN PM_SEL (K_PM1, +선 ↔ −선 단독 선택)"
             },
             {
               "pin": "15",
@@ -8678,8 +8679,8 @@ window.PINMAP_DATA = {
             },
             {
               "pin": "16",
-              "net": "/RLY_7",
-              "net_norm": "RLY_7",
+              "net": "/RLY_4",
+              "net_norm": "RLY_4",
               "net_conflict": false,
               "shape": "circle",
               "is_pin1_square": false,
@@ -8696,7 +8697,7 @@ window.PINMAP_DATA = {
               "signal_class": "relay",
               "signal_label_ko": "릴레이 제어",
               "signal_symbol": "⇄",
-              "desc_ko": "예비 릴레이 출력"
+              "desc_ko": "예비 릴레이 출력. 전원선 측정기의 TP1에서 확인"
             }
           ],
           "pads": [
@@ -8865,8 +8866,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_4",
-              "net_norm": "RLY_4"
+              "net": "/RLY_5",
+              "net_norm": "RLY_5"
             },
             {
               "pin": "9",
@@ -8886,8 +8887,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_V",
-              "net_norm": "ADC_V"
+              "net": "/RLY_6",
+              "net_norm": "RLY_6"
             },
             {
               "pin": "10",
@@ -8907,8 +8908,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_I",
-              "net_norm": "ADC_I"
+              "net": "GND",
+              "net_norm": "GND"
             },
             {
               "pin": "11",
@@ -8928,8 +8929,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_T1",
-              "net_norm": "ADC_T1"
+              "net": "/ADC_V",
+              "net_norm": "ADC_V"
             },
             {
               "pin": "12",
@@ -8949,8 +8950,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/ADC_T2",
-              "net_norm": "ADC_T2"
+              "net": "/ADC_I",
+              "net_norm": "ADC_I"
             },
             {
               "pin": "13",
@@ -8970,8 +8971,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_5",
-              "net_norm": "RLY_5"
+              "net": "/ADC_T1",
+              "net_norm": "ADC_T1"
             },
             {
               "pin": "14",
@@ -8991,8 +8992,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_6",
-              "net_norm": "RLY_6"
+              "net": "/ADC_T2",
+              "net_norm": "ADC_T2"
             },
             {
               "pin": "15",
@@ -9033,8 +9034,8 @@ window.PINMAP_DATA = {
                 1.7
               ],
               "drill": 1.0,
-              "net": "/RLY_7",
-              "net_norm": "RLY_7"
+              "net": "/RLY_4",
+              "net_norm": "RLY_4"
             }
           ],
           "mounting_holes": []

@@ -1,0 +1,8 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "lisn_local") (type "KiCad") (uri "${KIPRJMOD}/../lisn/lisn_local.pretty") (options "") (descr "Power-line network"))
+  (lib (name "ctrl_local") (type "KiCad") (uri "${KIPRJMOD}/../ctrl/ctrl_local.pretty") (options "") (descr "Controller"))
+  (lib (name "isn_t8_local") (type "KiCad") (uri "${KIPRJMOD}/../isn/isn_t8_local.pretty") (options "") (descr "Ethernet network"))
+  (lib (name "bms_local") (type "KiCad") (uri "${KIPRJMOD}/../isn/bms_local.pretty") (options "") (descr "Two-wire network"))
+  (lib (name "fixtures_local") (type "KiCad") (uri "${KIPRJMOD}/../fixtures/fixtures_local.pretty") (options "") (descr "Passive fixtures"))
+)

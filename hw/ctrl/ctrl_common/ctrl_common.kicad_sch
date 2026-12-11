@@ -98,7 +98,7 @@
 					)
 				)
 				(embedded_fonts no)
-			
+
 				(symbol "STM32F072CBTx_0_1"
 					(rectangle
 						(start -15.24 -38.1)
@@ -1272,7 +1272,7 @@
 					)
 				)
 				(embedded_fonts no)
-			
+
 				(symbol "AP2112K-3.3_0_1"
 					(rectangle
 						(start -5.08 4.445)
@@ -1470,7 +1470,7 @@
 					)
 				)
 				(embedded_fonts no)
-			
+
 				(symbol "USBLC6-2SC6_0_0"
 					(circle
 						(center -1.524 0)
@@ -4630,11 +4630,7 @@
 		(stroke (width 0) (type default))
 		(uuid "e9c988d2-60d6-587f-ac8b-1596167a7a34")
 	)
-	(wire
-		(pts (xy 284.4800 124.4600) (xy 289.5600 124.4600))
-		(stroke (width 0) (type default))
-		(uuid "b9524429-e8b2-52d3-add6-423624acf6ed")
-	)
+	(no_connect (at 284.4800 124.4600) (uuid "4d746a64-833f-59ef-968e-2bc00f665395"))
 	(wire
 		(pts (xy 236.2200 171.4500) (xy 236.2200 168.9100))
 		(stroke (width 0) (type default))
@@ -4751,7 +4747,7 @@
 		(uuid "5165336d-c761-5586-9cec-acb40d15c8ea")
 	)
 	(wire
-		(pts (xy 355.6000 121.9200) (xy 360.6800 121.9200))
+		(pts (xy 355.6000 121.9200) (xy 375.9200 121.9200))
 		(stroke (width 0) (type default))
 		(uuid "d8de0e43-1e06-509b-beb3-a7cc35b11d52")
 	)
@@ -5350,11 +5346,7 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "fe959e36-8d88-595a-a72c-3535f1d6df70")
 	)
-	(label "RLY_7"
-		(at 289.5600 124.4600 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "586414e1-6a39-5bb3-9c74-af03ec73bff4")
-	)
+
 	(label "DRV_IN1"
 		(at 236.2200 168.9100 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
@@ -5415,42 +5407,61 @@
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "16383ef5-40af-55a7-bf13-5477c93a957e")
 	)
-	(label "RLY_4"
+	(label "RLY_5"
 		(at 360.6800 119.3800 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "9b2d3fd8-bec8-5c20-8819-75c968fddc93")
 	)
-	(label "ADC_V"
+	(label "RLY_6"
 		(at 337.8200 121.9200 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "e02cfeec-5eb6-582f-b59b-4b7d97c951d2")
 	)
-	(label "ADC_I"
-		(at 360.6800 121.9200 0)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "36d73655-0fbf-5b31-9f9e-f5192d7d320e")
+	(symbol
+		(lib_id "power:GND")
+		(at 375.9200 121.9200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "27546269-7a18-5a2a-9539-fc66ded2edf2")
+		(property "Reference" "#PWR0200" (at 375.9200 125.7300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 375.9200 125.7300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 375.9200 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 375.9200 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 375.9200 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9053a414-0b32-5cb8-8029-0fe33c543aed"))
+		(instances
+			(project "ctrl_common"
+				(path "/5b32284b-4954-5d45-b0ff-f342fbec691d"
+					(reference "#PWR0200")
+					(unit 1)
+				)
+			)
+		)
 	)
-	(label "ADC_T1"
+	(label "ADC_V"
 		(at 337.8200 124.4600 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "c437fad9-e317-53f9-ad58-b625eabbb55b")
 	)
-	(label "ADC_T2"
+	(label "ADC_I"
 		(at 360.6800 124.4600 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "486a4c28-5bd5-5c56-b2ed-3a7c6a16e290")
 	)
-	(label "RLY_5"
+	(label "ADC_T1"
 		(at 337.8200 127.0000 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "3f36a3ab-5e95-58c3-adc8-92f0223acea4")
 	)
-	(label "RLY_6"
+	(label "ADC_T2"
 		(at 360.6800 127.0000 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "336f626e-d473-5736-8d02-6cdac2e20336")
 	)
-	(label "RLY_7"
+	(label "RLY_4"
 		(at 360.6800 129.5400 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "22ad32df-faf0-56a4-bd48-56f93147be60")

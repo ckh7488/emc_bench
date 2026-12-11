@@ -100,8 +100,8 @@
     <text x="268.8" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">작성</text>
     <line x1="274.5" y1="15.0" x2="274.5" y2="27.0" stroke="#000" stroke-width="0.25"/>
     <text x="280.2" y="17.8" text-anchor="middle" font-size="2.1" font-weight="700" fill="#000">승인</text>
-    <text x="194.5" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">0</text>
-    <text x="200.5" y="21.8" font-size="2.0" fill="#000">초도 작성 · 벤치 길이 가정</text>
+    <text x="194.5" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">1</text>
+    <text x="200.5" y="21.8" font-size="2.0" fill="#000">D판 10번 접지 반영</text>
     <text x="254.0" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">2026-12-12</text>
     <text x="268.8" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">AI</text>
     <text x="280.2" y="21.8" text-anchor="middle" font-size="2.0" fill="#000">-</text>
@@ -355,7 +355,7 @@
     <line x1="108.0" y1="151.55" x2="116.0" y2="151.55" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="154.32" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">8</text>
     <text x="112.0" y="154.32" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">8</text>
-    <text x="33.5" y="154.32" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_4</text>
+    <text x="33.5" y="154.32" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_5</text>
     <text x="117.5" y="154.32" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="153.57" x2="108.0" y2="153.57" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="152.92" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
@@ -363,7 +363,7 @@
     <line x1="108.0" y1="155.60" x2="116.0" y2="155.60" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="158.38" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">9</text>
     <text x="112.0" y="158.38" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">9</text>
-    <text x="33.5" y="158.38" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_V</text>
+    <text x="33.5" y="158.38" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_6</text>
     <text x="117.5" y="158.38" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="157.62" x2="108.0" y2="157.62" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="156.97" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
@@ -371,15 +371,15 @@
     <line x1="108.0" y1="159.65" x2="116.0" y2="159.65" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="162.43" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">10</text>
     <text x="112.0" y="162.43" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">10</text>
-    <text x="33.5" y="162.43" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_I</text>
-    <text x="117.5" y="162.43" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
+    <text x="33.5" y="162.43" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
+    <text x="117.5" y="162.43" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">GND</text>
     <line x1="43.0" y1="161.68" x2="108.0" y2="161.68" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="161.03" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
     <line x1="35.0" y1="163.70" x2="43.0" y2="163.70" stroke="#000" stroke-width="0.18"/>
     <line x1="108.0" y1="163.70" x2="116.0" y2="163.70" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="166.47" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">11</text>
     <text x="112.0" y="166.47" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">11</text>
-    <text x="33.5" y="166.47" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T1</text>
+    <text x="33.5" y="166.47" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_V</text>
     <text x="117.5" y="166.47" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="165.72" x2="108.0" y2="165.72" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="165.07" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
@@ -387,7 +387,7 @@
     <line x1="108.0" y1="167.75" x2="116.0" y2="167.75" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="170.53" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">12</text>
     <text x="112.0" y="170.53" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">12</text>
-    <text x="33.5" y="170.53" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T2</text>
+    <text x="33.5" y="170.53" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_I</text>
     <text x="117.5" y="170.53" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="169.78" x2="108.0" y2="169.78" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="169.12" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
@@ -395,7 +395,7 @@
     <line x1="108.0" y1="171.80" x2="116.0" y2="171.80" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="174.57" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">13</text>
     <text x="112.0" y="174.57" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">13</text>
-    <text x="33.5" y="174.57" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_5</text>
+    <text x="33.5" y="174.57" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T1</text>
     <text x="117.5" y="174.57" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="173.82" x2="108.0" y2="173.82" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="173.17" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
@@ -403,7 +403,7 @@
     <line x1="108.0" y1="175.85" x2="116.0" y2="175.85" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="178.62" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">14</text>
     <text x="112.0" y="178.62" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">14</text>
-    <text x="33.5" y="178.62" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_6</text>
+    <text x="33.5" y="178.62" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">ADC_T2</text>
     <text x="117.5" y="178.62" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="177.88" x2="108.0" y2="177.88" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="177.22" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
@@ -419,7 +419,7 @@
     <line x1="108.0" y1="183.95" x2="116.0" y2="183.95" stroke="#000" stroke-width="0.18"/>
     <text x="39.0" y="186.72" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">16</text>
     <text x="112.0" y="186.72" text-anchor="middle" font-size="2.05" font-weight="700" fill="#000">16</text>
-    <text x="33.5" y="186.72" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_7</text>
+    <text x="33.5" y="186.72" text-anchor="end" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">RLY_4</text>
     <text x="117.5" y="186.72" font-size="1.95" font-family="'Consolas', 'Malgun Gothic', monospace" fill="#000">NC</text>
     <line x1="43.0" y1="185.97" x2="108.0" y2="185.97" stroke="#000" stroke-width="0.22"/>
     <text x="75.5" y="185.32" text-anchor="middle" font-size="1.82" font-weight="400" fill="#000">품번 2, 28 AWG, 회색</text>
