@@ -55,6 +55,17 @@ code{font-size:.9em;background:var(--sc-page);border:1px solid var(--sc-line);bo
 
 .cue{margin:0 0 10px;font-size:14px;padding:8px 12px;border-left:3px solid var(--sc-accent);background:var(--sc-accent-soft);border-radius:0 8px 8px 0}
 
+/* 공개용 센서 외형 전환 */
+.sensor-switch[hidden]{display:none}
+.sensor-switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:8px 12px;background:var(--sc-page);border:1px solid var(--sc-line);border-radius:10px}
+.sensor-label{font-size:13px;font-weight:700;color:var(--sc-ink)}
+.seg-group{display:inline-flex;gap:3px;padding:3px;background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:999px}
+.seg-group button{border:0;background:transparent;color:var(--sc-muted);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.seg-group button:hover:not(:disabled){color:var(--sc-ink)}
+.seg-group button[aria-pressed=true]{background:var(--sc-accent-soft);color:var(--sc-accent);box-shadow:0 0 0 1px var(--sc-accent)}
+.seg-group button:disabled{opacity:.5;cursor:not-allowed}
+.sensor-hint{font-size:12.5px;color:var(--sc-muted)}
+
 /* 3D + 옆 패널 */
 .viewer-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
 .stage{position:relative;height:clamp(420px,62vh,640px);overflow:hidden;outline-offset:3px;touch-action:none}

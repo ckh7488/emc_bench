@@ -26,7 +26,7 @@
 <section class="intro">
   <h1>3차원 제품 보기 및 사용 안내</h1>
   <p class="lead">EMC 벤치(전자파 잡음 측정 장비 묶음)의 보드를 돌려 보며 부품과 회로를 확인하고, 실제로 어떤 순서로 연결해 쓰는지 단계별로 따라가는 페이지입니다.</p>
-  <p class="meta">작성 2026-12-11 · 작성 AI · 기준 문서 spec/spec.md, ai/work/P3.md(보드 크기) · 상태: 초기 샘플(전원선 측정기, 2쌍 이더넷 측정기)</p>
+  <p class="meta">작성 2026-12-11 · 작성 AI · 기준 문서 설계 요구사항(spec/spec.md), 판넬 배치표(ai/work/P3.md) · 상태: 초기 샘플(전원선 측정기, 통합 4쌍·2쌍 이더넷 측정기 · 사용 장면 3종)</p>
 </section>
 
 <section id="viewer" class="sheet">
@@ -40,6 +40,15 @@
   <div id="viewer-panel" role="tabpanel" aria-labelledby="tab-product">
     <div class="picker" id="product-picker" aria-label="제품 고르기"></div>
     <div class="picker" id="scene-picker" aria-label="사용 장면 고르기" hidden></div>
+
+    <div class="sensor-switch" id="sensor-switch" role="group" aria-label="시험 대상 센서 외형 전환" hidden>
+      <span class="sensor-label">시험 대상 센서 외형</span>
+      <div class="seg-group">
+        <button type="button" id="btn-sensor-detailed" data-sensor-mode="detailed" aria-pressed="true">상세 모형</button>
+        <button type="button" id="btn-sensor-generic" data-sensor-mode="generic" aria-pressed="false">공개용 일반 상자</button>
+      </div>
+      <span class="sensor-hint" id="sensor-hint">내부 검토용 단순화 외형 표시 중 · 외부 공개 시 일반 상자로 전환하세요</span>
+    </div>
 
     <p class="cue" id="reading-cue">읽는 법: 부품에 마우스를 올리면 오른쪽에 이름·역할·주의사항이 뜨고, 부품이나 아래 블록 단추를 누르면 그 부분으로 다가가 회로도가 열립니다.</p>
 
@@ -125,38 +134,38 @@
     <p class="small muted">화면 구성, 옆 패널, 블록 회로도, 단계 보기는 바꾸지 않습니다. 사용 장면(작업대)은 계속 예시 3D이며, 그 안의 보드만 같은 방식으로 바꿀 수 있습니다.</p>
   </details>
   <details>
-    <summary>보드 크기와 요구사항 번호 (P3 판넬 배치표 기준)</summary>
+    <summary>보드 크기와 요구사항 번호 (판넬 배치표 기준)</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>제품</th><th>보드 크기</th><th>제작 판넬</th><th>요구사항 번호</th><th>3D 상태</th></tr></thead>
       <tbody>
-        <tr><td>전원선 노이즈 측정기 (LISN)</td><td>175 × 125 mm</td><td>판넬 2 (2층)</td><td>L1–L6</td><td>● 초기 샘플</td></tr>
-        <tr><td>2쌍 이더넷 측정기 (ISN T4)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>● 초기 샘플</td></tr>
-        <tr><td>4쌍 이더넷 측정기 (ISN T8)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>○ 예정</td></tr>
-        <tr><td>2선 통신선 측정기</td><td>80 × 55 mm</td><td>판넬 2 (2층)</td><td>I5</td><td>○ 예정</td></tr>
-        <tr><td>근접장 프로브 4종 + 프리앰프</td><td>115 × 72 mm 묶음 / 90 × 60 mm</td><td>판넬 1 (4층)</td><td>P1–P5</td><td>○ 예정</td></tr>
-        <tr><td>콤 제너레이터</td><td>75 × 55 mm</td><td>판넬 1 (4층)</td><td>C1–C4, U1–U4</td><td>○ 예정</td></tr>
-        <tr><td>외장 리미터</td><td>38 × 55 mm × 2</td><td>판넬 2 (2층)</td><td>S1, L5 지원</td><td>○ 예정</td></tr>
-        <tr><td>발룬·교정 보드</td><td>80 × 55 mm × 2</td><td>판넬 1 (4층)</td><td>S3</td><td>○ 예정</td></tr>
-        <tr><td>코일 측정 지그</td><td>75 × 40 mm</td><td>판넬 2 (2층)</td><td>S2</td><td>○ 예정</td></tr>
+        <tr><td>전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)</td><td>175 × 125 mm</td><td>판넬 2 (2층)</td><td>L1–L6</td><td>● 초기 샘플</td></tr>
+        <tr><td>통합 이더넷 임피던스 안정화 회로망 (4쌍·2쌍 모드 전환, ISN_T8)</td><td>145 × 100 mm</td><td>판넬 2 (2층)</td><td>I1–I4, I6</td><td>● 초기 샘플</td></tr>
+        <tr><td>2선 통신선 측정기 (산업용 직렬 통신용)</td><td>80 × 55 mm</td><td>판넬 2 (2층)</td><td>I5</td><td>○ 예정</td></tr>
+        <tr><td>근접장 프로브 4종 + 신호 증폭기(프리앰프)</td><td>115 × 72 mm 묶음 / 90 × 60 mm</td><td>판넬 1 (4층)</td><td>P1–P5</td><td>○ 예정</td></tr>
+        <tr><td>콤 제너레이터 (일정 간격 기준 신호원)</td><td>75 × 55 mm</td><td>판넬 1 (4층)</td><td>C1–C4, U1–U4</td><td>○ 예정</td></tr>
+        <tr><td>외장 리미터 (순간 과전압 보호 보드)</td><td>38 × 55 mm × 2</td><td>판넬 2 (2층)</td><td>S1, L5 지원</td><td>○ 예정</td></tr>
+        <tr><td>발룬·교정 보드 (차동 선로 변환·기준 보정)</td><td>80 × 55 mm × 2</td><td>판넬 1 (4층)</td><td>S3</td><td>○ 예정</td></tr>
+        <tr><td>코일 측정 지그 (공심 코일 유도 용량 확인)</td><td>75 × 40 mm</td><td>판넬 2 (2층)</td><td>S2</td><td>○ 예정</td></tr>
       </tbody>
     </table></div>
-    <p class="caption">보드 크기는 P3의 좌표 검증(겹침 0건)을 통과한 설계치입니다. 제조사 확인은 <span class="unverified">[미검증]</span>입니다.</p>
+    <p class="caption">보드 크기는 판넬 배치표(P3)의 좌표 검증(겹침 0건)을 통과한 설계치입니다. 통합 이더넷 측정기 1장으로 4쌍(1기가비트)과 2쌍(100메가비트)을 모두 지원합니다. 제조사 확인은 <span class="unverified">[미검증]</span>입니다.</p>
   </details>
   <details>
-    <summary>단위와 좌표 약속 (3D 파일을 만드는 작업자용)</summary>
+    <summary>단위와 좌표 약속 및 공개용 센서 모형 분리</summary>
     <ul class="small">
       <li>3D 1칸 = 10 mm. 금속 기준판 윗면 높이 = 0.</li>
       <li>보드는 외함 없이 모서리 M3 황동 지지대(높이 8 mm) 위에 놓입니다. 보드 아랫면 0.8, 윗면 0.96(1.6 mm 두께).</li>
-      <li>보드 아랫면은 전체가 구리 접지면이고, 커넥터(SMA·RJ45·바나나 잭·나사 단자)는 보드 앞쪽 끝(+Z)에 놓입니다.</li>
+      <li>보드 아랫면은 전체가 구리 접지면이고, 커넥터(나사식 동축 단자 SMA·랜 포트 RJ45·바나나 잭·나사 단자)는 보드 앞쪽 끝(+Z)에 놓입니다.</li>
       <li>부품 정보는 <code>GUIDE3D_PARTS.tagPart(물체, { id, name, role, caution, blockId })</code>로 붙이고, 화면은 이 정보만 읽어 옆 패널에 보여 줍니다(3D 위에 글자를 띄우지 않음).</li>
+      <li>시험 대상 센서 모형은 별도 파일(<code>sensor-pala720.js</code>)로 분리되어 있습니다. 화면의 <strong>상세 모형 / 공개용 일반 상자</strong> 전환 단추로 바꿀 수 있고, 외부 공개 시 해당 파일을 빼더라도 오류 없이 일반 상자 모형으로 자동 동작합니다.</li>
     </ul>
   </details>
   <details>
     <summary>데이터 상태</summary>
     <ul class="small">
       <li>3D 형태·부품 위치: <span class="unverified">가정(예시)</span> — 회로 배치 전이라 실제와 다릅니다.</li>
-      <li>보드 크기: 설계치 (P3 배치표). 제조사 확인 <span class="unverified">[미검증]</span>.</li>
-      <li>블록 회로도: 초기 설계안 <span class="unverified">[미검증]</span> — 전원선 측정기 회로 검토 전입니다.</li>
+      <li>보드 크기: 설계치 (판넬 배치표 기준). 제조사 확인 <span class="unverified">[미검증]</span>.</li>
+      <li>블록 회로도: 초기 설계안 <span class="unverified">[미검증]</span> — 최종 회로 검토 전입니다.</li>
       <li>측정값: 이 페이지에는 측정 결과가 없습니다. 장비 화면의 그림도 예시입니다.</li>
     </ul>
   </details>
@@ -165,6 +174,7 @@
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="parts-lib.js"></script>
+<script src="sensor-pala720.js"></script>
 <script src="sample-lisn.js"></script>
 <script src="sample-isn.js"></script>
 <script src="app.js"></script>

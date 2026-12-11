@@ -41,7 +41,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2; v2.1 pending P2-rev2) |
-| D4 | 3D usage guide (Addendum 3 fix: LISN 2 scenes + unified ISN 2-pair) | – | `doc/reports/emc-bench-guide-3d/` | GPT + Gemini | in_progress (Addendum 3 fix) |
+| D4 | 3D usage guide (Addendum 3 + Update 2: LISN 2 scenes, unified ISN_T8, dual PC, public sensor switch) | – | `doc/reports/emc-bench-guide-3d/` | GPT + Gemini | done (sample rev2; rest after owner check) |
 | H1 | LISN schematic + layout (60 V/2.5 A + 2 oz vs 1 oz calc → R2) | P4, R1 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress |
 | H2 | Unified ISN_T8 (4-pair/2-pair) + 2-wire BMS ISN schematic + layout | G4, P4 | `hw/isn/` | Opus xhigh (CLI) | in_progress |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done |

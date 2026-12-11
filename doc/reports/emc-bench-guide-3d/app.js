@@ -33,23 +33,23 @@
   /* 제품·장면 목록 (준비됨 + 예정)                                          */
   /* ------------------------------------------------------------------ */
   var ROADMAP_PRODUCTS = [
-    { id: 'lisn', aliases: ['lisn', 'lisn-main'], name: '전원선 노이즈 측정기 (LISN)', shortName: '전원선 측정기', sizeMm: '175 × 125 mm', specIds: 'L1–L6', panelNote: '판넬 2 (2층 2 oz)', boards: [{ label: 'LISN MAIN 175×125', w: 175, d: 125 }], summary: '직류 전원선에 실린 잡음을 일정한 조건에서 꺼내 측정 장비로 보내는 보드입니다.' },
-    { id: 'isn-t4', aliases: ['isn-t4', 'isnt4', 'isn_t4', 'isn'], name: '2쌍 이더넷 통신선 측정기 (ISN T4)', shortName: '2쌍 이더넷 측정기', sizeMm: '145 × 100 mm', specIds: 'I1–I4, I6', panelNote: '판넬 2 (2층 2 oz)', boards: [{ label: 'ISN T4 145×100', w: 145, d: 100 }], summary: '100 메가비트 이더넷(선 2쌍)에 실린 공통모드 잡음을 측정하는 보드입니다.' },
-    { id: 'isn-t8', aliases: ['isn-t8', 'isnt8'], name: '4쌍 이더넷 측정기 (ISN T8)', shortName: '4쌍 이더넷 측정기', sizeMm: '145 × 100 mm', specIds: 'I1–I4, I6', panelNote: '판넬 2 (2층 2 oz)', boards: [{ label: 'ISN T8 145×100', w: 145, d: 100 }], summary: '1 기가비트 이더넷(선 4쌍)용 통신선 측정기입니다. 선마다 804 Ω 저항을 씁니다.' },
-    { id: 'isn-2wire', aliases: ['isn-2wire', 'bms-isn'], name: '2선 통신선 측정기', shortName: '2선 통신선 측정기', sizeMm: '80 × 55 mm', specIds: 'I5', panelNote: '판넬 2 (2층 2 oz)', boards: [{ label: '2-WIRE ISN 80×55', w: 80, d: 55 }], summary: '배터리 관리 장치에서 쓰는 CAN·RS-485 같은 2선 통신선용 측정기입니다.' },
-    { id: 'probes', aliases: ['probes', 'near-field'], name: '근접장 프로브 4종 + 프리앰프', shortName: '근접장 프로브', sizeMm: '115 × 72 mm (프로브 4종) / 90 × 60 mm (프리앰프)', specIds: 'P1–P5', panelNote: '판넬 1 (4층 1 oz)', boards: [{ label: 'H20', w: 24, d: 115 }, { label: 'H10', w: 16, d: 115 }, { label: 'H05', w: 12, d: 115 }, { label: 'E', w: 11, d: 115 }, { label: 'PREAMP 90×60', w: 90, d: 60 }], summary: '보드 위를 훑어 잡음이 나오는 위치를 찾는 자기장·전기장 탐침과, 약한 신호를 키우는 증폭기입니다.' },
-    { id: 'comb', aliases: ['comb', 'comb-gen'], name: '콤 제너레이터', shortName: '콤 제너레이터', sizeMm: '75 × 55 mm', specIds: 'C1–C4, U1–U4', panelNote: '판넬 1 (4층 1 oz)', boards: [{ label: 'COMB 75×55', w: 75, d: 55 }], summary: '일정한 간격의 주파수를 내보내 측정 장비가 제대로 동작하는지 스스로 점검하게 해 주는 신호원입니다.' },
-    { id: 'limiter', aliases: ['limiter', 'limiter2'], name: '외장 리미터', shortName: '외장 리미터', sizeMm: '38 × 55 mm × 2장', specIds: 'S1, L5 지원', panelNote: '판넬 2 (2층 2 oz)', boards: [{ label: 'LIMITER 1', w: 38, d: 55 }, { label: 'LIMITER 2', w: 38, d: 55 }], summary: '갑자기 큰 전압이 들어와도 측정 장비 입력이 망가지지 않게 막아 주는 보호 보드입니다.' },
-    { id: 'balun-cal', aliases: ['balun-cal', 'balun'], name: '발룬·교정 보드', shortName: '발룬·교정 보드', sizeMm: '80 × 55 mm × 2장', specIds: 'S3', panelNote: '판넬 1 (4층 1 oz)', boards: [{ label: 'BALUN 1:2', w: 80, d: 55 }, { label: 'SOLT 100Ω', w: 80, d: 55 }], summary: '50 Ω 측정 장비로 100 Ω 차동 선로를 재기 위한 변환 보드와, 그 기준을 맞추는 교정 보드입니다.' },
-    { id: 'coil-jig', aliases: ['coil-jig', 'coiljig'], name: '코일 측정 지그', shortName: '코일 측정 지그', sizeMm: '75 × 40 mm', specIds: 'S2', panelNote: '판넬 2 (2층 2 oz)', boards: [{ label: 'COIL JIG 75×40', w: 75, d: 40 }], summary: '전원선 측정기에 들어갈 공심 코일의 인덕턴스와 공진 주파수를 직접 재는 받침 보드입니다.' }
+    { id: 'lisn', aliases: ['lisn', 'lisn-main'], name: '전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)', shortName: '전원선 측정기', sizeMm: '175 × 125 mm', specIds: 'L1–L6', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: 'LISN MAIN 175×125', w: 175, d: 125 }], summary: '직류 전원선에 실린 잡음을 일정한 조건에서 꺼내 측정 장비로 보내는 보드입니다.' },
+    { id: 'isn-t8', aliases: ['isn-t8', 'isnt8', 'isn_t8', 'isn'], name: '통합 이더넷 임피던스 안정화 회로망 (4쌍·2쌍 모드 전환)', shortName: '통합 이더넷 측정기', sizeMm: '145 × 100 mm', specIds: 'I1–I4, I6', panelNote: '판넬 2 (2층 · 4쌍/2쌍 1장 통합)', boards: [{ label: 'ISN T8 4P/2P 145×100', w: 145, d: 100 }], summary: '1기가비트 이더넷(선 4쌍)과 100메가비트 이더넷(선 2쌍 · 크레인용)을 보드 1장에서 PC 제어로 전환해 공통모드 잡음을 측정합니다. 전원이 꺼진 기본 상태는 2쌍 모드입니다.' },
+    { id: 'isn-2wire', aliases: ['isn-2wire', 'bms-isn'], name: '2선 통신선 측정기 (산업용 직렬 통신용)', shortName: '2선 통신선 측정기', sizeMm: '80 × 55 mm', specIds: 'I5', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: '2-WIRE ISN 80×55', w: 80, d: 55 }], summary: '배터리 관리 장치에서 쓰는 산업용 2선 직렬 통신(CAN·RS-485)에 실린 잡음을 측정하는 보드입니다.' },
+    { id: 'probes', aliases: ['probes', 'near-field'], name: '근접장 프로브 4종 + 신호 증폭기(프리앰프)', shortName: '근접장 프로브', sizeMm: '115 × 72 mm (프로브 4종) / 90 × 60 mm (증폭기)', specIds: 'P1–P5', panelNote: '판넬 1 (4층 구리 1 oz)', boards: [{ label: 'H20', w: 24, d: 115 }, { label: 'H10', w: 16, d: 115 }, { label: 'H05', w: 12, d: 115 }, { label: 'E', w: 11, d: 115 }, { label: 'PREAMP 90×60', w: 90, d: 60 }], summary: '보드 위를 훑어 잡음이 나오는 위치를 찾는 자기장·전기장 탐침과, 약한 신호를 키우는 증폭기입니다.' },
+    { id: 'comb', aliases: ['comb', 'comb-gen'], name: '콤 제너레이터 (일정 간격 기준 신호원)', shortName: '콤 제너레이터', sizeMm: '75 × 55 mm', specIds: 'C1–C4, U1–U4', panelNote: '판넬 1 (4층 구리 1 oz)', boards: [{ label: 'COMB 75×55', w: 75, d: 55 }], summary: '일정한 간격의 주파수를 내보내 측정 장비가 제대로 동작하는지 스스로 점검하게 해 주는 신호원입니다.' },
+    { id: 'limiter', aliases: ['limiter', 'limiter2'], name: '외장 리미터 (순간 과전압 보호 보드)', shortName: '외장 리미터', sizeMm: '38 × 55 mm × 2장', specIds: 'S1, L5 지원', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: 'LIMITER 1', w: 38, d: 55 }, { label: 'LIMITER 2', w: 38, d: 55 }], summary: '갑자기 큰 전압이 들어와도 측정 장비 입력이 망가지지 않게 막아 주는 보호 보드입니다.' },
+    { id: 'balun-cal', aliases: ['balun-cal', 'balun'], name: '발룬·교정 보드 (차동 선로 변환·기준 보정)', shortName: '발룬·교정 보드', sizeMm: '80 × 55 mm × 2장', specIds: 'S3', panelNote: '판넬 1 (4층 구리 1 oz)', boards: [{ label: 'BALUN 1:2', w: 80, d: 55 }, { label: 'SOLT 100Ω', w: 80, d: 55 }], summary: '50 Ω 측정 장비로 100 Ω 차동(두 선 차이) 신호 선로를 재기 위한 변환 보드와, 그 기준을 맞추는 교정 보드입니다.' },
+    { id: 'coil-jig', aliases: ['coil-jig', 'coiljig'], name: '코일 측정 지그 (공심 코일 유도 용량 확인)', shortName: '코일 측정 지그', sizeMm: '75 × 40 mm', specIds: 'S2', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: 'COIL JIG 75×40', w: 75, d: 40 }], summary: '전원선 측정기에 들어갈 공심 코일의 인덕턴스(코일 유도 용량)와 공진 주파수를 직접 재는 받침 보드입니다.' }
   ];
   var ROADMAP_SCENES = [
-    { id: 'scene-lisn', aliases: ['scene-lisn'], name: '전원선 노이즈 측정 (LISN)', previewProduct: 'lisn', specIds: 'L1–L6, S1', summary: '직류 전원 → 전원선 측정기 → 시험 대상 장비 순서로 연결하고, 측정 출력을 감쇠기와 리미터를 거쳐 분석기로 보냅니다.' },
-    { id: 'scene-isn', aliases: ['scene-isn', 'scene-isn-t4', 'scene-isnt4'], name: '이더넷 통신선 측정 (ISN)', previewProduct: 'isn-t4', specIds: 'I1–I4, I6, S1', summary: '시험 대상 장비와 상대 장비 사이 이더넷 선을 통신선 측정기에 끼워 통신선에 실린 잡음을 잽니다.' },
-    { id: 'scene-probe', aliases: ['scene-probe'], name: '근접장 프로브로 위치 찾기', previewProduct: 'probes', specIds: 'P1–P5', summary: '프로브로 보드 위를 천천히 훑어 잡음이 가장 센 위치를 찾는 순서입니다.' },
-    { id: 'scene-comb', aliases: ['scene-comb'], name: '콤 제너레이터로 자가 점검', previewProduct: 'comb', specIds: 'C1–C4', summary: '측정 전에 콤 제너레이터 신호로 분석기와 케이블 경로가 정상인지 확인하는 순서입니다.' },
+    { id: 'scene-lisn-safety', aliases: ['scene-lisn-safety'], name: '전원선 처음 한 번: 감쇠기 안전 확인', previewProduct: 'lisn', specIds: 'L1, L5, S1', summary: '처음 연결할 때만 20 dB 감쇠기 두 개(합계 40 dB)를 거쳐 순간 과전압이 분석기(LibreVNA) 입력 한도(−5 dBm) 아래인지 확인하는 순서입니다. 외장 리미터는 겹쳐 쓰지 않습니다.' },
+    { id: 'scene-lisn-normal', aliases: ['scene-lisn-normal'], name: '전원선 평소 측정: 측정 포트 직결', previewProduct: 'lisn', specIds: 'L1–L6', summary: '안전 확인을 마친 뒤 평소 측정에서는 전원선 측정기(LISN) 출력 단자에서 분석기(LibreVNA)로 50 Ω 동축 케이블 1개로 직결하고, 측정용 PC 1대가 분석기와 제어 보드를 USB 2가닥으로 함께 제어합니다.' },
+    { id: 'scene-isn', aliases: ['scene-isn', 'scene-isn-t8', 'scene-isnt8'], name: '이더넷 통신선 측정 (크레인 2쌍 모드)', previewProduct: 'isn-t8', specIds: 'I1–I4, I6, S1', summary: '크레인 센서와 크레인 제어반 PC 사이 100메가 이더넷 선에 통합 측정기(ISN_T8)를 2쌍 모드로 끼우고, 측정용 데스크톱 PC 1대가 USB 2가닥으로 분석기와 제어 보드를 함께 제어하며 잡음을 잽니다.' },
+    { id: 'scene-probe', aliases: ['scene-probe'], name: '근접장 프로브로 위치 찾기', previewProduct: 'probes', specIds: 'P1–P5', summary: '근접장 탐침(프로브)으로 보드 위를 천천히 훑어 잡음이 가장 센 위치를 찾는 순서입니다.' },
+    { id: 'scene-comb', aliases: ['scene-comb'], name: '콤 제너레이터로 자가 점검', previewProduct: 'comb', specIds: 'C1–C4', summary: '측정 전에 일정 간격 기준 신호원(콤 제너레이터)으로 분석기와 케이블 경로가 정상인지 확인하는 순서입니다.' },
     { id: 'scene-coil', aliases: ['scene-coil'], name: '코일 측정 지그로 인덕턴스 확인', previewProduct: 'coil-jig', specIds: 'S2', summary: '지그를 교정한 뒤 공심 코일을 올려 2.25–2.75 µH 범위인지 확인하는 순서입니다.' },
-    { id: 'scene-balun', aliases: ['scene-balun'], name: '발룬으로 통신선 측정기 검증', previewProduct: 'balun-cal', specIds: 'S3', summary: '발룬과 교정 보드로 통신선 측정기의 특성을 확인하는 순서입니다.' }
+    { id: 'scene-balun', aliases: ['scene-balun'], name: '발룬으로 통신선 측정기 검증', previewProduct: 'balun-cal', specIds: 'S3', summary: '차동 변환 보드(발룬)와 교정 보드로 이더넷 통신선 측정기의 특성을 확인하는 순서입니다.' }
   ];
 
   function normId(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
@@ -72,6 +72,8 @@
   var ui = {
     tabs: [$('#tab-product'), $('#tab-scene')],
     productPicker: $('#product-picker'), scenePicker: $('#scene-picker'),
+    sensorSwitch: $('#sensor-switch'), btnSensorDetailed: $('#btn-sensor-detailed'),
+    btnSensorGeneric: $('#btn-sensor-generic'), sensorHint: $('#sensor-hint'),
     cue: $('#reading-cue'), stage: $('#stage'), stageMsg: $('#stage-msg'),
     btnReset: $('#btn-reset'), btnBottom: $('#btn-bottom'), btnIsolate: $('#btn-isolate'),
     partSelect: $('#part-select'), blockBar: $('#block-bar'), stepBar: $('#step-bar'),
@@ -83,10 +85,14 @@
     note: $('#view-note')
   };
 
+  var hasSensorLib = !!(window.GUIDE3D_SENSOR && typeof window.GUIDE3D_SENSOR.createDetailedSensor === 'function' && typeof window.GUIDE3D_SENSOR.createGenericSensor === 'function');
+  var initialSensorMode = hasSensorLib ? (window.GUIDE3D_SENSOR_MODE === 'generic' ? 'generic' : 'detailed') : 'generic';
+  window.GUIDE3D_SENSOR_MODE = initialSensorMode;
+
   var state = {
     mode: 'product', products: [], scenes: [], current: null, kind: 'product',
     hoverOwner: null, selectedOwner: null, blockId: null, stepIndex: -1,
-    isolate: false, bottom: false
+    isolate: false, bottom: false, sensorMode: initialSensorMode
   };
 
   /* ------------------------------------------------------------------ */
@@ -445,7 +451,7 @@
     def.boards.forEach(function (b, i) {
       var bd = PARTS.createBoard({ wMm: b.w, dMm: b.d, silkTitle: b.w >= 40 ? b.label : '', silkWarn: b.w >= 60 ? '예정 · 부품 배치 전' : '' });
       bd.position.x = (x + b.w / 2) * 0.1;
-      PARTS.tagPart(bd, { id: def.id + '-board-' + i, name: b.label + ' 빈 보드 (' + b.w + ' × ' + b.d + ' mm)', role: title + ' — P3 배치표의 보드 크기만 보여 줍니다. 부품은 아직 올리지 않았습니다.', caution: '형태 예시입니다. 실제 부품 배치는 회로 설계 후 KiCad 3D로 바뀝니다.' });
+      PARTS.tagPart(bd, { id: def.id + '-board-' + i, name: b.label + ' 빈 보드 (' + b.w + ' × ' + b.d + ' mm)', role: title + ' — 판넬 배치표(P3)의 보드 크기만 보여 줍니다. 부품은 아직 올리지 않았습니다.', caution: '형태 예시입니다. 실제 부품 배치는 회로 설계 후 KiCad 3D로 바뀝니다.' });
       g.add(bd); hm[def.id + '-board-' + i] = bd;
       x += b.w + gap;
     });
@@ -559,7 +565,7 @@
     var svg = typeof s === 'string' ? s : (s && s.svg) || '';
     ui.schem.hidden = false;
     if (svg) {
-      ui.schem.innerHTML = svg;
+      ui.schem.innerHTML = svg.replace(/\s+height=(["'])auto\1/gi, '');
       var svgEl = $('svg', ui.schem);
       if (svgEl) { svgEl.setAttribute('role', 'img'); if (!svgEl.getAttribute('aria-label')) svgEl.setAttribute('aria-label', blk.name + ' 회로도'); }
     } else {
@@ -583,7 +589,7 @@
     if (!step) {
       ui.stepNo.textContent = state.current && state.current.ready ? '단계를 고르세요' : '예정';
       ui.stepTitle.textContent = state.current && state.current.ready ? '아래 단계 단추 1번부터 차례로 눌러 보세요' : '이 사용 장면은 아직 준비 중입니다';
-      ui.stepDesc.textContent = state.current && state.current.ready ? '각 단계마다 시점이 옮겨 가고, 그 단계에서 연결하거나 확인할 장치와 케이블이 빛납니다.' : '민서가 초기 샘플(전원선·이더넷)을 확인한 뒤 같은 방식으로 추가합니다. 지금은 관련 보드의 크기만 보여 줍니다.';
+      ui.stepDesc.textContent = state.current && state.current.ready ? '각 단계마다 시점이 옮겨 가고, 그 단계에서 연결하거나 확인할 장치와 케이블이 빛납니다.' : '초기 샘플(전원선·통합 이더넷)을 확인한 뒤 같은 방식으로 추가합니다. 지금은 관련 보드의 크기만 보여 줍니다.';
       return;
     }
     var steps = state.current.data.steps;
@@ -622,7 +628,7 @@
     }
     fact('요구사항 번호', d.specIds || def.specIds);
     ui.sumText.textContent = d.summary || def.summary || '';
-    if (!c.ready) ui.sumText.textContent += ' 민서가 초기 샘플을 확인하면 이 제품도 같은 방식(부품 3D + 블록 회로도)으로 추가합니다.';
+    if (!c.ready) ui.sumText.textContent += ' 초기 샘플을 확인한 뒤 이 제품도 같은 방식(부품 3D + 블록 회로도)으로 추가합니다.';
   }
 
   function showBadge(result) {
@@ -639,6 +645,11 @@
       ui.badge.appendChild(doc.createTextNode(' · 교체 경로: '));
       var path = km.glbPath || ('hw/' + c.def.id + '/ (KiCad 3D 내보내기 예정)');
       ui.badge.appendChild(el('code', '', path));
+    } else if (state.kind === 'scene' && c && c.ready) {
+      var modeLabel = state.sensorMode === 'generic'
+        ? (hasSensorLib ? '공개용 일반 상자' : '공개용 일반 상자 (외부 파일 미포함 자동 대체)')
+        : '상세 모형 (단순화 외형)';
+      ui.badge.appendChild(doc.createTextNode(' · 센서 외형: ' + modeLabel));
     }
     if (result && result.note) { ui.badge.appendChild(el('span', 'badge-note', ' — ' + result.note)); }
   }
@@ -679,20 +690,25 @@
     applyVisuals();
   }
 
-  function setStep(i) {
-    if (!state.current || !state.current.ready) return;
-    var steps = state.current.data.steps || [];
-    if (!steps.length) return;
-    i = clamp(i, 0, steps.length - 1);
-    state.stepIndex = i; state.selectedOwner = null;
+  function syncStepButtons(i) {
+    var steps = (state.current && state.current.ready && state.current.data.steps) || [];
     Array.prototype.forEach.call(ui.stepBar.querySelectorAll('button[data-step]'), function (b) {
       var on = Number(b.getAttribute('data-step')) === i;
       b.setAttribute('aria-pressed', String(on));
       if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     var prev = $('#step-prev'), next = $('#step-next');
-    if (prev) prev.disabled = i === 0;
-    if (next) next.disabled = i === steps.length - 1;
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = !steps.length || i >= steps.length - 1;
+  }
+
+  function setStep(i) {
+    if (!state.current || !state.current.ready) return;
+    var steps = state.current.data.steps || [];
+    if (!steps.length) return;
+    i = clamp(i, 0, steps.length - 1);
+    state.stepIndex = i; state.selectedOwner = null;
+    syncStepButtons(i);
     var step = steps[i];
     var cam = step.camera && step.camera.pos ? step.camera : frameCamera(stepMeshes(), null, 1.0);
     if (cam) flyTo(cam.pos, cam.target, 1000);
@@ -763,27 +779,82 @@
   function syncPartSelect() { ui.partSelect.value = state.selectedOwner && V.owners[state.selectedOwner] ? state.selectedOwner : ''; }
 
   /* ------------------------------------------------------------------ */
-  /* 제품·장면 전환                                                          */
+  /* 제품·장면 전환 및 공개용 센서 모형 전환                                   */
   /* ------------------------------------------------------------------ */
+  function syncSensorSwitchUI() {
+    if (!ui.sensorSwitch) return;
+    ui.sensorSwitch.hidden = state.mode !== 'scene';
+    if (!hasSensorLib) {
+      if (ui.btnSensorDetailed) {
+        ui.btnSensorDetailed.disabled = true;
+        ui.btnSensorDetailed.setAttribute('aria-pressed', 'false');
+        ui.btnSensorDetailed.title = '상세 모형 파일(sensor-pala720.js)이 없어 사용할 수 없습니다.';
+      }
+      if (ui.btnSensorGeneric) ui.btnSensorGeneric.setAttribute('aria-pressed', 'true');
+      if (ui.sensorHint) ui.sensorHint.textContent = '상세 모형 파일(sensor-pala720.js)이 빠져 있어 공개용 일반 상자로 자동 표시합니다.';
+      return;
+    }
+    if (ui.btnSensorDetailed) {
+      ui.btnSensorDetailed.disabled = false;
+      ui.btnSensorDetailed.setAttribute('aria-pressed', String(state.sensorMode === 'detailed'));
+    }
+    if (ui.btnSensorGeneric) {
+      ui.btnSensorGeneric.setAttribute('aria-pressed', String(state.sensorMode === 'generic'));
+    }
+    if (ui.sensorHint) {
+      ui.sensorHint.textContent = state.sensorMode === 'detailed'
+        ? '내부 검토용 단순화 외형 표시 중 · 외부 공개 시 일반 상자로 전환하세요'
+        : '공개용 일반 상자 표시 중 · 전원·이더넷 하단 연결 위치는 동일합니다';
+    }
+  }
+
+  function setSensorMode(nextMode) {
+    var mode = (!hasSensorLib || nextMode === 'generic') ? 'generic' : 'detailed';
+    if (mode === state.sensorMode) { syncSensorSwitchUI(); return; }
+    state.sensorMode = mode;
+    window.GUIDE3D_SENSOR_MODE = mode;
+    syncSensorSwitchUI();
+    if (state.kind === 'scene' && state.current && state.current.ready) {
+      var savedCam = null;
+      if (V.ok) {
+        savedCam = V.tween
+          ? { pos: V.tween.p1.clone(), target: V.tween.t1.clone() }
+          : { pos: V.camera.position.clone(), target: V.controls.target.clone() };
+      }
+      openItem('scene', state.current, {
+        preserveState: true,
+        stepIndex: state.stepIndex,
+        isolate: state.isolate,
+        bottom: state.bottom,
+        camera: savedCam
+      });
+    }
+  }
+
   var loadToken = 0;
-  function openItem(kind, item) {
+  function openItem(kind, item, opts) {
+    opts = opts || {};
+    var keep = !!opts.preserveState;
     state.kind = kind; state.current = item;
-    state.selectedOwner = null; state.hoverOwner = null; state.blockId = null; state.stepIndex = -1;
-    setIsolate(false);
-    state.bottom = false; ui.btnBottom.setAttribute('aria-pressed', 'false'); ui.note.textContent = '';
-    if (V.ok) { V.controls.maxPolarAngle = Math.PI * 0.495; V.under.intensity = 0; }
+    state.selectedOwner = null; state.hoverOwner = null; state.blockId = null;
+    if (!keep) {
+      state.stepIndex = -1;
+      setIsolate(false);
+      state.bottom = false; ui.btnBottom.setAttribute('aria-pressed', 'false'); ui.note.textContent = '';
+      if (V.ok) { V.controls.maxPolarAngle = Math.PI * 0.495; V.under.intensity = 0; }
+    }
     var picker = kind === 'product' ? ui.productPicker : ui.scenePicker;
     Array.prototype.forEach.call(picker.querySelectorAll('button[data-id]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === item.def.id)); });
-    renderBlockBar(); renderStepBar();
+    if (!keep) { renderBlockBar(); renderStepBar(); }
     showSummary(); showBlockCard(); showStepCard(); showInspector();
     ui.btnBottom.hidden = false;
     if (!V.ok) { showBadge(null); return; }
     var my = ++loadToken;
-    stageMessage('3D 그림을 만드는 중…');
+    stageMessage(keep ? '센서 외형을 바꾸는 중…' : '3D 그림을 만드는 중…');
     var job;
     try {
       if (item.ready && kind === 'product') job = loadBoardModel(item.data);
-      else if (item.ready) job = Promise.resolve().then(function () { var r = normalizeBuild(item.data.build(THREE, PARTS)); r.source = 'procedural'; return r; });
+      else if (item.ready) job = Promise.resolve().then(function () { var r = normalizeBuild(item.data.build(THREE, PARTS, { sensorMode: state.sensorMode })); r.source = 'procedural'; return r; });
       else {
         var pdef = kind === 'product' ? item.def : findDef(ROADMAP_PRODUCTS, item.def.previewProduct);
         job = Promise.resolve(buildPlaceholder(pdef || item.def, item.def.name));
@@ -793,10 +864,31 @@
       if (my !== loadToken) { return; }
       installModel(res);
       stageMessage('');
-      showBadge(res);
-      applyVisuals(); showStepCard();
-      goDefaultCamera(0);
-      if (kind === 'scene' && item.ready && (item.data.steps || []).length) setTimeout(function () { if (my === loadToken) setStep(0); }, reduceMotion ? 0 : 450);
+      if (keep) {
+        var steps = (item.data && item.data.steps) || [];
+        state.stepIndex = (opts.stepIndex >= 0 && opts.stepIndex < steps.length) ? opts.stepIndex : -1;
+        setIsolate(!!opts.isolate);
+        state.bottom = !!opts.bottom;
+        ui.btnBottom.setAttribute('aria-pressed', String(state.bottom));
+        V.controls.maxPolarAngle = state.bottom ? Math.PI : Math.PI * 0.495;
+        V.under.intensity = state.bottom ? 1.4 : 0;
+        syncStepButtons(state.stepIndex);
+        if (opts.camera && opts.camera.pos && opts.camera.target) {
+          V.tween = null;
+          V.camera.position.copy(opts.camera.pos);
+          V.controls.target.copy(opts.camera.target);
+          V.controls.update();
+        } else {
+          goDefaultCamera(0);
+        }
+        showBadge(res);
+        applyVisuals(); showStepCard(); showInspector();
+      } else {
+        showBadge(res);
+        applyVisuals(); showStepCard();
+        goDefaultCamera(0);
+        if (kind === 'scene' && item.ready && (item.data.steps || []).length) setTimeout(function () { if (my === loadToken && state.stepIndex < 0) setStep(0); }, reduceMotion ? 0 : 450);
+      }
     }).catch(function (err) {
       if (my !== loadToken) return;
       if (window.console) console.error(err);
@@ -888,6 +980,7 @@
     });
     ui.productPicker.hidden = mode !== 'product';
     ui.scenePicker.hidden = mode !== 'scene';
+    syncSensorSwitchUI();
     ui.cue.textContent = mode === 'product'
       ? '읽는 법: 부품에 마우스를 올리면 오른쪽에 이름·역할·주의사항이 뜨고, 부품이나 아래 블록 단추를 누르면 그 부분으로 다가가 회로도가 열립니다.'
       : '읽는 법: 단계 단추를 1번부터 누르면 시점이 옮겨 가고, 그 단계에서 연결할 장치(주황 ◆)와 케이블(청록 〰)이 빛나며 나머지는 흐려집니다.';
@@ -909,6 +1002,8 @@
     });
     ui.btnReset.addEventListener('click', resetView);
     ui.btnBottom.addEventListener('click', function () { setBottom(!state.bottom); });
+    if (ui.btnSensorDetailed) ui.btnSensorDetailed.addEventListener('click', function () { setSensorMode('detailed'); });
+    if (ui.btnSensorGeneric) ui.btnSensorGeneric.addEventListener('click', function () { setSensorMode('generic'); });
     ui.btnIsolate.addEventListener('click', function () {
       if (!state.isolate && !state.selectedOwner && !state.blockId && state.stepIndex < 0) {
         ui.note.textContent = '먼저 부품·기능 블록·단계 중 하나를 고르면, 그것만 남기고 나머지를 숨깁니다.';
