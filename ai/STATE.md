@@ -82,7 +82,7 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - Relay coils stay off before enumeration and on USB loss. Check worst-case VBUS (LISN coils ≈ 216 mA).
 
 **Mechanical**
-- Full bottom ground, M3 holes at 4 corners for a metal reference plate, connectors on one edge, a few standard outlines.
+- Full bottom ground, M3 holes at 4 corners for a metal reference plate (**metal reference plate M3 standoff height ≥ 15 mm** to clear banana jack bottom nuts, confirmed 2026-12-11), connectors on one edge, a few standard outlines.
 
 ## 5. Change order CO-1 (sent to leader 12/11, no reply in repo yet)
 
@@ -296,3 +296,4 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
   4. Deferred `[보류]`: 60 VDC fuse interrupt rating (until 60 V test) and SMA launch CPWG (until vendor stackup reply).
   5. Update BOM (`ai/bom_v2.csv`) & Mon 12/14 RFQ (`ai/work/P2_rfq.txt`) with `+2 G6K-2F-RF-DC5`, `+1 HF3`, `16-pin headers` (≈ `+13만 원`), then refresh `D3` BOM web page.
 - **P4-rev3 (`design/design.md`, `ai/work/P4.md`)** (Gemini): Updated approved `design/design.md` with R2 conditional-pass decisions (L3 `K_LINE`/`K_PM` G6K ×2 + `K_OUT` HF3 ×1 + 49.9 Ω unselected termination + U4 unpowered 49.87 Ω SMA, 2×8 16-pin `J_CTRL`, `[보류]` 60 VDC fuse interrupt & SMA CPWG, 2 oz/1 oz quote-based owner choice; verified 28/28 spec IDs intact, `spec/spec.md` untouched).
+- **Claude Independent Review of H3 (2026-12-11)**: **`H3` (`hw/fixtures/` 5 boards) PASSED (`Claude 검토 통과`)**. Pre-Gerber R3 checklist item: **거버 전 실크 겹침 정리**. Mechanical rule added: **기준판 스페이서 ≥ 15 mm (바나나 잭 하단 너트 간섭 방지)** (reflected in `STATE.md` & `D4`). RFQ pending addition: **판넬 1 금액 고정 조건 문장** (waiting for 민서's exact wording to insert into `ai/work/P2_rfq.txt`).
