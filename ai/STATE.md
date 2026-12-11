@@ -129,10 +129,21 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 - The leader reported $676.67 net. Recomputing unit × qty from the rows gives $694.71, so recheck.
 - The leader's `consolidated_bom.csv` never reached this repo.
 
-**Panels**
-- P1: 4L 1 oz, 254×194 mm. Holds Balun2P, SOLT_100R, Preamp_GALI74, NearFieldProbes4, ProbeCalLine, CTRL_1/2/3, CombGen.
-- P2: 2L 2 oz, 339×310 mm. Holds LISN_MAIN, ISN_T4, ISN_T8, BMS_ISN, Limiter2, DPI+6dBPad, 150_50_LPad_x2, PowerCDN_M2, OSL_StarJig, IEC100_Term.
-- Each panel: 4 bare boards, 1 fully assembled.
+**Panels & Assembly (R1 ②안 confirmed 2026-12-11)**
+- P2 (12/17 send, 2L 2 oz — 1 oz option pending H1 thermal calc, `339×310 mm`, 13 outlines / 10 models):
+  - **Vendor-assembled (SMT + THT, 7 active units)**: `LISN_MAIN`, `ISN_T4`, `ISN_T8` (confirmed included), `BMS_ISN`, `CTRL_1`, `CTRL_2`, `CTRL_3`.
+  - **Bare PCB + loose parts (owner self-solders, 6 passive jig units)**: `150_50_LPad_x2`, `OSL_StarJig`, `IEC100_Term` (with baseline 20 dB ×2 attenuators for S1, 2512 2 W resistors), `Limiter2_1`, `Limiter2_2`, `CoilJig`.
+- P1 (late-Dec send, 4L 1 oz, `245×194 mm`, 11 outlines / 10 models): **Bare PCB + loose parts (owner self-solders)**; Preamp Option 1 confirmed; add `+2` spare `STM32F072CBT6` and `+2` spare `USB4105-GF-A`.
+- Each panel: 4 boards total (P2: 1 active-assembled + 3 bare; P1: 4 bare + 1 set loose parts + spares).
+
+**Setup-fee caution & RFQ targets (R1 2026-12-11)**
+- Earlier setup-fee estimate may be low: public price tables quote **~70만 원** for single-side setup (<70 unique parts / <300 placements). Final budget decision uses actual vendor quotes.
+- **Option B (T8 exclusion) DELETED** — `ISN_T8` is confirmed in baseline.
+- Injection kit remains **Option A quote only** (owner decides after quote).
+- Target vendors (owner sends Mon 12/14): **KMT (1st)**, **디바이스마트**, **아이씨뱅큐**. Quote options: (1) P2 active THT loose-parts delta, (2) P2 2 oz vs 1 oz copper prices, (3) Option A injection kit; separate line items for model-count fee, setup fee, and stencil.
+
+**Frozen 2×6 (12-pin, 2.54 mm) `J_CTRL` interface contract (`H1`, `H2`, `CTRL_1/2/3`)**
+- `1: +5V_VBUS` · `2: GND` · `3: +3V3` · `4: GND` · `5: RLY_1` (LISN G2RL 5/50 µH; ISN G6K shield) · `6: RLY_2` (LISN HF3_A CM/DM; ISN G6K_2/spare) · `7: RLY_3` (LISN HF3_B +/-; ISN spare) · `8: RLY_4` (spare) · `9: ADC_V` (LISN 0–70 V) · `10: ADC_I` (LISN INA241A3) · `11: ADC_T1` (LISN NTC1) · `12: ADC_T2` (LISN NTC2). Relay coils wire `+5V_VBUS → RLY_n` (`TBD62003` open-drain sink), so unpowered/unplugged = all coils OFF.
 
 **Cost estimate (pre-CO-1)**
 - VAT-incl: 2.63–4.38M, mid ≈ 3.50M.
@@ -152,14 +163,18 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
 7. Panel vs dates: CTRL_1/2/3 and Balun/SOLT are due 12/17 but share P1 with probes and comb, which are due late Dec.
 8. BOM-66 (and BOM-13, 19, 20, 57) used 0805 parts → **resolved by G3**: all 5 rows replaceable with 1206 (zero 0805 exceptions, Δ +$5.20–$5.38 USD).
 
-## 7. Open questions for owner
+## 7. Open questions for owner (updated after R1 2026-12-11)
 
 1. Is the crane cable shielded? (Hardware supports both either way.)
-2. Are SMA cables, USB-C cables and 24/48/60 V supplies available in-house? None can be bought with this budget.
-3. Keep the injection kit in this purchase?
-4. Keep ISN T8? The reviewer says the first crane test does not need it.
-
-Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
+2. **Answered (2026-12-11)**:
+   - In-house cables/adapters confirmed: **LibreVNA SMA cables, SMA M-M adapters, USB-C data cables** (excluded from BOM).
+   - In-house attenuators: **none** → `IEC100_Term` 20 dB ×2 attenuators (40 dB total, 2512 2 W Pi-pads) added to baseline for S1.
+   - In-house PSU: **24 V (`LRS-24-350`)** used for Jan acceptance; 60 V continuous LISN load tests deferred (`보류(전원 구매 시)`), while LISN hardware stays 60 V / 2.5 A rated.
+   - Owner self-solder tools confirmed: **flux, solder wick, hot air gun**.
+   - **ISN T8**: **confirmed included** (Option B deleted).
+   - **Injection kit**: **Option A quote only** — owner decides after seeing vendor quotes.
+   - **Preamp USB**: **Option 1 (own USB-C + STM32F072)** confirmed.
+   - **USB-loss relay hardware protection**: **deleted** (G2RL bypasses 45 µH bank, commutes ~0.14 mJ in tens of ns; keep firmware `I > 0.1 A` reject only).
 
 ## 8. Schedule
 
@@ -174,7 +189,7 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
 | Jan 2027 | delivery, photos, coil winding, LibreVNA acceptance |
 
 - Fallback: if P1 is not ready on 12/17, send P2 first.
-- If the total exceeds 3.7M, cut in this order: injection kit → T8 → comb → preamp.
+- Budget trim note (updated R1 2026-12-11): T8 is confirmed included (no Option B); injection kit is Option A quote only; ②안 self-solder split + P2 THT-loose / 1 oz copper quote options manage cost within 4.0M cap.
 
 ---
 
@@ -221,5 +236,6 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
     - **Option C** (SMT outsource + in-house THT/SMA soldering, full spec kept): $757.11, mid **3,406,918원** (−314,050원 vs turnkey).
   - Preamp USB Opt.1 vs Opt.2 Δ recalculated with 1206 choke/bead = **+$12.35 USD** (~24,268원 VAT incl).
   - **Gate R1 reached**: `P2` + `P3` complete. **Do NOT assign H1–H3 until 민서 approves R1.**
+- **R1 Conditional Pass (2026-12-11, Claude R1 + 민서)**: `design/design.md` approved (minus USB-loss relay hw circuit; Jan acceptance at 24 V, 60 V load test deferred), Assembly ②안 confirmed, T8 confirmed (Option B deleted), `IEC100_Term` 20 dB ×2 attenuators (2512 2 W) added to baseline, +2 STM32/+2 USB-C Panel 1 spares added, RFQ targets KMT/디바이스마트/아이씨뱅큐 (Mon 12/14). Cleared to revise `design.md`/`P2`/`D3` and launch `H1`, `H2`, `H3` → next gate **R2** (LISN schematic).
 - **D3 (v2)** (GPT 6.2 sol xhigh via CLI): Updated `doc/reports/emc-bench-bom/` to default to BOM v2 (81 rows, 516 pcs, $757.11, 56 ok / 25 check / 0 fix, 4 budget scenarios) while preserving v1 (68 rows, corrected $18.04 SMA reconciliation) and interactive v1→v2 diff (+17 / −4 / ~35, +$62.40). Verified via Python `Decimal`, `node --check`, and Chrome `file://` (0 console errors, 0 external requests, 6 viewport widths).
 - **D4 (initial sample)** (Claude Opus `D4-A` + GPT 6.2 sol `D4-B` + Gemini `D4-C` in parallel): Built & Chrome-verified offline `file://` expanded 3D guide in `doc/reports/emc-bench-guide-3d/` (`index.html`, `report.css`, `parts-lib.js`, `sample-lisn.js`, `sample-isn.js`, `app.js`, vendored `three@0.147.0`). Includes top banner `"형태 예시입니다. 최종 설계 아님"`, KiCad 3D `.glb` swap registry, 2/8 ready products (`LISN` 175×125 mm + `ISN T4` 145×100 mm with frameless bottom ground, M3 standoffs, edge connectors, 8 clickable functional block SVG schematics), and 2/6 ready 5-step scenes (Step 1 = `"시험 대상을 끈 채로 바탕 노이즈 측정"`). Awaiting owner inspection before expanding remaining 6 products + 4 scenes.

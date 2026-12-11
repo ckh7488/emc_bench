@@ -35,15 +35,15 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done |
+| P4 | Design numbers table (approved 2026-12-11, R1 revision) | – | `design/design.md` | Gemini (R1 rev) | in_progress (R1 approval edit) |
+| P2 | BOM v2.1 + RFQ (R1 ②안, no Opt.B, 20 dB ×2, P1 spares) | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress (R1 rev) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v1+v2) |
+| D3 | BOM page (v1+v2, R1 v2.1 update after P2-rev) | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2; v2.1 pending P2-rev) |
 | D4 | 3D usage guide (expanded: product 3D + SVG schematics + 6 step scenes; initial sample first) | – | `doc/reports/emc-bench-guide-3d/` | Opus + GPT + Gemini (parallel sample) | initial_sample_done (2/8 products, 2/6 scenes; awaiting owner review) |
-| H1 | LISN schematic + layout | P4, R1 | `hw/lisn/` | GPT | todo |
-| H2 | ISN T4 + 2-wire ISN schematic + layout | P4, R1 | `hw/isn/` | GPT | todo |
-| H3 | Limiter, L-pads, OSL jig, IEC 100 Ω term, coil jig (Panel 2 fixtures) | P4, R1 | `hw/fixtures/` | GPT | todo |
+| H1 | LISN schematic + layout (60 V/2.5 A + 2 oz vs 1 oz calc → R2) | P4, R1 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress |
+| H2 | ISN T4 + ISN T8 (804 Ω) + 2-wire BMS ISN schematic + layout | P4, R1 | `hw/isn/` | Opus xhigh (CLI) | in_progress |
+| H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | in_progress |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
 
 ## Task details
@@ -103,7 +103,7 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
 
 | Gate | When | What Claude checks |
 |---|---|---|
-| R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget |
+| R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget — **PASSED (conditional) 2026-12-11** |
 | R2 | H1 done | LISN schematic vs spec and design numbers |
 | R3 | before the 12/17 send | Panel 2 gerbers and BOM, DRC, spec coverage |
 | R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |
