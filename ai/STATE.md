@@ -212,3 +212,12 @@ Already answered: turnkey PCBA is allowed; self-soldered photos are OK.
   - **Panel 2 (12/17 send, 2L 2 oz, `339 × 310 mm`, 13 outlines / 10 unique models)**: `LISN_MAIN` (175×125), `ISN_T4` (100×145), `ISN_T8` (145×100), `BMS_ISN` (80×55), `Limiter2_1/2` (38×55 ×2), `150_50_LPad_x2` (45×60), `OSL_StarJig` (90×55), `IEC100_Term` (65×100, incl. 20 dB ×2 candidate space), **`CoilJig` (75×40, S2)**, and **`CTRL_1/2/3` (60×45 ×3, moved to common 2L PCB)**. Excludes injection kit from baseline (optional add-on expands Panel 2 to `363 × 323 mm`, +11,900 mm², +$48.57 direct parts).
   - **Panel 1 (late-Dec send, 4L 1 oz, `245 × 194 mm` ≤ 254×194, 11 outlines / 10 unique models)**: `Balun2P` (80×55), `SOLT_100R` (80×55), `Preamp_GALI74` (90×60, Option 1 USB+Boost+2×HF3), `H20-1`/`H10-1`/`H05-1`/`E-1` (115×72 group), `ProbeCalLine` (65×100), `CombGen` (55×75, USB+buttons+mux+ECL), and **nested `Ruler_L1/L2` (45×45 L-shape ×2, 4.24 mm separation, P4)**.
   - Panel qty clarified: **4 boards total per panel = 1 assembled + 3 bare** (confirm 10-model panel limit & panel-delivery rules with vendor). Dropping `ISN_T8` shrinks Panel 2 to `294 × 298 mm` (or `287 × 298 mm` with `CTRL_3`).
+- **P2** (GPT 6.2 sol xhigh via CLI): Completed `ai/bom_v2.csv` (81 rows, 516 pcs, **$757.11 USD** net parts, verified via `temp/P2/verify_bom_v2.py`), `ai/work/P2.md`, and Korean vendor RFQ `ai/work/P2_rfq.txt`:
+  - **v1 discrepancy reconciled**: `$694.71 − $676.67 = $18.04` (`BOM-60` SMA 41ea `$4.20` vs `$3.76`).
+  - **Baseline VAT-incl KRW estimate** (full spec, excl. injection kit, incl. T8 + Preamp Opt.1 + 100% 1206 + CoilJig + L-rulers + CTRL on P2): low 2,843,308 / **mid 3,720,968** (+20,968 over 3.7M target, +279,032 below 4.0M cap) / high 4,622,132.
+  - **Quote options in `P2_rfq.txt`**:
+    - **Option A** (+injection kit, P2 → 363×323 mm, 16 units/13 models): $805.68, mid **3,895,724원**.
+    - **Option B** (−ISN T8, P2 → 294×298 mm): $669.93, mid **3,431,567원** (−CTRL_3 too: 3,390,913원; defers I1 1 GbE).
+    - **Option C** (SMT outsource + in-house THT/SMA soldering, full spec kept): $757.11, mid **3,406,918원** (−314,050원 vs turnkey).
+  - Preamp USB Opt.1 vs Opt.2 Δ recalculated with 1206 choke/bead = **+$12.35 USD** (~24,268원 VAT incl).
+  - **Gate R1 reached**: `P2` + `P3` complete. **Do NOT assign H1–H3 until 민서 approves R1.**

@@ -36,11 +36,11 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P4 | Design numbers table (draft for owner approval) | – | `design/design.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress |
+| P2 | BOM v2 + RFQ | G1, G2, G3, P3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v1; v2 pending P2) |
-| D4 | 3D usage guide | – | `doc/reports/emc-bench-guide-3d/` | Opus xhigh (CLI) | in_progress |
+| D3 | BOM page | – (v1 now, v2 after P2) | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (v2 update) |
+| D4 | 3D usage guide (expanded: product 3D + SVG schematics + 6 step scenes; initial sample first) | – | `doc/reports/emc-bench-guide-3d/` | Opus + GPT + Gemini (parallel sample) | in_progress (sample: LISN + ISN T4) |
 | H1 | LISN schematic + layout | P4, R1 | `hw/lisn/` | GPT | todo |
 | H2 | ISN T4 + 2-wire ISN schematic + layout | P4, R1 | `hw/isn/` | GPT | todo |
 | H3 | Limiter, L-pads, OSL jig, IEC 100 Ω term, coil jig (Panel 2 fixtures) | P4, R1 | `hw/fixtures/` | GPT | todo |
@@ -97,9 +97,7 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
   - Its data comes from `flow-data.js` (`window.FLOW = {...}`), which the orchestrator maintains.
 - D2: schedule from STATE §8, showing who does what each day, with the panel-2-first proposal clearly marked as a proposal.
 - D3: BOM page with a version history that grows over time (v1, v2, …), the current table filterable by board group, and flags for rows that must change or need checking.
-- D4: interactive three.js scenes (vendored, no CDN) for 4 uses: LISN power-line test, ISN Ethernet test, near-field probe scan, comb self-check.
-  - Each scene: realistic boards and cables on a metal reference plate, a step list beside it, and part names on hover.
-  - It is a usage guide, not the final hardware.
+- D4: expanded interactive three.js guide (vendored, no CDN) with (1) 제품별 3D 보기 (8 products, P3 board sizes, frameless PCB with bottom copper ground, 4 corner M3 holes, edge connectors on metal plate, hover side panel without floating labels, click functional block → zoom + inline SVG schematic), (2) 쓰는 법 단계 보기 (6 scenes, step 1→N camera + cable/connector highlight, Step 1 always "시험 대상을 끈 채로 바탕 노이즈 측정"), (3) top notice "형태 예시입니다. 최종 설계 아님" + KiCad 3D export swap hook (`hw/`). Initial sample first: LISN + ISN T4.
 
 ## Claude review gates (the owner calls Claude)
 
