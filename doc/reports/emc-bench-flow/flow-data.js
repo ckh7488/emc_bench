@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 18:39",
+  updatedAt: "2026-12-11 19:00",
   currentStage: 2,
   stages: [
     {
@@ -203,11 +203,11 @@ window.FLOW = {
     },
     {
       task: "2차 검토 조건부 통과 후속: LISN EUT 단자→탭(≤5/10 mm) 및 탭→T1(≤2 mm) 대칭 수정",
-      owner: "GPT 6.2 sol xhigh",
+      owner: "GPT 6.2 + Gemini 실행기",
       due: "2026-12-15",
-      state: "진행 중",
+      state: "완료 (R3 준비)",
       stage: "layout",
-      detail: "설계 수치표 정정(P4-rev6) 완료. R3 거버 전 유일한 기판 수정 1건(C10/C11을 J3 핀 ≤5 mm 배치, J4 ≤10 mm, EUT_NEG 우회 루프 삭제, RF_LINE_P/N·HYB_A/B 각 ≤2 mm 정합) 진행 중"
+      detail: "J3→C10/C11 3.91/4.85 mm(≤5 mm), J4→C10/C11 5.75/9.81 mm(≤10 mm), EUT_NEG 우회 루프 삭제(5 µH 동박 손실 1.089→1.007 W 개선), RF_LINE_P/N Δ0.972 mm·HYB_A/B Δ0.710 mm·P/N Δ0.586 mm(모두 ≤2 mm), KiCad ERC·DRC·미연결·패리티 0건 및 34/34 대칭 검사 통과"
     },
     {
       task: "2차 검토 반영: 공통 2층 제어 보드(CTRL_1/2, 16핀 헤더) 신규 설계 및 통합 이더넷 16핀 정합",
@@ -285,9 +285,9 @@ window.FLOW = {
     {
       id: "2차 검토",
       when: "전원선 노이즈 측정기 회로 완료 뒤",
-      status: "조건부 통과 (2026-12-11 · R3 전 EUT 탭 대칭 1건 수정 중)",
+      status: "조건부 통과 · R3 전 수정 1건 완료 (최종 확인 대기)",
       stage: "layout",
-      target: "가운데 마디 1.7 pF 미만·1 kΩ 댐핑·5모드·16핀 일치·1 oz 발열 통과 완료. R3 전 EUT 단자→탭(≤5/10 mm) 및 RF_LINE/HYB(≤2 mm) 대칭 수정 1건 마무리 중"
+      target: "가운데 마디 1.7 pF 미만·1 kΩ 댐핑·5모드·16핀 일치·1 oz 발열 통과 및 EUT 단자→탭(≤5/10 mm)·RF_LINE/HYB(≤2 mm) 대칭 수정까지 완료. 3차 검토(판넬 2 합판·거버) 착수 승인 및 공통 제어 보드 EMC 검토 확인 대기"
     },
     {
       id: "3차 검토",
@@ -304,6 +304,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 19:00",
+      title: "전원선 측정기(H1) Claude R2 후속 수정 완료 (EUT 단자→탭·RF 경로 대칭 34/34 통과 · ERC/DRC 0건)",
+      actor: "GPT 6.2 + Gemini 실행기",
+      detail: "C10/C11을 J3 바나나 핀 바로 옆(3.912/4.853 mm ≤5 mm)에 대칭 배치하고 J4 나사 단자를 인접 배치(5.751/9.813 mm ≤10 mm)했으며, EUT_NEG 원형 우회 루프를 삭제해 5 µH 1 oz 동박 손실을 1.089 W→1.007 W로 줄임. RF_LINE_P/N(18.522/19.494 mm, Δ0.972 mm), HYB_A/B(22.964/22.254 mm, Δ0.710 mm), P/N(16.192/16.777 mm, Δ0.586 mm) 모두 2 mm 이하 정합 및 KiCad ERC·DRC·미연결·패리티 0건을 독립 검증함."
+    },
     {
       time: "2026-12-11 18:39",
       title: "승인 설계 수치표 Claude R2 정정 규칙 반영 완료 (P4-rev6)",
