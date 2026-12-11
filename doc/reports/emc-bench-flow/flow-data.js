@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 19:02",
+  updatedAt: "2026-12-11 19:34",
   currentStage: 2,
   stages: [
     {
@@ -266,6 +266,14 @@ window.FLOW = {
       detail: "5종 모두 KiCad ERC·DRC 0건 및 Claude 독립 검토 통과(거버 발송 전 실크 겹침 정리, 기준판 스페이서 15 mm 이상 규칙 반영)"
     },
     {
+      task: "숨은 부품 포함 회로 시뮬레이션 검증 (LISN · 통합 ISN · 2선 ISN · 수동 지그 5종)",
+      owner: "GPT 6.2 + Opus 5.5 + Gemini 병렬",
+      due: "2026-12-12",
+      state: "준비 완료 (V0 통과)",
+      stage: "layout",
+      detail: "KiCad 내장 ngspice 실행기(tools/run_ngspice.py)와 PCB 기생 추출기(tools/pcb_parasitics.py, 10 mm 금속 기준판·10 mm 초과 배선 인덕턴스 포함) 구축 및 검증 완료. 4개 보드군(V1~V4) 병렬 시뮬레이션 착수 예정"
+    },
+    {
       task: "크레인 시험 노이즈원 방향(PC·전원 측 vs 센서 측) 결정 및 월요일 견적 발송",
       owner: "민서",
       due: "2026-12-14 오전",
@@ -304,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 19:34",
+      title: "숨은 부품 포함 검증 공통 도구(V0: ngspice 실행기·PCB 기생 추출기) 구축·검증 완료",
+      actor: "Gemini 실행기 · 오케스트레이터",
+      detail: "KiCad 10.0 내장 ngspice-45.2 실행기(tools/run_ngspice.py, 해석 오차 1.7e-9 이내·결합 인덕터 검증 완료)와 저장된 PCB에서 같은 층·반대층 접지 및 아래 10 mm 금속 기준판 용량과 10 mm 초과 배선 직렬 인덕턴스를 자동 계산하는 추출기(tools/pcb_parasitics.py)를 완성하고 LISN·ISN·BMS_ISN에서 독립 검증함."
+    },
     {
       time: "2026-12-11 19:02",
       title: "3차원 사용 안내 LISN 실물 GLB 재내보내기 및 오프라인 검증 완료 — R2 최종 확인·R3 착수·R4 검토 대기",

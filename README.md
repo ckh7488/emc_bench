@@ -16,6 +16,8 @@ In-house EMC pre-compliance bench, built entirely as PCBs. Measuring instrument:
 | `doc/` | owner-facing pages in ATLAS style; rules in `doc/STYLE.md` | reference |
 | `temp/` | AI scratch space; git-ignored, owner deletes it at any time | none |
 | `hw/{lisn,isn,probe,comb,fixtures}` | schematics and layouts | output |
+| `sim/{lisn,isn_t8,bms_isn,fixtures}` | parasitic-extracted ngspice netlists (`.cir`) | output |
+| `tools/` | reusable scripts (3D GLB export, ngspice runner, PCB parasitic extractor) | tool |
 | `fw/` | shared USB firmware | output |
 | `sw/` | LibreVNA automation (later) | output |
 | `test/` | real measurement results | output |
