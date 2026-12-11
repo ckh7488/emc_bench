@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>d:\emc_bench\hw\ctrl\ctrl_common\ctrl_common.kicad_sch</source>
-    <date>2026-12-11T17:26:58</date>
+    <source>D:\emc_bench\hw\ctrl\ctrl_common\ctrl_common.kicad_sch</source>
+    <date>2026-12-11T21:17:16</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -686,17 +686,20 @@
       </units>
     </comp>
     <comp ref="J2">
-      <value>J_CTRL_2x08</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</footprint>
+      <value>61201621621</value>
+      <footprint>Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical</footprint>
+      <description>Wurth Elektronik WR-BHD 2x08 2.54mm Keyed Box Header</description>
       <fields>
-        <field name="MPN">61301621121</field>
+        <field name="DigiKey">732-2095-ND</field>
+        <field name="MPN">61201621621</field>
         <field name="BOM_ID">BOM-68</field>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</field>
+        <field name="Footprint">Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
-        <field name="Description"/>
+        <field name="Description">Wurth Elektronik WR-BHD 2x08 2.54mm Keyed Box Header</field>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_02x08_Odd_Even" description="Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="MPN" value="61301621121"/>
+      <property name="DigiKey" value="732-2095-ND"/>
+      <property name="MPN" value="61201621621"/>
       <property name="BOM_ID" value="BOM-68"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="ctrl_common.kicad_sch"/>

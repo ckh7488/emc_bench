@@ -343,3 +343,53 @@
 | 6b | 동층 이종네트 최소 간격 (>= 0.15 mm) | 0.250 mm | >= 0.15 mm | **PASS** | B.Cu J3.2(/DUT_P2) <-> GND_zone |
 | 6c | 비존 구리-외곽(Edge.Cuts) 최소 이격 (>= 0.25 mm) | 0.250 mm | >= 0.25 mm | **PASS** | F.Cu J2.1(/DUT_P2) |
 | 6d | 판넬 분리 방식 vs 엣지 커넥터 간섭 | milling+mousebite \| 감지 엣지커넥터: left:['J1'], right:['J2'] | V-cut 금지(엣지<0.5mm), SMA 변 탭 금지 | **PASS** | 탭 허용변: ['bottom', 'top'] |
+
+---
+
+## 첫 제작 기본 검사
+
+- **기준**: `[Claude 추가 지시 — 2026-12-11]` 항목 A1(능동·극성 부품 핀 배치 대조), A3(`spec` 필수 실크 문구 확인), C6(지그 5종 GND 패드 연결 민서 확정 기록).
+- **자동 파싱 검증 근거**: `temp/H3-basic/audit_h3_basic.py`, `temp/H3-basic/check_d3_pcb.py`, `temp/H3-basic/audit_results.json`, `kicad-cli` 10.0.0 신규 추출 넷리스트(`temp/H3-basic/*.net.xml`, `temp/V4/limiter2.net.xml`과 날짜 제외 100% 일치), 공식 데이터시트(`Nexperia BAV99-Q / BAV99_SER`, `Vishay BAS70-04-G3-08` Doc 86403, `onsemi NUP2114/D` Rev. 4 PDF 실물 확인 `temp/H3-basic/nup2114_onsemi.pdf`).
+
+### A1. 능동·극성 부품 핀 배치 대조 (`Limiter2` 전수 + 타 4종 수동 전용 확인)
+
+`Limiter2`의 능동·반도체 부품 3종(`D1`, `D2`, `D3`) 전수 핀 대조 표:
+
+| 부품 | 핀 | 회로도 기호 | 풋프린트 패드 | 데이터시트 기능 | 대조 결과 |
+|---|---|---|---|---|---|
+| `D1` (`BAV99-QR`, BOM-37, Nexperia, SOT-23) | 1 | `Diode:BAV99` Pin 1 (기호 화살표: D1 애노드 / 숨김 문자열 메타데이터 `K`, 네트 `GND`) | `Package_TO_SOT_SMD:SOT-23` Pad 1 `(-0.9375, -0.95)`, 보드 `(12.062, 26.55)`, 네트 `GND` | `A1` (Diode 1 Anode, JEDEC TO-236AB Pin 1) | **일치 (PASS)** *(참고: KiCad 기본 `Diode:BAV99` 숨김 핀이름 `K/A/K` 오기 존재, 기호 화살표·핀번호·패드·네트는 100% 일치)* |
+| `D1` (`BAV99-QR`, BOM-37, Nexperia, SOT-23) | 2 | `Diode:BAV99` Pin 2 (기호 화살표: D2 캐소드 / 숨김 문자열 메타데이터 `A`, 네트 `GND`) | `Package_TO_SOT_SMD:SOT-23` Pad 2 `(-0.9375, +0.95)`, 보드 `(12.062, 28.45)`, 네트 `GND` | `K2` (Diode 2 Cathode, JEDEC TO-236AB Pin 2) | **일치 (PASS)** |
+| `D1` (`BAV99-QR`, BOM-37, Nexperia, SOT-23) | 3 | `Diode:BAV99` Pin 3 (기호 화살표: 직렬 공통 `K1/A2` / 숨김 문자열 메타데이터 `K`, 네트 `/RF_CLAMP`) | `Package_TO_SOT_SMD:SOT-23` Pad 3 `(+0.9375, 0.00)`, 보드 `(13.938, 27.50)`, 네트 `/RF_CLAMP` | `K1, A2` (Common Cathode 1 / Anode 2, JEDEC TO-236AB Pin 3) | **일치 (PASS)** |
+| `D2` (`BAS70-04-G3-08`, BOM-38, Vishay, SOT-23) | 1 | `fixtures_local:BAS70_04_Dual_Schottky` Pin 1 (`A1`, 네트 `GND`) | `Package_TO_SOT_SMD:SOT-23` Pad 1 `(-0.9375, -0.95)` @180°, 보드 `(25.438, 29.45)`, 네트 `GND` | `A1` (Diode 1 Anode, Dual Series SOT-23 Pin 1) | **일치 (PASS)** |
+| `D2` (`BAS70-04-G3-08`, BOM-38, Vishay, SOT-23) | 2 | `fixtures_local:BAS70_04_Dual_Schottky` Pin 2 (`K2`, 네트 `GND`) | `Package_TO_SOT_SMD:SOT-23` Pad 2 `(-0.9375, +0.95)` @180°, 보드 `(25.438, 27.55)`, 네트 `GND` | `K2` (Diode 2 Cathode, Dual Series SOT-23 Pin 2) | **일치 (PASS)** |
+| `D2` (`BAS70-04-G3-08`, BOM-38, Vishay, SOT-23) | 3 | `fixtures_local:BAS70_04_Dual_Schottky` Pin 3 (`COM`, 네트 `/RF_CLAMP`) | `Package_TO_SOT_SMD:SOT-23` Pad 3 `(+0.9375, 0.00)` @180°, 보드 `(23.562, 28.50)`, 네트 `/RF_CLAMP` | `K1, A2` (Common Cathode 1 / Anode 2, Dual Series SOT-23 Pin 3) | **일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 1 | `fixtures_local:NUP2114UCMR6T1G` Pin 1 (`IO1`, 네트 `/RF_CLAMP`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 1 `(-1.1375, -0.95)`, 보드 `(17.863, 28.05)`, 네트 `/RF_CLAMP` | `I/O` (Data Line 1, onsemi `NUP2114/D` Rev. 4 p.1 TSOP-6) | **일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 2 | `fixtures_local:NUP2114UCMR6T1G` Pin 2 (`VN`, 네트 `GND`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 2 `(-1.1375, 0.00)`, 보드 `(17.863, 29.00)`, 네트 `GND` | `VN` (Negative Rail / GND, `NUP2114/D` p.1 TSOP-6) | **일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 3 | `fixtures_local:NUP2114UCMR6T1G` Pin 3 (`NC`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 3 `(-1.1375, +0.95)`, 보드 `(17.863, 29.95)`, 미연결 | `NC` (No Connection, `NUP2114/D` p.1 TSOP-6) | **일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 4 | `fixtures_local:NUP2114UCMR6T1G` Pin 4 (`IO2`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 4 `(+1.1375, +0.95)`, 보드 `(20.137, 29.95)`, 미연결 | `NC` (No Connection, `NUP2114/D` p.1 TSOP-6) | **기호명 스왑 주의 (PCB 동박 무영향)**: 기호 `IO2` vs 데이터시트 `NC`이나 PCB Pad 4·6 모두 미연결(open)로 전기·거버 오류 0건 |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 5 | `fixtures_local:NUP2114UCMR6T1G` Pin 5 (`VP`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 5 `(+1.1375, 0.00)`, 보드 `(20.137, 29.00)`, 미연결 | `VP` (Positive Rail / 내부 Zener 캐소드, 미연결 양방향 클램프 허용) | **일치 (PASS)** |
+| `D3` (`NUP2114UCMR6T1G`, BOM-39, onsemi, TSOP-6) | 6 | `fixtures_local:NUP2114UCMR6T1G` Pin 6 (`NC`, `no_connect`) | `Package_TO_SOT_SMD:TSOT-23-6` Pad 6 `(+1.1375, -0.95)`, 보드 `(20.137, 28.05)`, 미연결 | `I/O` (Data Line 2, `NUP2114/D` p.1 TSOP-6) | **기호명 스왑 주의 (PCB 동박 무영향)**: 기호 `NC` vs 데이터시트 `I/O`이나 미사용 2번 채널·PCB Pad 6 미연결(open)로 전기·거버 오류 0건 |
+
+- **`Limiter2` 나머지 20개 부품**: 모두 수동·무극성 확인 — `GDT1`(`2053-09-SM-RPLF` 양방향 SMD GDT), `C1`/`C2`(`0.1 µF 250 V C0G` 무극성 MLCC 1812), `R1`–`R11`(2512 2 W 저항), `J1`/`J2`(엣지 SMA), `H1`–`H4`(M3 GND 마운팅홀). 또한 `D1`/`D2`/`D3` 모두 `F.SilkS` Pin 1 삼각 마커 및 `F.Fab` Pin 1 챔퍼가 Pad 1에 정합함.
+- **타 Panel 2 지그 4종 수동·무극성 전용 확인 (능동·극성 부품 0건)**:
+  - `iec100_term` (29부품): 2512 저항 ×14, 1206 저항 ×1(`R15`), 무극성 1812 C0G 캡 ×1(`C1`), 엣지 SMA ×8(`J1`–`J8`), 1×2 핀헤더 ×1(`J9`), M3 마운팅홀 ×4(`H1`–`H4`).
+  - `lpad_150_50` (16부품): 2512 저항 ×4, 1206 저항 ×4, 엣지 SMA ×4(`J1`–`J4`), M3 마운팅홀 ×4(`H1`–`H4`).
+  - `osl_starjig` (28부품): 2512 저항 ×4, 1206 저항 ×7, 엣지 SMA ×6, 실드 RJ45 ×1(`J4`), 바나나 잭 페어 ×1(`J1`), 1×2 핀헤더 ×5, M3 마운팅홀 ×4(`H1`–`H4`).
+  - `coil_jig` (14부품): 1206 0.1% 저항 ×2(`R1`, `R2`), 엣지 SMA ×2(`J1`, `J2`), DUT 크래들 ×1(`J3`), 1포트 교정 패드 ×5(`TP5`–`TP9`), M3 마운팅홀 ×4(`H1`–`H4`).
+
+### A3. `spec` 필수 실크 문구 확인 (지그 5종 전수)
+
+- **`Limiter2` 필수 경고 실크 (`hw/fixtures/limiter2/limiter2.kicad_pcb`) — PASS**:
+  - `F.SilkS`: `"증폭기 직결 금지"` — 좌표 `(19.0, 4.2)` mm, 회전 `0°`, 크기 `1.3 × 1.3 mm`, 선폭 `0.26 mm`, bold (`temp/H3/limiter2_top.svg` 벡터 렌더링 확인).
+  - `B.SilkS`: `"증폭기 직결 금지"` — 좌표 `(19.0, 5.5)` mm, 회전 `0°`, 크기 `1.6 × 1.6 mm`, 선폭 `0.32 mm`, bold, mirror.
+  - 병기 안전·사용 경고: `F.SilkS` `"NO DIRECT AMP"` `(19.0, 51.2)` mm (`1.1 × 1.1 mm`), `F.SilkS` `"IN v"` `(11.0, 2.2)` / `"OUT v"` `(11.0, 52.8)`, `B.SilkS` `"9dB + CLAMP | USE 40dB FIRST"` `(19.0, 32.0)` mm (`0.95 × 0.95 mm`, mirror).
+- **타 4종 지그 안전·정격·사용 실크 확인**:
+  - `iec100_term`: `F.SilkS` `"ATTEN-A 20dB 2W (S1: CASCADE A+B = 40dB)"` `(32.5, 7.0)`, `"ATTEN-B 20dB 2W (EITHER CAN GO FIRST)"` `(32.5, 36.2)`, `"SHIELD WALL (>40dB ISOLATION)"` `(32.5, 32.5)`, `"50R 4W DUMMY"` `(14.0, 64.2)`, `"DC BLOCK 250V C0G (0.1uF)"` `(32.5, 84.2)`; `B.SilkS` `"2x120R|| / 249R (or 240R) / 2x120R|| | Max 2W CW"` `(32.5, 50.0)`.
+  - `lpad_150_50`: `F.SilkS` `"150R"` `(7.5, 14.0 / 36.0)`, `"50R"` `(38.0, 14.0 / 36.0)`, `"PAD-A | IL 9.98dB"` `(22.5, 8.2)`, `"PAD-B | IL 9.98dB"` `(22.5, 32.5)`.
+  - `osl_starjig`: `F.SilkS` `"LISN BANANA OSL"` `(23.0, 5.8)`, `"50R  150R  SHRT"` `(24.0, 33.0)`, `"ISN RJ45 CM (8P SHORT)"` `(23.0, 38.5)`, `"STAR 17.4R (-6.1dB)"` `(73.0, 8.0)`, `"SUM"` / `"OUT_A"` / `"OUT_B"`.
+  - `coil_jig`: `F.SilkS` `"CoilJig Rev1 75x40 (S2: 2.5uH +-10%, SRF>=120MHz)"` `(37.5, 2.2)`, `"OPEN"` / `"SHRT"` / `"50R(0.1%)"` / `"THRU (50R)"`, `"30mm"` `(37.5, 16.5)`.
+
+### C6. 지그 5종 GND 패드 연결 (민서 확정 기록)
+
+- **확정 사항**: 지그 5종(Limiter2, IEC100_Term, LPad, OSL_StarJig, CoilJig) GND 패드 연결은 현행 유지(전부 통째 연결, 스포크 변경 없음). 민서가 열풍기 예열로 L-패드 지그부터 직접 손납땜.
+- **PCB 자동 확인 결과**: 5종 보드 전량 `F.Cu` (`connect_pads yes`, clearance `0.3 mm`) 및 `B.Cu` (`connect_pads yes`, clearance `0.25 mm`) GND 존 모두 통째(solid) 연결 유지 중이며 `hw/fixtures/` 무변경 확정.

@@ -1,0 +1,194 @@
+LISN_MAIN 60 V EUT Step Turn-On Transient into 50 Ohm LibreVNA (with BAV99-QR Limiter)
+* Standalone ASCII ngspice transient netlist for H1-basic Item B5.
+* Models EUT step turn-on (0 -> Vstep, rise time tr) through C10/C11 (100 nF C0G),
+* K_LINE1 / K_PM1 (G6K-2F-RF-DC5), T1 / T2 (TT1-6-KK81+), K3 / K4 / K_OUT1 (1462051-2 HF3),
+* R19-R31 matching/attenuation network, and D13 (Nexperia BAV99-QR dual diode limiter)
+* into J5 (50 Ohm LibreVNA input, direct and with 40 dB IEC100_Term attenuator).
+*
+* Run standalone:
+*   python -B tools/run_ngspice.py sim/lisn/lisn_transient_60v.cir
+*
+* Note: All floating nodes include 1G DC return paths; coupled inductors use k < 1.0.
+
+.param vstep=60.0 trise=10n tdelay=100n
+.param c10val=100n l10=1.0n r10=0.015
+.param ron_rf=0.05 g6open=0.15p hfopen=0.10p rfg=0.4p rfpin=1.5n
+* TT1-6-KK81+ model consistent with sim/lisn/lisn_l3_modes_min.cir
+.param kh=0.99998240716 lh=497.36357218u cww=1.0p twr=0.45 tcself=0.6p
+.param bavl=0.4n bavr=0.2
+
+* Official Nexperia BAV99 / BAV99-QR SPICE diode parameters (Rev. 22/2020 + datasheet trr<=4ns)
+* IFSM ratings (Nexperia BAV99-Q): 4.0 A @ 1 us, 1.0 A @ 1 ms, 0.5 A @ 1 s
+.model D_BAV99_QR D(IS=3.2e-9 N=1.85 RS=1.6 CJO=0.6p VJ=0.7 M=0.33 TT=4.0n BV=128 IBV=50u EG=1.1 XTI=3)
+
+.subckt BAV99_LIMITER rf_node gnd isense_p isense_n
+* D13 wiring in LISN_MAIN: pin 1 (A1) = GND, pin 2 (K2) = GND, pin 3 (K1/A2) = RF_OUT
+* Anti-parallel clamping diodes across RF_OUT to GND with SOT-23 lead L and trace R
+Llead rf_node n_int {bavl}
+Rlead n_int n_junc {bavr}
+* Forward diode (clamps positive RF_OUT): pin 3 (A2) -> pin 2 (K2 = GND)
+Dpos n_junc n_pos_ret D_BAV99_QR
+* Reverse diode (clamps negative RF_OUT): pin 1 (A1 = GND) -> pin 3 (K1)
+Dneg n_neg_ret n_junc D_BAV99_QR
+* Combine both diode currents through sense nodes (isense_p -> isense_n -> gnd)
+Rtie1 n_pos_ret isense_p 1m
+Rtie2 n_neg_ret isense_p 1m
+Rtie3 isense_n gnd 1m
+.ends BAV99_LIMITER
+
+.subckt CAP_COUPLING a b
+Lesl a n1 {l10}
+Resr n1 n2 {r10}
+Ccap n2 b {c10val}
+Rleak a b 1G
+.ends CAP_COUPLING
+
+.subckt RELAY_SPDT com nc no g params: on=0 coff=0.15p
+Lcom com xc {rfpin}
+Lnc nc xn {rfpin}
+Lno no xo {rfpin}
+Rnc xc xn {ron_rf + on*(1G - ron_rf)}
+Rno xc xo {ron_rf + (1 - on)*(1G - ron_rf)}
+Cnc xc xn {coff}
+Cno xc xo {coff}
+Cgcom xc g {rfg}
+Cgnc xn g {rfg}
+Cgno xo g {rfg}
+.ends RELAY_SPDT
+
+.subckt TT1_KK81 p4 p5 p6 p3 p2 p1
+* Mini-Circuits TT1-6-KK81+ Config. B:
+* Primary: pin 4 (Dot), pin 5 (CT), pin 6; Secondary: pin 3 (Dot), pin 2 (CT), pin 1
+R4 p4 i4 {twr/2}
+Lpa i4 p5 {lh}
+Lpb p5 i6 {lh}
+R6 i6 p6 {twr/2}
+R3 p3 i3 {twr/2}
+Lsa i3 p2 {lh}
+Lsb p2 i1 {lh}
+R1 i1 p1 {twr/2}
+Cww_a p4 p3 {cww/2}
+Cww_b p6 p1 {cww/2}
+Cself_p p4 p6 {tcself}
+Cself_s p3 p1 {tcself}
+Rcore p4 p6 10k
+Rdc_p p5 0 1G
+Rdc_s p2 0 1G
+Kpa_pb Lpa Lpb {kh}
+Kpa_sa Lpa Lsa {kh}
+Kpa_sb Lpa Lsb {kh}
+Kpb_sa Lpb Lsa {kh}
+Kpb_sb Lpb Lsb {kh}
+Ksa_sb Lsa Lsb {kh}
+.ends TT1_KK81
+
+.subckt ATTEN_40DB_50R in out g
+* Two cascaded 20 dB 50-Ohm Pi pads (40.00 dB total, Z0 = 50.00 Ohm)
+* 20 dB Pi pad: Rshunt = 50*(10+1)/(10-1) = 61.111 Ohm, Rser = 50*(100-1)/(2*10) = 247.5 Ohm
+R1 in g 61.111
+R2 in mid 247.5
+R3 mid g 30.556
+R4 mid out 247.5
+R5 out g 61.111
+.ends ATTEN_40DB_50R
+
+.subckt LISN_RF_CHAIN eut_p eut_n j5_out id13_p id13_n params: line=0 neg=0 cm=0 dm=0
+* Coupling capacitors C10, C11 (100 nF / 100 V C0G)
+XC10 eut_p rf_line_p CAP_COUPLING
+XC11 eut_n rf_line_n CAP_COUPLING
+Rdc_lp rf_line_p 0 1G
+Rdc_ln rf_line_n 0 1G
+
+* K_LINE1 (G6K-2F-RF-DC5 DPDT): NC -> HYB_A/B, NO -> P/N
+XK_LINE_A rf_line_p hyb_a p_node 0 RELAY_SPDT on={line} coff={g6open}
+XK_LINE_B rf_line_n hyb_b n_node 0 RELAY_SPDT on={line} coff={g6open}
+
+* Hybrid path: T1 + T2 (TT1-6-KK81+), R19-R24, K3, K4
+XT1 hyb_a rf_cm_ct hyb_b rf_dm_100 t1_nc2 0 TT1_KK81
+XT2 rf_cm_ct 0 t2_nc6 rf_cm_100 t2_nc2 0 TT1_KK81
+Rdc_t1nc t1_nc2 0 1G
+Rdc_t2nc6 t2_nc6 0 1G
+Rdc_t2nc2 t2_nc2 0 1G
+
+R19 rf_cm_100 rf_cm 71.5
+R20 rf_cm 0 71.5
+R21 rf_term_cm 0 49.9
+R22 rf_dm_100 rf_dm 71.5
+R23 rf_dm 0 71.5
+R24 rf_term_dm 0 49.9
+
+XK3 rf_cm rf_term_cm hyb_bus 0 RELAY_SPDT on={cm} coff={hfopen}
+XK4 rf_dm rf_term_dm hyb_bus 0 RELAY_SPDT on={dm} coff={hfopen}
+
+* Direct path: K_PM1 (G6K-2F-RF-DC5 DPDT) + R30/R31 (49.9 Ohm terminations)
+XK_PM_A p_node direct_bus rf_term_p 0 RELAY_SPDT on={neg} coff={g6open}
+XK_PM_B n_node rf_term_n direct_bus 0 RELAY_SPDT on={neg} coff={g6open}
+R30 rf_term_p 0 49.9
+R31 rf_term_n 0 49.9
+
+* K_OUT1 (1462051-2 HF3 SPDT): NC -> HYB_BUS, NO -> DIRECT_BUS
+XK_OUT rf_bus hyb_bus direct_bus 0 RELAY_SPDT on={line} coff={hfopen}
+Rdc_hb hyb_bus 0 1G
+Rdc_db direct_bus 0 1G
+
+* Output matching/attenuation pad (R25-R29) + D13 (BAV99-QR) limiter -> J5
+R25 rf_bus rf_pad_in 24.9
+R26 rf_pad_in 0 49.9
+R27 rf_pad_in 0 221
+R28 rf_pad_in j5_out 23.7
+R29 j5_out 0 221
+XD13 j5_out 0 id13_p id13_n BAV99_LIMITER
+.ends LISN_RF_CHAIN
+
+* EUT step excitation (0 -> Vstep on EUT_POS, 0 V on EUT_NEG; plus common-mode dual-line source)
+* Source impedance 0.5 Ohm + 10 nH realistic bench wiring/switch inductance
+Vstep_pos src_pos_raw 0 PULSE(0 {vstep} {tdelay} {trise} {trise} 100u 200u)
+Rsrc_p src_pos_raw src_pos_r 0.5
+Lsrc_p src_pos_r eut_pos 10n
+Rgnd_n eut_neg 0 0.5
+
+* Full common-mode source (both EUT_POS and EUT_NEG step 0 -> Vstep simultaneously)
+Vstep_cm src_cm_raw 0 PULSE(0 {vstep} {tdelay} {trise} {trise} 100u 200u)
+Rsrc_cm src_cm_raw src_cm_r 0.5
+Lsrc_cm src_cm_r eut_cm 10n
+
+* Instance 1: +line mode (direct 50 Ohm LibreVNA)
+X_PLUS eut_pos eut_neg v_j5_plus d13_p_plus d13_n_plus LISN_RF_CHAIN line=1 neg=0 cm=0 dm=0
+Vd13_plus d13_p_plus d13_n_plus 0
+Rload_plus v_j5_plus 0 50
+
+* Instance 2: -line mode with EUT_NEG step (direct 50 Ohm LibreVNA)
+X_MINUS eut_neg eut_pos v_j5_minus d13_p_minus d13_n_minus LISN_RF_CHAIN line=1 neg=1 cm=0 dm=0
+Vd13_minus d13_p_minus d13_n_minus 0
+Rload_minus v_j5_minus 0 50
+
+* Instance 3: DM mode (direct 50 Ohm LibreVNA)
+X_DM eut_pos eut_neg v_j5_dm d13_p_dm d13_n_dm LISN_RF_CHAIN line=0 neg=0 cm=0 dm=1
+Vd13_dm d13_p_dm d13_n_dm 0
+Rload_dm v_j5_dm 0 50
+
+* Instance 4: CM mode with single-line EUT_POS step (Vcm = Vstep/2, direct 50 Ohm)
+X_CM1 eut_pos eut_neg v_j5_cm1 d13_p_cm1 d13_n_cm1 LISN_RF_CHAIN line=0 neg=0 cm=1 dm=0
+Vd13_cm1 d13_p_cm1 d13_n_cm1 0
+Rload_cm1 v_j5_cm1 0 50
+
+* Instance 5: CM mode with both lines stepping (Vcm = Vstep, direct 50 Ohm)
+X_CM2 eut_cm eut_cm v_j5_cm2 d13_p_cm2 d13_n_cm2 LISN_RF_CHAIN line=0 neg=0 cm=1 dm=0
+Vd13_cm2 d13_p_cm2 d13_n_cm2 0
+Rload_cm2 v_j5_cm2 0 50
+
+* Instance 6: U4 unpowered mode (all relays OFF, direct 50 Ohm)
+X_U4 eut_pos eut_neg v_j5_u4 d13_p_u4 d13_n_u4 LISN_RF_CHAIN line=0 neg=0 cm=0 dm=0
+Vd13_u4 d13_p_u4 d13_n_u4 0
+Rload_u4 v_j5_u4 0 50
+
+* Instance 7: +line mode WITH 40 dB IEC100_Term attenuator -> 50 Ohm LibreVNA
+X_PLUS40 eut_pos eut_neg v_j5_plus40_in d13_p_plus40 d13_n_plus40 LISN_RF_CHAIN line=1 neg=0 cm=0 dm=0
+Vd13_plus40 d13_p_plus40 d13_n_plus40 0
+XATT40 v_j5_plus40_in v_vna_plus40 0 ATTEN_40DB_50R
+Rload_plus40 v_vna_plus40 0 50
+
+.options reltol=1e-4 abstol=1e-11 vntol=1e-6 method=gear maxord=2
+.save v(eut_pos) v(eut_cm) v(v_j5_plus) v(v_j5_minus) v(v_j5_dm) v(v_j5_cm1) v(v_j5_cm2) v(v_j5_u4) v(v_vna_plus40) i(vd13_plus) i(vd13_minus) i(vd13_dm) i(vd13_cm1) i(vd13_cm2) i(vd13_u4) i(vd13_plus40)
+.tran 2n 40u 0 20n uic
+.end

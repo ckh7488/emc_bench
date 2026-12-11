@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>D:\emc_bench\hw\lisn\lisn_main.kicad_sch</source>
-    <date>2026-12-11T20:21:51</date>
+    <source>d:\emc_bench\hw\lisn\lisn_main.kicad_sch</source>
+    <date>2026-12-11T21:35:30</date>
     <tool>Eeschema 10.0.0</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -491,16 +491,16 @@
     <comp ref="D4">
       <value>12 V VGS</value>
       <footprint>Diode_SMD:D_SOD-323</footprint>
-      <description>Zener diode</description>
+      <description>Zener diode 12 V 200 mW +/-5% SOD-323</description>
       <fields>
-        <field name="MPN">DDZ9699T-7</field>
+        <field name="MPN">DDZ9699S-7</field>
         <field name="BOM ID">ADD</field>
         <field name="Footprint">Diode_SMD:D_SOD-323</field>
         <field name="Datasheet"/>
-        <field name="Description">Zener diode</field>
+        <field name="Description">Zener diode 12 V 200 mW +/-5% SOD-323</field>
       </fields>
       <libsource lib="Device" part="D_Zener" description="Zener diode"/>
-      <property name="MPN" value="DDZ9699T-7"/>
+      <property name="MPN" value="DDZ9699S-7"/>
       <property name="BOM ID" value="ADD"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="lisn_main.kicad_sch"/>
@@ -1140,18 +1140,20 @@
       </units>
     </comp>
     <comp ref="J_CTRL1">
-      <value>J_CTRL 2x8</value>
-      <footprint>Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</footprint>
+      <value>61201621621</value>
+      <footprint>Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical</footprint>
       <description>Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
       <fields>
-        <field name="MPN">61301621121</field>
+        <field name="MPN">61201621621</field>
+        <field name="DigiKey">732-2095-ND</field>
         <field name="BOM ID">BOM-68</field>
-        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical</field>
+        <field name="Footprint">Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description">Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_02x08_Odd_Even" description="Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="MPN" value="61301621121"/>
+      <property name="MPN" value="61201621621"/>
+      <property name="DigiKey" value="732-2095-ND"/>
       <property name="BOM ID" value="BOM-68"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="lisn_main.kicad_sch"/>

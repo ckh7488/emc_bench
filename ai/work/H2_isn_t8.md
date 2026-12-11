@@ -1,6 +1,33 @@
 STATUS: done
 
-## 결과 요약
+## 첫 제작 기본 검사 및 수정 완료 (2026-12-11, `H2-A-basic` / `H2-A-fix`)
+
+**→ Item A1(`L1–L4` `744272222` 치명적 핀아웃 불일치 적발·수정 완료), Item A2(`J9` 키드 박스 헤더 `61201621621` 교체 및 `C9` 코트야드 보정), Item A3(`"PoE 금지"` 양측 실크 확인)을 모두 완료하고 KiCad 10 ERC 0/0, DRC 0/0/0/0, `vcheck.py` 항목 6 PASS 및 `--check-signoff` EXIT 0을 달성했습니다.** 상세 전수 대조표와 16/16 핀 표는 [V-Check 보고서](H2_isn_t8_vcheck.md) `## 첫 제작 기본 검사`에 수록했습니다.
+
+1. **Item A1 — `L1–L4` (`744272222`, Würth Elektronik `WE-SL5` 2.2 mH CMC) 핀아웃 수정 및 전 부품 검증 PASS:**
+   - **적발 원인:** `WE-SL5` (`744272xxx`, 10.0 × 8.7 × 6.5 mm) 공식 데이터시트(KiCad MR `!4446` / Issue `#2711` / 커밋 `82029cb4`, 원문 도면 `temp/H2-A-basic/wesl5_img2.png`)의 실제 권선은 **권선 ① `1(•)–2` (`7.62 mm`)**, **권선 ② `4(•)–3` (`7.62 mm`)**, 권선 간 절연 `1–4`·`2–3` (`6.22 mm`, 1000 VAC)이나, 기존 회로도 기호(`isn_t8_local:744272222`)와 PCB `90°` 배치가 `WE-SL5 HC` (`744273xxx`)의 `1–4 / 2–3` 핀배열을 오적용해 실장 시 4쌍 모두 차동쌍 단락 및 EUT–AE 개방이 발생하는 상태였습니다.
+   - **수정 적용:**
+     - `hw/isn/isn_t8/isn_t8_local.kicad_sym` 및 `isn_t8.kicad_sch` 내장 `744272222` 기호를 **`1(•)—2`**, **`4(•)—3`**(EUT 측 극성 도트 명시)으로 수정하고 `L1–L4`를 **`Pin 1(•)=/Pn+`, `Pin 2=/AE_Pn+`, `Pin 4(•)=/Pn-`, `Pin 3=/AE_Pn-`** 으로 정합.
+     - `hw/isn/isn_t8/isn_t8.kicad_pcb`에서 `L1–L4`를 **`90.0° → 0.0°`** 로 회전(EUT `y=96.7 mm`, AE `y=104.3 mm`, 남북 직선 흐름·교차 0건)하고 `L1–L4` 및 `R49–R56` 우회 트랙을 좌우 완전 대칭(`ΔL = 0.00 mm`, `ΔC = 0.000 pF`)으로 재배선.
+     - `hw/isn/isn_t8_local.pretty/744272222.kicad_mod` 및 PCB 내장 `L1–L4`의 잘못된 `F.SilkS` 1번 핀 L마크(`y=+2.15..+5.25`)를 `F.Fab` 모따기와 일치하는 **Pad 1 측(`y=-2.15..-5.25`)** 으로 보정.
+   - **타 전 부품 전수 대조 PASS:** `K1–K4` (`IM03GR`, TE `108-98001` & KiCad `Relay:IM03`: 1=`+`, 8=`−`, 2/3/4=NC1/COM1/NO1, 7/6/5=NC2/COM2/NO2), `K5–K6` (`G6K-2F-RF-DC5`, Omron p.4 Top View: 1=`+`, 8=`−`, 2/3/4=NC1/COM1/NO1, `SH` 2탭=`/GND`), `D1` (`S1B-13-F`, `DS16003`: Pad 1=`K`/`+5V_VBUS`, Pad 2=`A`/`RLY_3`; 타 극성 소자 없음), `J1–J8` (`RJHSE5380` 개구부 방향·T568 페어·실드 분리/접지 및 `1984633`·`1729128`), `J10` (`142-0701-851`), `C9` 전수 일치 확인.
+2. **Item A2 — `J9` 키드 박스 헤더 (`61201621621`) 교체 및 `C9` 코트야드 정합:**
+   - `hw/isn/isn_t8/isn_t8.kicad_sch`·`isn_t8.kicad_pcb`·`isn_t8_local.kicad_sym`의 `J9`를 KiCad 10 기본 **`Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`** (Value/MPN=`61201621621`, DigiKey=`732-2095-ND`)로 교체, 위치 `(151.0, 66.0, rot=-90°)` 유지(`F.CrtYd` `x ∈ [127.62, 156.60], y ∈ [62.32, 72.22]`), `J_CTRL` 실크 텍스트 `y=61.8 → 60.8` 미세 이동으로 실크 겹침 0건 확보.
+   - `C9`를 `(158.8, 71.0)` → **`(159.1, 71.0)`** (`+0.30 mm`), 전용 GND 비아를 `(161.55, 71.0)` → **`(161.85, 71.0)`** 로 이동해 `J9–C9` 코트야드 간격 **0.20 mm** 및 `C9.2` 패드 끝–GND 비아 중심 거리 **0.70 mm (`≤ 1.0 mm`)** 유지.
+   - `hw/ctrl/ctrl_common/ctrl_common.net.xml` `CTRL J2` (`61201621621`)와 **16/16 핀 1:1 정합** 및 홀수 핀 측 키 노치 방향 일치(표준 스트레이트 1:1 IDC 리본 케이블 직결) 확인.
+3. **Item A3 — `F.SilkS` `"PoE 금지"` 양측 확인 PASS:**
+   - EUT 측 `(48.0, 47.8, 0.0)` mm, AE 측 `(48.0, 112.0, 0.0)` mm 양쪽 모두 존재 확인.
+4. **최종 자동 검증 결과 (`H2-A-fix`):**
+   - `kicad-cli sch export netlist --format kicadxml`: **EXIT 0**
+   - `kicad-cli sch erc --format json --exit-code-violations`: **오류 0, 경고 0 (EXIT 0)**
+   - `kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations`: **위반 0, 미연결 0, 회로도 패리티 0 (EXIT 0)**
+   - `temp/H2-A-basic/verify_isn_t8_basic.py`: **PASS (EXIT 0)** (`Zcm=150.5 Ω`, `VDF=9.57 dB`, `VBUS=188.9/223.3 mA`, `L1–L4` `1(•)–2 / 4(•)–3`·`rot=0.0°`·1번 핀 실크, `J9` `61201621621` 16/16=`CTRL J2`, `C9` 간격 `0.20 mm`·GND 비아 `0.70 mm`, `"PoE 금지"` 양측, 최대 차동 스큐 `|ΔL|=0.0000 mm`)
+   - `tools/vcheck.py` + `tools/vcheck.py --check-signoff ai/work/H2_isn_t8_vcheck.md`: **항목 6 PASS, 항목 1–5 45/45 근거 서명 완료, EXIT 0**
+   - 실행·시각 증거: `temp/H2-A-basic/` (`apply_fix.py`, `fix_drc_warnings.py`, `verify_isn_t8_basic.py`, `verify_basic_result.json`, `erc.json`, `drc.json`, `signoffs.json`, `vcheck_out.json`, `crop_L1_L4.png`, `crop_J9_C9.png`, `crop_sch_L1_L4.png`, `crop_sch_J9.png`, `wesl5_img2.png`), `hw/isn/isn_t8/*.lck` 0건.
+
+---
+
+## 기존 결과 요약 (2026-12-11 Rev1)
 
 **→ 통합 `ISN_T8` Rev1 회로도와 145 × 100 mm, 2층 PCB를 작성했습니다.** Panel 2 업체 SMT·THT 실장용입니다. EUT·AE 맞은편 가장자리에 각 `RJHSE5380`, `1984633` 2개, `1729128` 1개를 배치했습니다. 모서리 4곳의 M3 접지 홀은 드릴 Ø3.2 mm, 동박 Ø6.5 mm입니다. 양쪽 `PoE 금지` 한글과 보드명을 F.SilkS 출력에서 확인했습니다. [회로도](../../hw/isn/isn_t8/isn_t8.kicad_sch), [PCB](../../hw/isn/isn_t8/isn_t8.kicad_pcb), [KiCad 프로젝트](../../hw/isn/isn_t8/isn_t8.kicad_pro), [XML 넷리스트](../../hw/isn/isn_t8/isn_t8.net.xml)
 
