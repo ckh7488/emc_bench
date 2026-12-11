@@ -8,27 +8,45 @@
 * Parasitic Sources:
 *   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
 *   L1 (ACT1210-101-2P-TL00): L_CM=100uH, DCR=1.0 Ohm, L_leak=0.10uH (k=0.99950),
-*                  C_w_cm=1.2pF (0.60pF/w, SRF~14.5MHz), R_p_cm=6.0k (12k/w), C_diff=1.0pF
 *   L2 (744272222 WE-SL5)   : L_CM=2.2mH, DCR=0.20 Ohm, L_leak=100nH (k=0.999977),
-*                  C_w_cm=0.72pF (0.36pF/w, single-pole f0~4.00MHz), R_p_cm=10k (20k/w), C_diff=5.0pF
 *   C1, C2 (GRM31C5C2A104JA01L): 100nF C0G, ESL=1.0nH, ESR=15mOhm (datasheet)
 *   C3 (GRM31CR72A105MA01L)    : 1.0uF X7R (0V DC bias), ESL=1.0nH, ESR=15mOhm (datasheet)
 *   R1..R4 (RG3216P-4020-B-T1) : 402 Ohm 0.1%, C_p=0.05pF, L_s=0.6nH (est min)
 *   J1, J2 (1729128)           : L_pin=4.0nH, C_gnd=0.5pF, C_diff=0.3pF (est min)
 *   J3 (142-0701-851 SMA)      : L_pin=0.5nH, C_launch=0.2pF (est min)
 *
-* L2 model references and scope:
-*   https://www.we-online.com/components/products/datasheet/744272222.pdf (Wurth rev 007.000, p.1)
-*   Typical common-mode impedance: 7.5 kOhm at 2.5 MHz, 4 kOhm at 10 MHz, 400 Ohm at 100 MHz.
-*   Legacy distributor data listed 7.5 kOhm at 4 MHz. For the paired port, L_CM~2.2 mH,
-*   C_CM=2*C_w and R_p,CM=R_p,w/2. Engineering sweep C_w=0.36..0.8 pF and
-*   R_p,w=10..20 kOhm brackets the historical resonance and 7.5 kOhm peak magnitude.
-*   This single-pole winding model does not fit the current full manufacturer curve.
-*   Confirm the part/revision on the bench with a VNA; board copper and L1 stay as before.
+* Wurth 744272222 rev 007.000 typical |Zcm|: 7.5 kOhm at 2.5 MHz,
+* 4 kOhm at 10 MHz, 400 Ohm at 100 MHz. Two-section passive relaxation fit.
+* https://www.we-online.com/components/products/datasheet/744272222.pdf
+* 2.2 mH +/-40%; sweep 1.32 and 3.08 mH. BMS PCB unchanged.
 *
 * Re-run commands:
 *   python -B tools/run_ngspice.py sim/bms_isn/bms_isn_cm_min.cir
 *   ngspice -b sim/bms_isn/bms_isn_cm_min.cir
+
+.param choke_lw=2.2m choke_ld=50.6n
+.subckt cm_choke_2m2 p_in n_in p_out n_out params: lw={choke_lw}
+* WE-SL5 rev 007.000. The two series RL sections are magnetically coupled.
+* 2.2 mH at 100 kHz +/-40%; fit typical |Zcm| at 2.5, 10 and 100 MHz.
+* Combined common-mode capacitance 3.97883721 pF. Differential leakage is a model range.
+* https://www.we-online.com/components/products/datasheet/744272222.pdf
+R_dcp p_in p_i 0.20
+R_dcn n_in n_i 0.20
+C_d1 p_in n_in 2.50p
+C_d2 p_out n_out 2.50p
+L_ap p_i p_m {0.0444366783*lw}
+L_an n_i n_m {0.0444366783*lw}
+K_a L_ap L_an {1-choke_ld/lw}
+L_bp p_m p_out {0.9555633217*lw}
+L_bn n_m n_out {0.9555633217*lw}
+K_b L_bp L_bn {1-choke_ld/lw}
+R_ap p_i p_m 7599.68026
+R_an n_i n_m 7599.68026
+R_bp p_m p_out 12581.87444
+R_bn n_m n_out 12581.87444
+C_wp p_in p_out 1.989418605p
+C_wn n_in n_out 1.989418605p
+.ends cm_choke_2m2
 
 .subckt cap_1206 n1 n2 cval=100n esr=15m esl=1.0n
 R_esr n1 m1 {esr}
@@ -133,8 +151,6 @@ C_j3_l rf_j3 gnd 0.20p
 L_j3_p rf_j3 rf_ext 0.50n
 
 * --- L1: TDK ACT1210-101-2P-TL00 (100uH CM choke, MIN corner) ---
-* L_CM=100uH, DCR=1.0 Ohm/w, L_leak=0.10uH -> k=0.99950
-* C_w_cm=1.2pF (0.60pF/w), R_p_cm=6.0k (12k/w), C_diff=1.0pF (0.5pF each end)
 R_l1h_dc eut_h_l1 l1h_i 1.0
 L_l1h l1h_i mid_h_l1 100u
 R_l1l_dc eut_l_l1 l1l_i 1.0
@@ -160,19 +176,7 @@ L_midl mid_l_m mid_l_l2 8.67n
 C_midl_2 mid_l_l2 gnd 1.319p
 
 * --- L2: Wurth WE-SL5 744272222 (2.2mH CM choke, MIN corner) ---
-* L_CM=2.2mH, DCR=0.20 Ohm/w, L_leak=100nH -> k=0.999977
-* C_w_cm=0.72pF (0.36pF/w, single-pole f0~4.00MHz), R_p_cm=10k (20k/w), C_diff=5.0pF (2.5pF each end)
-R_l2h_dc mid_h_l2 l2h_i 0.20
-L_l2h l2h_i ae_h_l2 2.2m
-R_l2l_dc mid_l_l2 l2l_i 0.20
-L_l2l l2l_i ae_l_l2 2.2m
-K_l2 L_l2h L_l2l 0.999977
-C_l2h_w mid_h_l2 ae_h_l2 0.36p
-C_l2l_w mid_l_l2 ae_l_l2 0.36p
-R_l2h_p mid_h_l2 ae_h_l2 20k
-R_l2l_p mid_l_l2 ae_l_l2 20k
-C_l2_d1 mid_h_l2 mid_l_l2 2.50p
-C_l2_d2 ae_h_l2 ae_l_l2 2.50p
+X_l2 mid_h_l2 mid_l_l2 ae_h_l2 ae_l_l2 cm_choke_2m2
 
 * --- /AE_H & /AE_L PCB traces (L2->J2: 15.37mm 9.68nH; total 28.61mm incl DNP stub) ---
 * PCB C_total: /AE_H = 2.829pF, /AE_L = 2.927pF

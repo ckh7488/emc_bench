@@ -3,7 +3,7 @@ window.GUIDE3D_BOARD_STATUS = {
   updatedAt: "2026-12-12",
   panel2: {
     status: "판넬 검토 대기",
-    items: "분리 탭, 스텐실, 부품 좌표표(CPL), 최종 이더넷 측정기"
+    items: "분리 탭, 스텐실, 부품 좌표표, 이중 초크 이더넷 측정기"
   },
   modelLabels: {
     kicad: "KiCad 실물",
@@ -19,7 +19,7 @@ window.GUIDE3D_BOARD_STATUS = {
     "isn-t8": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "보드 R3 통과 당시 모델 (744272222 1-2/4-3 수정·EUT 킵아웃·L5 120 nH). 80 MHz 확장안을 비교했고 후속 제작판 확정을 보류했습니다."
+      note: "개별 보드 R3 당시 모형입니다. 이중 초크 후속판은 0.15–30 MHz 공통모드 계산을 통과했고, 100M·1GbE 오류 수 확인 전까지 제작 판정을 보류합니다."
     },
     "bms-isn": {
       status: "Claude 검토 통과",

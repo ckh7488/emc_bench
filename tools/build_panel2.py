@@ -21,15 +21,17 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import json
 import math
 import os
 import re
-import shutil
 import subprocess
+import tempfile
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
@@ -42,11 +44,15 @@ PACKAGE_STATUS = {
     "R3": "판넬 패키지 검토 대기",
     "R3-A": "A안 내부 보관본 · 제작 발송 보류",
     "R3-B": "B안 비교본 · 전기 검증 중 · 제작 발송 보류",
+    "R3-C": "이중 초크 검토용 · 제작 발송 보류",
     "R3-final": "판넬 패키지 검토 대기",
 }
 
 PANEL_W = 304.0
 PANEL_H = 295.0
+MOUSEBITE_COPPER_CLEARANCE_MM = 0.5
+MOUSEBITE_KEEPOUT_MARGIN_MM = 0.05
+ASSEMBLY_UNITS = ("LISN_MAIN", "ISN_T8", "BMS_ISN", "CTRL_1", "CTRL_2")
 RAIL_LR = 8.0
 RAIL_TB = 5.0
 
@@ -173,6 +179,42 @@ TABS = [
     ("COIL_LHUB",   "H", 242.0,  57.4, 245.0,  63.0, ("R",)),
     ("COIL_R1",     "H", 285.0,  63.2, 288.0,  68.8, ("L",)),
     ("COIL_R2",     "H", 285.0, 104.2, 288.0, 109.8, ("L",)),
+]
+
+# The second choke row extends the ISN toward the passive boards. The five
+# active boards retain their anchor points; the passive group leaves a 3 mm gap.
+WIDE_ISN_POSITIONS = {
+    "Limiter2_1": (208, 129),
+    "Limiter2_2": (238, 66),
+    "150_50_LPad_x2": (190, 66),
+    "IEC100_Term": (208, 187),
+    "OSL_StarJig": (197, 8),
+    "CoilJig": (249, 107),
+}
+WIDE_ISN_RIBS = [
+    *SOLID_RAILS_AND_RIBS[:4],
+    ("RIB_A", 189, 5, 194, 63),
+    SOLID_RAILS_AND_RIBS[5],
+    ("RIB_COIL", 292, 107, 296, 182),
+]
+WIDE_ISN_TABS = [
+    *(tab for tab in TABS if tab[0].startswith(("LISN_", "BMS_", "ISN_L", "CTRL"))
+      and tab[0] != "LISN_R2"),
+    ("LPAD_TOP",   "V", 190.2,  63, 195.8,  66, ("B",)),
+    ("LPAD_ISN",   "V", 197.2, 126, 202.8, 136, ("T", "B")),
+    ("OSL_TOP_1",  "V", 211.2,   5, 216.8,   8, ("B",)),
+    ("OSL_TOP_2",  "V", 225.2,   5, 230.8,   8, ("B",)),
+    ("OSL_LIM2_1", "V", 245.2,  63, 250.8,  66, ("T", "B")),
+    ("OSL_LIM2_2", "V", 252.2,  63, 257.8,  66, ("T", "B")),
+    ("ISN_LIM1_1", "H", 205,  145.2, 208, 150.8, ("L", "R")),
+    ("ISN_LIM1_2", "H", 205,  166.2, 208, 171.8, ("L", "R")),
+    ("LIM1_COIL1", "H", 246,  142.2, 249, 147.8, ("L", "R")),
+    ("LIM1_COIL2", "H", 246,  160.2, 249, 165.8, ("L", "R")),
+    ("COIL_R_1",   "H", 289,  131.2, 292, 136.8, ("L",)),
+    ("COIL_R_2",   "H", 289,  158.2, 292, 163.8, ("L",)),
+    ("IEC_B_1",    "V", 216.2, 287, 221.8, 290, ("T",)),
+    ("IEC_B_2",    "V", 235.2, 287, 240.8, 290, ("T",)),
+    ("IEC_B_3",    "V", 254.2, 287, 259.8, 290, ("T",)),
 ]
 
 # Canonical MPN -> BOM_ID map for the 5 left-zone active boards (matching ai/bom_v2.csv + BOM-97)
@@ -616,6 +658,56 @@ def mousebite_holes_for_tab(tab) -> list[tuple[str, float, float, float]]:
     return holes
 
 
+def mousebite_keepouts(holes):
+    from shapely.geometry import MultiPoint
+
+    rows = defaultdict(list)
+    for name, x, y, diameter in holes:
+        rows[name].append((x, y, diameter))
+    for name, points in rows.items():
+        # Each tab may have a drill row on both sides. Exclude the copper
+        # around both rows, including the web between adjacent perforations.
+        radius = max(p[2] / 2 for p in points) + MOUSEBITE_COPPER_CLEARANCE_MM + MOUSEBITE_KEEPOUT_MARGIN_MM
+        polygon = MultiPoint([p[:2] for p in points]).convex_hull.buffer(radius, quad_segs=16)
+        yield [
+            "zone", ["layers", quote("F.Cu"), quote("B.Cu")],
+            ["uuid", quote(det_uuid(f"keepout:{name}"))], ["name", quote(f"Mousebite {name}")],
+            ["hatch", "edge", "0.5"], ["connect_pads", ["clearance", "0"]],
+            ["min_thickness", "0.25"], ["filled_areas_thickness", "no"],
+            ["keepout", ["tracks", "allowed"], ["vias", "allowed"], ["pads", "allowed"],
+             ["copperpour", "not_allowed"], ["footprints", "allowed"]],
+            ["fill", ["thermal_gap", "0.3"], ["thermal_bridge_width", "0.3"]],
+            ["polygon", ["pts", *[["xy", fmt_num(x), fmt_num(y)] for x, y in list(polygon.exterior.coords)[:-1]]]],
+        ]
+
+
+def verify_mousebite_copper(pcb_path: Path, holes) -> dict[str, float]:
+    from shapely import STRtree
+    from shapely.geometry import Point
+    from pcb_parasitics import load_kicad_pcb
+
+    pcb = load_kicad_pcb(pcb_path)
+    minima = {}
+    for layer in ("F.Cu", "B.Cu"):
+        copper = pcb.gnd_pours[layer][:]
+        for (pour_layer, _), polygons in pcb.other_pours.items():
+            if pour_layer == layer:
+                copper.extend(polygons)
+        copper.extend(pad.geom for pad in pcb.pads if layer in pad.layers)
+        copper.extend(via.geom for via in pcb.vias if layer in via.layers)
+        copper.extend(trace.line.buffer(trace.width / 2, quad_segs=16)
+                      for trace in pcb.traces if trace.layer == layer)
+        index = STRtree(copper)
+        minimum, name, x, y = min(
+            (center.distance(copper[index.nearest(center)]) - dia / 2, name, x, y)
+            for name, x, y, dia in holes for center in (Point(x, y),)
+        )
+        if minimum < MOUSEBITE_COPPER_CLEARANCE_MM - 1e-6:
+            raise ValueError(f"{layer} mousebite {name} ({x:g}, {y:g}): copper clearance {minimum:.3f} mm")
+        minima[layer] = minimum
+    return minima
+
+
 def make_gr_line(x1, y1, x2, y2, layer, width, uid_key, stroke_type="solid"):
     return [
         "gr_line",
@@ -642,6 +734,92 @@ def make_gr_text(text, x, y, angle, layer, size, thickness, uid_key, justify=Non
         ["uuid", quote(det_uuid(uid_key))],
         eff,
     ]
+
+
+def add_assembly_marks(elements, unit: str, refs: set[str]):
+    """Mark actual pad 1 centres on the F.Fab plot, using the transformed footprints."""
+    marks = []
+    for fp in elements:
+        raw_ref = next((p[2] for p in find_children(fp, "property") if unquote(p[1]) == "Reference"), None)
+        if raw_ref is None:
+            continue
+        ref = unquote(raw_ref)
+        if ref not in refs or not ref.startswith(("D", "J", "K", "L", "Q", "T", "U")):
+            continue
+        pads = find_children(fp, "pad")
+        pin = next((p for p in pads if unquote(p[1]) == "1"), None)
+        if pin is None:
+            continue
+        at = find_child(fp, "at")
+        pad_at = find_child(pin, "at")
+        theta = math.radians(float(at[3]) if len(at) > 3 else 0.0)
+        fx, fy = map(float, at[1:3])
+        cos_theta, sin_theta = math.cos(theta), math.sin(theta)
+
+        def board_point(x, y):
+            return (fx + x*cos_theta + y*sin_theta, fy - x*sin_theta + y*cos_theta)
+
+        x, y = board_point(*map(float, pad_at[1:3]))
+        radius = max(0.24, min(float(v) for v in find_child(pin, "size")[1:3]) * 0.28)
+        marks.append([
+            "gr_circle", ["center", fmt_num(x), fmt_num(y)], ["end", fmt_num(x+radius), fmt_num(y)],
+            ["stroke", ["width", "0.15"], ["type", "solid"]], ["fill", "none"], ["layer", quote("F.Fab")],
+            ["uuid", quote(det_uuid(f"assembly:{unit}:{ref}:pin1"))],
+        ])
+        if "IDC-Header_2x08_P2.54mm_Vertical" in fp[1]:
+            cutout = set()
+            for line in find_children(fp, "fp_line"):
+                if unquote(find_child(line, "layer")[1]) not in ("F.Fab", "F.SilkS"):
+                    continue
+                a, b = (tuple(map(float, find_child(line, end)[1:3])) for end in ("start", "end"))
+                if 4 <= a[1] <= 14 and a[1] == b[1] and min(a[0], b[0]) < -2.5 and max(a[0], b[0]) < -1:
+                    cutout.update((a, b))
+            if not cutout:
+                raise ValueError(f"Missing box header key in {unit}:{ref}")
+            x = min(p[0] for p in cutout)
+            y = (min(p[1] for p in cutout)+max(p[1] for p in cutout))/2
+            target = board_point(x-.15, y)
+            for i, (dx, dy) in enumerate(((-2.1, 0), (-.65, -.45), (-.65, .45))):
+                marks.append(make_gr_line(*board_point(x+dx,y+dy), *target, "F.Fab", .18,
+                                          f"assembly:{unit}:{ref}:key:{i}"))
+    return marks
+
+
+def export_assembly_drawing(path: Path, header, units, footprints, placements, revision: str):
+    drawing = copy.deepcopy(header)
+    for _, name, _, x, y, w, h, _, side in units:
+        if side != "LEFT":
+            continue
+        drawing.extend(fp for fp in footprints[name] if "142-0701" not in fp[1] and "SMA_Johnson" not in fp[1])
+        for i, (a, b) in enumerate(zip(((x,y), (x+w,y), (x+w,y+h), (x,y+h)),
+                                     ((x+w,y), (x+w,y+h), (x,y+h), (x,y)))):
+            drawing.append(make_gr_line(*a, *b, "Edge.Cuts", 0.15, f"assembly:{name}:edge:{i}"))
+        drawing.append(make_gr_text(name, x+1.5, y+2.5, 0, "F.Fab", 1.5, 0.18,
+                                    f"assembly:{name}:label", justify="left"))
+        refs = {row["RefDes"] for row in placements if row["Unit"] == name}
+        drawing.extend(add_assembly_marks(footprints[name], name, refs))
+
+    notes = (
+        f"EMC BENCH | PANEL 2 {revision}",
+        "TOP ASSEMBLY / F.Fab + F.Silkscreen",
+        "Small ring inside pad = pin 1.",
+        "Diode band on silk or fab = cathode.",
+        "LISN D1 is a bidirectional TVS.",
+        "LISN D12/D13: BAV99 pin 1 = A1.",
+        "Box header: arrow points to key notch.",
+        "J_CTRL1 (LISN), J9 (ISN), J2 (both CTRLs).",
+        "Edge SMA J5/J10/J3: ship loose.",
+        "See the applicable BOM and placement list.",
+    )
+    for i, note in enumerate(notes):
+        drawing.append(make_gr_text(note, 211, 24+i*4.5, 0, "F.Fab", 1.5, .18,
+                                    f"assembly:note:{i}", justify="left"))
+    with tempfile.TemporaryDirectory(prefix="panel2-assembly-", dir=path.parent) as staging:
+        drawing_pcb = Path(staging) / "assembly.kicad_pcb"
+        drawing_pcb.write_text(serialize_sexp(drawing) + "\n", encoding="utf-8")
+        run_cli(["pcb", "export", "pdf", "--mode-single", "--layers", "F.Fab,F.Silkscreen,Edge.Cuts",
+                 "--sketch-pads-on-fab-layers", "--hide-DNP-footprints-on-fab-layers",
+                 "--exclude-value", "--black-and-white", "--scale", "0", "--output", str(path), str(drawing_pcb)])
 
 
 def make_tooling_hole_fp(ref, x, y, drill):
@@ -746,6 +924,49 @@ def load_bom_v2_descriptions(bom_path: Path) -> dict[str, dict]:
     return info
 
 
+def write_placements(path: Path, rows: list[dict]):
+    with path.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.DictWriter(output, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def placement_quantity(row: dict) -> int:
+    return 2 if row["Unit"] == "LISN_MAIN" and row["RefDes"] == "F1" else 1
+
+
+def write_assembly_bom(path: Path, rows: list[dict], bom_info: dict):
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row["BOM_ID"], row["MPN"], row["MountType"]].append(row)
+
+    fields = ["BOM_ID", "MPN", "Description", "Package_Footprint", "MountType", "Qty",
+              "CPL_Sites", "Board_Breakdown", "Designators"]
+    with path.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.DictWriter(output, fieldnames=fields)
+        writer.writeheader()
+        for (bom_id, mpn, mount_type), placements in sorted(grouped.items()):
+            units = Counter()
+            designators = []
+            for row in placements:
+                quantity = placement_quantity(row)
+                units[row["Unit"]] += quantity
+                suffix = " (x2 clips)" if quantity == 2 else ""
+                designators.append(f"{row['Unit']}:{row['RefDes']}{suffix}")
+            sample = placements[0]
+            writer.writerow({
+                "BOM_ID": bom_id,
+                "MPN": mpn,
+                "Description": bom_info.get(bom_id, {}).get("description", sample["Value"]),
+                "Package_Footprint": sample["Footprint"],
+                "MountType": mount_type,
+                "Qty": sum(units.values()),
+                "CPL_Sites": len(placements),
+                "Board_Breakdown": "; ".join(f"{unit}:{qty}" for unit, qty in units.items()),
+                "Designators": ", ".join(designators),
+            })
+
+
 def canonicalize_left_part(bname: str, ref: str, val: str, raw_mpn: str, raw_bom: str, fp_name: str, pad_types: set[str]):
     mpn = raw_mpn.strip()
     bom = raw_bom.strip()
@@ -815,7 +1036,7 @@ def is_excluded_component(ref: str, val: str, mpn: str, bom: str, fp_name: str, 
 # ---------------------------------------------------------------------------
 
 def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: list[tuple[str, float, float, float]],
-                          units: list[tuple], revision: str, n_cpl: int, n_bom_parts: int, l6: str):
+                          units: list[tuple], ribs, tabs, revision: str, n_cpl: int, n_bom_parts: int, l6: str):
     # Scale: 4 px per mm -> 304*4 = 1216 px wide + margins -> 1520 x 1400 viewBox
     sc = 3.5
     ox, oy = 70.0, 95.0
@@ -841,21 +1062,17 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         f'<rect x="0" y="0" width="{svg_w}" height="{svg_h}" fill="#ffffff"/>',
         # Header
         f'<text x="40" y="34" class="title">EMC_BENCH PANEL 2 {revision} — CAM Fabrication &amp; Depaneling Drawing (304.00 × 295.00 mm)</text>',
-        '<text x="40" y="54" class="sub">2-Layer FR-4 1.6 mm | 1 oz (35 µm) Cu | Green Mask / White Silk | V-CUT 금지 · Ø2.0 mm 밀링 + 마우스바이트(Ø0.5 mm, P0.8 mm) | 좌측 5보드(x&lt;194 mm)만 SMT/THT · 우측 6보드 베어(스텐실 개구 없음)</text>',
+        '<text x="40" y="54" class="sub">2-Layer FR-4 1.6 mm | 1 oz (35 µm) Cu | V-CUT 금지 · Ø2.0 mm 밀링 + 마우스바이트 | 파랑 5보드 실장 · 녹색 6보드 베어</text>',
+        '<text x="40" y="70" class="sub">표기 좌표는 각 보드 왼쪽 아래 · 판넬 왼쪽 아래 원점 · X 오른쪽 +, Y 위쪽 + · 회전 반시계 +</text>',
     ]
 
     # Outer panel frame fill (light green FR-4 tint)
     lines.append(f'<rect x="{tx(0):.1f}" y="{ty(0):.1f}" width="{PANEL_W*sc:.1f}" height="{PANEL_H*sc:.1f}" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>')
 
     # Rails & Ribs
-    for rname, x1, y1, x2, y2 in SOLID_RAILS_AND_RIBS:
+    for rname, x1, y1, x2, y2 in ribs:
         col = "#cbd5e1" if rname.startswith("RAIL") else "#e2e8f0"
         lines.append(f'<rect x="{tx(x1):.1f}" y="{ty(y1):.1f}" width="{(x2-x1)*sc:.1f}" height="{(y2-y1)*sc:.1f}" fill="{col}" stroke="#64748b" stroke-width="0.8"/>')
-
-    # Left vs Right Paste Zone Shading Band & Split Line (x=194..197)
-    lines.append(f'<rect x="{tx(194.0):.1f}" y="{ty(5.0):.1f}" width="{3.0*sc:.1f}" height="{285.0*sc:.1f}" fill="#fef08a" opacity="0.7"/>')
-    lines.append(f'<line x1="{tx(195.5):.1f}" y1="{ty(0)-18:.1f}" x2="{tx(195.5):.1f}" y2="{ty(PANEL_H)+18:.1f}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>')
-    lines.append(f'<text x="{tx(195.5):.1f}" y="{ty(0)-24:.1f}" text-anchor="middle" class="warn">PASTE SPLIT x=194–197 mm (LEFT: SMT/THT | RIGHT: NO PASTE)</text>')
 
     # 11 Boards
     for uid, uname, bname, px, py, pw, ph, rot, zone in units:
@@ -864,12 +1081,12 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         lines.append(f'<rect x="{tx(px):.1f}" y="{ty(py):.1f}" width="{pw*sc:.1f}" height="{ph*sc:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>')
         cx, cy = tx(px + pw / 2.0), ty(py + ph / 2.0)
         lines.append(f'<text x="{cx:.1f}" y="{cy-8:.1f}" text-anchor="middle" class="unit-name">{uid}: {uname}</text>')
-        lines.append(f'<text x="{cx:.1f}" y="{cy+6:.1f}" text-anchor="middle" class="unit-meta">({int(px)},{int(py)}) {int(pw)}×{int(ph)} rot={rot}°</text>')
+        lines.append(f'<text x="{cx:.1f}" y="{cy+6:.1f}" text-anchor="middle" class="unit-meta">({px:g},{PANEL_H-py-ph:g}) {pw:g}×{ph:g} rot={(-rot)%360}°</text>')
         mode_lbl = "SMT+THT" if zone == "LEFT" else "BARE (NO PASTE)"
         lines.append(f'<text x="{cx:.1f}" y="{cy+19:.1f}" text-anchor="middle" class="unit-meta">{mode_lbl}</text>')
 
     # Tabs (orange bridges)
-    for tname, orient, x1, y1, x2, y2, mb_edges in TABS:
+    for tname, orient, x1, y1, x2, y2, mb_edges in tabs:
         lines.append(f'<rect x="{tx(x1):.1f}" y="{ty(y1):.1f}" width="{(x2-x1)*sc:.1f}" height="{(y2-y1)*sc:.1f}" fill="#fb923c" stroke="#9a3412" stroke-width="0.8"/>')
 
     # Mousebite dots
@@ -877,8 +1094,9 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         lines.append(f'<circle cx="{tx(hx):.1f}" cy="{ty(hy):.1f}" r="1.4" fill="#1e293b"/>')
 
     # OSL_StarJig safe tab zone callout rectangles
-    lines.append(f'<rect x="{tx(207):.1f}" y="{ty(228.5):.1f}" width="{30*sc:.1f}" height="{4.5*sc:.1f}" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,2"/>')
-    lines.append(f'<rect x="{tx(232):.1f}" y="{ty(286.5):.1f}" width="{26*sc:.1f}" height="{4.5*sc:.1f}" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,2"/>')
+    _, _, _, osl_x, osl_y, _, osl_h, _, _ = next(unit for unit in units if unit[1] == "OSL_StarJig")
+    lines.append(f'<rect x="{tx(osl_x+10):.1f}" y="{ty(osl_y-3.5):.1f}" width="{30*sc:.1f}" height="{4.5*sc:.1f}" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,2"/>')
+    lines.append(f'<rect x="{tx(osl_x+35):.1f}" y="{ty(osl_y+osl_h-.5):.1f}" width="{26*sc:.1f}" height="{4.5*sc:.1f}" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,2"/>')
 
     # Edge-mount SMA red triangles/markers
     for sm in sma_markers:
@@ -921,26 +1139,26 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
         ("• 툴링홀(NPTH Ø3.2 mm ×4):", False),
         ("   (4, 12), (4, 283), (300, 12), (300, 283) mm", False),
         ("• 글로벌 피듀셜(Ø1.0 Cu / Ø2.0 Mask ×3):", False),
-        ("   (4, 28), (4, 267), (300, 38) mm [비대칭 L형]", False),
+        ("   (4, 267), (4, 28), (300, 257) mm [비대칭 L형]", False),
         ("", False),
         ("분리 가공 (V-CUT 절대 금지!)", True),
-        ("• 전 구간 Ø2.0 mm 밀링 + 마우스바이트 탭(43개)", False),
+        (f"• 전 구간 Ø2.0 mm 밀링 + 마우스바이트 탭({len(tabs)}개)", False),
         ("• 마우스바이트: NPTH Ø0.5 mm, 0.8 mm 피치 (4~6홀)", False),
         ("• 빨간 원 = 엣지 마운트 SMA(142-0701-851) 위치", False),
         ("• ISN_T8 J10 변 탭 0개 · SMA 이격 기준 5 mm", False),
         ("• OSL_StarJig 탭 허용 구간(녹색 점선):", False),
-        ("   상변 x=207–237 mm (탭 214, 228 mm)", False),
-        ("   하변 x=232–258 mm (탭 236, 250 mm)", False),
+        (f"   상변 x={osl_x+10:g}–{osl_x+40:g} mm", False),
+        (f"   하변 x={osl_x+35:g}–{osl_x+61:g} mm", False),
         ("", False),
         ("부분 실장 & 스텐실 규칙", True),
-        ("• 좌측 파랑 (x < 194 mm, 5보드·4종):", False),
+        ("• 좌측 파랑 (5보드·4종):", False),
         ("   LISN_MAIN, ISN_T8, BMS_ISN, CTRL_1, CTRL_2", False),
         (f"   → 좌측 {n_cpl}개 자리 / {n_bom_parts}개 부품", False),
         ("   → F1(01110501Z 퓨즈클립×2), L5(AISC-1206-R12J-T)", False),
         (f"   → L6({l6})" if l6 else "", False),
         ("   → 엣지 SMA 3개는 분판 후 실장 또는 동봉", False),
         ("   → L7~L10 공심코일/DNP/기구홀 미실장", False),
-        ("• 우측 초록 (x ≥ 197 mm, 6보드·5종):", False),
+        ("• 우측 초록 (6보드·5종):", False),
         ("   Limiter2×2, LPad, IEC100, OSL, CoilJig", False),
         ("   → 전량 베어! F_Paste.gtp 우측 개구 0개 확인", False),
         ("• 총 발주: 베어 판넬 4매 (1매 좌측 실장 + 3매 베어)", False),
@@ -956,8 +1174,8 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
 
     # Color swatches
     swatches = [
-        ("#dbeafe", "#1d4ed8", "좌측 실장 보드 (SMT+THT, x < 194 mm)"),
-        ("#dcfce7", "#15803d", "우측 베어 보드 (NO PASTE, x ≥ 197 mm)"),
+        ("#dbeafe", "#1d4ed8", "좌측 실장 보드 (SMT+THT)"),
+        ("#dcfce7", "#15803d", "우측 베어 보드 (NO PASTE)"),
         ("#fb923c", "#9a3412", "마우스바이트 탭 (Ø0.5 mm NPTH, P0.8 mm)"),
         ("#dc2626", "#991b1b", "엣지 SMA 커넥터 (탭 금지 변)"),
     ]
@@ -975,7 +1193,8 @@ def write_fab_drawing_svg(path: Path, sma_markers: list[dict], all_mb_holes: lis
 # ---------------------------------------------------------------------------
 
 def write_readme_cam(path: Path, n_cpl: int, n_bom_parts: int, n_tabs: int, n_mb_holes: int,
-                     revision: str, unit_counts: dict[str, int], l6: str):
+                     revision: str, unit_counts: dict[str, int], l6: str, smt_sites: int,
+                     copper_clearance: dict[str, float]):
     package_status = PACKAGE_STATUS[revision]
     counts = " + ".join(f"{unit} {count}" for unit, count in unit_counts.items())
     l6_note = f"     * ISN_T8 L6      : BOM-98 {l6} 실장\n" if l6 else ""
@@ -987,33 +1206,36 @@ EMC_BENCH PANEL 2 {revision} — PCB 제작 / 부분 SMT+THT 실장 CAM 안내�
 
 1. 판넬 기본 사양
    - 판넬 외곽 치수 : 304.00 × 295.00 mm (2L 양면, 11개 유닛 / 9종 모델)
-   - 원판 / 동박    : FR-4 1.6 mm, 1 oz (35 µm) 확정 (2 oz 아님)
+   - 원판 / 동박    : FR-4 1.6 mm, 양면 1 oz (35 µm), 임피던스 관리 없음
    - 표면처리/색상  : HASL (무연) 또는 ENIG, 녹색 솔더마스크, 백색 실크스크린
    - 이송 레일      : 좌우 8.0 mm (x=0–8, 296–304 mm), 상하 5.0 mm (y=0–5, 290–295 mm)
    - 툴링홀 (NPTH)  : Ø3.2 mm × 4개 — (4, 12), (4, 283), (300, 12), (300, 283) mm
    - 글로벌 피듀셜  : Ø1.0 mm 동박 / Ø2.0 mm 마스크 개구 × 3개 (비대칭 L형)
-                      (4, 28), (4, 267), (300, 38) mm
+                      (4, 267), (4, 28), (300, 257) mm
+   - 판넬 거버·드릴·실장 좌표 공통 기준: 상면을 본 판넬 왼쪽 아래 (0,0).
+     mm, X 오른쪽 +, Y 위쪽 +. 회전은 KiCad .pos 규칙으로 상면 기준 반시계 + (0~360° 미만).
 
 2. ★ 중요 ★ 분리 가공 규칙 (V-CUT 절대 금지)
    - 전 구간 V-CUT 금지! Ø2.0 mm 라우터 밀링 + 마우스바이트 탭({n_tabs}개) 분리.
    - 마우스바이트 홀: NPTH Ø0.5 mm, 0.8 mm 피치, 총 {n_mb_holes}홀 (NPTH.drl 포함).
+   - 구멍 가장자리에서 동박까지 최소 {copper_clearance["F.Cu"]:.3f} mm (F.Cu),
+     {copper_clearance["B.Cu"]:.3f} mm (B.Cu). 요구 이격은 양면 0.50 mm입니다.
+   - 탭은 꺾지 말고 니퍼로 절단해 주세요. CTRL_1·CTRL_2의 C15(1206)가 탭에서 약 3.5 mm입니다.
    - ISN_T8 엣지 마운트 SMA J10 변에는 탭 0개. 마우스바이트 홀 ↔ SMA 패드 이격 기준은 5.0 mm입니다.
-   - OSL_StarJig (x=197–287, y=232–287 mm) 탭 허용 구간:
-     * 상변(y=232): x=207–237 mm 내 탭 2개 (x=214, 228 mm) — IEC100_Term 하변 직결
-     * 하변(y=287): x=232–258 mm 내 탭 2개 (x=236, 250 mm) — 하단 레일 직결
-     * 좌변/우변 및 상·하변 우측 SMA(J7, J12, J13) ±5 mm 구간 탭 절대 금지.
+   - OSL_StarJig의 허용 탭은 가공도에 표시했습니다. SMA 주변 금지 구간을 지켜 주세요.
 
-3. ★ 중요 ★ 부분 실장 & 스텐실 규칙 (좌/우 직선 분리: x = 194–197 mm)
+3. ★ 중요 ★ 부분 실장 & 스텐실 규칙
    - 총 제작 수량   : 베어 판넬 4매 제작
-     * 1매          : 좌측 구역(x < 194 mm) 5보드만 SMT+THT 실장, 우측 6보드는 베어 유지
+     * 1매          : 좌측 5보드만 SMT+THT 실장, 우측 6보드는 베어 유지
      * 나머지 3매   : 전체 11보드 베어 PCB 납품
    - 스텐실(F_Paste.gtp):
      * 좌측 5보드(LISN_MAIN, ISN_T8, BMS_ISN, CTRL_1, CTRL_2)만 페이스트 개구 존재.
-     * 우측 6보드(x ≥ 197 mm: Limiter2×2, 150_50_LPad_x2, IEC100_Term, OSL_StarJig, CoilJig)는
+     * 우측 6보드(Limiter2×2, 150_50_LPad_x2, IEC100_Term, OSL_StarJig, CoilJig)는
        F_Paste.gtp 내 페이스트 개구 0건 (스텐실 완전 차폐).
    - 좌측 실장 부품 수량 (panel2_cpl_vendor_left_only.csv / panel2_bom_vendor_left_only.csv):
      * 실장 좌표(CPL) : {n_cpl}개 자리 ({counts})
      * 실장 부품(BOM) : {n_bom_parts}개 부품 (LISN_MAIN F1은 01110501Z 퓨즈클립 2개 1조 실장; 0215005.MXP 퓨즈 본체는 별도 동봉)
+     * SMT만 실장하는 견적 옵션은 {n_cpl-smt_sites}개 자리를 동봉으로 옮깁니다. SMT 실장은 {smt_sites}자리입니다.
      * ISN_T8 L5      : BOM-97 AISC-1206-R12J-T (120 nH 1206 인덕터) 실장
 {l6_note}     * 제외 항목(미실장): LISN_MAIN L7~L10 공심코일(DNP), ISN_T8 R25~R32/R41~R56(DNP),
        BMS_ISN R5~R8(DNP), 전 보드 M3 기구홀(H1~H4), TP1~TP2, NT1, 우측 6개 베어 보드 전체.
@@ -1025,7 +1247,7 @@ EMC_BENCH PANEL 2 {revision} — PCB 제작 / 부분 SMT+THT 실장 CAM 안내�
        엣지 SMA 142-0701-851 본체가 기판 변에서 9.27–9.78 mm 돌출해 각각 인접 기판,
        하부 레일, 인접 기판과 겹칩니다. 합판 내 자동·수동 실장 작업에서는 세 자리를 제외해 주세요.
        판넬 상태 납품 시 세 부품을 미실장 동봉하고, 업체가 실장할 경우 해당 보드 분판 이후 진행합니다.
-       CPL의 AssemblyStep = post_depanel인 세 위치는 실장 참조용입니다.
+       세 위치는 panel2_sma_post_depanel.csv에서 AssemblyStep = post_depanel로 표시했습니다.
        SMA 케이블 결합과 공구 접근 공간은 별도로 검토합니다.
 
 4. 동봉 파일 구성
@@ -1035,12 +1257,14 @@ EMC_BENCH PANEL 2 {revision} — PCB 제작 / 부분 SMT+THT 실장 CAM 안내�
      * F_Silkscreen.gto, B_Silkscreen.gbo : 상/하면 실크스크린
      * F_Paste.gtp                    : 상면 메탈마스크(좌측 5보드 전용, 우측 0개구)
      * Edge_Cuts.gm1                  : 외곽 및 밀링 라우팅 경로 (304 × 295 mm)
-     * User_Drawings.gbr              : CAM 가공 주기 및 실장 분리선
      * PTH.drl, NPTH.drl              : 도금/비도금 드릴 (툴링홀+마우스바이트 포함)
    - panel2_cpl_vendor_left_only.csv  : 좌측 5보드 전용 판넬 전역 Pick-and-Place 좌표
    - panel2_bom_vendor_left_only.csv  : 좌측 5보드 전용 실장 BOM (CPL 1:1 일치)
+   - panel2_bom_smt_only.csv / panel2_cpl_smt_only.csv : THT 및 SMT+THT 동봉 옵션
+   - panel2_sma_post_depanel.csv     : 두 조건 공통 미실장 동봉 및 분판 후 실장 참조 3개
+   - panel2_assembly_polarity.pdf    : 좌측 5보드 극성 조립도 (F.Fab + 실크, 상면)
    - panel2_fab_drawing.svg           : CAM 가공 도면 (치수/탭/SMA/분리선 시각화)
-   - boards/<model>/                  : 9종 개별 모델별 단독 Gerber + Drill + CPL (업체 검토/참고용)
+   - boards/<model>/                  : 9종 단독 보드 참조 파일 (개별 좌표계)
 ================================================================================
 """
     path.write_text(text.strip() + "\n", encoding="utf-8")
@@ -1058,7 +1282,7 @@ def run_cli(args: list[str]):
     return res
 
 
-def export_gerbers_and_drills(pcb_path: Path, out_dir: Path, stem_prefix: str, include_user_drawings: bool = False):
+def export_gerbers_and_drills(pcb_path: Path, out_dir: Path, stem_prefix: str, *, panel_origin: bool = False):
     out_dir.mkdir(parents=True, exist_ok=True)
     # Clean directory first so no stale files remain
     for p in out_dir.iterdir():
@@ -1066,15 +1290,13 @@ def export_gerbers_and_drills(pcb_path: Path, out_dir: Path, stem_prefix: str, i
             p.unlink()
 
     layers = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,Edge.Cuts"
-    if include_user_drawings:
-        layers += ",User.Drawings"
-
     run_cli([
         "pcb", "export", "gerbers",
         "--output", str(out_dir) + os.sep,
         "--layers", layers,
         "--subtract-soldermask",
         "--precision", "6",
+        *(["--use-drill-file-origin"] if panel_origin else []),
         str(pcb_path),
     ])
 
@@ -1084,6 +1306,7 @@ def export_gerbers_and_drills(pcb_path: Path, out_dir: Path, stem_prefix: str, i
         "--format", "excellon",
         "--excellon-units", "mm",
         "--excellon-separate-th",
+        *(["--drill-origin", "plot"] if panel_origin else []),
         "--generate-map",
         "--map-format", "svg",
         "--generate-report",
@@ -1116,11 +1339,34 @@ def export_gerbers_and_drills(pcb_path: Path, out_dir: Path, stem_prefix: str, i
                 dst.unlink()
             src.rename(dst)
 
+    job_path = out_dir / f"{stem}-job.gbrjob"
+    job = json.loads(job_path.read_text(encoding="utf-8"))
+    job["GeneralSpecs"]["ImpedanceControlled"] = False
+    if panel_origin:
+        job["GeneralSpecs"]["Size"] = {"X": PANEL_W, "Y": PANEL_H}
+    for file_attributes in job["FilesAttributes"]:
+        original = file_attributes["Path"]
+        name = rename_map.get(original, original)
+        if not (out_dir / name).is_file():
+            raise ValueError(f"Missing Gerber from job file: {name}")
+        file_attributes["Path"] = name
+    job_path.write_text(json.dumps(job, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    report_path = out_dir / f"{stem_prefix}-drl_report.rpt"
+    report = report_path.read_text(encoding="utf-8")
+    for original, name in rename_map.items():
+        if original.endswith(".drl"):
+            report = report.replace(f"'{original}'", f"'{name}'")
+    for name in re.findall(r"Drill file '([^']+)'", report):
+        if not (out_dir / name).is_file():
+            raise ValueError(f"Missing drill file from report: {name}")
+    report_path.write_text(report, encoding="utf-8")
+
 
 def export_standalone_board(bname: str, src_pcb: Path, boards_out_dir: Path):
     b_dir = boards_out_dir / bname
     g_dir = b_dir / "gerbers"
-    export_gerbers_and_drills(src_pcb, g_dir, bname, include_user_drawings=False)
+    export_gerbers_and_drills(src_pcb, g_dir, bname)
     cpl_path = b_dir / f"{bname}_cpl.csv"
     run_cli([
         "pcb", "export", "pos",
@@ -1138,7 +1384,7 @@ def export_standalone_board(bname: str, src_pcb: Path, boards_out_dir: Path):
 # ---------------------------------------------------------------------------
 
 def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Path = BOM_V2_PATH,
-                 isn_source_dir: Path | None = None):
+                 isn_source_dir: Path | None = None, quote_only: bool = False):
     out_dir = panel_dir / "out"
     panel_out_dir = out_dir / "panel2"
     panel_gerber_dir = panel_out_dir / "gerbers"
@@ -1161,16 +1407,32 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
         parsed_xmls[bname] = parse_net_xml(xml_path)
         board_bboxes[bname] = get_edge_bbox(tree)
 
-    # U02 can extend toward the bottom rail while retaining a 3 mm route gap.
-    x0, _, x1, _ = board_bboxes["isn_t8"]
-    isn_width = x1 - x0
+    # A longitudinal extension uses the space toward the bottom rail. The
+    # second choke row extends the orthogonal dimension and moves the jigs.
+    x0, y0, x1, y1 = board_bboxes["isn_t8"]
+    isn_width, isn_height = x1-x0, y1-y0
+    wide = abs(isn_height - 111.0) < 1e-3
+    if not wide and abs(isn_height - 100.0) > 1e-3:
+        raise ValueError(f"ISN_T8 depth {isn_height:g} mm has no verified panel layout")
     max_isn_width = 145.0 if revision in ("R3", "R3-A") else 151.0
     if not 145.0 <= isn_width <= max_isn_width:
         raise ValueError(f"ISN_T8 width {isn_width:g} mm outside {revision} panel bounds (145–{max_isn_width:g} mm)")
-    units = [
-        (uid, name, board, x, y, w, isn_width if board == "isn_t8" else h, rotation, zone)
-        for uid, name, board, x, y, w, h, rotation, zone in UNITS
-    ]
+    units = []
+    for uid, name, board, x, y, w, h, rotation, zone in UNITS:
+        if board == "isn_t8":
+            w, h = isn_height, isn_width
+        if wide:
+            x, y = WIDE_ISN_POSITIONS.get(name, (x, y))
+        units.append((uid, name, board, x, y, w, h, rotation, zone))
+    tabs = WIDE_ISN_TABS if wide else TABS
+    ribs = WIDE_ISN_RIBS if wide else SOLID_RAILS_AND_RIBS
+    for a, b in combinations(units, 2):
+        _, name_a, _, ax, ay, aw, ah, _, _ = a
+        _, name_b, _, bx, by, bw, bh, _, _ = b
+        gap_x = max(bx-ax-aw, ax-bx-bw, 0)
+        gap_y = max(by-ay-ah, ay-by-bh, 0)
+        if math.hypot(gap_x, gap_y) < 3.0-1e-6:
+            raise ValueError(f"{name_a}/{name_b}: cannot maintain the 3 mm routing gap")
     bom_v2_info = load_bom_v2_descriptions(bom_csv)
 
     # Use lisn_main's KiCad 10.0 header/layers/setup as template
@@ -1187,12 +1449,21 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
             ["title", quote("EMC_BENCH PANEL 2 Rev1 | 304x295mm | 2L 1oz FR-4 1.6mm")],
             ["rev", quote(revision)],
             ["comment", "1", quote("V-CUT FORBIDDEN | Milling(2mm) + Mousebites (0.5mm P0.8mm)")],
-            ["comment", "2", quote("LEFT 5 BOARDS (x<194mm): SMT+THT | RIGHT 6 BOARDS (x>=197mm): BARE NO PASTE")],
+            ["comment", "2", quote("LEFT 5 BOARDS: SMT+THT | RIGHT 6 BOARDS: BARE NO PASTE")],
         ],
         copy.deepcopy(find_child(tpl, "layers")),
         copy.deepcopy(find_child(tpl, "setup")),
     ]
 
+    setup = find_child(panel_tree, "setup")
+    origin = find_child(setup, "aux_axis_origin")
+    new_origin = ["aux_axis_origin", "0", fmt_num(PANEL_H)]
+    if origin is not None:
+        origin[:] = new_origin
+    else:
+        setup.append(new_origin)
+    assembly_header = copy.deepcopy(panel_tree)
+    assembly_footprints = defaultdict(list)
     cpl_rows = []
     sma_markers = []
 
@@ -1255,7 +1526,7 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
                             "Footprint": fp_name,
                             "MountType": mtype,
                             "PosX_mm": f"{gx:.3f}",
-                            "PosY_mm": f"{gy:.3f}",
+                            "PosY_mm": f"{PANEL_H-gy:.3f}",
                             "Rotation_deg": f"{grot:.1f}",
                             "Side": side,
                             "AssemblyStep": "post_depanel" if mtype == "THT-Edge" else "on_panel",
@@ -1266,14 +1537,16 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
             )
             if xformed is not None:
                 panel_tree.append(xformed)
+                if zone == "LEFT" and tag == "footprint":
+                    assembly_footprints[uname].append(xformed)
 
     # Build unified milled Edge.Cuts from exact union of all solid FR-4 regions
     solid_rects = []
-    for _, x1, y1, x2, y2 in SOLID_RAILS_AND_RIBS:
+    for _, x1, y1, x2, y2 in ribs:
         solid_rects.append((x1, y1, x2, y2))
     for _, _, _, px, py, pw, ph, _, _ in units:
         solid_rects.append((px, py, px + pw, py + ph))
-    for _, _, x1, y1, x2, y2, _ in TABS:
+    for _, _, x1, y1, x2, y2, _ in tabs:
         solid_rects.append((x1, y1, x2, y2))
 
     edge_segments = build_milled_edge_cuts(solid_rects)
@@ -1288,30 +1561,28 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
 
     # Add all Mousebite NPTH drill rows
     all_mb_holes = []
-    for tab in TABS:
+    for tab in tabs:
         all_mb_holes.extend(mousebite_holes_for_tab(tab))
     panel_tree.append(make_mousebites_fp(all_mb_holes))
+    panel_tree.extend(mousebite_keepouts(all_mb_holes))
 
     # Rail Legend on F.SilkS (crisp ASCII for reliable Hershey stroke rendering) & User.Drawings (Korean + ASCII)
     top_silk = "EMC_BENCH PANEL 2 Rev1 | 304x295mm | 2L 1oz(35um) FR-4 1.6mm | NO V-CUT (MILL 2mm + MOUSEBITE)"
-    bot_silk = "LEFT 5 BOARDS (x<194mm): SMT+THT ONLY | RIGHT 6 BOARDS (x>=197mm): BARE PCB - NO PASTE STENCIL"
+    bot_silk = "LEFT 5 BOARDS: SMT+THT ONLY | RIGHT 6 BOARDS: BARE PCB - NO PASTE STENCIL"
     panel_tree.append(make_gr_text(top_silk, 152.0, 2.5, 0, "F.SilkS", 1.4, 0.22, "silk:top"))
     panel_tree.append(make_gr_text(bot_silk, 152.0, 292.5, 0, "F.SilkS", 1.4, 0.22, "silk:bot"))
     panel_tree.append(make_gr_text("LEFT RAIL 8mm | SMT ZONE", 4.0, 148.0, 90, "F.SilkS", 1.3, 0.2, "silk:left"))
     panel_tree.append(make_gr_text("RIGHT RAIL 8mm | BARE ZONE (NO PASTE)", 300.0, 148.0, 90, "F.SilkS", 1.3, 0.2, "silk:right"))
 
     # CAM annotations on Dwgs.User (User.Drawings)
-    kr_note = "EMC_BENCH PANEL 2 Rev1 | 304x295mm | 2L 1oz(35um) FR-4 1.6mm | V-CUT 금지 · 밀링(2mm)+마우스바이트 | 좌측 5보드(x<194mm)만 SMT/THT 실장 · 우측 6보드 베어(스텐실 개구 없음)"
+    kr_note = "EMC_BENCH PANEL 2 Rev1 | 304x295mm | 2L 1oz(35um) FR-4 1.6mm | V-CUT 금지 · 밀링(2mm)+마우스바이트 | 좌측 5보드만 SMT/THT 실장 · 우측 6보드 베어"
     panel_tree.append(make_gr_text(kr_note, 152.0, -4.0, 0, "Dwgs.User", 1.5, 0.2, "dwg:header"))
-    panel_tree.append(make_gr_line(195.5, 0.0, 195.5, PANEL_H, "Dwgs.User", 0.3, "dwg:split", stroke_type="dash"))
-    panel_tree.append(make_gr_text("PASTE SPLIT x=194-197mm | LEFT: SMT/THT | RIGHT: BARE NO PASTE", 195.5, -9.0, 0, "Dwgs.User", 1.5, 0.2, "dwg:split_lbl"))
-    panel_tree.append(make_gr_text("OSL_StarJig SAFE TABS: TOP x=207-237mm (214,228) | BOT x=232-258mm (236,250)", 242.0, 299.0, 0, "Dwgs.User", 1.4, 0.2, "dwg:osl_note"))
     for uid, uname, _, px, py, pw, ph, rot, zone in units:
         panel_tree.append(make_gr_text(f"{uid}:{uname} ({zone})", px + pw / 2.0, py + ph / 2.0, 0, "Dwgs.User", 1.6, 0.22, f"dwg:u:{uid}"))
 
     panel_tree.append(["embedded_fonts", "no"])
 
-    cpl_rows.sort(key=lambda r: (["LISN_MAIN", "ISN_T8", "BMS_ISN", "CTRL_1", "CTRL_2"].index(r["Unit"]), r["RefDes"]))
+    cpl_rows.sort(key=lambda r: (ASSEMBLY_UNITS.index(r["Unit"]), r["RefDes"]))
     l6_rows = [row for row in cpl_rows if row["Unit"] == "ISN_T8" and row["RefDes"] == "L6"]
     if revision == "R3":
         if l6_rows:
@@ -1324,27 +1595,24 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
             raise ValueError("ISN_T8 L6 must appear once and match BOM-98 before CAM export.")
         l6 = l6_rows[0]["MPN"]
 
-    # Write Left-Only Vendor BOM CSV (aggregated by BOM_ID + MPN + MountType, matching CPL 1:1 with F1 = 2 clips)
-    bom_agg = defaultdict(lambda: {"qty": 0, "cpl_sites": 0, "refs": [], "units": defaultdict(int), "value": "", "fp": "", "mtype": ""})
-    for r in cpl_rows:
-        key = (r["BOM_ID"], r["MPN"], r["MountType"])
-        rec = bom_agg[key]
-        part_mult = 2 if (r["Unit"] == "LISN_MAIN" and r["RefDes"] == "F1") else 1
-        rec["qty"] += part_mult
-        rec["cpl_sites"] += 1
-        ref_tag = f"{r['Unit']}:{r['RefDes']}" + (" (x2 clips)" if part_mult == 2 else "")
-        rec["refs"].append(ref_tag)
-        rec["units"][r["Unit"]] += part_mult
-        if not rec["value"]:
-            rec["value"] = r["Value"]
-            rec["fp"] = r["Footprint"]
-            rec["mtype"] = r["MountType"]
-
+    vendor_rows = [row for row in cpl_rows if row["AssemblyStep"] == "on_panel"]
+    smt_rows = [row for row in vendor_rows if row["MountType"] == "SMT"]
+    loose_sma = [row for row in cpl_rows if row["AssemblyStep"] == "post_depanel"]
+    if {(row["Unit"], row["RefDes"]) for row in loose_sma} != {
+        ("LISN_MAIN", "J5"), ("ISN_T8", "J10"), ("BMS_ISN", "J3")
+    }:
+        raise ValueError("Three active edge SMA connectors must ship loose for post-depanel assembly.")
     placed_by_id = Counter()
-    for (bid, _, _), record in bom_agg.items():
-        placed_by_id[bid] += record["qty"]
+    for row in vendor_rows:
+        placed_by_id[row["BOM_ID"]] += placement_quantity(row)
     expected_by_id = {bid: int(row["vendor_asm_qty"]) for bid, row in bom_v2_info.items()
-                      if int(row["vendor_asm_qty"])}
+                      if int(row["vendor_asm_qty"]) and bid != "BOM-60"}
+    # The quote table includes the extra choke row. Archived single-row
+    # designs still use the five chokes specified in their reviewed BOM.
+    if not wide and revision in ("R3", "R3-A", "R3-B") and expected_by_id.get("BOM-07") == 9:
+        expected_by_id["BOM-07"] = 5
+        if revision == "R3":
+            expected_by_id.pop("BOM-98", None)
     if placed_by_id != expected_by_id:
         differences = {bid: (placed_by_id[bid], expected_by_id.get(bid, 0))
                        for bid in sorted(placed_by_id.keys() | expected_by_id.keys())
@@ -1352,54 +1620,44 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
         raise ValueError(f"Panel 2 CPL vs BOM quantity mismatch (placed, expected): {differences}")
 
     panel_out_dir.mkdir(parents=True, exist_ok=True)
+    quote_files = {}
+    for variant, placements in (("vendor_left_only", vendor_rows), ("smt_only", smt_rows)):
+        cpl_path = panel_out_dir / f"panel2_cpl_{variant}.csv"
+        bom_path = panel_out_dir / f"panel2_bom_{variant}.csv"
+        write_placements(cpl_path, placements)
+        write_assembly_bom(bom_path, placements, bom_v2_info)
+        quote_files[variant] = (cpl_path, bom_path)
+        print(f"[OK] {variant}: {len(placements)} positions, {len({r['MPN'] for r in placements})} part numbers")
+    sma_path = panel_out_dir / "panel2_sma_post_depanel.csv"
+    write_placements(sma_path, loose_sma)
+    if quote_only:
+        return
+
     panel_pcb_path.write_text(serialize_sexp(panel_tree) + "\n", encoding="utf-8")
     print(f"[OK] Wrote {panel_pcb_path} ({len(edge_segments)} Edge.Cuts segs, {len(all_mb_holes)} mousebite drills)")
-
-    cpl_path = panel_out_dir / "panel2_cpl_vendor_left_only.csv"
-    with cpl_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(cpl_rows[0]))
-        writer.writeheader()
-        writer.writerows(cpl_rows)
-    print(f"[OK] Wrote {cpl_path} ({len(cpl_rows)} placements across 5 left-zone boards)")
-
-    bom_path = panel_out_dir / "panel2_bom_vendor_left_only.csv"
-    bom_fields = ["BOM_ID", "MPN", "Description", "Package_Footprint", "MountType", "Qty", "CPL_Sites", "Board_Breakdown", "Designators"]
-    total_bom_qty = 0
-    with open(bom_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=bom_fields)
-        w.writeheader()
-        for (bid, mpn, mtype), rec in sorted(bom_agg.items(), key=lambda kv: (int(kv[0][0].split("-")[1]) if kv[0][0].startswith("BOM-") else 999, kv[0][1])):
-            total_bom_qty += rec["qty"]
-            desc = bom_v2_info.get(bid, {}).get("description", rec["value"])
-            breakdown = "; ".join(f"{u}:{c}" for u, c in rec["units"].items())
-            w.writerow({
-                "BOM_ID": bid,
-                "MPN": mpn,
-                "Description": desc,
-                "Package_Footprint": rec["fp"],
-                "MountType": mtype,
-                "Qty": rec["qty"],
-                "CPL_Sites": rec["cpl_sites"],
-                "Board_Breakdown": breakdown,
-                "Designators": ", ".join(rec["refs"]),
-            })
-    print(f"[OK] Wrote {bom_path} ({len(bom_agg)} line items, {total_bom_qty} total vendor-assembled parts)")
+    subprocess.run([str(KICAD_CLI.with_name("python.exe")), "-B",
+                    str(ROOT / "tools" / "refill_panel2_tabs.py"), str(panel_pcb_path)], check=True)
+    copper_clearance = verify_mousebite_copper(panel_pcb_path, all_mb_holes)
+    print(f"[OK] Mousebite copper clearance (mm): {copper_clearance}")
+    total_bom_qty = sum(placement_quantity(row) for row in vendor_rows)
 
     # Write Fab Drawing SVG & Korean CAM README
     fab_svg_path = panel_out_dir / "panel2_fab_drawing.svg"
-    write_fab_drawing_svg(fab_svg_path, sma_markers, all_mb_holes, units, revision,
-                          len(cpl_rows), total_bom_qty, l6)
+    write_fab_drawing_svg(fab_svg_path, sma_markers, all_mb_holes, units, ribs, tabs, revision,
+                          len(vendor_rows), total_bom_qty, l6)
     print(f"[OK] Wrote {fab_svg_path}")
+    assembly_path = panel_out_dir / "panel2_assembly_polarity.pdf"
+    export_assembly_drawing(assembly_path, assembly_header, units, assembly_footprints, vendor_rows, revision)
 
     readme_path = panel_out_dir / "README_CAM.txt"
-    unit_counts = Counter(row["Unit"] for row in cpl_rows)
-    write_readme_cam(readme_path, len(cpl_rows), total_bom_qty, len(TABS), len(all_mb_holes),
-                     revision, unit_counts, l6)
+    unit_counts = Counter(row["Unit"] for row in vendor_rows)
+    write_readme_cam(readme_path, len(vendor_rows), total_bom_qty, len(tabs), len(all_mb_holes),
+                     revision, unit_counts, l6, len(smt_rows), copper_clearance)
     print(f"[OK] Wrote {readme_path}")
 
     # Export Panel 2 Gerbers + Excellon Drills via kicad-cli
     print("[RUN] Exporting Panel 2 Gerbers & Drills via kicad-cli...")
-    export_gerbers_and_drills(panel_pcb_path, panel_gerber_dir, "panel2", include_user_drawings=True)
+    export_gerbers_and_drills(panel_pcb_path, panel_gerber_dir, "panel2", panel_origin=True)
     print(f"[OK] Exported Panel 2 Gerbers/Drills to {panel_gerber_dir}")
 
     # Export all 9 standalone board models
@@ -1411,7 +1669,8 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
     # Keep a previous complete package in place until the new ZIP is closed.
     zip_tmp = zip_path.with_suffix(".zip.tmp")
     with zipfile.ZipFile(zip_tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for rel_file in (cpl_path, bom_path, fab_svg_path, readme_path):
+        for rel_file in (*quote_files["vendor_left_only"], *quote_files["smt_only"],
+                         sma_path, fab_svg_path, assembly_path, readme_path):
             zf.write(rel_file, arcname=rel_file.name)
         for p in sorted(panel_gerber_dir.rglob("*")):
             if p.is_file():
@@ -1435,5 +1694,6 @@ if __name__ == "__main__":
     parser.add_argument("--bom-csv", type=Path, default=BOM_V2_PATH)
     parser.add_argument("--isn-source-dir", type=Path,
                         help="Use the ISN_T8 PCB and XML from an isolated candidate directory.")
+    parser.add_argument("--quote-only", action="store_true", help="Export the two BOM/CPL sets and loose SMA list.")
     args = parser.parse_args()
-    build_panel2(args.revision, args.panel_dir.resolve(), args.bom_csv.resolve(), args.isn_source_dir)
+    build_panel2(args.revision, args.panel_dir.resolve(), args.bom_csv.resolve(), args.isn_source_dir, args.quote_only)

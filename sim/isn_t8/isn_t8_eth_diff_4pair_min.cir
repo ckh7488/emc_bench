@@ -11,7 +11,7 @@
 *   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
 *                  with EUT-side B.Cu GND keepout + /SH_EUT shortening/keepout (C_SH_EUT=1.990 pF)
 *                  + 2D-FD unbacked EUT trunk (Z_diff=123.2 Ohm, Z_cm=154.6 Ohm) & breakout (Z_diff=281.0 Ohm)
-*   L1-L4 (744272222): L_CM=2.2mH nominal, C_w=0.36pF/w, R_p=20kOhm/w.
+*   L1-L4 (744272222): coupled two-section RL relaxation, fitted typical |Zcm|.
 *   K1-K4 (IM03GR): manufacturer open-contact / coil / adjacent caps <=1 / 2 / 2 pF.
 *   K5-K6 (G6K-2F-RF): C_open=0.15p, C_gnd=0.40p, R_con=50m, L_pin=1.5n
 *   C1-C8 (100nF C0G): ESR=15m, ESL=1.0n
@@ -21,25 +21,23 @@
 *   J4 (1729128)     : L_pin=4.0n, C_gnd=0.50p
 *   J10 (142-0701-851): L_pin=0.5n, C_launch=0.20p
 *
-* Input model changes since R3 physical PCB revision:
-*   Wurth 744272222 rev 007.000, p.1: 7.5 kOhm typ at 2.5 MHz, 4 kOhm at 10 MHz,
-*   400 Ohm at 100 MHz, 2.2mH +/-40%. Legacy distributor resonance is 4 MHz.
-*   Paired winding equivalent: L_CM~L_w, C_CM=2*C_w, R_p,CM=R_p,w/2. A 4 MHz
-*   single-pole estimate gives 0.36pF/winding. C_w=0.36..0.8pF/w and R_p=10..20kOhm/w
-*   are the requested engineering sweep, not a fit to the latest vendor curve.
-*   https://www.we-online.com/components/products/datasheet/744272222.pdf
-*   TE IM03GR datasheet 108-98001 p.4: open-contact <=1pF, contact-to-coil
-*   <=2pF, adjacent contacts <=2pF. Coil treated as AC ground for upper bound.
-*   https://www.te.com/en/product-1-1462037-4.html
-*   No PCB geometry change. K3 NC1 is open on this hardware; L5 retains 120nH.
-*   The A and B1 L6 variants have separate PCB-matching archived netlists.
+* Wurth 744272222 rev 007.000 typical |Zcm|: 7.5 kOhm at 2.5 MHz,
+* 4 kOhm at 10 MHz, 400 Ohm at 100 MHz. 2.2 mH +/-40% at 100 kHz.
+* https://www.we-online.com/components/products/datasheet/744272222.pdf
+* Coupled two-section RL fit; Ccm = 3.97883721 pF. Differential model bounds
+* and RJ45 pin-to-shell capacitance are engineering assumptions.
+* TE IM03GR 108-98001 p.4: open/coil/adjacent <= 1/2/2 pF.
+* https://www.te.com/en/product-1-1462037-4.html
+* R3 reference PCB and topology: four chokes, L5 120 nH, K3 NC1 unpopulated.
+* See the follow-up candidate archive for the eight-choke topology.
+* 0.15-30 MHz is the decision band; 30-80 MHz is informational.
 *
 * Re-run commands:
 *   python -B tools/run_ngspice.py sim/isn_t8/isn_t8_eth_diff_4pair_min.cir
 *   ngspice -b sim/isn_t8/isn_t8_eth_diff_4pair_min.cir
 * --- Component Parasitic Subcircuits (MIN corner) ---
 .param l5_value=120n
-.param choke_lw=2.2m choke_ld=0.0506u choke_cw=0.36p choke_rp=20k
+.param choke_lw=2.2m choke_ld=0.0506u
 .subckt cap_100n n1 n2
 R_esr n1 m1 15m
 L_esl m1 m2 1.0n
@@ -76,19 +74,27 @@ R_m m1 n2 49.9
 C_p n1 n2 0.05p
 .ends res_49r9
 
-.subckt cm_choke_2m2 p_in n_in p_out n_out
-* Wurth WE-SL5 744272222 (2.2 mH CM choke, MIN corner, 1(dot)-2 / 4(dot)-3)
+.subckt cm_choke_2m2 p_in n_in p_out n_out params: lw={choke_lw}
+* WE-SL5 rev 007.000. The two series RL sections are magnetically coupled.
+* 2.2 mH at 100 kHz +/-40%; fit typical |Zcm| at 2.5, 10 and 100 MHz.
+* Combined common-mode capacitance 3.97883721 pF. Differential leakage is a model range.
+* https://www.we-online.com/components/products/datasheet/744272222.pdf
 R_dcp p_in p_i 0.20
-L_wp p_i p_out {choke_lw}
 R_dcn n_in n_i 0.20
-L_wn n_i n_out {choke_lw}
-K_w L_wp L_wn {1-choke_ld/choke_lw}
-C_wp p_in p_out {choke_cw}
-C_wn n_in n_out {choke_cw}
-R_pp p_in p_out {choke_rp}
-R_pn n_in n_out {choke_rp}
 C_d1 p_in n_in 2.50p
 C_d2 p_out n_out 2.50p
+L_ap p_i p_m {0.0444366783*lw}
+L_an n_i n_m {0.0444366783*lw}
+K_a L_ap L_an {1-choke_ld/lw}
+L_bp p_m p_out {0.9555633217*lw}
+L_bn n_m n_out {0.9555633217*lw}
+K_b L_bp L_bn {1-choke_ld/lw}
+R_ap p_i p_m 7599.68026
+R_an n_i n_m 7599.68026
+R_bp p_m p_out 12581.87444
+R_bn n_m n_out 12581.87444
+C_wp p_in p_out 1.989418605p
+C_wn n_in n_out 1.989418605p
 .ends cm_choke_2m2
 
 * IM03GR DPDT relay in ENERGIZED (4-pair, COM->NO closed) state
