@@ -36,13 +36,13 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done (Addendum 3 rev) |
-| P4 | Design numbers table (approved 2026-12-11 + R2 + 1 oz + EMC v2 L2 1 kΩ damping/EUT symmetry) | – | `design/design.md` | Gemini | done (EMC v2 rev5) |
+| P4 | Design numbers table (approved 2026-12-11 + R2 conditional pass EUT tap symmetry) | – | `design/design.md` | Gemini | in_progress (R2 EUT-tap rev6) |
 | P2 | BOM v2.2 + RFQ (1 oz confirmed + EMC v2 +2× 1 kΩ 1206 on LISN) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (EMC v2 rev5; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page (v2.2 1 oz + EMC v2 +2× 1 kΩ sync: 489 pcs / $792.58) | P2-rev5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.2 1 oz + EMC v2) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs → Gate R4; lisn.glb refresh after H1-emc-fix) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (Stage 1+2 complete; R4 ready) |
-| H1 | LISN schematic + layout (R2 + 1 oz + Claude EMC v2: L7/L9 1 kΩ damping, +10 mm keepout, EUT symmetry) | R2 | `hw/lisn/` | GPT 6.2 + Gemini wrap | done (R2/EMC 최종 확인 대기) |
+| H1 | LISN schematic + layout (R2 conditional pass: 1 pre-R3 fix — EUT tap ≤5/10 mm & RF/HYB ≤2 mm symmetry) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (R2 EUT-tap fix) |
 | H2 | Unified ISN_T8 (Claude 검토 통과) + 2-wire BMS ISN (Claude 검토 통과) + Common 2L CTRL_1/2 (0 ERC/DRC) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (ISN_T8·BMS_ISN Claude 통과; CTRL 완료) |
 | H3 | Limiter2, L-pads, OSL jig, IEC 100 Ω + 20 dB ×2 (2512 2 W), CoilJig (Panel 2 loose fixtures) | P4, R1 | `hw/fixtures/` | Gemini | done (Claude 검토 통과 · 거버 전 실크 정리) |
 | H4 | Panel 1 boards (USB control, balun/SOLT, probes, preamp, comb, cal line, rulers) | H1–H3 done | `hw/probe/`, `hw/comb/`, `fw/` | GPT | later |
@@ -105,6 +105,6 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
 | Gate | When | What Claude checks |
 |---|---|---|
 | R1 | P2 and P3 done, before Monday quotes | BOM v2 and panels vs spec, CO-1 complete, budget — **PASSED (conditional) 2026-12-11** |
-| R2 | H1 done | LISN schematic vs spec and design numbers — **PASSED (conditional) 2026-12-11 (add L3 +/− G6K×2+HF3×1 & 16-pin J_CTRL)** |
+| R2 | H1 done | LISN schematic & layout vs spec/EMC — **PASSED (conditional) 2026-12-11 (1 pre-R3 fix: EUT tap ≤5/10 mm & RF_LINE/HYB ≤2 mm symmetry)** |
 | R3 | before the 12/17 send | Panel 2 gerbers and BOM, DRC, spec coverage |
 | R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |

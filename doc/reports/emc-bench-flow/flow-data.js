@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 18:22",
+  updatedAt: "2026-12-11 18:36",
   currentStage: 2,
   stages: [
     {
@@ -202,12 +202,12 @@ window.FLOW = {
       detail: "설계 수치표(P4-rev4), 전원선 측정기 1 oz 적층(H1), 견적 요청서 2 oz 삭제·1 oz 비용 모델(P2-rev4), 부품 목록 웹 페이지(D3-rev3: Chrome 6개 화면 폭 오류 0건·2 oz 비교 0건) 전량 반영 완료"
     },
     {
-      task: "2차 검토 반영: 전원선 측정기 EMC v2 보완 (L7/L9 1 kΩ 병렬 댐핑·+10 mm 구리 금지·EUT 대칭 배선)",
-      owner: "GPT 6.2 + Gemini 마무리",
+      task: "2차 검토 조건부 통과 후속: LISN EUT 단자→탭(≤5/10 mm) 및 탭→T1(≤2 mm) 대칭 수정",
+      owner: "GPT 6.2 + Gemini 병렬",
       due: "2026-12-15",
-      state: "완료 (R2/EMC 최종 확인 대기)",
+      state: "진행 중",
       stage: "layout",
-      detail: "R32/R33 1 kΩ 마디 인접 배치(4.08/3.85 mm), L7~L10 +10.05 mm 양면 구리 금지, 마디 단축(24.7→5.28 mm / 52.3→7.71 mm), EUT_POS/NEG 대칭(ΔL=0.012 mm, DM→CM −80.68 dB), KiCad ERC·DRC·미연결·패리티 0건 및 1 oz 발열 11.06 °C 검증 완료"
+      detail: "가운데 마디 1.7 pF 미만·1 kΩ 댐핑·5모드·16핀 16/16 일치·1 oz 발열 통과 후, R3 거버 전 유일한 수정 1건(C10/C11을 J3 핀 ≤5 mm 배치, J4 ≤10 mm, EUT_NEG 우회 루프 삭제, RF_LINE_P/N·HYB_A/B 각 ≤2 mm 정합) 진행 중"
     },
     {
       task: "2차 검토 반영: 공통 2층 제어 보드(CTRL_1/2, 16핀 헤더) 신규 설계 및 통합 이더넷 16핀 정합",
@@ -285,9 +285,9 @@ window.FLOW = {
     {
       id: "2차 검토",
       when: "전원선 노이즈 측정기 회로 완료 뒤",
-      status: "최종 확인 요청됨 (LISN EMC v2 + CTRL_COMMON)",
+      status: "조건부 통과 (2026-12-11 · R3 전 EUT 탭 대칭 1건 수정 중)",
       stage: "layout",
-      target: "전원선 측정기 EMC v2 3대 조치(1 kΩ 댐핑·+10 mm 구리금지·EUT 대칭) 및 공통 제어 보드(CTRL_1/2) 최종 확인"
+      target: "가운데 마디 1.7 pF 미만·1 kΩ 댐핑·5모드·16핀 일치·1 oz 발열 통과 완료. R3 전 EUT 단자→탭(≤5/10 mm) 및 RF_LINE/HYB(≤2 mm) 대칭 수정 1건 마무리 중"
     },
     {
       id: "3차 검토",
@@ -304,6 +304,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 18:36",
+      title: "Claude R2 조건부 통과 (가운데 마디 <1.7 pF·5모드·16핀·1 oz 통과) 및 EUT 탭 대칭 1건 착수",
+      actor: "민서 · Claude · 오케스트레이터",
+      detail: "Claude R2 검토에서 가운데 마디 3차원 대지 용량 1.7 pF 미만·1 kΩ 댐핑·L3 5모드·16핀 헤더 16/16 일치·단일 접지·1 oz 발열이 모두 통과함. 12/17 거버(R3) 전 유일한 수정 1건인 EUT 단자→C10/C11 탭(J3 ≤5 mm, J4 ≤10 mm, EUT_NEG 우회 루프 삭제) 및 RF_LINE_P/N·HYB_A/B 각 ≤2 mm 대칭 정합(H1-eut-tap)과 설계 수치표 정정(P4-rev6)을 병렬 착수함."
+    },
     {
       time: "2026-12-11 18:22",
       title: "최종 LISN 실물 GLB 재내보내기 및 3차원 상태 배지 갱신 — R2/EMC 최종 확인·R4 문서 검토 요청",
