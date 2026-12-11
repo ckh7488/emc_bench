@@ -39,12 +39,13 @@ code{font-size:.9em;background:var(--sc-page);border:1px solid var(--sc-line);bo
 
 /* 제품·장면 고르기 */
 .picker[hidden]{display:none}
-.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:14px}
-.pick{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--sc-line);background:var(--sc-surface);color:var(--sc-ink);border-radius:10px;cursor:pointer;min-height:58px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-bottom:14px}
+.pick{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;border:1px solid var(--sc-line);background:var(--sc-surface);color:var(--sc-ink);border-radius:10px;cursor:pointer;min-height:72px}
 .pick:hover{border-color:var(--sc-accent)}
-.pick-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pick-top{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
 .pick-name{font-weight:700;font-size:14px;line-height:1.35}
-.pick-tag{font-size:11px;white-space:nowrap;border-radius:5px;padding:0 6px;border:1px solid var(--sc-line)}
+.pick-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+.pick-tag,.st-badge,.mk-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;border-radius:5px;padding:1px 6px;border:1px solid var(--sc-line)}
 .pick.is-ready .pick-tag{color:var(--sc-accent);background:var(--sc-accent-soft)}
 .pick.is-planned{background:var(--sc-page);border-style:dashed}
 .pick.is-planned .pick-tag{color:var(--sc-muted)}
@@ -52,6 +53,35 @@ code{font-size:.9em;background:var(--sc-page);border:1px solid var(--sc-line);bo
 .pick-sub{font-size:12px;color:var(--sc-muted)}
 .pick[aria-pressed=true]{border:1px solid var(--sc-accent);box-shadow:0 0 0 2px var(--sc-accent-soft);background:var(--sc-accent-soft)}
 .pick[aria-pressed=true] .pick-name{color:var(--sc-accent)}
+
+/* 진행 상태 배지 5종 (ATLAS --sc-* 토큰, 색 + 기호 병행) */
+.st-pre{color:var(--sc-muted);background:var(--sc-page);border-color:var(--sc-line)}
+.st-sch{color:var(--sc-phy);background:var(--sc-page);border-color:var(--sc-phy)}
+.st-placed{color:var(--sc-accent);background:var(--sc-accent-soft);border-color:var(--sc-accent)}
+.st-rework{color:var(--sc-focus);background:#fdf4ec;border-color:var(--sc-focus)}
+.st-passed{color:var(--sc-surface);background:var(--sc-accent);border-color:var(--sc-accent)}
+
+/* 모델 구분 배지 (KiCad 실물 vs 형태 예시) */
+.mk-kicad{color:var(--sc-accent);background:var(--sc-surface);border-color:var(--sc-accent)}
+.mk-example{color:var(--sc-focus);background:var(--sc-surface);border-color:var(--sc-focus);border-style:dashed}
+
+/* 3D 뷰포트 상단 상태·모델 전환 바 */
+.stage-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;margin-bottom:8px;background:var(--sc-page);border:1px solid var(--sc-line);border-radius:10px}
+.stage-pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--sc-line);white-space:nowrap}
+.stage-pill.is-kicad{color:var(--sc-surface);background:var(--sc-accent);border-color:var(--sc-accent)}
+.stage-pill.is-example{color:var(--sc-focus);background:#fdf4ec;border-color:var(--sc-focus)}
+.stage-pill.is-rework{color:var(--sc-surface);background:var(--sc-focus);border-color:var(--sc-focus)}
+.stage-pill.is-passed{color:var(--sc-accent);background:var(--sc-accent-soft);border-color:var(--sc-accent)}
+.stage-pill.is-placed{color:var(--sc-accent);background:var(--sc-surface);border-color:var(--sc-accent)}
+.stage-pill.is-pre{color:var(--sc-muted);background:var(--sc-surface);border-color:var(--sc-line)}
+.stage-pill[hidden]{display:none}
+.model-toggle-btn{margin-left:auto;border:1px solid var(--sc-line);background:var(--sc-surface);color:var(--sc-ink);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.model-toggle-btn:hover{border-color:var(--sc-accent);color:var(--sc-accent)}
+.model-toggle-btn[hidden]{display:none}
+.sum-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end}
+.status-note{font-size:13px;padding:7px 10px;border-radius:8px;background:var(--sc-page);border-left:3px solid var(--sc-accent);margin:6px 0 8px}
+.status-note.is-rework{border-left-color:var(--sc-focus);background:#fdf4ec}
+.status-note[hidden]{display:none}
 
 .cue{margin:0 0 10px;font-size:14px;padding:8px 12px;border-left:3px solid var(--sc-accent);background:var(--sc-accent-soft);border-radius:0 8px 8px 0}
 

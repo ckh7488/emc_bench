@@ -30,23 +30,25 @@
   };
 
   /* ------------------------------------------------------------------ */
-  /* 제품·장면 목록 (준비됨 + 예정)                                          */
+  /* 제품·장면 목록 (판넬 2 실물 7종 + 설계 전 3종 = 총 10종)                  */
   /* ------------------------------------------------------------------ */
   var ROADMAP_PRODUCTS = [
-    { id: 'lisn', aliases: ['lisn', 'lisn-main'], name: '전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)', shortName: '전원선 측정기', sizeMm: '175 × 125 mm', specIds: 'L1–L6', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: 'LISN MAIN 175×125', w: 175, d: 125 }], summary: '직류 전원선에 실린 잡음을 일정한 조건에서 꺼내 측정 장비로 보내는 보드입니다.' },
-    { id: 'isn-t8', aliases: ['isn-t8', 'isnt8', 'isn_t8', 'isn'], name: '통합 이더넷 임피던스 안정화 회로망 (4쌍·2쌍 모드 전환)', shortName: '통합 이더넷 측정기', sizeMm: '145 × 100 mm', specIds: 'I1–I4, I6', panelNote: '판넬 2 (2층 · 4쌍/2쌍 1장 통합)', boards: [{ label: 'ISN T8 4P/2P 145×100', w: 145, d: 100 }], summary: '1기가비트 이더넷(선 4쌍)과 100메가비트 이더넷(선 2쌍 · 크레인용)을 보드 1장에서 PC 제어로 전환해 공통모드 잡음을 측정합니다. 전원이 꺼진 기본 상태는 2쌍 모드입니다.' },
-    { id: 'isn-2wire', aliases: ['isn-2wire', 'bms-isn'], name: '2선 통신선 측정기 (산업용 직렬 통신용)', shortName: '2선 통신선 측정기', sizeMm: '80 × 55 mm', specIds: 'I5', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: '2-WIRE ISN 80×55', w: 80, d: 55 }], summary: '배터리 관리 장치에서 쓰는 산업용 2선 직렬 통신(CAN·RS-485)에 실린 잡음을 측정하는 보드입니다.' },
-    { id: 'probes', aliases: ['probes', 'near-field'], name: '근접장 프로브 4종 + 신호 증폭기(프리앰프)', shortName: '근접장 프로브', sizeMm: '115 × 72 mm (프로브 4종) / 90 × 60 mm (증폭기)', specIds: 'P1–P5', panelNote: '판넬 1 (4층 구리 1 oz)', boards: [{ label: 'H20', w: 24, d: 115 }, { label: 'H10', w: 16, d: 115 }, { label: 'H05', w: 12, d: 115 }, { label: 'E', w: 11, d: 115 }, { label: 'PREAMP 90×60', w: 90, d: 60 }], summary: '보드 위를 훑어 잡음이 나오는 위치를 찾는 자기장·전기장 탐침과, 약한 신호를 키우는 증폭기입니다.' },
-    { id: 'comb', aliases: ['comb', 'comb-gen'], name: '콤 제너레이터 (일정 간격 기준 신호원)', shortName: '콤 제너레이터', sizeMm: '75 × 55 mm', specIds: 'C1–C4, U1–U4', panelNote: '판넬 1 (4층 구리 1 oz)', boards: [{ label: 'COMB 75×55', w: 75, d: 55 }], summary: '일정한 간격의 주파수를 내보내 측정 장비가 제대로 동작하는지 스스로 점검하게 해 주는 신호원입니다.' },
-    { id: 'limiter', aliases: ['limiter', 'limiter2'], name: '외장 리미터 (순간 과전압 보호 보드)', shortName: '외장 리미터', sizeMm: '38 × 55 mm × 2장', specIds: 'S1, L5 지원', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: 'LIMITER 1', w: 38, d: 55 }, { label: 'LIMITER 2', w: 38, d: 55 }], summary: '갑자기 큰 전압이 들어와도 측정 장비 입력이 망가지지 않게 막아 주는 보호 보드입니다.' },
-    { id: 'balun-cal', aliases: ['balun-cal', 'balun'], name: '발룬·교정 보드 (차동 선로 변환·기준 보정)', shortName: '발룬·교정 보드', sizeMm: '80 × 55 mm × 2장', specIds: 'S3', panelNote: '판넬 1 (4층 구리 1 oz)', boards: [{ label: 'BALUN 1:2', w: 80, d: 55 }, { label: 'SOLT 100Ω', w: 80, d: 55 }], summary: '50 Ω 측정 장비로 100 Ω 차동(두 선 차이) 신호 선로를 재기 위한 변환 보드와, 그 기준을 맞추는 교정 보드입니다.' },
-    { id: 'coil-jig', aliases: ['coil-jig', 'coiljig'], name: '코일 측정 지그 (공심 코일 유도 용량 확인)', shortName: '코일 측정 지그', sizeMm: '75 × 40 mm', specIds: 'S2', panelNote: '판넬 2 (2층 구리 2 oz)', boards: [{ label: 'COIL JIG 75×40', w: 75, d: 40 }], summary: '전원선 측정기에 들어갈 공심 코일의 인덕턴스(코일 유도 용량)와 공진 주파수를 직접 재는 받침 보드입니다.' }
+    { id: 'lisn', aliases: ['lisn', 'lisn-main'], name: '전원선 노이즈 측정기 (선로 임피던스 안정화 회로망, LISN)', shortName: '전원선 측정기', sizeMm: '175 × 125 mm', specIds: 'L1–L6', panelNote: '판넬 2 (2층 · 외주 실장 · M3 스페이서 15 mm)', boards: [{ label: 'LISN MAIN 175×125', w: 175, d: 125 }], summary: '직류 전원선에 실린 잡음을 일정한 조건에서 꺼내 측정 장비로 보내는 보드입니다.' },
+    { id: 'isn-t8', aliases: ['isn-t8', 'isnt8', 'isn_t8', 'isn'], name: '통합 이더넷 임피던스 안정화 회로망 (4쌍·2쌍 모드 전환)', shortName: '통합 이더넷 측정기', sizeMm: '145 × 100 mm', specIds: 'I1–I4, I6', panelNote: '판넬 2 (2층 · 4쌍/2쌍 1장 통합 · M3 스페이서 15 mm)', boards: [{ label: 'ISN T8 4P/2P 145×100', w: 145, d: 100 }], summary: '1기가비트 이더넷(선 4쌍)과 100메가비트 이더넷(선 2쌍 · 크레인용)을 보드 1장에서 PC 제어로 전환해 공통모드 잡음을 측정합니다. 전원이 꺼진 기본 상태는 2쌍 모드입니다.' },
+    { id: 'bms-isn', aliases: ['bms-isn', 'isn-2wire', 'bmsisn'], name: '2선 통신선 측정기 (산업용 직렬 통신용 · BMS_ISN)', shortName: '2선 통신선 측정기', sizeMm: '80 × 55 mm', specIds: 'I4, I5', panelNote: '판넬 2 (2층 · 외주 실장 · M3 스페이서 15 mm)', boards: [{ label: 'BMS_ISN 80×55', w: 80, d: 55 }], summary: '배터리 관리 장치에서 쓰는 산업용 2선 직렬 통신(CAN·RS-485)에 실린 잡음을 측정하는 보드입니다.' },
+    { id: 'limiter', aliases: ['limiter', 'limiter2'], name: '외장 리미터 (순간 과전압 보호 보드 · Limiter2)', shortName: '외장 리미터', sizeMm: '38 × 55 mm × 2장', specIds: 'S1', panelNote: '판넬 2 (2층 · 베어 기판 + 직접 납땜 · M3 스페이서 15 mm)', boards: [{ label: 'LIMITER 1', w: 38, d: 55 }, { label: 'LIMITER 2', w: 38, d: 55 }], summary: '갑자기 큰 전압이 들어와도 측정 장비 입력이 망가지지 않게 막아 주는 보호 보드입니다.' },
+    { id: 'iec100', aliases: ['iec100', 'iec100-term', 'iec100term'], name: '감쇠기 포함 IEC100 보드 (20 dB ×2 감쇠기 · 종단 통합)', shortName: 'IEC100·감쇠기 보드', sizeMm: '65 × 100 mm', specIds: 'S1, I4, S3', panelNote: '판넬 2 (2층 · 베어 기판 + 직접 납땜 · M3 스페이서 15 mm)', boards: [{ label: 'IEC100_Term 65×100', w: 65, d: 100 }], summary: '초기 안전 확인용 20 dB 2 W 감쇠기 2구간(직렬 40 dB)과 50 Ω 4 W 더미, IEC 100 Ω 종단, 250 V 직류 차단기를 한 보드에 모았습니다.' },
+    { id: 'coil-jig', aliases: ['coil-jig', 'coiljig'], name: '코일 측정 지그 (공심 코일 유도 용량 확인 · CoilJig)', shortName: '코일 측정 지그', sizeMm: '75 × 40 mm', specIds: 'S2', panelNote: '판넬 2 (2층 · 베어 기판 + 직접 납땜 · M3 스페이서 15 mm)', boards: [{ label: 'COIL JIG 75×40', w: 75, d: 40 }], summary: '전원선 측정기에 들어갈 공심 코일의 인덕턴스(코일 유도 용량)와 공진 주파수를 직접 재는 받침 보드입니다.' },
+    { id: 'balun-cal', aliases: ['balun-cal', 'balun'], name: '발룬·교정 보드 (L-패드·OSL 실물 + 발룬·SOLT 예정)', shortName: '발룬·교정 보드', sizeMm: '45×60 + 90×55 (판넬 2) / 80×55 ×2 (판넬 1)', specIds: 'L2, I4, S3', panelNote: '판넬 2 지그 2종 KiCad 실물 · 판넬 1 발룬/SOLT 설계 전', boards: [{ label: 'L-PAD 45×60', w: 45, d: 60 }, { label: 'OSL STAR 90×55', w: 90, d: 55 }], summary: '150↔50 Ω 변환 L-패드, 바나나·랜 OSL 기준면 및 스타 분배기(판넬 2 KiCad 실물)와 1:2 발룬·100 Ω 교정 보드(판넬 1 예정)입니다.' },
+    { id: 'ctrl', aliases: ['ctrl', 'ctrl-common', 'ctrl1', 'ctrl2'], name: '공통 USB 제어 보드 (CTRL_1 · CTRL_2 · 16핀 헤더)', shortName: 'USB 제어 보드', sizeMm: '60 × 45 mm × 2장', specIds: 'U1–U4', panelNote: '판넬 2 (2층 · 외주 실장 · 16핀 제어 헤더)', boards: [{ label: 'CTRL_1 60×45', w: 60, d: 45 }, { label: 'CTRL_2 60×45', w: 60, d: 45 }], summary: '측정용 PC와 USB-C로 연결해 전원선 측정기(LISN)와 이더넷 측정기(ISN_T8)의 릴레이와 센서를 원격 제어하는 공통 2층 보드입니다.' },
+    { id: 'probe-preamp', aliases: ['probe-preamp', 'probes', 'near-field'], name: '근접장 프로브 4종 + 신호 증폭기(프리앰프)', shortName: '근접장 프로브·증폭기', sizeMm: '115 × 72 mm (프로브 4종) / 90 × 60 mm (증폭기)', specIds: 'P1–P5', panelNote: '판넬 1 (4층 구리 1 oz · 12월 말 발송)', boards: [{ label: 'H20', w: 24, d: 115 }, { label: 'H10', w: 16, d: 115 }, { label: 'H05', w: 12, d: 115 }, { label: 'E', w: 11, d: 115 }, { label: 'PREAMP 90×60', w: 90, d: 60 }], summary: '보드 위를 훑어 잡음이 나오는 위치를 찾는 자기장·전기장 탐침과, 약한 신호를 키우는 증폭기입니다.' },
+    { id: 'comb', aliases: ['comb', 'comb-gen'], name: '콤 제너레이터 (일정 간격 기준 신호원)', shortName: '콤 제너레이터', sizeMm: '75 × 55 mm', specIds: 'C1–C4, U1–U4', panelNote: '판넬 1 (4층 구리 1 oz · 12월 말 발송)', boards: [{ label: 'COMB 75×55', w: 75, d: 55 }], summary: '일정한 간격의 주파수를 내보내 측정 장비가 제대로 동작하는지 스스로 점검하게 해 주는 신호원입니다.' }
   ];
   var ROADMAP_SCENES = [
     { id: 'scene-lisn-safety', aliases: ['scene-lisn-safety'], name: '전원선 처음 한 번: 감쇠기 안전 확인', previewProduct: 'lisn', specIds: 'L1, L5, S1', summary: '처음 연결할 때만 20 dB 감쇠기 두 개(합계 40 dB)를 거쳐 순간 과전압이 분석기(LibreVNA) 입력 한도(−5 dBm) 아래인지 확인하는 순서입니다. 외장 리미터는 겹쳐 쓰지 않습니다.' },
     { id: 'scene-lisn-normal', aliases: ['scene-lisn-normal'], name: '전원선 평소 측정: 측정 포트 직결', previewProduct: 'lisn', specIds: 'L1–L6', summary: '안전 확인을 마친 뒤 평소 측정에서는 전원선 측정기(LISN) 출력 단자에서 분석기(LibreVNA)로 50 Ω 동축 케이블 1개로 직결하고, 측정용 PC 1대가 분석기와 제어 보드를 USB 2가닥으로 함께 제어합니다.' },
     { id: 'scene-isn', aliases: ['scene-isn', 'scene-isn-t8', 'scene-isnt8'], name: '이더넷 통신선 측정 (크레인 2쌍 모드)', previewProduct: 'isn-t8', specIds: 'I1–I4, I6, S1', summary: '크레인 센서와 크레인 제어반 PC 사이 100메가 이더넷 선에 통합 측정기(ISN_T8)를 2쌍 모드로 끼우고, 측정용 데스크톱 PC 1대가 USB 2가닥으로 분석기와 제어 보드를 함께 제어하며 잡음을 잽니다.' },
-    { id: 'scene-probe', aliases: ['scene-probe'], name: '근접장 프로브로 위치 찾기', previewProduct: 'probes', specIds: 'P1–P5', summary: '근접장 탐침(프로브)으로 보드 위를 천천히 훑어 잡음이 가장 센 위치를 찾는 순서입니다.' },
+    { id: 'scene-probe', aliases: ['scene-probe'], name: '근접장 프로브로 위치 찾기', previewProduct: 'probe-preamp', specIds: 'P1–P5', summary: '근접장 탐침(프로브)으로 보드 위를 천천히 훑어 잡음이 가장 센 위치를 찾는 순서입니다.' },
     { id: 'scene-comb', aliases: ['scene-comb'], name: '콤 제너레이터로 자가 점검', previewProduct: 'comb', specIds: 'C1–C4', summary: '측정 전에 일정 간격 기준 신호원(콤 제너레이터)으로 분석기와 케이블 경로가 정상인지 확인하는 순서입니다.' },
     { id: 'scene-coil', aliases: ['scene-coil'], name: '코일 측정 지그로 인덕턴스 확인', previewProduct: 'coil-jig', specIds: 'S2', summary: '지그를 교정한 뒤 공심 코일을 올려 2.25–2.75 µH 범위인지 확인하는 순서입니다.' },
     { id: 'scene-balun', aliases: ['scene-balun'], name: '발룬으로 통신선 측정기 검증', previewProduct: 'balun-cal', specIds: 'S3', summary: '차동 변환 보드(발룬)와 교정 보드로 이더넷 통신선 측정기의 특성을 확인하는 순서입니다.' }
@@ -67,6 +69,39 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* 보드 진행 상태·모델 구분 도우미 (board-status.js 연동)                    */
+  /* ------------------------------------------------------------------ */
+  var STATUS_META = {
+    '설계 전':        { cls: 'st-pre',    pillCls: 'is-pre',    sym: '○' },
+    '회로도':         { cls: 'st-sch',    pillCls: 'is-pre',    sym: '◐' },
+    '배치 완료':      { cls: 'st-placed', pillCls: 'is-placed', sym: '●' },
+    '재작업 중':      { cls: 'st-rework', pillCls: 'is-rework', sym: '↻' },
+    'Claude 검토 통과': { cls: 'st-passed', pillCls: 'is-passed', sym: '✓' }
+  };
+
+  function getBoardStatus(id) {
+    var store = window.GUIDE3D_BOARD_STATUS || {};
+    var boards = store.boards || {};
+    var entry = boards[id] || { status: '설계 전', modelKind: 'example', note: '' };
+    var labels = store.modelLabels || { kicad: 'KiCad 실물', example: '형태 예시' };
+    var meta = STATUS_META[entry.status] || STATUS_META['설계 전'];
+    return {
+      status: entry.status || '설계 전',
+      modelKind: entry.modelKind === 'kicad' ? 'kicad' : 'example',
+      modelLabel: labels[entry.modelKind === 'kicad' ? 'kicad' : 'example'] || (entry.modelKind === 'kicad' ? 'KiCad 실물' : '형태 예시'),
+      note: entry.note || '',
+      cls: meta.cls,
+      pillCls: meta.pillCls,
+      sym: meta.sym
+    };
+  }
+
+  function hasDualView(productId) {
+    var cfg = window.GUIDE3D_KICAD_CONFIGS && window.GUIDE3D_KICAD_CONFIGS[productId];
+    return !!(cfg && window.GUIDE3D_GLB && window.GUIDE3D_GLB.hasModel(cfg.glbId));
+  }
+
+  /* ------------------------------------------------------------------ */
   /* 화면 요소                                                             */
   /* ------------------------------------------------------------------ */
   var ui = {
@@ -74,11 +109,15 @@
     productPicker: $('#product-picker'), scenePicker: $('#scene-picker'),
     sensorSwitch: $('#sensor-switch'), btnSensorDetailed: $('#btn-sensor-detailed'),
     btnSensorGeneric: $('#btn-sensor-generic'), sensorHint: $('#sensor-hint'),
+    stageHead: $('#stage-head'), stageModelPill: $('#stage-model-pill'),
+    stageStatusPill: $('#stage-status-pill'), stageReworkPill: $('#stage-rework-pill'),
+    btnModelToggle: $('#btn-model-toggle'),
     cue: $('#reading-cue'), stage: $('#stage'), stageMsg: $('#stage-msg'),
     btnReset: $('#btn-reset'), btnBottom: $('#btn-bottom'), btnIsolate: $('#btn-isolate'),
     partSelect: $('#part-select'), blockBar: $('#block-bar'), stepBar: $('#step-bar'),
     badge: $('#model-badge'),
-    sumTitle: $('#sum-title'), sumStatus: $('#sum-status'), sumFacts: $('#sum-facts'), sumText: $('#sum-text'),
+    sumTitle: $('#sum-title'), sumStatus: $('#sum-status'), sumBadges: $('#sum-badges'), sumStatusNote: $('#sum-status-note'),
+    sumFacts: $('#sum-facts'), sumText: $('#sum-text'),
     insp: $('#inspector'), inspHead: $('#insp-head'), inspName: $('#insp-name'), inspRole: $('#insp-role'), inspCaution: $('#insp-caution'), inspBlock: $('#insp-block'),
     blockCard: $('#block-card'), blockName: $('#block-name'), blockRole: $('#block-role'), schem: $('#schem'),
     stepCard: $('#step-card'), stepNo: $('#step-no'), stepTitle: $('#step-title'), stepDesc: $('#step-desc'), stepChips: $('#step-chips'),
@@ -92,7 +131,8 @@
   var state = {
     mode: 'product', products: [], scenes: [], current: null, kind: 'product',
     hoverOwner: null, selectedOwner: null, blockId: null, stepIndex: -1,
-    isolate: false, bottom: false, sensorMode: initialSensorMode
+    isolate: false, bottom: false, sensorMode: initialSensorMode,
+    preferExample: false, lastSource: '', lastGlbMeshCount: 0
   };
 
   /* ------------------------------------------------------------------ */
@@ -126,7 +166,7 @@
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     r.outputEncoding = THREE.sRGBEncoding;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 0.92;
+    r.toneMappingExposure = 1.02;
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.domElement.setAttribute('aria-hidden', 'true');
@@ -142,11 +182,11 @@
     cam.position.set(14, 15, 20);
     V.camera = cam;
 
-    scene.add(new THREE.HemisphereLight(0xeaf4f1, 0x1d2c30, 0.35));
-    var sun = new THREE.DirectionalLight(0xffffff, 1.35);
+    scene.add(new THREE.HemisphereLight(0xf0f8f5, 0x223338, 0.58));
+    var sun = new THREE.DirectionalLight(0xffffff, 1.38);
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
     scene.add(sun); scene.add(sun.target); V.sun = sun;
-    var fill = new THREE.DirectionalLight(0xb9e6ff, 0.35); fill.position.set(-14, 9, -10); scene.add(fill);
+    var fill = new THREE.DirectionalLight(0xcbeeff, 0.48); fill.position.set(-14, 11, -10); scene.add(fill);
     var under = new THREE.DirectionalLight(0xffe2c4, 0.0); under.position.set(4, -12, 6); scene.add(under); V.under = under;
 
     var ctl = new THREE.OrbitControls(cam, r.domElement);
@@ -335,8 +375,10 @@
     V.scene.add(group);
     group.updateMatrixWorld(true);
     var owners = {};
+    var glbCount = 0;
     group.traverse(function (o) {
       if (!o.isMesh) return;
+      if (o.userData.isGlbMesh) glbCount++;
       var mats = Array.isArray(o.material) ? o.material : [o.material];
       var cl = mats.map(function (m) {
         var c = m.clone();
@@ -357,6 +399,8 @@
       V.meshes.push(o);
     });
     V.owners = owners;
+    state.lastSource = result.source || '';
+    state.lastGlbMeshCount = result.glbMeshCount || glbCount;
     fitShadow();
     fillPartSelect();
   }
@@ -407,21 +451,41 @@
   }
 
   function buildProcedural(product, note) {
-    var r = normalizeBuild(product.build(THREE, PARTS));
-    r.source = 'procedural'; r.note = note || '';
+    var raw = product.build(THREE, PARTS);
+    if (raw && typeof raw.then === 'function') {
+      return raw.then(function (resolved) {
+        var nr = normalizeBuild(resolved);
+        nr.source = resolved.source || 'procedural';
+        nr.glbMeshCount = resolved.glbMeshCount || 0;
+        nr.note = resolved.note || note || '';
+        return nr;
+      });
+    }
+    var r = normalizeBuild(raw);
+    r.source = raw.source || 'procedural';
+    r.glbMeshCount = raw.glbMeshCount || 0;
+    r.note = raw.note || note || '';
     return r;
   }
 
   /**
-   * loadBoardModel(product) → Promise<{ group, highlightMap, source, note }>
-   * product.kicadModel.source === "kicad-gltf" 이고 vendor/GLTFLoader.js 와 window.GUIDE3D_MODELS[product.id] 가
-   * 준비되어 있으면 KiCad 3D 를, 아니면 product.build(THREE, PARTS) 로 만든 예시 3D 를 돌려준다.
-   * 화면(UI) 코드는 어느 쪽이든 같은 방식으로 이름표·강조·블록 확대를 처리한다.
+   * loadBoardModel(product, preferExample) → Promise<{ group, highlightMap, source, glbMeshCount, note }>
+   * 1) window.GUIDE3D_KICAD_CONFIGS[product.id] 와 KiCad GLB가 있으면 기본으로 실물 GLB를 렌더링하고,
+   *    사용자가 '예시 모형 보기'를 선택하면 product.build(THREE, PARTS) 예시 3D를 보여 준다.
+   * 2) Panel 2 실물 제품(products-panel2.js)은 product.build()가 직접 GUIDE3D_GLB Promise를 반환한다.
+   * 3) 레거시 window.GUIDE3D_MODELS[product.id] 훅도 그대로 유지한다.
    */
-  function loadBoardModel(product) {
+  function loadBoardModel(product, preferExample) {
+    var kcfg = window.GUIDE3D_KICAD_CONFIGS && window.GUIDE3D_KICAD_CONFIGS[product.id];
+    if (!preferExample && kcfg && window.GUIDE3D_GLB && window.GUIDE3D_GLB.hasModel(kcfg.glbId)) {
+      return window.GUIDE3D_GLB.buildSingleBoard(THREE, PARTS, kcfg).catch(function (err) {
+        if (window.console) console.warn('KiCad GLB 불러오기 실패, 예시 3D로 대체:', err);
+        return buildProcedural(product, 'KiCad 실물 3D를 읽지 못해 예시 3D로 대신 표시합니다.');
+      });
+    }
     var km = product.kicadModel || {};
-    if (km.source === 'kicad-gltf') {
-      var entry = window.GUIDE3D_MODELS && window.GUIDE3D_MODELS[product.id];
+    if (!preferExample && km.source === 'kicad-gltf' && window.GUIDE3D_MODELS && window.GUIDE3D_MODELS[product.id]) {
+      var entry = window.GUIDE3D_MODELS[product.id];
       if (THREE.GLTFLoader && entry && entry.data) {
         return new Promise(function (resolve, reject) {
           new THREE.GLTFLoader().parse(b64ToBuffer(entry.data), '', function (gltf) {
@@ -432,13 +496,12 @@
           return buildProcedural(product, 'KiCad 3D 파일을 읽지 못해 예시 3D로 대신 표시합니다.');
         });
       }
-      return Promise.resolve().then(function () { return buildProcedural(product, 'KiCad 3D 교체가 설정됐지만 3D 파일이나 읽기 도구(GLTFLoader)가 아직 없어 예시 3D로 표시합니다.'); });
     }
     return Promise.resolve().then(function () { return buildProcedural(product); });
   }
   window.GUIDE3D_loadBoardModel = loadBoardModel;
 
-  // 아직 3D 가 준비되지 않은 제품: P3 배치표 크기의 빈 보드만 줄지어 놓는다
+  // 아직 3D 가 준비되지 않은 제품: P3 배치표 크기의 빈 보드만 줄지어 놓는다 (M3 스페이서 15 mm 적용)
   function buildPlaceholder(def, title) {
     var g = new THREE.Group(), hm = {};
     var gap = 22, total = 0, maxD = 0;
@@ -449,13 +512,13 @@
     g.add(plate); hm['reference-plate'] = plate;
     var x = -total / 2;
     def.boards.forEach(function (b, i) {
-      var bd = PARTS.createBoard({ wMm: b.w, dMm: b.d, silkTitle: b.w >= 40 ? b.label : '', silkWarn: b.w >= 60 ? '예정 · 부품 배치 전' : '' });
+      var bd = PARTS.createBoard({ wMm: b.w, dMm: b.d, standoffHeightMm: 15, silkTitle: b.w >= 40 ? b.label : '', silkWarn: b.w >= 60 ? '설계 전 · 형태 예시' : '' });
       bd.position.x = (x + b.w / 2) * 0.1;
-      PARTS.tagPart(bd, { id: def.id + '-board-' + i, name: b.label + ' 빈 보드 (' + b.w + ' × ' + b.d + ' mm)', role: title + ' — 판넬 배치표(P3)의 보드 크기만 보여 줍니다. 부품은 아직 올리지 않았습니다.', caution: '형태 예시입니다. 실제 부품 배치는 회로 설계 후 KiCad 3D로 바뀝니다.' });
+      PARTS.tagPart(bd, { id: def.id + '-board-' + i, name: b.label + ' 빈 보드 (' + b.w + ' × ' + b.d + ' mm)', role: title + ' — 판넬 배치표(P3)의 보드 크기만 보여 줍니다. 부품은 아직 올리지 않았습니다.', caution: '설계 전 형태 예시입니다. 기준판 M3 스페이서 ≥ 15 mm (바나나 잭 하단 너트 확보) 규칙을 적용합니다.' });
       g.add(bd); hm[def.id + '-board-' + i] = bd;
       x += b.w + gap;
     });
-    return { group: g, highlightMap: hm, source: 'placeholder' };
+    return { group: g, highlightMap: hm, source: 'placeholder', glbMeshCount: 0 };
   }
 
   /* ------------------------------------------------------------------ */
@@ -502,6 +565,11 @@
       m.userData._mats.forEach(function (mat) {
         var o = mat.userData._orig;
         if (dim) { mat.transparent = true; mat.opacity = Math.min(o.opacity, dimStrength); mat.depthWrite = false; }
+        else if (m.userData.isBlockZone && (inSel || inHov || inBlock)) {
+          mat.transparent = true;
+          mat.opacity = Math.max(o.opacity, inSel ? 0.28 : (inHov ? 0.22 : 0.18));
+          mat.depthWrite = false;
+        }
         else { mat.transparent = o.transparent; mat.opacity = o.opacity; mat.depthWrite = o.depthWrite; }
         if (!mat.emissive) return;
         if (inSel || inHov) { mat.emissive.copy(accCol); mat.emissiveIntensity = inSel ? 0.42 : 0.26; }
@@ -618,33 +686,97 @@
     var c = state.current; if (!c) return;
     var d = c.data || {}, def = c.def;
     ui.sumTitle.textContent = d.name || def.name;
-    ui.sumStatus.textContent = c.ready ? '● 초기 샘플 준비됨' : '○ 예정';
-    ui.sumStatus.className = 'status ' + (c.ready ? 'is-ready' : 'is-planned');
+    if (state.kind === 'product') {
+      var st = getBoardStatus(def.id);
+      if (ui.sumBadges) {
+        ui.sumBadges.innerHTML = '';
+        ui.sumBadges.appendChild(el('span', 'st-badge ' + st.cls, st.sym + ' ' + st.status));
+        ui.sumBadges.appendChild(el('span', 'mk-badge ' + (st.modelKind === 'kicad' ? 'mk-kicad' : 'mk-example'), (st.modelKind === 'kicad' ? '■ ' : '□ ') + st.modelLabel));
+      } else {
+        ui.sumStatus.textContent = st.sym + ' ' + st.status;
+        ui.sumStatus.className = 'status ' + (c.ready ? 'is-ready' : 'is-planned');
+      }
+      if (ui.sumStatusNote) {
+        ui.sumStatusNote.hidden = !st.note;
+        ui.sumStatusNote.textContent = st.note || '';
+        ui.sumStatusNote.classList.toggle('is-rework', st.status === '재작업 중');
+      }
+    } else {
+      if (ui.sumBadges) {
+        ui.sumBadges.innerHTML = '';
+        ui.sumBadges.appendChild(el('span', 'status ' + (c.ready ? 'is-ready' : 'is-planned'), c.ready ? '● 장면 준비됨' : '○ 예정'));
+      } else {
+        ui.sumStatus.textContent = c.ready ? '● 장면 준비됨' : '○ 예정';
+        ui.sumStatus.className = 'status ' + (c.ready ? 'is-ready' : 'is-planned');
+      }
+      if (ui.sumStatusNote) ui.sumStatusNote.hidden = true;
+    }
     ui.sumFacts.innerHTML = '';
     function fact(k, v) { if (!v) return; var dt = el('dt', '', k), dd = el('dd', '', v); ui.sumFacts.appendChild(dt); ui.sumFacts.appendChild(dd); }
     if (state.kind === 'product') {
       fact('보드 크기', d.sizeMm || def.sizeMm);
       fact('제작 판넬', d.panelNote || def.panelNote);
+      fact('기준판 간격', 'M3 황동 스페이서 ≥ 15 mm (바나나 잭 하단 너트 확보)');
     }
     fact('요구사항 번호', d.specIds || def.specIds);
     ui.sumText.textContent = d.summary || def.summary || '';
-    if (!c.ready) ui.sumText.textContent += ' 초기 샘플을 확인한 뒤 이 제품도 같은 방식(부품 3D + 블록 회로도)으로 추가합니다.';
+    if (!c.ready) ui.sumText.textContent += ' 현재 설계 전 단계이며 판넬 배치표(P3) 기준 크기 예시만 표시합니다.';
+  }
+
+  function syncStageHead(result) {
+    if (!ui.stageHead) return;
+    var c = state.current;
+    var isKicad = !!(result && result.source === 'kicad-gltf');
+    if (ui.stageModelPill) {
+      ui.stageModelPill.textContent = isKicad ? '■ KiCad 실물 모델' : '□ 형태 예시 모델';
+      ui.stageModelPill.className = 'stage-pill ' + (isKicad ? 'is-kicad' : 'is-example');
+    }
+    if (state.kind === 'product' && c) {
+      var st = getBoardStatus(c.def.id);
+      if (ui.stageStatusPill) {
+        ui.stageStatusPill.hidden = st.status === '재작업 중';
+        ui.stageStatusPill.textContent = st.sym + ' ' + st.status;
+        ui.stageStatusPill.className = 'stage-pill ' + st.pillCls;
+      }
+      if (ui.stageReworkPill) {
+        ui.stageReworkPill.hidden = st.status !== '재작업 중';
+        ui.stageReworkPill.textContent = '↻ 재작업 중 — 현재 2차 검토본 실물 표시';
+      }
+      if (ui.btnModelToggle) {
+        var dual = hasDualView(c.def.id);
+        ui.btnModelToggle.hidden = !dual;
+        if (dual) {
+          ui.btnModelToggle.textContent = state.preferExample ? 'KiCad 실물 보기' : '예시 모형 보기';
+        }
+      }
+    } else {
+      if (ui.stageStatusPill) ui.stageStatusPill.hidden = true;
+      if (ui.stageReworkPill) ui.stageReworkPill.hidden = true;
+      if (ui.btnModelToggle) ui.btnModelToggle.hidden = true;
+    }
   }
 
   function showBadge(result) {
+    syncStageHead(result);
     var c = state.current, d = (c && c.data) || {}, km = d.kicadModel || {};
     ui.badge.innerHTML = '';
     var srcText;
     if (!result) srcText = '3D 그림 없음';
-    else if (result.source === 'kicad-gltf') srcText = 'KiCad 3D 모델 (회로 설계 파일에서 내보냄)';
-    else if (result.source === 'placeholder') srcText = '빈 보드 크기 예시 (부품 배치 전)';
-    else srcText = state.kind === 'scene' ? '작업대 예시 3D (코드 생성)' : '예시 3D 모델 (코드 생성)';
+    else if (result.source === 'kicad-gltf') srcText = 'KiCad 10.0 실물 3D 모델 (GLB 메시 ' + (state.lastGlbMeshCount || 0) + '개 · M3 스페이서 15 mm)';
+    else if (result.source === 'placeholder') srcText = '설계 전 크기 예시 (M3 스페이서 15 mm)';
+    else srcText = state.kind === 'scene' ? '작업대 형태 예시 3D (코드 생성)' : '형태 예시 3D 모델 (코드 생성)';
     ui.badge.appendChild(el('span', 'badge-dot', result && result.source === 'kicad-gltf' ? '■' : '□'));
     ui.badge.appendChild(doc.createTextNode(' 현재 표시: ' + srcText));
     if (state.kind === 'product') {
-      ui.badge.appendChild(doc.createTextNode(' · 교체 경로: '));
-      var path = km.glbPath || ('hw/' + c.def.id + '/ (KiCad 3D 내보내기 예정)');
-      ui.badge.appendChild(el('code', '', path));
+      var meta = window.GUIDE3D_GLB && window.GUIDE3D_GLB.getMeta(km.glbId || c.def.id);
+      if (meta && result && result.source === 'kicad-gltf') {
+        ui.badge.appendChild(doc.createTextNode(' · 파일: '));
+        ui.badge.appendChild(el('code', '', meta.file + ' (' + Math.round(meta.bytes / 1024) + ' KB)'));
+      } else {
+        ui.badge.appendChild(doc.createTextNode(' · 경로: '));
+        var path = km.glbPath || ('hw/' + c.def.id + '/ (KiCad 3D 내보내기 예정)');
+        ui.badge.appendChild(el('code', '', path));
+      }
     } else if (state.kind === 'scene' && c && c.ready) {
       var modeLabel = state.sensorMode === 'generic'
         ? (hasSensorLib ? '공개용 일반 상자' : '공개용 일반 상자 (외부 파일 미포함 자동 대체)')
@@ -684,7 +816,10 @@
     showBlockCard();
     if (id && move !== false) {
       var blk = findBlock(id);
-      var cam = blk && blk.camera && blk.camera.pos ? blk.camera : frameCamera(blockMeshes(id), null, 1.0);
+      var useAutoFrame = state.lastSource === 'kicad-gltf' && state.current && window.GUIDE3D_KICAD_CONFIGS && window.GUIDE3D_KICAD_CONFIGS[state.current.def.id];
+      var cam = useAutoFrame
+        ? (frameCamera(blockMeshes(id), [0.35, 0.85, 0.75], 1.2) || (blk && blk.camera && blk.camera.pos ? blk.camera : null))
+        : (blk && blk.camera && blk.camera.pos ? blk.camera : frameCamera(blockMeshes(id), null, 1.0));
       if (cam) flyTo(cam.pos, cam.target);
     }
     applyVisuals();
@@ -839,6 +974,7 @@
     state.selectedOwner = null; state.hoverOwner = null; state.blockId = null;
     if (!keep) {
       state.stepIndex = -1;
+      state.preferExample = !!opts.preferExample;
       setIsolate(false);
       state.bottom = false; ui.btnBottom.setAttribute('aria-pressed', 'false'); ui.note.textContent = '';
       if (V.ok) { V.controls.maxPolarAngle = Math.PI * 0.495; V.under.intensity = 0; }
@@ -850,11 +986,11 @@
     ui.btnBottom.hidden = false;
     if (!V.ok) { showBadge(null); return; }
     var my = ++loadToken;
-    stageMessage(keep ? '센서 외형을 바꾸는 중…' : '3D 그림을 만드는 중…');
+    stageMessage(keep ? '모형을 바꾸는 중…' : '3D 그림을 불러오는 중…');
     var job;
     try {
-      if (item.ready && kind === 'product') job = loadBoardModel(item.data);
-      else if (item.ready) job = Promise.resolve().then(function () { var r = normalizeBuild(item.data.build(THREE, PARTS, { sensorMode: state.sensorMode })); r.source = 'procedural'; return r; });
+      if (item.ready && kind === 'product') job = loadBoardModel(item.data, state.preferExample);
+      else if (item.ready) job = Promise.resolve().then(function () { var r = normalizeBuild(item.data.build(THREE, PARTS, { sensorMode: state.sensorMode })); r.source = 'procedural'; r.glbMeshCount = 0; return r; });
       else {
         var pdef = kind === 'product' ? item.def : findDef(ROADMAP_PRODUCTS, item.def.previewProduct);
         job = Promise.resolve(buildPlaceholder(pdef || item.def, item.def.name));
@@ -958,11 +1094,23 @@
         b.type = 'button'; b.setAttribute('data-id', item.def.id); b.setAttribute('aria-pressed', 'false');
         var top = el('span', 'pick-top');
         top.appendChild(el('span', 'pick-name', kind === 'product' ? (item.def.shortName || item.def.name) : item.def.name));
-        top.appendChild(el('span', 'pick-tag', item.ready ? '● 샘플' : '○ 예정'));
+        if (kind !== 'product') {
+          top.appendChild(el('span', 'pick-tag', item.ready ? '● 장면' : '○ 예정'));
+        }
         b.appendChild(top);
-        var sub = kind === 'product' ? (item.def.name.replace(/^.*\(([^)]+)\).*$/, '$1') !== item.def.name ? item.def.name.replace(/^.*\(([^)]+)\).*$/, '$1') + ' · ' : '') + item.def.sizeMm : (item.def.specIds ? '요구사항 ' + item.def.specIds : '');
-        b.appendChild(el('span', 'pick-sub', sub));
-        b.setAttribute('aria-label', (kind === 'product' ? item.def.name + ', ' + item.def.sizeMm : item.def.name) + (item.ready ? ', 초기 샘플 준비됨' : ', 예정'));
+        if (kind === 'product') {
+          var st = getBoardStatus(item.def.id);
+          var badges = el('span', 'pick-badges');
+          badges.appendChild(el('span', 'st-badge ' + st.cls, st.sym + ' ' + st.status));
+          badges.appendChild(el('span', 'mk-badge ' + (st.modelKind === 'kicad' ? 'mk-kicad' : 'mk-example'), (st.modelKind === 'kicad' ? '■ ' : '□ ') + st.modelLabel));
+          b.appendChild(badges);
+          b.appendChild(el('span', 'pick-sub', item.def.sizeMm));
+          b.setAttribute('aria-label', item.def.name + ', ' + item.def.sizeMm + ', ' + st.status + ', ' + st.modelLabel);
+        } else {
+          var sub = item.def.specIds ? '요구사항 ' + item.def.specIds : '';
+          b.appendChild(el('span', 'pick-sub', sub));
+          b.setAttribute('aria-label', item.def.name + (item.ready ? ', 사용 장면 준비됨' : ', 예정'));
+        }
         b.addEventListener('click', function () { openItem(kind, item); });
         container.appendChild(b);
       });
@@ -1002,6 +1150,12 @@
     });
     ui.btnReset.addEventListener('click', resetView);
     ui.btnBottom.addEventListener('click', function () { setBottom(!state.bottom); });
+    if (ui.btnModelToggle) {
+      ui.btnModelToggle.addEventListener('click', function () {
+        if (state.kind !== 'product' || !state.current || !hasDualView(state.current.def.id)) return;
+        openItem('product', state.current, { preferExample: !state.preferExample });
+      });
+    }
     if (ui.btnSensorDetailed) ui.btnSensorDetailed.addEventListener('click', function () { setSensorMode('detailed'); });
     if (ui.btnSensorGeneric) ui.btnSensorGeneric.addEventListener('click', function () { setSensorMode('generic'); });
     ui.btnIsolate.addEventListener('click', function () {
@@ -1031,6 +1185,25 @@
       if (e.key === 'PageUp') { e.preventDefault(); setStep(state.stepIndex - 1); }
     });
   }
+
+  window.GUIDE3D_DEBUG = {
+    getState: function () {
+      var box = V.root ? new THREE.Box3().setFromObject(V.root) : null;
+      return {
+        mode: state.mode,
+        kind: state.kind,
+        currentId: state.current && state.current.def ? state.current.def.id : null,
+        source: state.lastSource,
+        glbMeshCount: state.lastGlbMeshCount,
+        meshCount: V.meshes.length,
+        ownerCount: Object.keys(V.owners).length,
+        preferExample: state.preferExample,
+        sensorMode: state.sensorMode,
+        boundsMin: box ? box.min.toArray().map(function (v) { return Math.round(v * 100) / 100; }) : null,
+        boundsMax: box ? box.max.toArray().map(function (v) { return Math.round(v * 100) / 100; }) : null
+      };
+    }
+  };
 
   function start() {
     state.products = mergeList(ROADMAP_PRODUCTS, window.GUIDE3D_PRODUCTS);
