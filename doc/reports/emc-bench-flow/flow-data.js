@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 20:26",
+  updatedAt: "2026-12-11 20:28",
   currentStage: 2,
   stages: [
     {
@@ -312,6 +312,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 20:28",
+      title: "3차원 사용 안내 LISN·ISN_T8 실물 GLB 재내보내기 및 오프라인 검증 완료 — R3 착수 최종 결정 대기",
+      actor: "오케스트레이터",
+      detail: "Claude 구조 노이즈·DFM 2건(LISN C12/C13·J5 0.25 mm, ISN_T8 C9)이 반영된 실물 PCB로 lisn.glb·isn-t8.glb를 재내보내기하고 Chrome 오프라인 검증(제품 10종·장면 7종, 오류 0건·외부 요청 0건)을 통과함. R3 판넬 2 합판·거버 착수 전, 숨은 부품 검증(V1~V4) 확정 위반 선반영 여부 결정을 대기함."
+    },
     {
       time: "2026-12-11 20:26",
       title: "부품 목록 웹 페이지 Claude DFM 동기화 완료 (D3-dfm: 492개·793.63달러·V-cut 금지 반영)",

@@ -12,12 +12,12 @@ window.GUIDE3D_BOARD_STATUS = {
     "lisn": {
       status: "배치 완료",
       modelKind: "kicad",
-      note: "R2 조건부 통과 후속 수정(EUT 단자→탭 ≤5/10 mm·RF/HYB ≤2 mm 대칭·우회 루프 삭제·ERC/DRC 0건) 반영 KiCad 실물 완료 — R2 최종 확인·R3 준비"
+      note: "R2 EUT 탭·RF 대칭 + Claude DFM(+5V_VBUS C12/C13·J5 외곽 0.25 mm·ERC/DRC 0건) 반영 KiCad 실물 완료"
     },
     "isn-t8": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "4쌍·2쌍 통합 보드(16핀 제어 헤더 정합 완료) KiCad 배치·검증 및 Claude EMC 검토 통과"
+      note: "4쌍·2쌍 통합 보드(16핀 헤더 + Claude DFM C9 +5V_VBUS·J10 0.25 mm·ERC/DRC 0건) KiCad 실물 완료"
     },
     "bms-isn": {
       status: "Claude 검토 통과",
