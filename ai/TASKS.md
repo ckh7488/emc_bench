@@ -35,9 +35,9 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | G3 | 1206 replacements for 0805 rows | – | `ai/work/G3.md` | Gemini | done |
 | G4 | 5 V DPDT pair-mode relays (+ PhotoMOS alt) for unified ISN_T8 | – | `ai/work/G4.md` | Gemini | done |
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
-| P3 | Panel re-split (Addendum 3: shrink P2 after deleting ISN_T4 & CTRL_3) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | in_progress (Addendum 3 rev) |
+| P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet) | – | `ai/work/P3.md` | GPT 6.2 sol xhigh (CLI) | done (Addendum 3 rev) |
 | P4 | Design numbers table (approved 2026-12-11 + Addendum 3 unified ISN_T8) | – | `design/design.md` | Gemini | done |
-| P2 | BOM v2.1 + RFQ (R1 ②안 + Addendum 3 unified ISN_T8, no Opt.B) | G4, P3-rev | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | todo (waiting G4, P3-rev) |
+| P2 | BOM v2.1 + RFQ (R1 ②안 + Addendum 3 unified ISN_T8, no Opt.B) | G4, P3-rev | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | in_progress (v2.1 rev) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page (v2.1 update after P2-rev2, remove Option B) | P2-rev2 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2; v2.1 pending P2-rev2) |
