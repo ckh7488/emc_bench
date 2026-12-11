@@ -110,8 +110,8 @@
     for (const row of rows) {
       counts.quantity += row.quantity;
       counts.total += row.price * row.quantity;
+      if (row.assembly.startsWith("SMT-")) counts.smt += row.vendorQty ?? row.quantity;
       if (row.vendorQty === null) {
-        if (row.assembly.startsWith("SMT-")) counts.smt += row.quantity;
         counts.thtPins += row.quantity * Number(row.tht_pins_per_unit);
         if (row.panel === "loose") counts.loose += row.quantity;
       } else {
@@ -364,8 +364,11 @@
     ];
     const estimate = current.budgetScenarios?.[0] ?? current.estimateKrw;
     if (split) {
+      const vendorNote = current.version === "v2.2"
+        ? `판넬 2 왼쪽 능동 보드 5개 · SMT ${current.smt}점`
+        : "판넬 2 왼쪽 능동 보드 5개";
       stats.push(
-        stat(DELIVERY.vendor, `${current.vendorQty}개 · ${usd(current.vendorTotal)}`, "판넬 2 왼쪽 능동 보드 5개"),
+        stat(DELIVERY.vendor, `${current.vendorQty}개 · ${usd(current.vendorTotal)}`, vendorNote),
         stat(DELIVERY.loose, `${current.looseQty}개 · ${usd(current.looseTotal)}`, "판넬 2 오른쪽 지그 6개·퓨즈와 판넬 1·여유분")
       );
     } else if (estimate) {

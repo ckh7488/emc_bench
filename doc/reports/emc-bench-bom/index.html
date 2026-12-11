@@ -200,8 +200,9 @@
         <dd>12월 14일 KMT(1순위), 디바이스마트, 아이씨뱅큐에 견적 요청 예정입니다. 정상 발주 후 국내 전자세금계산서를 받아 계좌이체하거나 연구비 카드로 결제합니다. 미확정 작업 선예치는 불가합니다. 2027년 1월 안에 실물 납품과 사진 증빙을 마칩니다. <span data-assembly-version="v2.2" hidden>민서의 「판넬 1 금액 고정 조건」 문구를 받으면 견적 요청서에 원문 그대로 넣습니다.</span></dd>
       </dl>
       <details id="r2-changes" class="assembly-changes" data-assembly-version="v2.2" hidden>
-        <summary>R2 전원선 전환 회로와 16핀 제어 단자</summary>
-        <p>전원선 측정기에 <code>K_LINE</code>과 <code>K_PM</code>용 <code>G6K-2F-RF-DC5</code> 2개, <code>K_OUT</code>용 HF3 <code>1462051-2</code> 1개를 추가합니다. 선택하지 않은 선을 종단하는 49.9 Ω 저항과 릴레이 환류용 <code>S1B-13-F</code>를 각 2개 추가합니다.</p>
+        <summary>전원선 전환 회로·댐핑 저항과 16핀 제어 단자</summary>
+        <p>R2에서 전원선 측정기에 <code>K_LINE</code>과 <code>K_PM</code>용 <code>G6K-2F-RF-DC5</code> 2개, <code>K_OUT</code>용 HF3 <code>1462051-2</code> 1개를 추가합니다. 선택하지 않은 선을 종단하는 49.9 Ω 저항과 릴레이 환류용 <code>S1B-13-F</code>를 각 2개 추가합니다.</p>
+        <p>Claude EMC v2 검토에 따라 <code>LISN_MAIN</code>의 2.5 µH 공급측 공심 코일 <code>L7</code>과 <code>L9</code> 양단에 1 kΩ(1%, 1206) 댐핑 저항 <code>RC1206FR-071KL</code>을 각각 <code>R32</code>와 <code>R33</code>으로 병렬 실장합니다. BOM-65에 실장 2개와 순부품가 $0.22가 추가됩니다.</p>
         <p><code>J_CTRL</code>은 2 × 8(16핀), 2.54 mm 수직 핀 헤더 <code>61301621121</code>을 씁니다. <code>LISN_MAIN</code>, <code>ISN_T8</code>, <code>CTRL_1</code>, <code>CTRL_2</code>에 각 1개를 수삽합니다. 공용 견적에서 옮긴 4개이며 수삽 견적은 16핀 늘어 총 173핀입니다.</p>
       </details>
       <details class="assembly-changes">

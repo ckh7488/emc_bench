@@ -40,7 +40,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P2 | BOM v2.2 + RFQ (1 oz confirmed + EMC v2 +2× 1 kΩ 1206 on LISN) | R2 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (EMC v2 rev5; 판넬 1 금액 고정 문안 대기) |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
-| D3 | BOM page (v2.2 1 oz + EMC v2 +2× 1 kΩ sync: 489 pcs / $792.58) | P2-rev5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | in_progress (EMC v2 rev4) |
+| D3 | BOM page (v2.2 1 oz + EMC v2 +2× 1 kΩ sync: 489 pcs / $792.58) | P2-rev5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (v2.2 1 oz + EMC v2) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs → Gate R4; lisn.glb refresh after H1-emc-fix) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (Stage 1+2 complete; R4 ready) |
 | H1 | LISN schematic + layout (R2 + 1 oz + Claude EMC v2: L7/L9 1 kΩ damping, +10 mm keepout, EUT symmetry) | R2 | `hw/lisn/` | GPT 6.2 sol xhigh (CLI) | in_progress (EMC v2 rework) |
 | H2 | Unified ISN_T8 (Claude 검토 통과) + 2-wire BMS ISN (Claude 검토 통과) + Common 2L CTRL_1/2 (0 ERC/DRC) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (ISN_T8·BMS_ISN Claude 통과; CTRL 완료) |
