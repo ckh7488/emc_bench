@@ -1,6 +1,6 @@
 // 오케스트레이터 전용 데이터 파일: 작업 완료마다 갱신됩니다.
 window.FLOW = {
-  updatedAt: "2026-12-11 19:00",
+  updatedAt: "2026-12-11 19:02",
   currentStage: 2,
   stages: [
     {
@@ -304,6 +304,12 @@ window.FLOW = {
     }
   ],
   log: [
+    {
+      time: "2026-12-11 19:02",
+      title: "3차원 사용 안내 LISN 실물 GLB 재내보내기 및 오프라인 검증 완료 — R2 최종 확인·R3 착수·R4 검토 대기",
+      actor: "오케스트레이터",
+      detail: "EUT 단자→탭·RF 경로 대칭 수정이 반영된 최종 LISN_MAIN을 tools/export_3d.py로 재내보내기해 3차원 안내의 판넬 2 9종 실물 GLB와 상태 배지를 최신화하고 Chrome 오프라인 검증(오류 0건·외부 요청 0건)을 마침. R2 수정 1건 최종 확인, 공통 제어 보드(CTRL_COMMON) EMC 검토, 판넬 2 합판·거버(R3) 착수 승인 및 4차 문서 검토(R4)를 대기함."
+    },
     {
       time: "2026-12-11 19:00",
       title: "전원선 측정기(H1) Claude R2 후속 수정 완료 (EUT 단자→탭·RF 경로 대칭 34/34 통과 · ERC/DRC 0건)",
