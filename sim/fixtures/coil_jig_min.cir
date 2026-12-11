@@ -1,0 +1,294 @@
+* CoilJig Panel 2 Fixture Parasitic Verification (MIN corner)
+* Board: hw/fixtures/coil_jig/coil_jig.kicad_pcb
+* PCB SHA256: eea7f6cacbe57b17eb03b8f6c9a927d2beb7da190ff9680e11ce43b6f6af93fc
+* Spec S2: Measured L = 2.5 uH +/- 10% (2.25-2.75 uH), apparent SRF >= 120 MHz
+* Modes:
+*   1) Cal Strip: Open (TP5), Short (TP6), 50 Ohm Load (TP7), Thru (TP8-TP9)
+*   2) Empty DUT Cradle: 1-Port Open/Short & 2-Port Open/Thru (baseline for de-embedding)
+*   3) Ideal Reference 2.5 uH Coil (SRF=150 MHz, Cw=0.4503 pF) mounted on DUT Cradle:
+*      - 1-Port S11 Shunt-to-GND (J3.1 -> J3.5 GND), PCB cradle parasitics only
+*      - 2-Port Series-Thru (J3.1 -> J3.2), PCB cradle parasitics only
+*      - 1-Port S11 & 2-Port Series-Thru WITH coil-body coupling to solid F.Cu GND pour
+*        (Neumann image dL = -3.12%, C_coil_gnd = 2.65 pF)
+*   4) Boundary 2.5 uH Coil (SRF=120 MHz, Cw=0.7036 pF): 1-Port & 2-Port checks
+* Corner: min (1206 Cp=0.05pF Ls=0.6nH; SMA C=0.2pF L=0.5nH)
+* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0)
+*   /DUT_P1: C_tot=5.575pF (opp=1.398, same=3.032, pl10=0.332, via=0.813), L=11.11nH (15mm=7.02nH + 6mm stub=4.09nH)
+*   /DUT_P2: C_tot=5.585pF (opp=1.398, same=3.042, pl10=0.332, via=0.813), L=11.11nH (15mm=7.02nH + 6mm stub=4.09nH)
+*   /CAL_50R: C_tot=2.371pF, L=5.13nH; /CAL_THRU: C_tot=4.169pF, L=5.87nH; TP5 Open: C_tot=1.765pF
+* Re-run: python -B tools/run_ngspice.py sim/fixtures/coil_jig_min.cir
+
+* --- Common Parasitic Subcircuits (Corner Parameters) ---
+* 2512 2W Chip Resistor: (R + L_s) || C_p
+.subckt R2512 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 1.2n
+Cp a b 0.1p
+.ends R2512
+
+* 1206 Chip Resistor: (R + L_s) || C_p
+.subckt R1206 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 0.6n
+Cp a b 0.05p
+.ends R1206
+
+* 1812 250V C0G 100nF DC-Block Capacitor (CGA8R4C0G2E104J320KN)
+.subckt C1812_100N a b
+Cc a n1 100n
+Resr n1 n2 0.015
+Lesl n2 b 1.4n
+.ends C1812_100N
+
+* Edge SMA Connector 142-0701-851 (pin L + launch C)
+.subckt SMA_EDGE ext pcb
+Lpin ext pcb 0.5n
+Clnch pcb 0 0.2p
+.ends SMA_EDGE
+
+* DUT Cradle Port 1 Fixture Arm (J1 SMA -> 15mm trace -> J3.1 42mm pad + 6mm stub -> J3.3 30mm pad)
+* Total PCB C = 1.050 + 2.750 + 1.775 = 5.575 pF; Total PCB L = 7.02 + 4.09 = 11.11 nH
+.subckt CRADLE_ARM_P1 sma_ext p42 p30
+Xj1 sma_ext p_s1 SMA_EDGE
+C_s1 p_s1 0 1.050p
+L_feed p_s1 p_s2 7.02n
+R_feed p_s2 p42 0.0046
+C_p42 p42 0 2.750p
+L_stub p42 p_st1 4.09n
+R_stub p_st1 p30 0.0018
+C_p30 p30 0 1.775p
+.ends CRADLE_ARM_P1
+
+* DUT Cradle Port 2 Fixture Arm (J2 SMA -> 15mm trace -> J3.2 42mm pad + 6mm stub -> J3.4 30mm pad)
+* Total PCB C = 1.050 + 2.755 + 1.780 = 5.585 pF; Total PCB L = 7.02 + 4.09 = 11.11 nH
+.subckt CRADLE_ARM_P2 sma_ext p42 p30
+Xj2 sma_ext p_s1 SMA_EDGE
+C_s1 p_s1 0 1.050p
+L_feed p_s1 p_s2 7.02n
+R_feed p_s2 p42 0.0046
+C_p42 p42 0 2.755p
+L_stub p42 p_st1 4.09n
+R_stub p_st1 p30 0.0018
+C_p30 p30 0 1.780p
+.ends CRADLE_ARM_P2
+
+* Ideal Free-Space 2.5 uH Air Coil (SRF = 150 MHz, Cw = 0.450316 pF)
+.subckt COIL_2U5_150M a b
+L1 a m 2.5u
+Rdc m b 0.05
+Cw a b 0.450316p
+Rp a b 100k
+.ends COIL_2U5_150M
+
+* Boundary Free-Space 2.5 uH Air Coil (SRF = 120 MHz, Cw = 0.703619 pF)
+.subckt COIL_2U5_120M a b
+L1 a m 2.5u
+Rdc m b 0.05
+Cw a b 0.703619p
+Rp a b 100k
+.ends COIL_2U5_120M
+
+* 8-Section Distributed 2.5 uH Air Coil over Solid F.Cu GND Pour (SRF_free = 150 MHz)
+.subckt COIL_2U5_150M_OVER_GND n0 n8
+L1 n0 m0 0.302750u
+R1 m0 n1 0.00625
+Cw1 n0 n1 3.602531p
+L2 n1 m1 0.302750u
+R2 m1 n2 0.00625
+Cw2 n1 n2 3.602531p
+L3 n2 m2 0.302750u
+R3 m2 n3 0.00625
+Cw3 n2 n3 3.602531p
+L4 n3 m3 0.302750u
+R4 m3 n4 0.00625
+Cw4 n3 n4 3.602531p
+L5 n4 m4 0.302750u
+R5 m4 n5 0.00625
+Cw5 n4 n5 3.602531p
+L6 n5 m5 0.302750u
+R6 m5 n6 0.00625
+Cw6 n5 n6 3.602531p
+L7 n6 m6 0.302750u
+R7 m6 n7 0.00625
+Cw7 n6 n7 3.602531p
+L8 n7 m7 0.302750u
+R8 m7 n8 0.00625
+Cw8 n7 n8 3.602531p
+Cg0 n0 0 0.165625p
+Cg1 n1 0 0.331250p
+Cg2 n2 0 0.331250p
+Cg3 n3 0 0.331250p
+Cg4 n4 0 0.331250p
+Cg5 n5 0 0.331250p
+Cg6 n6 0 0.331250p
+Cg7 n7 0 0.331250p
+Cg8 n8 0 0.165625p
+Rp n0 n8 100k
+.ends COIL_2U5_150M_OVER_GND
+
+* 8-Section Distributed 2.5 uH Air Coil over Solid F.Cu GND Pour (SRF_free = 120 MHz)
+.subckt COIL_2U5_120M_OVER_GND n0 n8
+L1 n0 m0 0.302750u
+R1 m0 n1 0.00625
+Cw1 n0 n1 5.628955p
+L2 n1 m1 0.302750u
+R2 m1 n2 0.00625
+Cw2 n1 n2 5.628955p
+L3 n2 m2 0.302750u
+R3 m2 n3 0.00625
+Cw3 n2 n3 5.628955p
+L4 n3 m3 0.302750u
+R4 m3 n4 0.00625
+Cw4 n3 n4 5.628955p
+L5 n4 m4 0.302750u
+R5 m4 n5 0.00625
+Cw5 n4 n5 5.628955p
+L6 n5 m5 0.302750u
+R6 m5 n6 0.00625
+Cw6 n5 n6 5.628955p
+L7 n6 m6 0.302750u
+R7 m6 n7 0.00625
+Cw7 n6 n7 5.628955p
+L8 n7 m7 0.302750u
+R8 m7 n8 0.00625
+Cw8 n7 n8 5.628955p
+Cg0 n0 0 0.165625p
+Cg1 n1 0 0.331250p
+Cg2 n2 0 0.331250p
+Cg3 n3 0 0.331250p
+Cg4 n4 0 0.331250p
+Cg5 n5 0 0.331250p
+Cg6 n6 0 0.331250p
+Cg7 n7 0 0.331250p
+Cg8 n8 0 0.165625p
+Rp n0 n8 100k
+.ends COIL_2U5_120M_OVER_GND
+
+* ===========================================================================
+* Section 1: Cal Strip Verification (TP5 Open, TP6 Short, TP7 50R, TP8-TP9 Thru)
+* ===========================================================================
+* Cal Open (TP5: C_tot = 1.765 pF)
+V_co vco_src 0 AC 2 0
+Rs_co vco_src cal_open 50
+C_tp5 cal_open 0 1.765p
+R_tp5_dc cal_open 0 1G
+
+* Cal Short (TP6: GND pad)
+V_cs vcs_src 0 AC 2 0
+Rs_cs vcs_src cal_short 50
+L_tp6 cal_short cal_sh1 0.5n
+R_tp6 cal_sh1 0 0.005
+
+* Cal 50 Ohm Load (TP7 -> R1||R2 = 100R||100R 1206, /CAL_50R: 2.371pF, 2x 2.57nH)
+V_c50 vc50_src 0 AC 2 0
+Rs_c50 vc50_src cal_50 50
+C_tp7 cal_50 0 1.171p
+L_c50a cal_50 c50_r1a 2.57n
+R_c50a c50_r1a c50_r1b 0.0016
+C_c50a c50_r1b 0 0.600p
+Xr1_c50 c50_r1b 0 R1206 PARAMS: rval=100
+L_c50b cal_50 c50_r2a 2.57n
+R_c50b c50_r2a c50_r2b 0.0016
+C_c50b c50_r2b 0 0.600p
+Xr2_c50 c50_r2b 0 R1206 PARAMS: rval=100
+
+* Cal Thru (TP8 -> TP9, /CAL_THRU: 11mm, 4.169pF, 5.87nH)
+V_ct vct_src 0 AC 2 0
+Rs_ct vct_src cal_thru_in 50
+C_tp8 cal_thru_in 0 2.0845p
+L_cth cal_thru_in cal_th1 5.87n
+R_cth cal_th1 cal_thru_out 0.0034
+C_tp9 cal_thru_out 0 2.0845p
+Rl_ct cal_thru_out 0 50
+
+* ===========================================================================
+* Section 2: Empty DUT Cradle Baselines (for De-Embedding Evaluation)
+* ===========================================================================
+* 2A: Empty 1-Port Open at J1
+V_eo veo_src 0 AC 2 0
+Rs_eo veo_src emp_open 50
+Xeo emp_open eo_42 eo_30 CRADLE_ARM_P1
+R_eo_dc eo_42 0 1G
+
+* 2B: Empty 1-Port Short (J3.1 shorted to J3.5 GND via short wire)
+V_es ves_src 0 AC 2 0
+Rs_es ves_src emp_short 50
+Xes emp_short es_42 es_30 CRADLE_ARM_P1
+L_es_sh es_42 es_sh1 2.0n
+R_es_sh es_sh1 0 0.005
+
+* 2C: Empty 2-Port Thru (J3.1 shorted to J3.2 via 42mm wire, ~30nH, or direct zero-length ideal thru check)
+V_et vet_src 0 AC 2 0
+Rs_et vet_src emp_thru_in 50
+Xet1 emp_thru_in et_p1 et_30a CRADLE_ARM_P1
+R_et_wire et_p1 et_p2 0.01
+Xet2 emp_thru_out et_p2 et_30b CRADLE_ARM_P2
+Rl_et emp_thru_out 0 50
+
+* ===========================================================================
+* Section 3: Ideal Reference 2.5 uH Coil (True SRF = 150 MHz, Cw = 0.4503 pF)
+* ===========================================================================
+* 3A: 1-Port S11 Shunt-to-GND (J3.1 -> Coil -> J3.5 GND), PCB Cradle Parasitics Only
+V_150_1p v150_1p_src 0 AC 2 0
+Rs_150_1p v150_1p_src c150_1p_in 50
+X150_1p c150_1p_in c150_1p_42 c150_1p_30 CRADLE_ARM_P1
+Xcoil_150_1p c150_1p_42 c150_1p_gnd COIL_2U5_150M
+L_gnd_ret1 c150_1p_gnd 0 0.5n
+
+* 3B: 2-Port Series-Thru (J3.1 -> Coil -> J3.2), PCB Cradle Parasitics Only
+V_150_2p v150_2p_src 0 AC 2 0
+Rs_150_2p v150_2p_src c150_2p_in 50
+X150_2p_a c150_2p_in c150_2p_42a c150_2p_30a CRADLE_ARM_P1
+Xcoil_150_2p c150_2p_42a c150_2p_42b COIL_2U5_150M
+X150_2p_b c150_2p_out c150_2p_42b c150_2p_30b CRADLE_ARM_P2
+Rl_150_2p c150_2p_out 0 50
+
+* 3C: 1-Port S11 Shunt-to-GND WITH Coil-Over-Solid-F.Cu-GND Coupling
+V_150_1pg v150_1pg_src 0 AC 2 0
+Rs_150_1pg v150_1pg_src c150_1pg_in 50
+X150_1pg c150_1pg_in c150_1pg_42 c150_1pg_30 CRADLE_ARM_P1
+Xcoil_150_1pg c150_1pg_42 c150_1pg_gnd COIL_2U5_150M_OVER_GND
+L_gnd_ret2 c150_1pg_gnd 0 0.5n
+
+* 3D: 2-Port Series-Thru WITH Coil-Over-Solid-F.Cu-GND Coupling
+V_150_2pg v150_2pg_src 0 AC 2 0
+Rs_150_2pg v150_2pg_src c150_2pg_in 50
+X150_2pg_a c150_2pg_in c150_2pg_42a c150_2pg_30a CRADLE_ARM_P1
+Xcoil_150_2pg c150_2pg_42a c150_2pg_42b COIL_2U5_150M_OVER_GND
+X150_2pg_b c150_2pg_out c150_2pg_42b c150_2pg_30b CRADLE_ARM_P2
+Rl_150_2pg c150_2pg_out 0 50
+
+* ===========================================================================
+* Section 4: Boundary 2.5 uH Coil (True SRF = 120 MHz, Cw = 0.7036 pF)
+* ===========================================================================
+* 4A: 1-Port S11 Shunt-to-GND, PCB Cradle Parasitics Only
+V_120_1p v120_1p_src 0 AC 2 0
+Rs_120_1p v120_1p_src c120_1p_in 50
+X120_1p c120_1p_in c120_1p_42 c120_1p_30 CRADLE_ARM_P1
+Xcoil_120_1p c120_1p_42 c120_1p_gnd COIL_2U5_120M
+L_gnd_ret3 c120_1p_gnd 0 0.5n
+
+* 4B: 2-Port Series-Thru, PCB Cradle Parasitics Only
+V_120_2p v120_2p_src 0 AC 2 0
+Rs_120_2p v120_2p_src c120_2p_in 50
+X120_2p_a c120_2p_in c120_2p_42a c120_2p_30a CRADLE_ARM_P1
+Xcoil_120_2p c120_2p_42a c120_2p_42b COIL_2U5_120M
+X120_2p_b c120_2p_out c120_2p_42b c120_2p_30b CRADLE_ARM_P2
+Rl_120_2p c120_2p_out 0 50
+
+* 4C: 2-Port Series-Thru WITH Coil-Over-Solid-F.Cu-GND Coupling
+V_120_2pg v120_2pg_src 0 AC 2 0
+Rs_120_2pg v120_2pg_src c120_2pg_in 50
+X120_2pg_a c120_2pg_in c120_2pg_42a c120_2pg_30a CRADLE_ARM_P1
+Xcoil_120_2pg c120_2pg_42a c120_2pg_42b COIL_2U5_120M_OVER_GND
+X120_2pg_b c120_2pg_out c120_2pg_42b c120_2pg_30b CRADLE_ARM_P2
+Rl_120_2pg c120_2pg_out 0 50
+
+.save v(cal_open) v(cal_short) v(cal_50) v(cal_thru_in) v(cal_thru_out)
+.save v(emp_open) v(emp_short) v(emp_thru_in) v(emp_thru_out)
+.save v(c150_1p_in) v(c150_2p_in) v(c150_2p_out) v(c150_1pg_in) v(c150_2pg_in) v(c150_2pg_out)
+.save v(c120_1p_in) v(c120_2p_in) v(c120_2p_out) v(c120_2pg_in) v(c120_2pg_out)
+.save i(v_co) i(v_cs) i(v_c50) i(v_ct) i(v_eo) i(v_es) i(v_et)
+.save i(v_150_1p) i(v_150_2p) i(v_150_1pg) i(v_150_2pg) i(v_120_1p) i(v_120_2p) i(v_120_2pg)
+.ac dec 150 150k 300Meg
+.end

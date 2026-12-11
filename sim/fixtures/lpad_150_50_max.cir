@@ -1,0 +1,103 @@
+* 150_50_LPad_x2 Panel 2 Fixture Parasitic Verification (MAX corner)
+* Board: hw/fixtures/lpad_150_50/lpad_150_50.kicad_pcb
+* PCB SHA256: caf7194d46541e6108839d29ee6ef9fd475dddc30e84a80a7c9cb329e468596d
+* Modes: Channel 1 Forward (150 Ohm -> 50 Ohm: Z_in_150, S21) and
+*        Channel 2 Reverse (50 Ohm -> 150 Ohm: Z_in_50, S12)
+*        (Ch 1 and Ch 2 have 100% identical extracted PCB geometry)
+* Topology: Series R_ser = 150R(2512) || 680R(2512) = 122.89 Ohm;
+*           Shunt R_sh = 75R(1206) || 330R(1206) = 61.11 Ohm
+* Corner: max (2512 Cp=0.25pF Ls=2.0nH; 1206 Cp=0.12pF Ls=1.2nH;
+*          SMA C=0.5pF L=1.0nH)
+* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0)
+*   /A_150, /B_150: C_tot=2.934pF, L_tot=9.86nH, R_dc=0.0088 Ohm
+*   /A_50,  /B_50 : C_tot=4.769pF, L_tot=16.25nH, R_dc=0.0141 Ohm
+* Re-run: python -B tools/run_ngspice.py sim/fixtures/lpad_150_50_max.cir
+
+* --- Common Parasitic Subcircuits (Corner Parameters) ---
+* 2512 2W Chip Resistor: (R + L_s) || C_p
+.subckt R2512 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 2.0n
+Cp a b 0.25p
+.ends R2512
+
+* 1206 Chip Resistor: (R + L_s) || C_p
+.subckt R1206 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 1.2n
+Cp a b 0.12p
+.ends R1206
+
+* 1812 250V C0G 100nF DC-Block Capacitor (CGA8R4C0G2E104J320KN)
+.subckt C1812_100N a b
+Cc a n1 100n
+Resr n1 n2 0.03
+Lesl n2 b 1.8n
+.ends C1812_100N
+
+* Edge SMA Connector 142-0701-851 (pin L + launch C)
+.subckt SMA_EDGE ext pcb
+Lpin ext pcb 1.0n
+Clnch pcb 0 0.5p
+.ends SMA_EDGE
+
+.subckt LPAD_CH p_150 p_50
+* --- 150 Ohm side (/A_150, /B_150: C_tot=2.934pF, L_tot=9.86nH) ---
+Xj150 p_150 n150_1 SMA_EDGE
+C_150a n150_1 0 0.700p
+L_150f n150_1 n150_2 4.80n
+R_150f n150_2 n150_j 0.0042
+C_150j n150_j 0 0.700p
+L_r1a n150_j n_r1_1 2.53n
+R_r1a n_r1_1 n_r1_2 0.0023
+C_r1a n_r1_2 0 0.767p
+L_r2a n150_j n_r2_1 2.53n
+R_r2a n_r2_1 n_r2_2 0.0023
+C_r2a n_r2_2 0 0.767p
+* Series parallel pair: 150R || 680R (2512)
+Xr1 n_r1_2 n_r1_3 R2512 PARAMS: rval=150
+Xr2 n_r2_2 n_r2_3 R2512 PARAMS: rval=680
+* --- 50 Ohm side (/A_50, /B_50: C_tot=4.769pF, L_tot=16.25nH) ---
+C_r1b n_r1_3 0 0.700p
+L_r1b n_r1_3 n_r1_4 2.53n
+R_r1b n_r1_4 n50_comb 0.00225
+C_r2b n_r2_3 0 0.700p
+L_r2b n_r2_3 n_r2_4 2.53n
+R_r2b n_r2_4 n50_comb 0.00225
+L_50m n50_comb n50_m1 2.74n
+R_50m n50_m1 n50_shj 0.0024
+C_50shj n50_shj 0 0.800p
+* Shunt stubs to R3(75R) || R4(330R) (1206)
+L_r3s n50_shj n_r3_1 1.49n
+R_r3s n_r3_1 n_r3_2 0.0015
+C_r3p n_r3_2 0 0.4845p
+Xr3 n_r3_2 0 R1206 PARAMS: rval=75
+L_r4s n50_shj n_r4_1 1.49n
+R_r4s n_r4_1 n_r4_2 0.0015
+C_r4p n_r4_2 0 0.4845p
+Xr4 n_r4_2 0 R1206 PARAMS: rval=330
+* 13.50 mm output trace to 50 Ohm SMA
+L_50o n50_shj n50_o1 5.47n
+R_50o n50_o1 n50_o2 0.0042
+C_50o1 n50_shj 0 0.800p
+C_50o2 n50_o2 0 0.800p
+Xj50 p_50 n50_o2 SMA_EDGE
+.ends LPAD_CH
+
+* --- Bench 1: Ch 1 Driven at 150 Ohm Port (Z0_1=150, Z0_2=50) ---
+* Power S21 = V(ch1_50) * sqrt(150/50); Z_in_150 = V(ch1_150) / (-I(V_ch1))
+V_ch1 vch1_src 0 AC 2 0
+Rs_ch1 vch1_src ch1_150 150
+Xch1 ch1_150 ch1_50 LPAD_CH
+Rl_ch1 ch1_50 0 50
+
+* --- Bench 2: Ch 2 Driven at 50 Ohm Port (Z0_1=50, Z0_2=150) ---
+* Power S12 = V(ch2_150) * sqrt(50/150); Z_in_50 = V(ch2_50) / (-I(V_ch2))
+V_ch2 vch2_src 0 AC 2 0
+Rs_ch2 vch2_src ch2_50 50
+Xch2 ch2_150 ch2_50 LPAD_CH
+Rl_ch2 ch2_150 0 150
+
+.save v(ch1_150) v(ch1_50) v(ch2_50) v(ch2_150) i(v_ch1) i(v_ch2)
+.ac dec 100 150k 108Meg
+.end

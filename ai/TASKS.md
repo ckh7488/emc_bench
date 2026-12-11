@@ -50,7 +50,7 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | V1 | LISN parasitic-extracted ngspice verification (5/50 µH, L3 4-mode, U4, min/max) | V0, H1 | `sim/lisn/`, `ai/work/V1.md` | GPT 6.2 sol xhigh (CLI) | in_progress |
 | V2 | Unified ISN_T8 parasitic-extracted ngspice verification (4P/2P CM, Shield, 100 MHz Eth, U4, min/max) | V0, H2 | `sim/isn_t8/`, `ai/work/V2.md` | Opus xhigh (CLI) | in_progress |
 | V3 | 2-wire BMS_ISN parasitic-extracted ngspice verification (CM 30 MHz, Diff CAN/RS-485, min/max) | V0, H2 | `sim/bms_isn/`, `ai/work/V3.md` | Gemini | done (위반 0건) |
-| V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100, Limiter2, LPad, OSL/Star, CoilJig, min/max) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | in_progress |
+| V4 | Panel 2 fixtures 5종 parasitic-extracted ngspice verification (IEC100, Limiter2, LPad, OSL/Star, CoilJig, min/max) | V0, H3 | `sim/fixtures/`, `ai/work/V4.md` | Gemini | done (위반 2건: CoilJig S2·IEC100 500M S1) |
 
 ## Task details
 

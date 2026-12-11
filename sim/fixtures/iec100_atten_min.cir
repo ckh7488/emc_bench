@@ -1,0 +1,177 @@
+* IEC100_Term Panel 2 Fixture Parasitic Verification (MIN corner)
+* Board: hw/fixtures/iec100_term/iec100_term.kicad_pcb
+* PCB SHA256: 798447dc161bd2c9ce47482cd50f8243a411f928de45faf13d21404b806b968d
+* Modes: ATTEN-A (20dB), ATTEN-B (20dB), 2-Stage Cascade (40dB, Spec S1),
+*        50 Ohm 4W Dummy Load, IEC 100 Ohm 2W Term, Aux 100 Ohm Header, 250V DC-Block
+* Corner: min (2512 Cp=0.1pF Ls=1.2nH; 1206 Cp=0.05pF Ls=0.6nH;
+*          1812 100nF ESL=1.4nH ESR=15mOhm; SMA C=0.2pF L=0.5nH)
+* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0, h_sub=1.5mm, eps_r=4.2, t_cu=0.035mm)
+*   /ATT1_IN, /ATT1_OUT, /ATT2_IN, /ATT2_OUT: C_tot=4.892pF, L_tot=14.37nH, R_dc=0.0111 Ohm
+*   /LOAD_50R: C_tot=2.466pF, L_tot=6.37nH; /TERM_100R: C_tot=1.465pF, L_tot=3.45nH
+*   /AUX_100R: C_tot=1.637pF, L_tot=1.95nH; /DCBLK_IN: C_tot=3.752pF, L=11.70nH; /DCBLK_OUT: C_tot=4.110pF, L=13.48nH
+* Re-run: python -B tools/run_ngspice.py sim/fixtures/iec100_atten_min.cir
+
+* --- Common Parasitic Subcircuits (Corner Parameters) ---
+* 2512 2W Chip Resistor: (R + L_s) || C_p
+.subckt R2512 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 1.2n
+Cp a b 0.1p
+.ends R2512
+
+* 1206 Chip Resistor: (R + L_s) || C_p
+.subckt R1206 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 0.6n
+Cp a b 0.05p
+.ends R1206
+
+* 1812 250V C0G 100nF DC-Block Capacitor (CGA8R4C0G2E104J320KN)
+.subckt C1812_100N a b
+Cc a n1 100n
+Resr n1 n2 0.015
+Lesl n2 b 1.4n
+.ends C1812_100N
+
+* Edge SMA Connector 142-0701-851 (pin L + launch C)
+.subckt SMA_EDGE ext pcb
+Lpin ext pcb 0.5n
+Clnch pcb 0 0.2p
+.ends SMA_EDGE
+
+* Single 20 dB 2W 2512 Pi-Pad Stage (ATTEN-A and ATTEN-B have identical PCB geometry)
+* Input net C_tot = 1.35 + 1.35 + 0.45 + 0.45 + 1.292 = 4.892 pF; L_tot = 7.89 + 1.515*2 + 3.45 = 14.37 nH
+.subckt ATTEN_20DB p_in p_out
+Xjin p_in n_in1 SMA_EDGE
+C_in1 n_in1 0 1.350p
+L_in_feed n_in1 n_in2 7.89n
+R_in_feed n_in2 n_inj 0.0060
+C_inj n_inj 0 1.350p
+L_r1s n_inj n_r1a 1.515n
+R_r1s n_r1a n_r1b 0.00125
+C_r1p n_r1b 0 0.450p
+Xr1 n_r1b 0 R2512 PARAMS: rval=120
+L_r2s n_inj n_r2a 1.515n
+R_r2s n_r2a n_r2b 0.00125
+C_r2p n_r2b 0 0.450p
+Xr2 n_r2b 0 R2512 PARAMS: rval=120
+L_ser_in n_inj n_r3a 3.45n
+R_ser_in n_r3a n_r3b 0.0026
+C_r3in n_r3b 0 1.292p
+Xr3 n_r3b n_r3c R2512 PARAMS: rval=249
+C_r3out n_r3c 0 1.292p
+L_ser_out n_r3c n_r3d 3.45n
+R_ser_out n_r3d n_outj 0.0026
+C_outj n_outj 0 1.350p
+L_r4s n_outj n_r4a 1.515n
+R_r4s n_r4a n_r4b 0.00125
+C_r4p n_r4b 0 0.450p
+Xr4 n_r4b 0 R2512 PARAMS: rval=120
+L_r5s n_outj n_r5a 1.515n
+R_r5s n_r5a n_r5b 0.00125
+C_r5p n_r5b 0 0.450p
+Xr5 n_r5b 0 R2512 PARAMS: rval=120
+L_out_feed n_outj n_out1 7.89n
+R_out_feed n_out1 n_out2 0.0060
+C_out2 n_out2 0 1.350p
+Xjout p_out n_out2 SMA_EDGE
+.ends ATTEN_20DB
+
+* --- Bench 1: Stage A Single 20 dB Pad (50 Ohm System) ---
+V_a va_src 0 AC 2 0
+Rs_a va_src a_in 50
+Xatt_a a_in a_out ATTEN_20DB
+Rl_a a_out 0 50
+
+* --- Bench 2: Stage B Single 20 dB Pad (50 Ohm System) ---
+V_b vb_src 0 AC 2 0
+Rs_b vb_src b_in 50
+Xatt_b b_in b_out ATTEN_20DB
+Rl_b b_out 0 50
+
+* --- Bench 3: 2-Stage Cascade (ATTEN-A + SMA M-M Barrel + ATTEN-B, Spec S1 >= 40 dB) ---
+V_cas vcas_src 0 AC 2 0
+Rs_cas vcas_src cas_in 50
+Xcas_a cas_in cas_mid1 ATTEN_20DB
+C_adap1 cas_mid1 0 0.15p
+L_adap cas_mid1 cas_mid2 1.0n
+C_adap2 cas_mid2 0 0.15p
+Xcas_b cas_mid2 cas_out ATTEN_20DB
+Rl_cas cas_out 0 50
+
+* --- Bench 4: 50 Ohm 4 W Dummy Load (J5 -> R11||R12, /LOAD_50R: 2.466pF, 6.37nH) ---
+V_d50 vd50_src 0 AC 2 0
+Rs_d50 vd50_src d50_in 50
+Xj5 d50_in d50_p1 SMA_EDGE
+C_d50a d50_p1 0 0.850p
+L_d50f d50_p1 d50_p2 5.05n
+R_d50f d50_p2 d50_j 0.0038
+C_d50j d50_j 0 0.850p
+L_r11 d50_j d50_r11a 0.66n
+R_r11s d50_r11a d50_r11b 0.00055
+C_r11p d50_r11b 0 0.383p
+Xr11 d50_r11b 0 R2512 PARAMS: rval=100
+L_r12 d50_j d50_r12a 0.66n
+R_r12s d50_r12a d50_r12b 0.00055
+C_r12p d50_r12b 0 0.383p
+Xr12 d50_r12b 0 R2512 PARAMS: rval=100
+
+* --- Bench 5: IEC 100 Ohm 2 W Termination (J6 -> R13, /TERM_100R: 1.465pF, 3.45nH) ---
+V_t100 vt100_src 0 AC 2 0
+Rs_t100 vt100_src t100_in 100
+Xj6 t100_in t100_p1 SMA_EDGE
+C_t100a t100_p1 0 0.7325p
+L_t100 t100_p1 t100_p2 3.45n
+R_t100s t100_p2 t100_r13 0.0026
+C_t100b t100_r13 0 0.7325p
+Xr13 t100_r13 0 R2512 PARAMS: rval=100
+
+* --- Bench 6: Aux 100 Ohm Header (J9 -> R14, /AUX_100R: 1.637pF, 1.95nH) ---
+V_aux vaux_src 0 AC 2 0
+Rs_aux vaux_src aux_in 100
+L_j9 aux_in aux_p1 3.0n
+R_j9 aux_p1 aux_p2 0.01
+C_j9 aux_p2 0 0.2p
+C_auxa aux_p2 0 0.8185p
+L_aux aux_p2 aux_p3 1.95n
+R_auxs aux_p3 aux_r14 0.0015
+C_auxb aux_r14 0 0.8185p
+Xr14 aux_r14 0 R2512 PARAMS: rval=100
+
+* --- Bench 7: 250 V C0G DC-Block (J7 -> C1 -> R15=10k -> J8) ---
+* /DCBLK_IN: 3.752pF, 11.70nH, 0.0089 Ohm (2-section distributed pi)
+* /DCBLK_OUT: 4.110pF, 13.48nH, 0.0114 Ohm (C1->R15j 3.82nH, R15 stub 1.78nH, R15j->J8 7.88nH)
+V_dcb vdcb_src 0 AC 2 0
+Rs_dcb vdcb_src dcb_in 50
+Xj7 dcb_in dcb_i1 SMA_EDGE
+C_dcbi1 dcb_i1 0 0.938p
+L_dcbi1 dcb_i1 dcb_i2 5.85n
+R_dcbi1 dcb_i2 dcb_i3 0.00445
+C_dcbi2 dcb_i3 0 1.876p
+L_dcbi2 dcb_i3 dcb_i4 5.85n
+R_dcbi2 dcb_i4 dcb_c1a 0.00445
+C_dcbi3 dcb_c1a 0 0.938p
+R_dc_conv1 dcb_c1a 0 1G
+Xc1 dcb_c1a dcb_c1b C1812_100N
+C_dcbo1 dcb_c1b 0 0.950p
+L_dcbo1 dcb_c1b dcb_o1 3.82n
+R_dcbo1 dcb_o1 dcb_oj 0.0030
+C_dcbo2 dcb_oj 0 1.000p
+L_r15s dcb_oj dcb_r15a 1.78n
+R_r15s dcb_r15a dcb_r15b 0.0024
+C_r15p dcb_r15b 0 0.460p
+Xr15 dcb_r15b 0 R1206 PARAMS: rval=10k
+L_dcbo2 dcb_oj dcb_o2 3.94n
+R_dcbo2 dcb_o2 dcb_o3 0.0030
+C_dcbo3 dcb_o3 0 0.850p
+L_dcbo3 dcb_o3 dcb_o4 3.94n
+R_dcbo3 dcb_o4 dcb_o5 0.0030
+C_dcbo4 dcb_o5 0 0.850p
+Xj8 dcb_out dcb_o5 SMA_EDGE
+Rl_dcb dcb_out 0 50
+
+.save v(a_in) v(a_out) v(b_in) v(b_out) v(cas_in) v(cas_out)
+.save v(d50_in) v(t100_in) v(aux_in) v(dcb_in) v(dcb_out)
+.save i(v_a) i(v_b) i(v_cas) i(v_d50) i(v_t100) i(v_aux) i(v_dcb)
+.ac dec 100 150k 500Meg
+.end

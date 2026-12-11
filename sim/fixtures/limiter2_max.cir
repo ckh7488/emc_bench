@@ -1,0 +1,173 @@
+* Limiter2 Panel 2 Fixture Parasitic Verification (MAX corner)
+* Board: hw/fixtures/limiter2/limiter2.kicad_pcb
+* PCB SHA256: dfb959c42922df72bf7f239cbe6edbefe1d7e43a59eb19927d27ce997b2ef481
+* Modes: Forward (J1->J2: S21, S11) and Reverse (J2->J1: S12, S22) small-signal AC
+* Topology: GDT(2053-09) + 1M0 + C1(100nF 250V C0G) + 6dB Pad(150R / 68R||82R / 150R)
+*           + Clamps(BAV99-QR + BAS70-04-G3-08 + NUP2114UCMR6T1G)
+*           + 3dB Pad(220R+68R / 27R||47R / 220R+68R) + C2(100nF 250V C0G)
+* Corner: max (2512 Cp=0.25pF Ls=2.0nH; 1812 ESL=1.8nH ESR=30mOhm;
+*          GDT C=0.8pF; BAV99 Cjo=1.5pF/diode x2; BAS70 Cjo=2.0pF/diode x2;
+*          NUP2114 Cio=1.0pF; SMA C=0.5pF L=1.0nH)
+* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0)
+*   /RF_IN: 2.959pF, 9.09nH; /RF_PAD6_IN: 2.492pF, 6.53nH; /RF_CLAMP: 5.664pF, 22.04nH;
+*   /RF_PAD3_OUT: 2.812pF, 8.72nH; /RF_OUT: 1.039pF, 1.80nH; /MID_SH1, /MID_SH2: 0.960pF, 2.46nH
+* Re-run: python -B tools/run_ngspice.py sim/fixtures/limiter2_max.cir
+
+* --- Common Parasitic Subcircuits (Corner Parameters) ---
+* 2512 2W Chip Resistor: (R + L_s) || C_p
+.subckt R2512 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 2.0n
+Cp a b 0.25p
+.ends R2512
+
+* 1206 Chip Resistor: (R + L_s) || C_p
+.subckt R1206 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 1.2n
+Cp a b 0.12p
+.ends R1206
+
+* 1812 250V C0G 100nF DC-Block Capacitor (CGA8R4C0G2E104J320KN)
+.subckt C1812_100N a b
+Cc a n1 100n
+Resr n1 n2 0.03
+Lesl n2 b 1.8n
+.ends C1812_100N
+
+* Edge SMA Connector 142-0701-851 (pin L + launch C)
+.subckt SMA_EDGE ext pcb
+Lpin ext pcb 1.0n
+Clnch pcb 0 0.5p
+.ends SMA_EDGE
+
+* Small-signal diode models (zero-bias AC junction C matches datasheet C_d)
+.model D_BAV99 D(IS=2.5n RS=1.0 N=1.7 CJO=1.5p VJ=0.7 M=0.33 BV=75)
+.model D_BAS70 D(IS=200n RS=10.0 N=1.05 CJO=2.0p VJ=0.5 M=0.33 BV=70)
+
+.subckt LIMITER2_DUT p_in p_out
+* --- /RF_IN (C_tot = 2.959 pF, L_tot = 9.09 nH) ---
+Xj1 p_in rf_in1 SMA_EDGE
+C_rfin1 rf_in1 0 0.986p
+L_rfin_f rf_in1 rf_in2 3.42n
+R_rfin_f rf_in2 rf_inj 0.0026
+C_rfinj rf_inj 0 0.987p
+* GDT1 branch (2.82 nH)
+L_gdt_tr rf_inj n_gdt1 2.82n
+R_gdt_tr n_gdt1 n_gdt2 0.0027
+C_gdt_pad n_gdt2 0 0.493p
+L_gdt_pkg n_gdt2 n_gdt3 1.0n
+C_gdt n_gdt3 0 0.8p
+R_gdt_iso n_gdt3 0 10G
+* R1 (1M0 2512) bleed branch (2.85 nH)
+L_r1_tr rf_inj n_r1a 2.85n
+R_r1_tr n_r1a n_r1b 0.0043
+C_r1_pad n_r1b 0 0.493p
+Xr1 n_r1b 0 R2512 PARAMS: rval=1Meg
+R_dc_in rf_inj 0 1G
+
+* --- Input DC-Block C1 (100 nF 250V C0G) ---
+Xc1 rf_inj p6_in1 C1812_100N
+
+* --- /RF_PAD6_IN (C_tot = 2.492 pF, L_tot = 6.53 nH) ---
+C_p6a p6_in1 0 0.831p
+L_r2_tr p6_in1 n_r2a 2.49n
+R_r2_tr n_r2a n_r2b 0.0022
+C_r2_pad n_r2b 0 0.554p
+Xr2 n_r2b 0 R2512 PARAMS: rval=150
+L_r3_tr p6_in1 n_r3a 2.02n
+R_r3_tr n_r3a n_r3b 0.00195
+C_r3_pad n_r3b 0 0.554p
+L_r4_tr p6_in1 n_r4a 2.02n
+R_r4_tr n_r4a n_r4b 0.00195
+C_r4_pad n_r4b 0 0.553p
+Xr3 n_r3b cl_top R2512 PARAMS: rval=68
+Xr4 n_r4b cl_top R2512 PARAMS: rval=82
+
+* --- /RF_CLAMP (C_tot = 5.664 pF, L_tot = 22.04 nH distributed across 9 pads) ---
+* Top section (R3.2, R4.2, R5.1)
+C_cl_top cl_top 0 1.416p
+L_r5_tr cl_top n_r5a 3.24n
+R_r5_tr n_r5a n_r5b 0.0032
+C_r5_pad n_r5b 0 0.472p
+Xr5 n_r5b 0 R2512 PARAMS: rval=150
+* Series trace from 6dB pad exit to diode clamp bus (parallel L/R rails -> ~2.6nH eff)
+L_cl_s1 cl_top cl_mid1 2.60n
+R_cl_s1 cl_mid1 cl_mid 0.0040
+C_cl_mid cl_mid 0 1.888p
+* D1: BAV99-QR (antiparallel dual diode to GND)
+L_d1_tr cl_mid n_d1a 1.40n
+L_d1_pkg n_d1a n_d1b 1.5n
+D1a n_d1b 0 D_BAV99
+D1b 0 n_d1b D_BAV99
+* D2: BAS70-04-G3-08 (antiparallel dual Schottky to GND)
+L_d2_tr cl_mid n_d2a 1.20n
+L_d2_pkg n_d2a n_d2b 1.5n
+D2a n_d2b 0 D_BAS70
+D2b 0 n_d2b D_BAS70
+* D3: NUP2114UCMR6T1G (IO1 to GND, VP floating)
+L_d3_tr cl_mid n_d3a 0.90n
+L_d3_pkg n_d3a n_d3b 1.2n
+C_d3 n_d3b 0 1.0p
+R_d3_lk n_d3b 0 100Meg
+* Series trace from diode clamp bus to 3dB pad entry (parallel rails -> ~3.0nH eff)
+L_cl_s2 cl_mid cl_bot1 3.00n
+R_cl_s2 cl_bot1 cl_bot 0.0045
+C_cl_bot cl_bot 0 1.416p
+* 3dB input shunt: R6(220R) + /MID_SH1(0.960pF, 2.46nH) + R7(68R)
+L_r6_tr cl_bot n_r6a 2.00n
+R_r6_tr n_r6a n_r6b 0.0020
+C_r6_pad n_r6b 0 0.472p
+Xr6 n_r6b mid_sh1a R2512 PARAMS: rval=220
+C_ms1a mid_sh1a 0 0.480p
+L_ms1 mid_sh1a mid_sh1b 2.46n
+R_ms1 mid_sh1b mid_sh1c 0.0025
+C_ms1b mid_sh1c 0 0.480p
+Xr7 mid_sh1c 0 R2512 PARAMS: rval=68
+* 3dB series resistors: R8(27R) || R9(47R)
+Xr8 cl_bot p3_out1 R2512 PARAMS: rval=27
+Xr9 cl_bot p3_out1 R2512 PARAMS: rval=47
+
+* --- /RF_PAD3_OUT (C_tot = 2.812 pF, L_tot = 8.72 nH) ---
+C_p3a p3_out1 0 1.106p
+* 3dB output shunt: R10(220R) + /MID_SH2(0.960pF, 2.46nH) + R11(68R)
+L_r10_tr p3_out1 n_r10a 4.46n
+R_r10_tr n_r10a n_r10b 0.0045
+C_r10_pad n_r10b 0 0.600p
+Xr10 n_r10b mid_sh2a R2512 PARAMS: rval=220
+C_ms2a mid_sh2a 0 0.480p
+L_ms2 mid_sh2a mid_sh2b 2.46n
+R_ms2 mid_sh2b mid_sh2c 0.0025
+C_ms2b mid_sh2c 0 0.480p
+Xr11 mid_sh2c 0 R2512 PARAMS: rval=68
+L_p3_c2 p3_out1 p3_out2 3.03n
+R_p3_c2 p3_out2 p3_c2a 0.0028
+C_p3b p3_c2a 0 1.106p
+
+* --- Output DC-Block C2 (100 nF 250V C0G) ---
+Xc2 p3_c2a rf_out1 C1812_100N
+
+* --- /RF_OUT (C_tot = 1.039 pF, L_tot = 1.80 nH) ---
+C_rfout1 rf_out1 0 0.5195p
+L_rfout rf_out1 rf_out2 1.80n
+R_rfout rf_out2 rf_out3 0.0014
+C_rfout2 rf_out3 0 0.5195p
+R_dc_out rf_out3 0 1G
+Xj2 p_out rf_out3 SMA_EDGE
+.ends LIMITER2_DUT
+
+* --- Bench 1: Forward Sweep (J1 -> J2: S21 = V(fwd_out), S11 = V(fwd_in)-1) ---
+V_fwd vfwd_src 0 AC 2 0
+Rs_fwd vfwd_src fwd_in 50
+Xlim_fwd fwd_in fwd_out LIMITER2_DUT
+Rl_fwd fwd_out 0 50
+
+* --- Bench 2: Reverse Sweep (J2 -> J1: S12 = V(rev_out), S22 = V(rev_in)-1) ---
+V_rev vrev_src 0 AC 2 0
+Rs_rev vrev_src rev_in 50
+Xlim_rev rev_out rev_in LIMITER2_DUT
+Rl_rev rev_out 0 50
+
+.save v(fwd_in) v(fwd_out) v(rev_in) v(rev_out) i(v_fwd) i(v_rev)
+.ac dec 100 150k 500Meg
+.end

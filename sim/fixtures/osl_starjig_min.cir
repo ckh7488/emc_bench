@@ -1,0 +1,275 @@
+* OSL_StarJig Panel 2 Fixture Parasitic Verification (MIN corner)
+* Board: hw/fixtures/osl_starjig/osl_starjig.kicad_pcb
+* PCB SHA256: 2c2a6561868e4ecd468b70a91e9a0caacf657124f8f5aa427522c18508c099d5
+* Modes:
+*   1) 3-Port 17.4 Ohm Star Splitter (J11 SUM -> J12 OUT_A, J13 OUT_B; plus J12-driven check)
+*   2) Banana OSL Calibration (Open, 50 Ohm, 150 Ohm, Short via J8/J9/J10, measured at J2 SMA & J1 Banana)
+*   3) RJ45 8-Wire CM Short (J6 SMA <-> J4 RJ45 CM bus, Open/Short/Thru)
+*   4) Independent 150 Ohm SMA Load (J7 -> R1=150R 2512)
+*   5) Aux 75 Ohm (J3 -> R3||R4 = 150R||150R)
+* Corner: min (2512 Cp=0.1pF Ls=1.2nH; 1206 Cp=0.05pF Ls=0.6nH;
+*          SMA C=0.2pF L=0.5nH; Banana L=5.0nH C=0.5pF;
+*          RJ45 L=5.0nH C=1.0pF; Header L=3.0nH R=10mOhm)
+* PCB Parasitics: tools/pcb_parasitics.py (--plate-mm 10.0)
+*   /STAR_P1: 2.113pF, 7.49nH; /STAR_P2: 2.939pF, 10.52nH; /STAR_P3: 2.938pF, 10.52nH; /STAR_C: 3.925pF, 15.30nH
+*   /BAN_SIG: 9.132pF, 25.64nH; /CAL_50_NODE: 1.360pF, 2.34nH; /CAL_150_NODE: 1.590pF, 2.44nH
+*   /RJ45_CM: 9.149pF, 26.62nH; /SMA_150_LOAD: 1.231pF, 2.80nH; /AUX_150_BUS: 3.951pF, 13.96nH
+* Re-run: python -B tools/run_ngspice.py sim/fixtures/osl_starjig_min.cir
+
+* --- Common Parasitic Subcircuits (Corner Parameters) ---
+* 2512 2W Chip Resistor: (R + L_s) || C_p
+.subckt R2512 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 1.2n
+Cp a b 0.1p
+.ends R2512
+
+* 1206 Chip Resistor: (R + L_s) || C_p
+.subckt R1206 a b PARAMS: rval=100
+Rs a mid {rval}
+Ls mid b 0.6n
+Cp a b 0.05p
+.ends R1206
+
+* 1812 250V C0G 100nF DC-Block Capacitor (CGA8R4C0G2E104J320KN)
+.subckt C1812_100N a b
+Cc a n1 100n
+Resr n1 n2 0.015
+Lesl n2 b 1.4n
+.ends C1812_100N
+
+* Edge SMA Connector 142-0701-851 (pin L + launch C)
+.subckt SMA_EDGE ext pcb
+Lpin ext pcb 0.5n
+Clnch pcb 0 0.2p
+.ends SMA_EDGE
+
+* 3-Port 17.4 Ohm Resistive Star Splitter (J11=P1 SUM, J12=P2 OUT_A, J13=P3 OUT_B)
+.subckt STAR_SPLITTER p1 p2 p3
+* --- Arm 1 (/STAR_P1: 2.113pF, 7.49nH) ---
+Xj11 p1 p1_1 SMA_EDGE
+C_p1a p1_1 0 0.500p
+L_p1f p1_1 p1_2 3.03n
+R_p1f p1_2 p1_j 0.0024
+C_p1j p1_j 0 0.613p
+L_r6a p1_j r6_1 2.23n
+R_r6a r6_1 r6_2 0.0022
+C_r6a r6_2 0 0.500p
+L_r7a p1_j r7_1 2.23n
+R_r7a r7_1 r7_2 0.0022
+C_r7a r7_2 0 0.500p
+Xr6 r6_2 r6_c R1206 PARAMS: rval=34.8
+Xr7 r7_2 r7_c R1206 PARAMS: rval=34.8
+* --- Star Center (/STAR_C: 3.925pF, 15.30nH across 6 radial branches) ---
+L_r6c r6_c r6_cm 2.265n
+R_r6c r6_cm sc 0.00205
+C_r6c r6_c 0 0.500p
+L_r7c r7_c r7_cm 2.265n
+R_r7c r7_cm sc 0.00205
+C_r7c r7_c 0 0.500p
+C_sc sc 0 0.925p
+L_r8c sc r8_cm 2.6925n
+R_r8c r8_cm r8_c 0.0024
+C_r8c r8_c 0 0.500p
+L_r9c sc r9_cm 2.6925n
+R_r9c r9_cm r9_c 0.0024
+C_r9c r9_c 0 0.500p
+L_r10c sc r10_cm 2.6925n
+R_r10c r10_cm r10_c 0.0024
+C_r10c r10_c 0 0.500p
+L_r11c sc r11_cm 2.6925n
+R_r11c r11_cm r11_c 0.0024
+C_r11c r11_c 0 0.500p
+* --- Arm 2 (/STAR_P2: 2.939pF, 10.52nH) ---
+Xr8 r8_c r8_2 R1206 PARAMS: rval=34.8
+Xr9 r9_c r9_2 R1206 PARAMS: rval=34.8
+C_r8a r8_2 0 0.500p
+L_r8a r8_2 r8_1 2.23n
+R_r8a r8_1 p2_j 0.0022
+C_r9a r9_2 0 0.500p
+L_r9a r9_2 r9_1 2.23n
+R_r9a r9_1 p2_j 0.0022
+C_p2j p2_j 0 0.939p
+L_p2f p2_j p2_2 6.06n
+R_p2f p2_2 p2_1 0.0047
+C_p2a p2_1 0 1.000p
+Xj12 p2 p2_1 SMA_EDGE
+* --- Arm 3 (/STAR_P3: 2.938pF, 10.52nH) ---
+Xr10 r10_c r10_2 R1206 PARAMS: rval=34.8
+Xr11 r11_c r11_2 R1206 PARAMS: rval=34.8
+C_r10a r10_2 0 0.500p
+L_r10a r10_2 r10_1 2.23n
+R_r10a r10_1 p3_j 0.0022
+C_r11a r11_2 0 0.500p
+L_r11a r11_2 r11_1 2.23n
+R_r11a r11_1 p3_j 0.0022
+C_p3j p3_j 0 0.938p
+L_p3f p3_j p3_2 6.06n
+R_p3f p3_2 p3_1 0.0047
+C_p3a p3_1 0 1.000p
+Xj13 p3 p3_1 SMA_EDGE
+.ends STAR_SPLITTER
+
+* Banana OSL PCB Bus (/BAN_SIG: 9.132pF, 25.64nH)
+* Ports: sma_ext (J2), ban_ext (J1), j8_p (50R jumper), j9_p (150R jumper), j10_p (Short jumper)
+.subckt BANANA_BUS sma_ext ban_ext j8_p j9_p j10_p
+Xj2 sma_ext b_sma SMA_EDGE
+C_b1 b_sma 0 1.300p
+L_s2b b_sma b_s2b 6.60n
+R_s2b b_s2b b_j1 0.0043
+C_bj1 b_j1 0 2.500p
+* Banana jack 1581-02 intrinsic L & C
+L_ban b_j1 ban_ext 5.0n
+C_ban ban_ext 0 0.5p
+* Branch from J1.1 to J8 (50R) & J9 (150R) & J10 (SHORT)
+L_b_com b_j1 b_t1 1.80n
+R_b_com b_t1 b_t 0.0015
+C_bt b_t 0 1.332p
+L_b_j8 b_t j8_p 3.79n
+C_bj8 j8_p 0 1.000p
+L_b_j9 b_t j9_p 5.29n
+C_bj9 j9_p 0 1.500p
+L_b_j10 j9_p j10_p 8.16n
+C_bj10 j10_p 0 1.500p
+.ends BANANA_BUS
+
+* --- Bench 1: Star Splitter Normal Drive (J11 SUM -> J12 OUT_A, J13 OUT_B) ---
+V_st1 vst1_src 0 AC 2 0
+Rs_st1 vst1_src st1_p1 50
+Xstar1 st1_p1 st1_p2 st1_p3 STAR_SPLITTER
+Rl_st1a st1_p2 0 50
+Rl_st1b st1_p3 0 50
+
+* --- Bench 2: Star Splitter Asymmetric Drive Check (J12 -> J11, J13) ---
+V_st2 vst2_src 0 AC 2 0
+Rs_st2 vst2_src st2_p2 50
+Xstar2 st2_p1 st2_p2 st2_p3 STAR_SPLITTER
+Rl_st2a st2_p1 0 50
+Rl_st2b st2_p3 0 50
+
+* --- Bench 3A: Banana OSL - OPEN (Measured at J1 Banana, J2 SMA Open) ---
+V_bo vbo_src 0 AC 2 0
+Rs_bo vbo_src bo_ban 50
+Xbo bo_sma bo_ban bo_j8 bo_j9 bo_j10 BANANA_BUS
+R_bo_s bo_sma 0 1G
+R_bo_8 bo_j8 0 1G
+R_bo_9 bo_j9 0 1G
+R_bo_10 bo_j10 0 1G
+
+* --- Bench 3B: Banana OSL - 50 Ohm Load (J8 Closed, Measured at J1 Banana) ---
+V_b50 vb50_src 0 AC 2 0
+Rs_b50 vb50_src b50_ban 50
+Xb50 b50_sma b50_ban b50_j8 b50_j9 b50_j10 BANANA_BUS
+R_b50_s b50_sma 0 1G
+R_b50_9 b50_j9 0 1G
+R_b50_10 b50_j10 0 1G
+L_j8 b50_j8 b50_j8b 3.0n
+R_j8 b50_j8b b50_c50a 0.01
+C_c50a b50_c50a 0 0.680p
+L_c50 b50_c50a b50_c50b 2.34n
+R_c50s b50_c50b b50_r5 0.0022
+C_c50b b50_r5 0 0.680p
+Xr5_b50 b50_r5 0 R1206 PARAMS: rval=49.9
+
+* --- Bench 3C: Banana OSL - 150 Ohm Load (J9 Closed, Measured at J1 Banana) ---
+V_b150 vb150_src 0 AC 2 0
+Rs_b150 vb150_src b150_ban 50
+Xb150 b150_sma b150_ban b150_j8 b150_j9 b150_j10 BANANA_BUS
+R_b150_s b150_sma 0 1G
+R_b150_8 b150_j8 0 1G
+R_b150_10 b150_j10 0 1G
+L_j9 b150_j9 b150_j9b 3.0n
+R_j9 b150_j9b b150_c150a 0.01
+C_c150a b150_c150a 0 0.795p
+L_c150 b150_c150a b150_c150b 2.44n
+R_c150s b150_c150b b150_r2 0.0020
+C_c150b b150_r2 0 0.795p
+Xr2_b150 b150_r2 0 R2512 PARAMS: rval=150
+
+* --- Bench 3D: Banana OSL - SHORT (J10 Closed, Measured at J1 Banana) ---
+V_bsh vbsh_src 0 AC 2 0
+Rs_bsh vbsh_src bsh_ban 50
+Xbsh bsh_sma bsh_ban bsh_j8 bsh_j9 bsh_j10 BANANA_BUS
+R_bsh_s bsh_sma 0 1G
+R_bsh_8 bsh_j8 0 1G
+R_bsh_9 bsh_j9 0 1G
+L_j10 bsh_j10 bsh_j10b 3.0n
+R_j10 bsh_j10b 0 0.01
+
+* --- Bench 3E: Banana OSL - 50 Ohm Load Measured at J2 SMA (J1 Open) ---
+V_bsma vbsma_src 0 AC 2 0
+Rs_bsma vbsma_src bsma_in 50
+Xbsma bsma_in bsma_ban bsma_j8 bsma_j9 bsma_j10 BANANA_BUS
+R_bsma_b bsma_ban 0 1G
+R_bsma_9 bsma_j9 0 1G
+R_bsma_10 bsma_j10 0 1G
+L_j8s bsma_j8 bsma_j8b 3.0n
+R_j8s bsma_j8b bsma_c50a 0.01
+C_c50as bsma_c50a 0 0.680p
+L_c50s bsma_c50a bsma_c50b 2.34n
+R_c50ss bsma_c50b bsma_r5 0.0022
+C_c50bs bsma_r5 0 0.680p
+Xr5_bsma bsma_r5 0 R1206 PARAMS: rval=49.9
+
+* --- Bench 4: RJ45 8-Wire CM Short Jig (J6 SMA <-> J4 RJ45 CM, /RJ45_CM: 9.149pF, 26.62nH) ---
+* Bench 4A: Thru from RJ45 CM plane (150 Ohm ISN port) to J6 SMA (50 Ohm VNA)
+V_rj vrj_src 0 AC 2 0
+Rs_rj vrj_src rj_cm_in 150
+L_rj45 rj_cm_in rj_bus1 5.0n
+C_rj45 rj_bus1 0 1.0p
+C_rj_p1 rj_bus1 0 5.500p
+L_rj_bus rj_bus1 rj_bus2 3.50n
+R_rj_bus rj_bus2 rj_j41 0.0050
+L_rj_tr rj_j41 rj_j6a 11.77n
+R_rj_tr rj_j6a rj_j6b 0.0093
+C_rj_p2 rj_j6b 0 3.649p
+Xj6_rj rj_sma rj_j6b SMA_EDGE
+Rl_rj rj_sma 0 50
+
+* Bench 4B: RJ45 CM Short-to-GND at J6 SMA (J6 shorted to GND -> Z_in at RJ45 CM plane)
+V_rjsh vrjsh_src 0 AC 2 0
+Rs_rjsh vrjsh_src rjsh_in 150
+L_rj45s rjsh_in rjsh_b1 5.0n
+C_rj45s rjsh_b1 0 1.0p
+C_rjs1 rjsh_b1 0 5.500p
+L_rjs_b rjsh_b1 rjsh_b2 3.50n
+R_rjs_b rjsh_b2 rjsh_j41 0.0050
+L_rjs_tr rjsh_j41 rjsh_j6a 11.77n
+R_rjs_tr rjsh_j6a rjsh_j6b 0.0093
+C_rjs2 rjsh_j6b 0 3.649p
+Xj6_rjs rjsh_sma rjsh_j6b SMA_EDGE
+R_rj_short rjsh_sma 0 0.010
+
+* --- Bench 5: Independent 150 Ohm SMA Load (J7 -> R1=150R 2512, /SMA_150_LOAD: 1.231pF, 2.80nH) ---
+V_s150 vs150_src 0 AC 2 0
+Rs_s150 vs150_src s150_in 150
+Xj7_s150 s150_in s150_p1 SMA_EDGE
+C_s150a s150_p1 0 0.6155p
+L_s150 s150_p1 s150_p2 2.80n
+R_s150s s150_p2 s150_r1 0.0023
+C_s150b s150_r1 0 0.6155p
+Xr1_s150 s150_r1 0 R2512 PARAMS: rval=150
+
+* --- Bench 6: Aux 75 Ohm Load (J3 -> R3||R4 = 150R||150R, /AUX_150_BUS: 3.951pF, 13.96nH) ---
+V_a75 va75_src 0 AC 2 0
+Rs_a75 va75_src a75_in 75
+L_j3 a75_in a75_p1 3.0n
+R_j3 a75_p1 a75_p2 0.01
+C_j3 a75_p2 0 0.2p
+C_a75a a75_p2 0 1.317p
+L_a75_1 a75_p2 a75_r3a 6.84n
+R_a75_1 a75_r3a a75_r3 0.0064
+C_a75b a75_r3 0 1.317p
+Xr3_a75 a75_r3 0 R2512 PARAMS: rval=150
+L_a75_2 a75_r3 a75_r4a 7.12n
+R_a75_2 a75_r4a a75_r4 0.0071
+C_a75c a75_r4 0 1.317p
+Xr4_a75 a75_r4 0 R2512 PARAMS: rval=150
+
+.save v(st1_p1) v(st1_p2) v(st1_p3) v(st2_p1) v(st2_p2) v(st2_p3)
+.save v(bo_ban) v(b50_ban) v(b150_ban) v(bsh_ban) v(bsma_in)
+.save v(rj_cm_in) v(rj_sma) v(rjsh_in) v(s150_in) v(a75_in)
+.save i(v_st1) i(v_st2) i(v_bo) i(v_b50) i(v_b150) i(v_bsh) i(v_bsma)
+.save i(v_rj) i(v_rjsh) i(v_s150) i(v_a75)
+.ac dec 100 150k 108Meg
+.end
