@@ -1,11 +1,19 @@
 # emc_bench: AI working state
 
-Last updated: 2026-12-11. Read this file plus `spec/spec.md` before doing anything.
+Last updated: 2026-12-12. Read this file plus `spec/spec.md` before doing anything.
 
 - Authority: `spec/spec.md` (Korean, owner-approved) > `design/` (owner-approved numbers, empty for now) > this file.
 - This file replaces the 7 earlier AI documents. Originals: `git show f989cea:<path>` (commit "초기 구조").
 - Owner-facing pages live in `doc/` (ATLAS style, see `doc/STYLE.md`); the flow page mirrors this file.
 - If this file contradicts the spec, the spec wins. Report the contradiction; do not silently "fix" the spec.
+
+---
+
+## 2026-12-12 판넬 2 최종 확정 및 W3 승인
+
+- **판넬 2 최종 확정(Claude 판넬 검토 통과).** 12/17 시제품용 C판은 `304 × 295 mm`, 통합 이더넷 측정기는 `145 × 111 mm`다. 시제품의 통신 오류 수를 1월에 측정한다. 비교판의 이전 전기 검증과 판넬은 이력으로 보관한다. [최종 제작 ZIP과 검토 수치](work/R3.md) · [시뮬레이션](work/V2.md)
+- 12/14 견적에 초크 **11개(실장 9개, 미실장 동봉 2개)**를 반영했다. [견적 ZIP과 예산](work/P2.md)
+- 민서는 W3 배선 조립도(`8ac09db`, 기판 16/16핀 대조)를 승인했다. 길이 0.5 m* 갱신과 같은 형식의 다른 케이블 상세 도면이 후속 작업이다. [3차원 연결도](../doc/reports/emc-bench-wiring/index.html) · [배선 검증](work/D5.md)
 
 ---
 

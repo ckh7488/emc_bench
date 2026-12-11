@@ -1,9 +1,9 @@
-// 개별 보드의 Claude 검토 통과는 2026-12-11 R3 기준입니다.
+// 개별 보드 R3 및 12월 12일 판넬 2 최종 검토 기준입니다.
 window.GUIDE3D_BOARD_STATUS = {
   updatedAt: "2026-12-12",
   panel2: {
-    status: "판넬 검토 대기",
-    items: "분리 탭, 스텐실, 부품 좌표표, 이중 초크 이더넷 측정기"
+    status: "판넬 2 최종 확정(Claude 판넬 검토 통과)",
+    items: "12/17 시제품 제작용. 실장 좌표 262자리 일치, 우측 6보드 스텐실 개구 0개."
   },
   modelLabels: {
     kicad: "KiCad 실물",
@@ -19,7 +19,7 @@ window.GUIDE3D_BOARD_STATUS = {
     "isn-t8": {
       status: "Claude 검토 통과",
       modelKind: "kicad",
-      note: "개별 보드 R3 당시 모형입니다. 이중 초크 후속판은 0.15–30 MHz 공통모드 계산을 통과했고, 100M·1GbE 오류 수 확인 전까지 제작 판정을 보류합니다."
+      note: "145×111 mm 제작판. 초크 8개, L5 120 nH, L6 100 nH. 100 Mbit/s·1 Gbit/s의 오류 수는 1월에 실측합니다."
     },
     "bms-isn": {
       status: "Claude 검토 통과",

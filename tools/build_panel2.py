@@ -45,7 +45,7 @@ PACKAGE_STATUS = {
     "R3-A": "A안 내부 보관본 · 제작 발송 보류",
     "R3-B": "B안 비교본 · 전기 검증 중 · 제작 발송 보류",
     "R3-C": "이중 초크 검토용 · 제작 발송 보류",
-    "R3-final": "판넬 패키지 검토 대기",
+    "R3-final": "판넬 2 최종 확정(Claude 판넬 검토 통과)",
 }
 
 PANEL_W = 304.0
@@ -1383,7 +1383,7 @@ def export_standalone_board(bname: str, src_pcb: Path, boards_out_dir: Path):
 # Main Panel Build Pipeline
 # ---------------------------------------------------------------------------
 
-def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Path = BOM_V2_PATH,
+def build_panel2(revision: str = "R3-final", panel_dir: Path = PANEL_DIR, bom_csv: Path = BOM_V2_PATH,
                  isn_source_dir: Path | None = None, quote_only: bool = False):
     out_dir = panel_dir / "out"
     panel_out_dir = out_dir / "panel2"
@@ -1688,7 +1688,7 @@ def build_panel2(revision: str = "R3", panel_dir: Path = PANEL_DIR, bom_csv: Pat
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--revision", choices=PACKAGE_STATUS, default="R3")
+    parser.add_argument("--revision", choices=PACKAGE_STATUS, default="R3-final")
     parser.add_argument("--panel-dir", type=Path, default=PANEL_DIR,
                         help="Write the panel PCB and out/ tree here.")
     parser.add_argument("--bom-csv", type=Path, default=BOM_V2_PATH)

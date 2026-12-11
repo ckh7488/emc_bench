@@ -62,13 +62,14 @@ An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs
 | P1 | Review of STATE and this board | – | `ai/work/P1.md` | GPT 6.2 sol xhigh (CLI) | done |
 | P3 | Panel re-split (Addendum 3: shrunk P2 to 304×295 mm, 9 panels/sheet; V-cut 금지·밀링+탭) | – | `ai/work/P3.md` | GPT + Gemini | done (DFM 탭 금지 변) |
 | P4 | Design numbers table (approved 2026-12-11 + R3 통과·L5 120 nH·D5 항목 7·예산 전환 기준) | – | `design/design.md` | Gemini | done (R3 rev10) |
-| P2 | BOM v2.2 + RFQ (1 oz + BOM-97 AISC-1206-R12J-T 120 nH: 93행·557개·$815.94 + 판넬 1 금액 고정 원문) | R3 | `ai/bom_v2.csv`, `ai/work/P2.md`, `ai/work/P2_rfq.txt` | GPT 6.2 sol xhigh (CLI) | done (R3 rev9 · 12/14 발송 준비 완료) |
+| P2 | 12/14 견적(초크 11개, 자재표 94행·564개, 판넬 1 금액 고정 문구) | R3 | `ai/work/P2.md`, `hw/panel2/out/emc_bench_panel2_quote_20261214.zip` | GPT | 12/14 발송 준비 완료 |
 | D1 | Landing page + flow page shell | – | `doc/reports/emc-bench-flow/` (except `flow-data.js`) | GPT (assigned: Opus 5.5 → fallback sonnet) | done |
 | D2 | Schedule page | – | `doc/reports/emc-bench-schedule/` | Opus xhigh (CLI) | done |
 | D3 | BOM page (v2.2 R3 정합: 93행·557개·$815.94 + BOM-97 L5 + R3 §5 전환 기준 + 원문 RFQ) | P2-L5 | `doc/reports/emc-bench-bom/` | GPT 6.2 sol xhigh (CLI) | done (R3 rev8) |
 | D4 | 3D usage guide (Full 10 products + 7 scenes + 9 KiCad GLBs refreshed · R3 상태 반영 → Gate R4) | – | `tools/export_3d.py`, `doc/reports/emc-bench-guide-3d/` | Gemini | done (GLB 5종 재갱신 완료 · R4 ready) |
-| D5 | Connector pinmap page (`tools/gen_pinmap.py` 9보드 54커넥터 204핀 2방향 SVG + V-check 항목 7) | R3 | `tools/gen_pinmap.py`, `tools/vcheck.py`, `doc/reports/emc-bench-pinmap/`, `ai/work/D5.md` | Gemini | done (항목 7 통과 · Chrome 6폭 0오류) |
-| R3 | Panel 2 (`304×295 mm`, 11개 윤곽·9종, 밀링+마우스바이트 43탭, 좌측 5보드 전용 스텐실·CPL 260점·거버 ZIP) | H1–H3, R3 pass | `hw/panel2/`, `tools/build_panel2.py`, `ai/work/R3.md` | Gemini | done (12/17 발송용 거버·CPL·ZIP 완료) |
+| D5 핀맵 | 기판에서 자동 추출한 9보드 54커넥터 204핀 2방향 안내와 V-check 항목 7 | R3 | `doc/reports/emc-bench-pinmap/` | Gemini | 완료 (항목 7 통과 · Chrome 6폭 0오류) |
+| D5 배선 | 3차원 작업대 연결도, 조립도·A4 PDF, 배선 정의와 기판 핀 대조 | D5 핀맵 | `tools/gen_pinmap.py`, `tools/gen_wiring.py`, `tools/wiring.yaml`, `doc/reports/emc-bench-wiring/`, `ai/work/D5.md` | GPT | W3 승인 · 나머지 도면 진행 |
+| R3 | 판넬 2 C판 (`304×295 mm`, 11개 윤곽·9종, 분리 탭 39개, 실장 좌표 262자리) | H1–H3 | `hw/panel2/`, `tools/build_panel2.py`, `ai/work/R3.md` | GPT | 판넬 2 최종 확정(Claude 판넬 검토 통과) · 12/17 제작 |
 | H1 | LISN schematic + layout (C14 6.8 pF 5µH 8코너 통과 · 60V U4/1ms 과도 통과 · 0 ERC/DRC) | R2 | `hw/lisn/`, `sim/lisn/` | GPT + Gemini | done (R3 통과 · 거버 출력 완료) |
 | H2 | Unified ISN_T8 (L5 120 nH 확정·744272222 보류 해제) + BMS_ISN + CTRL_COMMON (C16 100 nF) | G4, P4, R2 | `hw/isn/`, `hw/ctrl/` | GPT + Gemini | done (R3 통과 · 거버 출력 완료) |
 | H3 | Limiter2 (NUP2114 교정), L-pads, OSL jig, IEC 100 Ω (274 Ω), CoilJig (양면 컷아웃) — 5/5 실크 0건 | P4, R1 | `hw/fixtures/` | Gemini | done (R3 통과 · 실크 0건 · 거버 출력 완료) |

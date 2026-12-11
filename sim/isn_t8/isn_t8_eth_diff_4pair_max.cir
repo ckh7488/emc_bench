@@ -1,7 +1,7 @@
 * ISN_T8 Unified 4-Pair/2-Pair ISN - 4pair Ethernet Differential Pass-Through (MAX)
-* Revision        : R3 baseline PCB at 0afdf98, no L6 compensation; modeled follow-up, electrical hold.
-* Board PCB      : hw/isn/isn_t8/isn_t8.kicad_pcb (145.00 x 100.00 mm, 2-layer, KiCad 10.0)
-* PCB SHA256     : D9C95B18B5844D16F5EBC139FBE16F784EB1F0FF83A7B50356C1DC34D9075CD7
+* Revision        : R3-C double-choke prototype, Panel 2 manufacturing release.
+* Board PCB      : hw/isn/isn_t8/isn_t8.kicad_pcb (145.00 x 111.00 mm, 2-layer, KiCad 10.0)
+* PCB SHA256     : 96394D67CBC91371EF426AE8B4829CAAF42FAA42F5CCCA51C14550D1BFB27EFF
 * Mode / Corner  : 4pair 100 Ohm Differential Pass-Through (Pairs 1, 2, 3, 4) / MAX parasitics
 * L5 (BOM-97)    : 120 nH +/-5% 1206 RF wirewound ceramic inductor (Abracon AISC-1206-R12J-T, DCR<=0.30 Ohm, SRF>=1.1 GHz, Q>=60@300MHz; Mouser 815-AISC-1206-R12J-T)
 * Spec Target    : Spec I1 - Ethernet 100M/1G link integrity over 0.15-100 MHz (S_dd21, S_dd11, DM->CM LCL)
@@ -11,8 +11,8 @@
 *   PCB C & L    : Calculated from saved PCB via tools/pcb_parasitics.py (--plate-mm 10.0)
 *                  with EUT-side B.Cu GND keepout + /SH_EUT shortening/keepout (C_SH_EUT=1.990 pF)
 *                  + 2D-FD unbacked EUT trunk (Z_diff=123.2 Ohm, Z_cm=154.6 Ohm) & breakout (Z_diff=281.0 Ohm)
-*   L1-L4 (744272222): coupled two-section RL relaxation, fitted typical |Zcm|.
-*   K1-K4 (IM03GR): manufacturer open-contact / coil / adjacent caps <=1 / 2 / 2 pF.
+*   L1-L4/L7-L10 (744272222): two-section RL fit and separate stage tolerances.
+*   K1-K4 (IM03GR): manufacturer open-contact / coil / adjacent caps <= 1 / 2 / 2 pF.
 *   K5-K6 (G6K-2F-RF): C_open=0.30p, C_gnd=1.00p, R_con=100m, L_pin=2.5n
 *   C1-C8 (100nF C0G): ESR=30m, ESL=1.2n
 *   R1-R16 (402 Ohm) : L_s=1.2n, C_p=0.12p
@@ -21,23 +21,28 @@
 *   J4 (1729128)     : L_pin=8.0n, C_gnd=1.50p
 *   J10 (142-0701-851): L_pin=1.0n, C_launch=0.50p
 *
-* Wurth 744272222 rev 007.000 typical |Zcm|: 7.5 kOhm at 2.5 MHz,
-* 4 kOhm at 10 MHz, 400 Ohm at 100 MHz. 2.2 mH +/-40% at 100 kHz.
-* https://www.we-online.com/components/products/datasheet/744272222.pdf
-* Coupled two-section RL fit; Ccm = 3.97883721 pF. Differential model bounds
-* and RJ45 pin-to-shell capacitance are engineering assumptions.
-* TE IM03GR 108-98001 p.4: open/coil/adjacent <= 1/2/2 pF.
-* https://www.te.com/en/product-1-1462037-4.html
-* R3 reference PCB and topology: four chokes, L5 120 nH, K3 NC1 unpopulated.
-* See the follow-up candidate archive for the eight-choke topology.
-* 0.15-30 MHz is the decision band; 30-80 MHz is informational.
+* Model sources:
+*   Wurth 744272222 rev 007.000 p.1: typical |Zcm| 7.5 kOhm at 2.5 MHz,
+*   4 kOhm at 10 MHz, 400 Ohm at 100 MHz. 2.2 mH +/-40% at 100 kHz.
+*   https://www.we-online.com/components/products/datasheet/744272222.pdf
+*   Coupled two-section RL fit; Ccm = 3.97883721 pF. Measured phase and
+*   differential production limits are pending. Leakage corners remain assumptions.
+*   TE IM03GR 108-98001 p.4: open/coil/adjacent <= 1/2/2 pF.
+*   https://www.te.com/en/product-1-1462037-4.html
+*   K3.3 COM1 and K3.2 NC1 bypass L6 in 2-pair mode with PCB and contact parasitics.
+*   Amphenol RJHSE5380 publishes no pin-to-shield capacitance. C_j1s/C_j5s
+*   are existing engineering bounds, not manufacturer data.
+*   https://www.amphenol-cs.com/product/rjhse5380.html
+*   Changed traces use 3D net capacitance with a 10 mm bench plate.
+*   0.15-30 MHz is the decision band, 30-80 MHz is informational.
 *
 * Re-run commands:
 *   python -B tools/run_ngspice.py sim/isn_t8/isn_t8_eth_diff_4pair_max.cir
 *   ngspice -b sim/isn_t8/isn_t8_eth_diff_4pair_max.cir
 * --- Component Parasitic Subcircuits (MAX corner) ---
-.param l5_value=120n
-.param choke_lw=2.2m choke_ld=0.1254u
+.param l5_value=120n l6_value=100n
+.param choke_lw=2.2m choke_2_lw=2.2m choke_ld=0.1254u
+
 .subckt cap_100n n1 n2
 R_esr n1 m1 30m
 L_esl m1 m2 1.2n
@@ -61,6 +66,13 @@ R_s n1 m1 0.30
 L_m m1 n2 {l5_value}
 C_p n1 n2 0.18p
 .ends l5_comp
+
+.subckt l6_comp n1 n2
+* AISC-1206-R10J-T, 100 nH +/-5%, 1206 wirewound ceramic.
+R_s n1 m1 0.3
+L_m m1 n2 {l6_value}
+C_p n1 n2 0.22p
+.ends l6_comp
 
 .subckt res_200w n1 n2
 L_s n1 m1 2.0n
@@ -199,39 +211,48 @@ L_post_p1n p1n_postm p1n_l 11.327n
 C_post_p1p p1p_l gnd 0.1976p
 C_post_p1n p1n_l gnd 0.1976p
 
-X_l1 p1p_l p1n_l ae_p1p_l ae_p1n_l cm_choke_2m2
+X_l1 p1p_l p1n_l mid_1p mid_1n cm_choke_2m2
+R_mid_1p mid_1p mid_1p_r 0.00388571429
+L_mid_1p mid_1p_r mid_1p_out 2.2002717n
+C_mid_1p_a mid_1p gnd 0.5289p
+C_mid_1p_b mid_1p_out gnd 0.5289p
+R_mid_1n mid_1n mid_1n_r 0.00388571429
+L_mid_1n mid_1n_r mid_1n_out 2.2002717n
+C_mid_1n_a mid_1n gnd 0.5288p
+C_mid_1n_b mid_1n_out gnd 0.5288p
+X_l7 mid_1p_out mid_1n_out ae_p1p_l ae_p1n_l cm_choke_2m2 lw={choke_2_lw}
 
 * /AE_P1+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p1p ae_p1p_l gnd 0.6159p
-C_aep1_p1n ae_p1n_l gnd 0.6159p
+C_aep1_p1p ae_p1p_l gnd 0.47655p
+C_aep1_p1n ae_p1n_l gnd 0.47655p
 R_aep_p1p ae_p1p_l ae_p1p_m 0.0064
 L_aep_p1p ae_p1p_m ae_p1p_r 3.620n
 R_aep_p1n ae_p1n_l ae_p1n_m 0.0064
 L_aep_p1n ae_p1n_m ae_p1n_r 3.620n
-C_aep2_p1p ae_p1p_r gnd 0.6159p
-C_aep2_p1n ae_p1n_r gnd 0.6159p
+C_aep2_p1p ae_p1p_r gnd 0.47655p
+C_aep2_p1n ae_p1n_r gnd 0.47655p
 X_r0a_p1p ae_p1p_r rjlnk_a_p1p res_0r
 X_r0a_p1n ae_p1n_r rjlnk_a_p1n res_0r
 
 * /AE_RJ_P1+/- breakout over B.Cu GND (len=37.15mm, kL=0.1029, Cg=2.728/2.157pF, Cmut=0.097pF)
-C_arj1_p1p rjlnk_a_p1p gnd 0.6821p
-C_arj1_p1n rjlnk_a_p1n gnd 0.5392p
+C_arj1_p1p rjlnk_a_p1p gnd 0.65612405p
+C_arj1_p1n rjlnk_a_p1n gnd 0.50732352p
 C_arjm1_p1 rjlnk_a_p1p rjlnk_a_p1n 0.0242p
 R_arj1_p1p rjlnk_a_p1p arjm_p1p 0.03260
 L_arj1_p1p arjm_p1p arj_p1p 18.213n
 R_arj1_p1n rjlnk_a_p1n arjm_p1n 0.03260
 L_arj1_p1n arjm_p1n arj_p1n 15.205n
 K_arj1_p1 L_arj1_p1p L_arj1_p1n 0.1029
-C_arj2_p1p arj_p1p gnd 1.3641p
-C_arj2_p1n arj_p1n gnd 1.0783p
+C_arj2_p1p arj_p1p gnd 1.3121519p
+C_arj2_p1n arj_p1n gnd 1.014553p
 C_arjm2_p1 arj_p1p arj_p1n 0.0485p
 R_arj2_p1p arj_p1p arj2m_p1p 0.03260
 L_arj2_p1p arj2m_p1p j5_p1p 18.213n
 R_arj2_p1n arj_p1n arj2m_p1n 0.03260
 L_arj2_p1n arj2m_p1n j5_p1n 15.205n
 K_arj2_p1 L_arj2_p1p L_arj2_p1n 0.1029
-C_arj3_p1p j5_p1p gnd 0.6821p
-C_arj3_p1n j5_p1n gnd 0.5392p
+C_arj3_p1p j5_p1p gnd 0.65612405p
+C_arj3_p1n j5_p1n gnd 0.50732352p
 C_arjm3_p1 j5_p1p j5_p1n 0.0242p
 
 C_j5s_p1p j5_p1p gnd 1.25p
@@ -358,39 +379,48 @@ L_post_p2n p2n_postm p2n_l 11.327n
 C_post_p2p p2p_l gnd 0.1976p
 C_post_p2n p2n_l gnd 0.1976p
 
-X_l2 p2p_l p2n_l ae_p2p_l ae_p2n_l cm_choke_2m2
+X_l2 p2p_l p2n_l mid_2p mid_2n cm_choke_2m2
+R_mid_2p mid_2p mid_2p_r 0.00388571429
+L_mid_2p mid_2p_r mid_2p_out 2.2002717n
+C_mid_2p_a mid_2p gnd 0.5288p
+C_mid_2p_b mid_2p_out gnd 0.5288p
+R_mid_2n mid_2n mid_2n_r 0.00388571429
+L_mid_2n mid_2n_r mid_2n_out 2.2002717n
+C_mid_2n_a mid_2n gnd 0.5288p
+C_mid_2n_b mid_2n_out gnd 0.5288p
+X_l8 mid_2p_out mid_2n_out ae_p2p_l ae_p2n_l cm_choke_2m2 lw={choke_2_lw}
 
 * /AE_P2+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p2p ae_p2p_l gnd 0.6159p
-C_aep1_p2n ae_p2n_l gnd 0.6159p
+C_aep1_p2p ae_p2p_l gnd 0.47655p
+C_aep1_p2n ae_p2n_l gnd 0.4765p
 R_aep_p2p ae_p2p_l ae_p2p_m 0.0064
 L_aep_p2p ae_p2p_m ae_p2p_r 3.620n
 R_aep_p2n ae_p2n_l ae_p2n_m 0.0064
 L_aep_p2n ae_p2n_m ae_p2n_r 3.620n
-C_aep2_p2p ae_p2p_r gnd 0.6159p
-C_aep2_p2n ae_p2n_r gnd 0.6159p
+C_aep2_p2p ae_p2p_r gnd 0.47655p
+C_aep2_p2n ae_p2n_r gnd 0.4765p
 X_r0a_p2p ae_p2p_r rjlnk_a_p2p res_0r
 X_r0a_p2n ae_p2n_r rjlnk_a_p2n res_0r
 
 * /AE_RJ_P2+/- breakout over B.Cu GND (len=18.80mm, kL=0.1029, Cg=0.829/1.299pF, Cmut=0.049pF)
-C_arj1_p2p rjlnk_a_p2p gnd 0.2074p
-C_arj1_p2n rjlnk_a_p2n gnd 0.3248p
+C_arj1_p2p rjlnk_a_p2p gnd 0.27120769p
+C_arj1_p2n rjlnk_a_p2n gnd 0.2910474p
 C_arjm1_p2 rjlnk_a_p2p rjlnk_a_p2n 0.0123p
 R_arj1_p2p rjlnk_a_p2p arjm_p2p 0.01650
 L_arj1_p2p arjm_p2p arj_p2p 8.106n
 R_arj1_p2n rjlnk_a_p2n arjm_p2n 0.01650
 L_arj1_p2n arjm_p2n arj_p2n 8.455n
 K_arj1_p2 L_arj1_p2p L_arj1_p2n 0.1029
-C_arj2_p2p arj_p2p gnd 0.4147p
-C_arj2_p2n arj_p2n gnd 0.6495p
+C_arj2_p2p arj_p2p gnd 0.54228462p
+C_arj2_p2n arj_p2n gnd 0.5820052p
 C_arjm2_p2 arj_p2p arj_p2n 0.0245p
 R_arj2_p2p arj_p2p arj2m_p2p 0.01650
 L_arj2_p2p arj2m_p2p j5_p2p 8.106n
 R_arj2_p2n arj_p2n arj2m_p2n 0.01650
 L_arj2_p2n arj2m_p2n j5_p2n 8.455n
 K_arj2_p2 L_arj2_p2p L_arj2_p2n 0.1029
-C_arj3_p2p j5_p2p gnd 0.2074p
-C_arj3_p2n j5_p2n gnd 0.3248p
+C_arj3_p2p j5_p2p gnd 0.27120769p
+C_arj3_p2n j5_p2n gnd 0.2910474p
 C_arjm3_p2 j5_p2p j5_p2n 0.0123p
 
 C_j5s_p2p j5_p2p gnd 1.25p
@@ -517,39 +547,48 @@ L_post_p3n p3n_postm p3n_l 11.327n
 C_post_p3p p3p_l gnd 0.1976p
 C_post_p3n p3n_l gnd 0.1976p
 
-X_l3 p3p_l p3n_l ae_p3p_l ae_p3n_l cm_choke_2m2
+X_l3 p3p_l p3n_l mid_3p mid_3n cm_choke_2m2
+R_mid_3p mid_3p mid_3p_r 0.00388571429
+L_mid_3p mid_3p_r mid_3p_out 2.2002717n
+C_mid_3p_a mid_3p gnd 0.5288p
+C_mid_3p_b mid_3p_out gnd 0.5288p
+R_mid_3n mid_3n mid_3n_r 0.00388571429
+L_mid_3n mid_3n_r mid_3n_out 2.2002717n
+C_mid_3n_a mid_3n gnd 0.5288p
+C_mid_3n_b mid_3n_out gnd 0.5288p
+X_l9 mid_3p_out mid_3n_out ae_p3p_l ae_p3n_l cm_choke_2m2 lw={choke_2_lw}
 
 * /AE_P3+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p3p ae_p3p_l gnd 0.6159p
-C_aep1_p3n ae_p3n_l gnd 0.6159p
+C_aep1_p3p ae_p3p_l gnd 0.4765p
+C_aep1_p3n ae_p3n_l gnd 0.47655p
 R_aep_p3p ae_p3p_l ae_p3p_m 0.0064
 L_aep_p3p ae_p3p_m ae_p3p_r 3.620n
 R_aep_p3n ae_p3n_l ae_p3n_m 0.0064
 L_aep_p3n ae_p3n_m ae_p3n_r 3.620n
-C_aep2_p3p ae_p3p_r gnd 0.6159p
-C_aep2_p3n ae_p3n_r gnd 0.6159p
+C_aep2_p3p ae_p3p_r gnd 0.4765p
+C_aep2_p3n ae_p3n_r gnd 0.47655p
 X_r0a_p3p ae_p3p_r rjlnk_a_p3p res_0r
 X_r0a_p3n ae_p3n_r rjlnk_a_p3n res_0r
 
 * /AE_RJ_P3+/- breakout over B.Cu GND (len=19.66mm, kL=0.1029, Cg=1.377/1.214pF, Cmut=0.051pF)
-C_arj1_p3p rjlnk_a_p3p gnd 0.3442p
-C_arj1_p3n rjlnk_a_p3n gnd 0.3036p
+C_arj1_p3p rjlnk_a_p3p gnd 0.308375p
+C_arj1_p3n rjlnk_a_p3n gnd 0.3251p
 C_arjm1_p3 rjlnk_a_p3p rjlnk_a_p3n 0.0128p
 R_arj1_p3p rjlnk_a_p3p arjm_p3p 0.01725
 L_arj1_p3p arjm_p3p arj_p3p 8.152n
 R_arj1_p3n rjlnk_a_p3n arjm_p3n 0.01725
 L_arj1_p3n arjm_p3n arj_p3n 9.505n
 K_arj1_p3 L_arj1_p3p L_arj1_p3n 0.1029
-C_arj2_p3p arj_p3p gnd 0.6884p
-C_arj2_p3n arj_p3n gnd 0.6072p
+C_arj2_p3p arj_p3p gnd 0.61675p
+C_arj2_p3n arj_p3n gnd 0.6502p
 C_arjm2_p3 arj_p3p arj_p3n 0.0257p
 R_arj2_p3p arj_p3p arj2m_p3p 0.01725
 L_arj2_p3p arj2m_p3p j5_p3p 8.152n
 R_arj2_p3n arj_p3n arj2m_p3n 0.01725
 L_arj2_p3n arj2m_p3n j5_p3n 9.505n
 K_arj2_p3 L_arj2_p3p L_arj2_p3n 0.1029
-C_arj3_p3p j5_p3p gnd 0.3442p
-C_arj3_p3n j5_p3n gnd 0.3036p
+C_arj3_p3p j5_p3p gnd 0.308375p
+C_arj3_p3n j5_p3n gnd 0.3251p
 C_arjm3_p3 j5_p3p j5_p3n 0.0128p
 
 C_j5s_p3p j5_p3p gnd 1.25p
@@ -593,10 +632,8 @@ R_bp_p3n b1_p3n bpm_p3n 0.0111
 L_bp_p3n bpm_p3n b2_p3n 7.313n
 C_bp_p3n b2_p3n gnd 0.1514p
 
-* K3 NC pads unconnected (over B.Cu keepout, C_pad~0.04pF + 1G DC ref)
-C_k3_nc1 k3_nc1 gnd 0.0400p
+* K3 NC1: CM_NODE_COMP via routed PCB to L6.2/L5.1. NC2 stays unconnected.
 C_k3_nc2 k3_nc2 gnd 0.0400p
-R_dc_k3nc1 k3_nc1 gnd 1G
 R_dc_k3nc2 k3_nc2 gnd 1G
 R_dc_b3p b2_p3p gnd 1G
 R_dc_b3n b2_p3n gnd 1G
@@ -678,39 +715,48 @@ L_post_p4n p4n_postm p4n_l 11.327n
 C_post_p4p p4p_l gnd 0.1976p
 C_post_p4n p4n_l gnd 0.1976p
 
-X_l4 p4p_l p4n_l ae_p4p_l ae_p4n_l cm_choke_2m2
+X_l4 p4p_l p4n_l mid_4p mid_4n cm_choke_2m2
+R_mid_4p mid_4p mid_4p_r 0.00388571429
+L_mid_4p mid_4p_r mid_4p_out 2.2002717n
+C_mid_4p_a mid_4p gnd 0.5288p
+C_mid_4p_b mid_4p_out gnd 0.5288p
+R_mid_4n mid_4n mid_4n_r 0.00388571429
+L_mid_4n mid_4n_r mid_4n_out 2.2002717n
+C_mid_4n_a mid_4n gnd 0.52905p
+C_mid_4n_b mid_4n_out gnd 0.52905p
+X_l10 mid_4p_out mid_4n_out ae_p4p_l ae_p4n_l cm_choke_2m2 lw={choke_2_lw}
 
 * /AE_P4+/- trace over B.Cu GND (C=1.232pF) + mounted 0 Ohm RJ45 link (R33-R40)
-C_aep1_p4p ae_p4p_l gnd 0.6159p
-C_aep1_p4n ae_p4n_l gnd 0.6159p
+C_aep1_p4p ae_p4p_l gnd 0.47655p
+C_aep1_p4n ae_p4n_l gnd 0.47655p
 R_aep_p4p ae_p4p_l ae_p4p_m 0.0064
 L_aep_p4p ae_p4p_m ae_p4p_r 3.620n
 R_aep_p4n ae_p4n_l ae_p4n_m 0.0064
 L_aep_p4n ae_p4n_m ae_p4n_r 3.620n
-C_aep2_p4p ae_p4p_r gnd 0.6159p
-C_aep2_p4n ae_p4n_r gnd 0.6159p
+C_aep2_p4p ae_p4p_r gnd 0.47655p
+C_aep2_p4n ae_p4n_r gnd 0.47655p
 X_r0a_p4p ae_p4p_r rjlnk_a_p4p res_0r
 X_r0a_p4n ae_p4n_r rjlnk_a_p4n res_0r
 
 * /AE_RJ_P4+/- breakout over B.Cu GND (len=43.02mm, kL=0.1029, Cg=2.497/3.153pF, Cmut=0.112pF)
-C_arj1_p4p rjlnk_a_p4p gnd 0.6242p
-C_arj1_p4n rjlnk_a_p4n gnd 0.7882p
+C_arj1_p4p rjlnk_a_p4p gnd 0.632125p
+C_arj1_p4n rjlnk_a_p4n gnd 0.76472426p
 C_arjm1_p4 rjlnk_a_p4p rjlnk_a_p4n 0.0281p
 R_arj1_p4p rjlnk_a_p4p arjm_p4p 0.03775
 L_arj1_p4p arjm_p4p arj_p4p 19.860n
 R_arj1_p4n rjlnk_a_p4n arjm_p4n 0.03775
 L_arj1_p4n arjm_p4n arj_p4n 18.315n
 K_arj1_p4 L_arj1_p4p L_arj1_p4n 0.1029
-C_arj2_p4p arj_p4p gnd 1.2484p
-C_arj2_p4n arj_p4n gnd 1.5763p
+C_arj2_p4p arj_p4p gnd 1.26425p
+C_arj2_p4n arj_p4n gnd 1.5293515p
 C_arjm2_p4 arj_p4p arj_p4n 0.0562p
 R_arj2_p4p arj_p4p arj2m_p4p 0.03775
 L_arj2_p4p arj2m_p4p j5_p4p 19.860n
 R_arj2_p4n arj_p4n arj2m_p4n 0.03775
 L_arj2_p4n arj2m_p4n j5_p4n 18.315n
 K_arj2_p4 L_arj2_p4p L_arj2_p4n 0.1029
-C_arj3_p4p j5_p4p gnd 0.6242p
-C_arj3_p4n j5_p4n gnd 0.7882p
+C_arj3_p4p j5_p4p gnd 0.632125p
+C_arj3_p4n j5_p4n gnd 0.76472426p
 C_arjm3_p4 j5_p4p j5_p4n 0.0281p
 
 C_j5s_p4p j5_p4p gnd 1.25p
@@ -763,63 +809,166 @@ R_dc_b4p b2_p4p gnd 1G
 R_dc_b4n b2_p4n gnd 1G
 X_k4 k4_com1 k4_nc1 b2_p4p k4_com2 k4_nc2 b2_p4n gnd im03gr_sw
 
-* --- /CM_NODE Bus (C=2.776pF, L=116.68nH) -> L5 -> /CM_NODE_RF (C=0.735pF, L=7.41nH) -> K5.2 ---
-R_cms_1a k1_com1 cms1am 0.0030
-L_cms_1a cms1am sp_1a 2.490n
-C_cms_1a sp_1a gnd 0.2200p
-R_cms_1b k1_com2 cms1bm 0.0030
-L_cms_1b cms1bm sp_1b 2.490n
-C_cms_1b sp_1b gnd 0.2200p
-R_cms_2a k2_com1 cms2am 0.0030
-L_cms_2a cms2am sp_2a 2.490n
-C_cms_2a sp_2a gnd 0.2200p
-R_cms_2b k2_com2 cms2bm 0.0030
-L_cms_2b cms2bm sp_2b 2.490n
-C_cms_2b sp_2b gnd 0.2200p
-R_cms_3a k3_com1 cms3am 0.0030
-L_cms_3a cms3am sp_3a 2.490n
-C_cms_3a sp_3a gnd 0.2200p
-R_cms_3b k3_com2 cms3bm 0.0030
-L_cms_3b cms3bm sp_3b 2.490n
-C_cms_3b sp_3b gnd 0.2200p
-R_cms_4a k4_com1 cms4am 0.0030
-L_cms_4a cms4am sp_4a 2.490n
-C_cms_4a sp_4a gnd 0.2200p
-R_cms_4b k4_com2 cms4bm 0.0030
-L_cms_4b cms4bm sp_4b 2.490n
-C_cms_4b sp_4b gnd 0.2200p
+* /CM_NODE: 2.2511 pF; 10 mm plate; routed segment/via R/L
+R_pcb_cm_01 k4_com2 cm_m_01 0.002457143
+L_pcb_cm_01 cm_m_01 cm_31 1.995649n
+R_pcb_cm_02 k3_com1 cm_m_02 0.002457143
+L_pcb_cm_02 cm_m_02 cm_24 1.995649n
+R_pcb_cm_03 k1_com2 cm_m_03 0.002457143
+L_pcb_cm_03 cm_m_03 cm_17 1.995649n
+R_pcb_cm_04 cm_l6a cm_m_04 0.001788655
+L_pcb_cm_04 cm_m_04 cm_23 1.386155n
+R_pcb_cm_05 k4_com1 cm_m_05 0.002457143
+L_pcb_cm_05 cm_m_05 cm_28 1.995649n
+R_pcb_cm_06 cm_33 cm_m_06 0.002457143
+L_pcb_cm_06 cm_m_06 cm_k6 1.995649n
+R_pcb_cm_07 k1_com1 cm_m_07 0.002457143
+L_pcb_cm_07 cm_m_07 cm_14 1.995649n
+R_pcb_cm_08 k3_com2 cm_m_08 0.002457143
+L_pcb_cm_08 cm_m_08 cm_27 1.995649n
+R_pcb_cm_09 k2_com2 cm_m_09 0.002457143
+L_pcb_cm_09 cm_m_09 cm_21 1.995649n
+R_pcb_cm_10 k2_com1 cm_m_10 0.002457143
+L_pcb_cm_10 cm_m_10 cm_18 1.995649n
+R_pcb_cm_11 cm_01 cm_m_11 0.01072208
+L_pcb_cm_11 cm_m_11 cm_02 9.98989n
+R_pcb_cm_12 cm_02 cm_m_12 0.009381818
+L_pcb_cm_12 cm_m_12 cm_03 8.741154n
+R_pcb_cm_13 cm_03 cm_m_13 0.01072208
+L_pcb_cm_13 cm_m_13 cm_04 9.98989n
+R_pcb_cm_14 cm_04 cm_m_14 0.004802597
+L_pcb_cm_14 cm_m_14 cm_05 4.474638n
+R_pcb_cm_15 cm_11 cm_m_15 0.01583021
+L_pcb_cm_15 cm_m_15 cm_12 12.5329n
+R_pcb_cm_16 cm_12 cm_m_16 0.004095238
+L_pcb_cm_16 cm_m_16 cm_13 3.242231n
+R_pcb_cm_17 cm_10 cm_m_17 0.003822222
+L_pcb_cm_17 cm_m_17 cm_11 3.026082n
+R_pcb_cm_18 cm_05 cm_m_18 0.004579221
+L_pcb_cm_18 cm_m_18 cm_07 4.266516n
+R_pcb_cm_19 cm_07 cm_m_19 0.01072208
+L_pcb_cm_19 cm_m_19 cm_08 9.98989n
+R_pcb_cm_20 cm_08 cm_m_20 0.009381818
+L_pcb_cm_20 cm_m_20 cm_09 8.741154n
+R_pcb_cm_21 cm_09 cm_m_21 0.01072208
+L_pcb_cm_21 cm_m_21 cm_10 9.98989n
+R_pcb_cm_22 cm_06 cm_m_22 0.002168067
+L_pcb_cm_22 cm_m_22 cm_05 1.638262n
+R_pcb_cm_23 cm_27 cm_m_23 0.001010756
+L_pcb_cm_23 cm_m_23 cm_08 1.19872n
+R_pcb_cm_24 cm_28 cm_m_24 0.001010756
+L_pcb_cm_24 cm_m_24 cm_09 1.19872n
+R_pcb_cm_25 cm_17 cm_m_25 0.001010756
+L_pcb_cm_25 cm_m_25 cm_02 1.19872n
+R_pcb_cm_26 cm_14 cm_m_26 0.001010756
+L_pcb_cm_26 cm_m_26 cm_01 1.19872n
+R_pcb_cm_27 cm_24 cm_m_27 0.001010756
+L_pcb_cm_27 cm_m_27 cm_07 1.19872n
+R_pcb_cm_28 cm_33 cm_m_28 0.001010756
+L_pcb_cm_28 cm_m_28 cm_13 1.19872n
+R_pcb_cm_29 cm_18 cm_m_29 0.001010756
+L_pcb_cm_29 cm_m_29 cm_03 1.19872n
+R_pcb_cm_30 cm_31 cm_m_30 0.001010756
+L_pcb_cm_30 cm_m_30 cm_10 1.19872n
+R_pcb_cm_31 cm_21 cm_m_31 0.001010756
+L_pcb_cm_31 cm_m_31 cm_04 1.19872n
+R_pcb_cm_32 cm_23 cm_m_32 0.001010756
+L_pcb_cm_32 cm_m_32 cm_06 1.19872n
+C_pcb_cm_01 cm_01 gnd 0.06356178p
+C_pcb_cm_02 cm_02 gnd 0.1191783p
+C_pcb_cm_03 cm_03 gnd 0.1191783p
+C_pcb_cm_04 cm_04 gnd 0.09203216p
+C_pcb_cm_05 cm_05 gnd 0.06507922p
+C_pcb_cm_06 cm_06 gnd 0.009462666p
+C_pcb_cm_07 cm_07 gnd 0.09070795p
+C_pcb_cm_08 cm_08 gnd 0.1191783p
+C_pcb_cm_09 cm_09 gnd 0.1191783p
+C_pcb_cm_10 cm_10 gnd 0.08141224p
+C_pcb_cm_11 cm_11 gnd 0.2253444p
+C_pcb_cm_12 cm_12 gnd 0.2622067p
+C_pcb_cm_13 cm_13 gnd 0.05471276p
+C_pcb_cm_14 cm_14 gnd 0.01140127p
+C_pcb_cm_15 k1_com1 gnd 0.07118914p
+C_pcb_cm_16 k1_com2 gnd 0.07118914p
+C_pcb_cm_17 cm_17 gnd 0.01140127p
+C_pcb_cm_18 cm_18 gnd 0.01140127p
+C_pcb_cm_19 k2_com1 gnd 0.07118914p
+C_pcb_cm_20 k2_com2 gnd 0.07118914p
+C_pcb_cm_21 cm_21 gnd 0.01140127p
+C_pcb_cm_22 cm_l6a gnd 0.07793018p
+C_pcb_cm_23 cm_23 gnd 0.007756858p
+C_pcb_cm_24 cm_24 gnd 0.01140127p
+C_pcb_cm_25 k3_com1 gnd 0.07118914p
+C_pcb_cm_26 k3_com2 gnd 0.07118914p
+C_pcb_cm_27 cm_27 gnd 0.01140127p
+C_pcb_cm_28 cm_28 gnd 0.01140127p
+C_pcb_cm_29 k4_com1 gnd 0.07118914p
+C_pcb_cm_30 k4_com2 gnd 0.07118914p
+C_pcb_cm_31 cm_31 gnd 0.01140127p
+C_pcb_cm_32 cm_k6 gnd 0.07205524p
+C_pcb_cm_33 cm_33 gnd 0.01140127p
 
-R_sp_1 sp_1a sp1m 0.0096
-L_sp_1 sp1m sp_1b 11.400n
-R_sp_2 sp_1b sp2m 0.0084
-L_sp_2 sp2m sp_2a 10.150n
-R_sp_3 sp_2a sp3m 0.0096
-L_sp_3 sp3m sp_2b 11.400n
-R_sp_4 sp_2b sp4m 0.0084
-L_sp_4 sp4m sp_3a 10.150n
-R_sp_5 sp_3a sp5m 0.0096
-L_sp_5 sp5m sp_3b 11.400n
-R_sp_6 sp_3b sp6m 0.0084
-L_sp_6 sp6m sp_4a 10.150n
-R_sp_7 sp_4a sp7m 0.0096
-L_sp_7 sp7m sp_4b 11.400n
+* /CM_NODE_COMP: 1.5793 pF; 10 mm plate; routed segment/via R/L
+R_pcb_cx_01 k3_nc1 cx_m_01 0.002764286
+L_pcb_cx_01 cx_m_01 cx_10 2.038049n
+R_pcb_cx_02 cx_12 cx_m_02 0.001632707
+L_pcb_cx_02 cx_m_02 cm_l5a 1.386075n
+R_pcb_cx_03 cm_l6b cx_m_03 0.001908125
+L_pcb_cx_03 cx_m_03 cx_09 1.40682n
+R_pcb_cx_04 cx_05 cx_m_04 0.0133591
+L_pcb_cx_04 cx_m_04 cx_06 11.05239n
+R_pcb_cx_05 cx_01 cx_m_05 0.004293534
+L_pcb_cx_05 cx_m_05 cx_02 3.552171n
+R_pcb_cx_06 cx_06 cx_m_06 0.006126841
+L_pcb_cx_06 cx_m_06 cx_07 5.068922n
+R_pcb_cx_07 cx_03 cx_m_07 0.001694026
+L_pcb_cx_07 cx_m_07 cx_02 1.218137n
+R_pcb_cx_08 cx_02 cx_m_08 0.04575459
+L_pcb_cx_08 cx_m_08 cx_04 37.85416n
+R_pcb_cx_09 cx_04 cx_m_09 0.003054276
+L_pcb_cx_09 cx_m_09 cx_05 2.526896n
+R_pcb_cx_10 cx_12 cx_m_10 0.001010756
+L_pcb_cx_10 cx_m_10 cx_07 1.19872n
+R_pcb_cx_11 cx_09 cx_m_11 0.001010756
+L_pcb_cx_11 cx_m_11 cx_01 1.19872n
+R_pcb_cx_12 cx_10 cx_m_12 0.001010756
+L_pcb_cx_12 cx_m_12 cx_03 1.19872n
+C_pcb_cx_01 cx_01 gnd 0.02570632p
+C_pcb_cx_02 cx_02 gnd 0.3581015p
+C_pcb_cx_03 cx_03 gnd 0.008275244p
+C_pcb_cx_04 cx_04 gnd 0.3625926p
+C_pcb_cx_05 cx_05 gnd 0.2317056p
+C_pcb_cx_06 cx_06 gnd 0.2403644p
+C_pcb_cx_07 cx_07 gnd 0.04713153p
+C_pcb_cx_08 cm_l6b gnd 0.09363757p
+C_pcb_cx_09 cx_09 gnd 0.009262247p
+C_pcb_cx_10 cx_10 gnd 0.01341814p
+C_pcb_cx_11 k3_nc1 gnd 0.08530617p
+C_pcb_cx_12 cx_12 gnd 0.009711673p
+C_pcb_cx_13 cm_l5a gnd 0.094087p
 
-R_sp_ex sp_4b spexm 0.0220
-L_sp_ex spexm cm_junc 15.500n
-C_cm_junc cm_junc gnd 0.5661p
-R_cm_k6 cm_junc cmk6m 0.0065
-L_cm_k6 cmk6m cm_k6 3.500n
-C_cm_k6 cm_k6 gnd 0.4500p
-R_cm_l5 cm_junc cml5m 0.0090
-L_cm_l5 cml5m cm_l5a 6.200n
+* /CM_NODE_RF: 0.7066 pF; 10 mm plate; routed segment/via R/L
+R_pcb_crf_01 crf_02 crf_m_01 0.01075
+L_pcb_crf_01 crf_m_01 crf_03 7.127088n
+R_pcb_crf_02 crf_05 crf_m_02 0.0001170068
+L_pcb_crf_02 crf_m_02 cm_k5 0.06514094n
+R_pcb_crf_03 cm_l5b crf_m_03 0.0001034204
+L_pcb_crf_03 crf_m_03 crf_02 0.09527081n
+R_pcb_crf_04 crf_03 crf_m_04 0.001654726
+L_pcb_crf_04 crf_m_04 crf_05 0.921232n
+C_pcb_crf_01 cm_l5b gnd 0.07823161p
+C_pcb_crf_02 crf_02 gnd 0.2390798p
+C_pcb_crf_03 crf_03 gnd 0.2860543p
+C_pcb_crf_04 cm_k5 gnd 0.05225595p
+C_pcb_crf_05 crf_05 gnd 0.05097834p
+
+X_l6 cm_l6a cm_l6b l6_comp
+
 X_l5 cm_l5a cm_l5b l5_comp
-C_cmrf_1 cm_l5b gnd 0.3673p
-R_cmrf cm_l5b cmrfm 0.01263
-L_cmrf cmrfm cm_k5 7.409n
-C_cmrf_2 cm_k5 gnd 0.3673p
-R_dc_cm cm_junc gnd 1G
 
-* --- SHIELD PATH (/SH_EUT C=1.990pF, 91.22mm KO -> R57||R58 -> /SH_NODE C=5.791pF -> K5.4 / K6.2) ---
+R_dc_cm cm_l6a gnd 1G
+
+* --- SHIELD PATH (/SH_EUT C=1.990pF, 91.22mm KO -> R57||R58 -> /SH_NODE C=3.7861pF -> K5.4 / K6.2) ---
 R_sh_j1a sh_rj sh_j1_int 0.005
 L_sh_b1 sh_j1_int sh_b1m 2.5n
 C_sh_j1 sh_j1_int gnd 0.4975p
@@ -844,29 +993,80 @@ C_sh_r58 sh_r58a gnd 0.2388p
 X_r57 sh_r57a sh_r57b res_200w
 X_r58 sh_r58a sh_r58b res_200w
 
-C_shn_57 sh_r57b gnd 0.5000p
-R_shn_57 sh_r57b shn57m 0.0066
-L_shn_57 shn57m sh_r58b 4.730n
-C_shn_58 sh_r58b gnd 0.9000p
-R_shn_run sh_r58b shnrunm 0.0440
-L_shn_run shnrunm sh_junc 36.814n
-C_shn_jc sh_junc gnd 2.5907p
-R_shn_k6 sh_junc shnk6m 0.0047
-L_shn_k6 shnk6m sh_k6 4.540n
-C_shn_k6 sh_k6 gnd 0.8000p
-R_shn_k5 sh_junc shnk5m 0.0213
-L_shn_k5 shnk5m sh_k5 15.140n
-C_shn_k5 sh_k5 gnd 1.0000p
-R_dc_sh sh_junc gnd 1G
+* /SH_NODE: 3.7861 pF; 10 mm plate; routed segment/via R/L
+R_pcb_csh_01 csh_10 csh_m_01 0.0005460317
+L_pcb_csh_01 csh_m_01 csh_09 0.6165652n
+R_pcb_csh_02 csh_07 csh_m_02 0.0005148037
+L_pcb_csh_02 csh_m_02 sh_k6 0.5813033n
+R_pcb_csh_03 sh_k5 csh_m_03 0.005472727
+L_pcb_csh_03 csh_m_03 csh_16 3.150504n
+R_pcb_csh_04 csh_08 csh_m_04 0.0009477068
+L_pcb_csh_04 csh_m_04 csh_07 0.9067058n
+R_pcb_csh_05 csh_07 csh_m_05 0.0006318045
+L_pcb_csh_05 csh_m_05 sh_k6 0.6044705n
+R_pcb_csh_06 csh_15 csh_m_06 0.009158442
+L_pcb_csh_06 csh_m_06 csh_12 6.908929n
+R_pcb_csh_07 csh_16 csh_m_07 0.001895414
+L_pcb_csh_07 csh_m_07 csh_15 1.359283n
+R_pcb_csh_08 csh_14 csh_m_08 0.009009064
+L_pcb_csh_08 csh_m_08 csh_12 6.113442n
+R_pcb_csh_09 csh_12 csh_m_09 0.004375831
+L_pcb_csh_09 csh_m_09 csh_10 4.941078n
+R_pcb_csh_10 csh_12 csh_m_10 0.005370338
+L_pcb_csh_10 csh_m_10 csh_10 5.137999n
+R_pcb_csh_11 sh_r58b csh_m_11 0.02997487
+L_pcb_csh_11 csh_m_11 csh_14 21.48832n
+R_pcb_csh_12 csh_06 csh_m_12 0.0005460317
+L_pcb_csh_12 csh_m_12 csh_07 0.6165652n
+R_pcb_csh_13 sh_r57b csh_m_13 0.006552381
+L_pcb_csh_13 csh_m_13 sh_r58b 4.688524n
+R_pcb_csh_14 csh_04 csh_m_14 0.002527218
+L_pcb_csh_14 csh_m_14 csh_02 2.35464n
+R_pcb_csh_15 csh_03 csh_m_15 0.002059215
+L_pcb_csh_15 csh_m_15 csh_01 2.261974n
+R_pcb_csh_16 csh_09 csh_m_16 0.001010756
+L_pcb_csh_16 csh_m_16 csh_03 1.19872n
+R_pcb_csh_17 csh_06 csh_m_17 0.001010756
+L_pcb_csh_17 csh_m_17 csh_01 1.19872n
+R_pcb_csh_18 csh_10 csh_m_18 0.001010756
+L_pcb_csh_18 csh_m_18 csh_04 1.19872n
+R_pcb_csh_19 csh_08 csh_m_19 0.001010756
+L_pcb_csh_19 csh_m_19 csh_02 1.19872n
+C_pcb_csh_01 csh_01 gnd 0.01266391p
+C_pcb_csh_02 csh_02 gnd 0.01216553p
+C_pcb_csh_03 csh_03 gnd 0.01266391p
+C_pcb_csh_04 csh_04 gnd 0.01216553p
+C_pcb_csh_05 sh_k6 gnd 0.05541766p
+C_pcb_csh_06 csh_06 gnd 0.003334618p
+C_pcb_csh_07 csh_07 gnd 0.01403105p
+C_pcb_csh_08 csh_08 gnd 0.004531514p
+C_pcb_csh_09 csh_09 gnd 0.01042992p
+C_pcb_csh_10 csh_10 gnd 0.129646p
+C_pcb_csh_11 sh_r57b gnd 0.3233843p
+C_pcb_csh_12 csh_12 gnd 0.5083732p
+C_pcb_csh_13 sh_r58b gnd 1.136506p
+C_pcb_csh_14 csh_14 gnd 1.072518p
+C_pcb_csh_15 csh_15 gnd 0.160246p
+C_pcb_csh_16 csh_16 gnd 0.1563029p
+C_pcb_csh_17 sh_k5 gnd 0.1617204p
+R_dc_sh sh_k5 gnd 1G
 
 * --- K5 (SMA Selector) & K6 (49.9 Ohm Terminator) G6K-2F-RF-DC5 ---
 X_k5 k5_com cm_k5 sh_k5 gnd g6k_rf_sw
 X_k6 k6_com sh_k6 cm_k6 gnd g6k_rf_sw
 
-C_t49_1 k6_com gnd 0.2075p
-R_t49 k6_com t49m 0.0048
-L_t49 t49m r59_top 2.570n
-C_t49_2 r59_top gnd 0.2075p
+* /TERM_49: 0.3462 pF; 10 mm plate; routed segment/via R/L
+R_pcb_ct_01 k6_com ct_m_01 0.001228571
+L_pcb_ct_01 ct_m_01 ct_03 1.087623n
+R_pcb_ct_02 ct_02 ct_m_02 7.678571e-05
+L_pcb_ct_02 ct_m_02 r59_top 0.06797646n
+R_pcb_ct_03 ct_03 ct_m_03 0.003474925
+L_pcb_ct_03 ct_m_03 ct_02 3.076264n
+C_pcb_ct_01 r59_top gnd 0.1577798p
+C_pcb_ct_02 ct_02 gnd 0.03183619p
+C_pcb_ct_03 ct_03 gnd 0.04216036p
+C_pcb_ct_04 k6_com gnd 0.1144237p
+
 X_r59 r59_top gnd res_49r9
 
 C_sma_1 k5_com gnd 0.3605p
