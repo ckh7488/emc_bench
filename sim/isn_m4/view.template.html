@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 ISN · M4 기판 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#193c3b;font:15px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1410px;padding:0 3vw 38px;margin:auto}h1,h2,p{margin:0}header,nav,.line,.buttons,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:22px 0 18px;border-bottom:1px solid #d9e5e3}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:18px;letter-spacing:-.5px}small,.small{font-size:13px;color:#58716f}.warn{font-size:13px;background:#fff3dc;color:#955317;padding:6px 12px;border:1px solid #f1d4a6;border-radius:7px}nav{padding:17px 0}.buttons{gap:5px}button{cursor:pointer;font:inherit;font-size:14px;font-weight:650;border:1px solid #d1dfdc;border-radius:7px;background:white;padding:8px 15px;color:#355250}button[aria-pressed=true]{background:#126b60;color:white;border-color:#126b60}button:hover{box-shadow:0 0 0 2px #b7d4cd}
+.layout{display:grid;grid-template-columns:41fr 59fr;gap:15px}section{background:white;border:1px solid #d8e3e0;border-radius:13px;padding:19px 21px;min-width:0}
+.board{display:block;width:100%;max-height:425px;margin:10px 0 8px}.board path{stroke:#38746b;stroke-linecap:round;fill:none}.board .rf,[data-source=D] .board .cm,[data-source=D] .board .p1,[data-source=D] .board .p2,[data-source=S] .board .sh,[data-source=D][data-pairs="4"] .board .p3,[data-source=D][data-pairs="4"] .board .p4,[data-source=D] .board .tap,[data-source=D][data-pairs="2"] .board .aux{stroke:#ffd781}
+.board circle{fill:#54766d}[data-source=S] .D84,[data-source=D] .D83,[data-pairs="2"] .D81,[data-pairs="4"] .D82{fill:#8efe99}
+#explain{font-size:14px;min-height:45px;background:#f2f8f6;padding:10px 13px;border-radius:7px}
+.nums{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:8px;padding:15px 0}.nums>div{padding:9px 13px;background:#f1f7f5;border-radius:8px}.nums strong{font-size:clamp(17px,1.55vw,22px);display:block;color:#0f5f55}
+label{font-size:14px}input[type=range]{accent-color:#0f7464;width:100%;display:block;margin:12px 0 9px}output{font-weight:700;color:#0d7062}
+#graph{display:block;width:100%;margin:3px 0 6px}#graph text{font-size:13px;fill:#587370}.legend{font-size:13px;display:flex;gap:18px;align-items:center}.legend span:before{content:"";display:inline-block;width:25px;margin-right:7px;vertical-align:middle;border-top:3px solid #0a7769}.legend span+span:before{border-top:2px dashed #758999}
+.bottom{margin-top:15px}table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px;white-space:nowrap}td,th{padding:8px 12px;text-align:right;border-bottom:1px solid #e2ebe8}td:first-child,th:first-child{text-align:left}th{color:#476665;font-size:13px;background:#f4f8f7}.current{font-weight:700;color:#0c695d;background:#ecf8f4}td.bad{color:#a55325}details{padding:14px 0 0;font-size:14px}summary{cursor:pointer;font-weight:650}li+li{margin-top:5px}.note{font-size:14px;color:#4d6865;margin-top:10px}.scroll{overflow:auto}.brand{color:#0e7c6c;margin-right:11px}.state{font-size:13px;color:#495d5b}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.board{max-height:360px}h1{font-size:21px}.nums>div{padding:7px}.nums strong{font-size:17px}section{padding:15px}.buttons button{padding:7px 12px}.nums{grid-template-columns:1.65fr 1.25fr 1fr}}@media(max-width:540px){.nums strong{font-size:15px}small,.small{font-size:12px}.nums{gap:4px}nav{gap:9px}.nums>div{padding:6px}.legend{gap:10px}}
+</style>
+<main>
+<header><h1><span class="brand">02 ISN</span> 이더넷 측정 기판 <small>· M4</small></h1><div class="warn">시뮬레이션 검토본 &nbsp;·&nbsp; 제작·통전 보류</div></header>
+<nav><div class="buttons" id="pair"><button value="4">4쌍</button><button value="2">2쌍</button></div><div class="buttons" id="source"><button value="D">통신선</button><button value="S">실드</button></div><span class="small">표시된 값은 계산 결과이며 실물 측정은 남아 있습니다.</span></nav>
+<div class="layout">
+<section><div class="line"><h2 id="title">기판 위의 신호 경로</h2><small>145 × 111 mm · 양면</small></div>
+<!--PCB-->
+<div id="explain"></div><p class="note">금색은 관련 배선입니다. 표시용 5 V를 연결하면 모드 LED가 켜집니다. J10에 50 Ω 시험 부하를 연결하고 사용하지 않는 출력은 R59가 받습니다.</p>
+</section>
+<section><div class="line"><h2>입력에서 본 공통모드 임피던스</h2><div class="buttons" id="range"><button value="30">필수 30 MHz</button><button value="80">참고 80 MHz</button></div></div>
+<div class="nums"><div><small>필수 대역 · M4</small><strong id="span"></strong></div><div><small>30 MHz</small><strong id="edge"></strong></div><div><small>최소 여유</small><strong id="margin"></strong></div></div>
+<div class="line"><div class="legend"><span>M4 고정값</span><span>M3</span></div><small id="guide"></small></div>
+<svg id="graph" viewBox="0 0 650 240" role="img" aria-label="M4와 M3의 주파수별 임피던스 비교"></svg>
+<div class="line"><label for="extra">입력에 추가한 기생용량 &nbsp;<output id="disp"></output></label><button id="reset">기본값</button></div>
+<input id="extra" type="range" min="0" max="15" step="0.5" value="0">
+<p class="small">기판과 부품의 기생성분은 이미 포함했습니다. 슬라이더는 입력 단자에 병렬로 더한 값입니다. 두 기판은 0.3125 mm 격자로 비교합니다.</p>
+</section></div>
+<section class="bottom">
+<div class="line"><h2>부품 편차를 포함하면 얼마나 벗어날까?</h2><span class="state">4,096개 조건별 계산 · 이탈 횟수가 작을수록 유리</span></div>
+<div class="scroll"><table><thead><tr><th>경로</th><th>총 6~13 pF</th><th>총 3~25 pF</th><th>총 3~30 pF</th><th>3~25 pF 극값</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="note" id="interpret"></p><p class="small">이 표는 입력의 총 기생용량을 가정한 축약 회로 계산입니다. 위 그래프와 독립적입니다. 한 조건에서 주파수나 용량 중 한 곳만 벗어나도 한 번으로 집계합니다. 양산 불량률로 해석할 수 없습니다.</p>
+<details><summary>전체 기판의 검증 범위와 남은 문제</summary><ul id="limits"></ul></details>
+</section>
+</main>
+<script>
+const DATA=/*payload*/;
+const el=id=>document.getElementById(id), fmt=(x,k=1)=>Number(x).toFixed(k);
+let n='4',s='D',limit=30;
+for(const id of ['pair','source','range']) el(id).onclick=ev=>{const v=ev.target.value;if(!v)return;if(id==='pair')n=v;if(id==='source')s=v;if(id==='range')limit=+v;draw()};
+el('extra').oninput=draw;el('reset').onclick=()=>{el('extra').value=0;draw()};
+function draw(){
+ document.body.dataset.pairs=n;document.body.dataset.source=s;
+ for(const [id,v] of [['pair',n],['source',s],['range',String(limit)]])for(const b of el(id).children)b.setAttribute('aria-pressed',b.value===v);
+ const code=s+n, mode=s==='S'?'SH':n+'P',delta=+el('extra').value;
+ el('title').textContent=n+'쌍 · '+(s==='D'?'통신선':'실드')+' → J10';
+ el('explain').textContent=s==='S'?'J1 금속 외피와 J4의 1번 핀이 같은 실드 입력입니다. J4의 2번 핀과 J8, J5 외피가 기준 접지입니다.':n==='4'?'네 페어에서 선마다 402 Ω과 324 Ω을 거칩니다. L12~L15가 각 페어의 신호를 모읍니다. L16은 한쪽이 열립니다.':'첫 두 페어에서 선마다 402 Ω을 거칩니다. SW3·SW4가 L12~L15에 L16을 병렬로 더합니다. 케이블 여덟 가닥은 그대로 연결됩니다.';
+ el('disp').textContent='+'+fmt(delta)+' pF';
+ const curve=key=>DATA.curves[key+'_'+code].filter(d=>d[0]<=limit).map(([f,a,b])=>[f,Math.hypot(a,b)/Math.hypot(1-2*Math.PI*f*1e-6*delta*b,2*Math.PI*f*1e-6*delta*a)]);
+ const a=curve('lo'),b=curve('base'),z=a.filter(v=>v[0]<=30).map(v=>v[1]);
+ let lo=Math.min(...z),hi=Math.max(...z),m=Math.min(lo-130,170-hi);
+ el('span').textContent=fmt(lo)+'~'+fmt(hi)+' Ω';el('edge').textContent=fmt(z[z.length-1])+' Ω';el('margin').textContent=(m>=0?'+':'')+fmt(m)+' Ω';
+ el('margin').style.color=m<0?'#b44323':'#0f5f55';
+ const all=[...a,...b].map(d=>d[1]),min=Math.min(120,10*Math.floor(Math.min(...all)/10)),max=Math.max(180,20*Math.ceil(Math.max(...all)/20));
+ const x=f=>43+581*f/limit,y=z=>205-180*(z-min)/(max-min);
+ let out='<rect fill="#e1f4ec" x="43" y="'+y(170)+'" width="'+(x(30)-43)+'" height="'+(y(130)-y(170))+'"/>';
+ if(limit===80)out+='<rect x="'+x(30)+'" y="25" width="'+(x(80)-x(30))+'" height="180" fill="#fcf4e6"/><text x="'+x(55)+'" y="17" text-anchor="middle">30 MHz 초과 · 참고</text>';
+ for(const v of (limit===30?[120,130,150,170,180]:[min,130,170,max]))out+='<path d="M43 '+y(v)+'H624" stroke="#cfdddb" stroke-dasharray="3 4"/><text x="36" text-anchor="end" y="'+(y(v)+4)+'">'+v+'</text>';
+ for(const f of (limit===30?[.15,5,10,15,20,25,30]:[.15,10,20,30,40,50,60,70,80]))out+='<text x="'+x(f)+'" text-anchor="middle" y="227">'+f+'</text>';
+ out+='<text x="20" y="16">Ω</text><text x="641" text-anchor="end" y="16">MHz</text>';
+ for(const v of [b,a]) out+='<path fill="none" stroke="'+(v===a?'#0a7769':'#758999')+'" stroke-width="'+(v===a?'3':'2')+'" stroke-dasharray="'+(v===a?'none':'5 4')+'" d="'+v.map(([f,t],i)=>(i?'L':'M')+x(f).toFixed(2)+' '+y(t).toFixed(2)).join(' ')+'"/>';
+ el('graph').innerHTML=out;el('guide').textContent='초록 영역 130~170 Ω';
+ const r=rev=>['6_13','3_25','3_30'].map(b=>DATA.stress[rev+'_'+mode+'_'+b]);
+ el('stats').innerHTML=['M3','M4'].map(v=>{const t=r(v);return '<tr class="'+(v==='M4'?'current':'')+'"><td>'+v+' · '+(mode==='SH'?'실드':n+'쌍')+'</td>'+t.map(q=>'<td class="'+(q.bad?'bad':'')+'">'+q.bad.toLocaleString('ko-KR')+'</td>').join('')+'<td>'+fmt(t[1].min_ohm,2)+'~'+fmt(t[1].max_ohm,2)+' Ω</td></tr>'}).join('');
+ el('interpret').textContent=mode==='4P'?'4쌍은 편차 시험에서 이탈 횟수가 줄었습니다. 반면 위 기판 모델의 30 MHz 기울기는 M3 −0.57 Ω/pF, M4 −0.69 Ω/pF로 입력에 추가한 용량에는 더 민감합니다.':mode==='2P'?'2쌍은 3~25 pF에서 모두 통과했습니다. 30 pF까지 확대하면 한 조건에서 벗어납니다.':'실드 경로의 부품값은 유지했습니다. 이 표에서는 페어 선택에 따른 기판 결합을 따로 계산하지 않습니다.';
+ const row=DATA.nominal.find(v=>v.name==='nominal_'+code),stress=DATA.compound.at(-1);
+ el('limits').innerHTML=['더 촘촘한 격자의 기본값은 '+fmt(row.Z_min,2)+'~'+fmt(row.Z_max,2)+' Ω입니다. 수신 신호와 입력 신호의 비는 '+fmt(row.H_min,2)+'~'+fmt(row.H_max,2)+' dB입니다.','기판 전체 94개 도체 그룹의 정전용량 행렬과 패드 사이 배선을 사용했습니다. 4쌍의 복합 악조건 계산 최솟값은 '+fmt(stress.Z_min,2)+' Ω입니다.','기판 전체의 3차원 전파 해석과 실물 측정은 남아 있습니다. J1·J5 잭의 1 Gbps 동작, 상대 장치와의 패킷 오류 및 분배비를 확인해야 합니다.','PoE는 사용하지 않습니다. 접점 변경은 모든 전원과 케이블을 분리한 상태에서만 합니다.'].map(x=>'<li>'+x+'</li>').join('');
+}draw()
+</script></html>
