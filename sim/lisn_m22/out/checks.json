@@ -1,0 +1,32 @@
+{
+  "kicad": "10.0.8",
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "rules_unchanged": true,
+  "footprints": 118,
+  "old_node_assignments_unchanged": true,
+  "trim": [
+    "C6",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "R39",
+    "R40"
+  ],
+  "moved": [
+    "J1",
+    "J2"
+  ],
+  "switch_valid": 8,
+  "switch_mismatch": 8,
+  "tracks": 469,
+  "vias": 110,
+  "sha256": {
+    "lisn_main.kicad_pcb": "1ca803863c802b6c97a5b698abd5d0932b584a612627c0fdfb4014b21c9b37d2",
+    "lisn_main.kicad_sch": "3b78ac23aba81ff5625e9883f196378b9a0ee0f18a6240c060d046ec5c72fc7b",
+    "BOM.csv": "81b384e41e00fd9c39c5cb2e6cf971cdbf8426dbaa0d6a30bed230221d8ab94e"
+  }
+}
