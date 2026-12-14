@@ -1,0 +1,7 @@
+{'combos': 12, 'views': 60, 'plots': 21}
+Viewport 1440 []
+Viewport 1024 []
+Viewport 768 []
+Viewport 390 []
+Viewport 320 []
+Browser errors []

@@ -1,0 +1,11 @@
+EMC M2.0    openEMS 0.0.35
+Diagnostic only. Last logged energy may precede end of run. Criterion -50 dB.
+Case   recorded iteration   logged dB   status   capture ns   output current check at 30 MHz
+em_ok/I2_250    4002    -0.33    NOT_CONVERGED    2.1840    2.483e-05
+em_ok/I4_250    6032    -0.21    NOT_CONVERGED    3.3072    2.333e-05
+em_ok/LN_300    5243    -17.30    NOT_CONVERGED    3.3756    2.98e-05
+em_ok/LP_300    5400    -17.04    NOT_CONVERGED    3.3756    1.935e-05
+em_pml/I2_250    5974    -33.63    NOT_CONVERGED    3.2136    2.371e-05
+em_pml/I4_250    6000    -32.97    NOT_CONVERGED    3.2136    2.373e-05
+em_pml/LN_300    5978    -22.12    NOT_CONVERGED    3.7439    2.148e-05
+em_pml/LP_300    5978    -21.76    NOT_CONVERGED    3.7439    2.279e-05

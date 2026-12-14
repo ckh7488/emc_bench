@@ -1,0 +1,48 @@
+* 4 pairs; coherent equal voltage all conductors
+Itest 0 port AC 1
+Ct0 port k0 100n
+Ra0 k0 node0 402
+Rb0 node0 tap0 402
+Rsw0 tap0 cm .07
+Ct1 port k1 100n
+Ra1 k1 node1 402
+Rb1 node1 tap1 402
+Rsw1 tap1 cm .07
+Ct2 port k2 100n
+Ra2 k2 node2 402
+Rb2 node2 tap2 402
+Rsw2 tap2 cm .07
+Ct3 port k3 100n
+Ra3 k3 node3 402
+Rb3 node3 tap3 402
+Rsw3 tap3 cm .07
+Ct4 port k4 100n
+Ra4 k4 node4 402
+Rb4 node4 tap4 402
+Rsw4 tap4 cm .07
+Ct5 port k5 100n
+Ra5 k5 node5 402
+Rb5 node5 tap5 402
+Rsw5 tap5 cm .07
+Ct6 port k6 100n
+Ra6 k6 node6 402
+Rb6 node6 tap6 402
+Rsw6 tap6 cm .07
+Ct7 port k7 100n
+Ra7 k7 node7 402
+Rb7 node7 tap7 402
+Rsw7 tap7 cm .07
+Lcomp cm sw 240n
+Lpost sw out 6n
+Rrx out 0 50
+
+Vbias vref 0 0
+.control
+set numdgt=12
+set wr_vecnames
+set wr_singlescale
+ac lin 7986 150k 80meg
+wrdata I4.rawtxt real(v(port)) imag(v(port)) real(v(out)) imag(v(out))
+quit
+.endc
+.end

@@ -1,0 +1,77 @@
+{
+  "exchange": {
+    "01_RF_grey": {
+      "triangles": 156,
+      "watertight": true,
+      "span_mm": [
+        32.085,
+        10.32,
+        10.65
+      ]
+    },
+    "01_RF_guard": {
+      "triangles": 4154,
+      "watertight": true,
+      "span_mm": [
+        101.325,
+        30.425,
+        18.3
+      ]
+    },
+    "01_RF_red": {
+      "triangles": 108,
+      "watertight": true,
+      "span_mm": [
+        39.0,
+        5.0,
+        10.65
+      ]
+    },
+    "01_Range_bridge": {
+      "triangles": 188,
+      "watertight": true,
+      "span_mm": [
+        26.4,
+        59.3,
+        18.42
+      ]
+    },
+    "01_Range_guard": {
+      "triangles": 4258,
+      "watertight": true,
+      "span_mm": [
+        47.8,
+        79.04,
+        26.55
+      ]
+    },
+    "02_Pair_bar": {
+      "triangles": 124,
+      "watertight": true,
+      "span_mm": [
+        79.5,
+        5.9,
+        6.3
+      ]
+    },
+    "02_Selector_guard": {
+      "triangles": 6180,
+      "watertight": true,
+      "span_mm": [
+        119.4,
+        30.274,
+        13.6
+      ]
+    },
+    "02_Source_bar": {
+      "triangles": 76,
+      "watertight": true,
+      "span_mm": [
+        22.3,
+        5.9,
+        6.3
+      ]
+    }
+  },
+  "collisions": []
+}

@@ -1,0 +1,11 @@
+M3_2 outside 20/25/30 0 0 55 25pF span 133.587 167.402
+M3_4 outside 20/25/30 67 102 1792 25pF span 127.343 175.204
+M3_SH outside 20/25/30 0 0 0 25pF span 141.563 168.247
+M3_2_trim25 outside 20/25/30 0 0 0 25pF span 136.23 164.788
+M3_4_trim25 outside 20/25/30 0 0 1730 25pF span 133.001 166.997
+2P and 4P, same C12 and L6, fit for 25 then tested through 20 pF {'samples': 4096, 'failed': 0, 'min_margin': 3.0026140498036114}
+2P and 4P, same C12 and L6, fit for 25 then tested through 25 pF {'samples': 4096, 'failed': 0, 'min_margin': 3.0013275870671805}
+2P and 4P, same C12 and L6, fit for 25 then tested through 30 pF {'samples': 4096, 'failed': 1730, 'min_margin': -6.0247672381104564}
+M2_2 outside 20/25/30 0 3254 4096 25pF span 123.16 159.907
+M2_4 outside 20/25/30 47 1745 4096 25pF span 121.785 173.505
+M2_SH outside 20/25/30 0 4096 4096 25pF span 122.484 153.816

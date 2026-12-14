@@ -1,0 +1,12 @@
+M2_2P ngspice + CM vs reduction. Max |dZ| ohm, |dH| V/V 9.74198003869734e-10 2.2527514197417633e-13
+M2 2 3-25, 3-30, limit C, gain dB, slope, simple25 [127.918 152.915] [119.455 152.915] 23.765 [-9.652 -9.606] -1.691 124.35
+M3_2P ngspice + CM vs reduction. Max |dZ| ohm, |dH| V/V 1.8219357275437515e-09 1.926847153786639e-13
+M3 2 3-25, 3-30, limit C, gain dB, slope, simple25 [138.916 155.348] [133.931 155.348] 32.718 [-10.938  -9.606] -1.513 133.379
+M2_4P ngspice + CM vs reduction. Max |dZ| ohm, |dH| V/V 3.025643770911088e-09 1.7177224523598523e-12
+M2 4 3-25, 3-30, limit C, gain dB, slope, simple25 [130.547 159.957] [121.333 159.957] 25.294 [-9.869 -9.608] -1.86 127.626
+M3_4P ngspice + CM vs reduction. Max |dZ| ohm, |dH| V/V 4.3594480265529105e-09 1.2938712025790562e-12
+M3 4 3-25, 3-30, limit C, gain dB, slope, simple25 [135.67 158.43] [130.273 158.43 ] 30.185 [-11.082  -9.608] -1.741 130.962
+M2_SH ngspice + CM vs reduction. Max |dZ| ohm, |dH| V/V 2.6007323449565118e-09 1.2726396917361883e-11
+M2 S 3-25, 3-30, limit C, gain dB, slope, simple25 [125.411 151.55 ] [117.151 151.55 ] 22.208 [-9.632 -9.528] -1.656 nan
+M3_SH ngspice + CM vs reduction. Max |dZ| ohm, |dH| V/V 8.124485544934019e-09 1.8258962938897767e-11
+M3 S 3-25, 3-30, limit C, gain dB, slope, simple25 [146.151 161.706] [137.072 161.706] 33.736 [-9.961 -9.573] -1.723 nan

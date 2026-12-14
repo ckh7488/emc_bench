@@ -1,0 +1,47 @@
+* 50uH sweepC. Selected line with ideal AC source reference
+Itest 0 port AC 1
+Cground port 0 16p
+Lroute port end 30n
+Rair end coil 0.036
+La coil next 2.5e-06
+Ca coil next 7.036193308495678e-13
+R32 next pos45 1000
+Lb next pos45 2.5e-06
+Cb next pos45 7.036193308495678e-13
+Ctsd pos45 0 6p
+L1 pos45 w0 15u
+Rd0 w0 s1 2.86m
+Cw0 pos45 s1 6.5964312267146985e-12
+Rsh0 pos45 s1 120
+L2 s1 w1 15u
+Rd1 w1 s2 2.86m
+Cw1 s1 s2 6.5964312267146985e-12
+Rsh1 s1 s2 120
+L3 s2 w2 15u
+Rd2 w2 0 2.86m
+Cw2 s2 0 6.5964312267146985e-12
+Rsh2 s2 0 120
+C10 port a 100n
+R35 a b 27
+R36 b 0 39
+Tpair b 0 post 0 Z0=50 TD=260p
+Lpick post common 10n
+Cpost common 0 1.4p
+R25 common pad 24.9
+R26 pad 0 49.9
+R27 pad 0 221
+R28 pad out 23.7
+R29 out 0 221
+Cclamp out 0 3p
+Rrx out 0 50
+
+Vbias vref 0 0
+.control
+set numdgt=12
+set wr_vecnames
+set wr_singlescale
+ac lin 10786 150k 108meg
+wrdata L50_sweepC.rawtxt real(v(port)) imag(v(port)) real(v(out)) imag(v(out))
+quit
+.endc
+.end

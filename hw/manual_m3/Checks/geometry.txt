@@ -1,0 +1,12 @@
+EM/M3_I2_250/model.xml Regenerated/EM/M3_I2_250/model.xml mesh, excitation, boundaries, ports, R, solids identical
+('Metal', '1.5', '12') difference_mm2 0.0 vertex + edge samples changed 0
+('Metal', '0', '12') difference_mm2 0.0 vertex + edge samples changed 0
+EM/M3_I4_250/model.xml Regenerated/EM/M3_I4_250/model.xml mesh, excitation, boundaries, ports, R, solids identical
+('Metal', '1.5', '12') difference_mm2 0.0 vertex + edge samples changed 0
+('Metal', '0', '12') difference_mm2 0.0 vertex + edge samples changed 0
+Pulse/M3_I2_250/model.xml Regenerated/Pulse/M3_I2_250/model.xml mesh, excitation, boundaries, ports, R, solids identical
+('Metal', '1.5', '12') difference_mm2 0.0 vertex + edge samples changed 0
+('Metal', '0', '12') difference_mm2 0.0 vertex + edge samples changed 0
+Pulse/M3_I4_250/model.xml Regenerated/Pulse/M3_I4_250/model.xml mesh, excitation, boundaries, ports, R, solids identical
+('Metal', '1.5', '12') difference_mm2 0.0 vertex + edge samples changed 0
+('Metal', '0', '12') difference_mm2 0.0 vertex + edge samples changed 0

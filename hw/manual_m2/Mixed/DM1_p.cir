@@ -1,0 +1,42 @@
+* M2 LISN modal sign and imbalance study
+Vp ep 0 AC 1
+Cp ep ap 105.0n
+Rtp ap bp 27.27
+Rsp bp 0 38.61
+Tp bp 0 cp 0 Z0=50 TD=260p
+Lp cp p 10n
+Csp p 0 1.4p
+Vn en 0 AC 0
+Cn en an 95.0n
+Rtn an bn 26.73
+Rsn bn 0 39.39
+Tn bn 0 cn 0 Z0=50 TD=260p
+Ln cn n 10n
+Csn n 0 4.4p
+Ecm c100 cx p 0 1
+Ecx cx 0 n 0 1
+Edm d100 0 n p 1
+Fpc p 0 Ecm -1
+Fpd p 0 Edm 1
+Fnc n 0 Ecm -1
+Fnd n 0 Edm -1
+R19 c100 c_sel 71.5
+R20 c_sel 0 71.5
+R22 d100 d_sel 71.5
+R23 d_sel 0 71.5
+Rother c_sel 0 49.9
+R25 d_sel pad 24.9
+R26 pad 0 49.9
+R27 pad 0 221
+R28 pad out 23.7
+R29 out 0 221
+Cclamp out 0 3p
+Rrx out 0 50
+.control
+set numdgt=12
+set wr_singlescale
+ac lin 10786 150k 108meg
+wrdata temp.txt real(v(out)) imag(v(out))
+quit
+.endc
+.end

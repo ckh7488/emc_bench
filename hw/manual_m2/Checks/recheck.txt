@@ -1,0 +1,22 @@
+LISN 5 POS selected RF_LINE_P load R31 LEDs {81, 83}
+LISN 5 NEG selected RF_LINE_N load R30 LEDs {81, 84}
+LISN 5 CM selected RF_CM load R24 LEDs {81, 85}
+LISN 5 DM selected RF_DM load R21 LEDs {81, 86}
+LISN 50 POS selected RF_LINE_P load R31 LEDs {82, 83}
+LISN 50 NEG selected RF_LINE_N load R30 LEDs {82, 84}
+LISN 50 CM selected RF_CM load R24 LEDs {82, 85}
+LISN 50 DM selected RF_DM load R21 LEDs {82, 86}
+8 mismatched range tests: both range LEDs stay off
+TAP_ routed copper incl branches (mm) [2.5874999999999915, 2.587498999999994]
+RF_LINE_ routed copper incl branches (mm) [50.8467424049175, 50.8467424049175]
+HYB_ routed copper incl branches (mm) [4.430000000000007, 4.430000000000007]
+RF_CM 41.27
+RF_DM 43.7222
+NETLIST CHECKS PASS 1
+ISN 2 DATA load {'SH_NODE', 'TERM_49'} LEDs {81, 83}
+ISN 2 SH load {'unconnected-(SW3-B1-Pad4)', 'A_P1-', 'unconnected-(SW4-B1-Pad4)', 'CM_NODE_COMP', 'TERM_49', 'A_P2-', 'A_P1+', 'unconnected-(SW4-A1-Pad1)', 'A_P2+', 'CM_NODE'} LEDs {81, 84}
+ISN 4 DATA load {'SH_NODE', 'TERM_49'} LEDs {82, 83}
+ISN 4 SH load {'B_P3+', 'B_P2-', 'B_P4+', 'B_P3-', 'B_P1-', 'B_P1+', 'B_P4-', 'B_P2+', 'TERM_49', 'CM_NODE'} LEDs {82, 84}
+Four symmetric P1..P4 routes. Only eight original segments split to clear SW1..4
+CL-SB-22B land audit, 42 pads
+NETLIST CHECKS PASS 2

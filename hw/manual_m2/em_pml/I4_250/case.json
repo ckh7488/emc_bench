@@ -1,0 +1,9 @@
+{
+ "board": "isn_t8.kicad_pcb",
+ "sha256": "332ab142b72ad6766518599a729747afc5caa8b4c6daf88d29ce124b4a815308",
+ "cell": 0.25,
+ "cells": 760200,
+ "case": "I4",
+ "steps": 6000,
+ "boundary": "PML_6"
+}

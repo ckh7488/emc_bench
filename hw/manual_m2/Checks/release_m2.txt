@@ -1,0 +1,4 @@
+1 passed 232 pin/net assignments and 109 footprints
+Isolation [('R81', 'no'), ('R82', 'no'), ('J20', 'no'), ('D80', 'no')]
+2 passed 280 pin/net assignments and 115 footprints
+Isolation [('R81', 'no'), ('R82', 'no'), ('J20', 'no'), ('D80', 'no')]

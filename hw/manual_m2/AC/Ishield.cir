@@ -1,0 +1,19 @@
+* Shield with 50 ohm load
+Itest 0 port AC 1
+R57 port pre 200
+R58 port pre 200
+C10 pre mid 100n
+C11 mid sh 100n
+Lcontact sh out 6n
+Rrx out 0 50
+
+Vbias vref 0 0
+.control
+set numdgt=12
+set wr_vecnames
+set wr_singlescale
+ac lin 7986 150k 80meg
+wrdata Ishield.rawtxt real(v(port)) imag(v(port)) real(v(out)) imag(v(out))
+quit
+.endc
+.end

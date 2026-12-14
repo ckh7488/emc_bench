@@ -1,0 +1,116 @@
+﻿Ref,Value,MPN_if_specified,Footprint,KiCad_DNP,Assembly_note
+C1,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C10,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C11,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C2,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C3,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C4,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C5,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C6,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C7,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+C8,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,no,
+D80,BAT54WS,BAT54WS-7-F,Diode_SMD:D_SOD-323,no,
+D81,2P GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,no,
+D82,4P GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,no,
+D83,DAT GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,no,
+D84,SH GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,no,
+H1,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,no,
+H10,GUARD M2.5,,Manual02:Guard_M2_5,no,
+H2,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,no,
+H3,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,no,
+H4,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,no,
+H5,GUARD M2.5,,Manual02:Guard_M2_5,no,
+H6,GUARD M2.5,,Manual02:Guard_M2_5,no,
+H7,GUARD M2.5,,Manual02:Guard_M2_5,no,
+H8,GUARD M2.5,,Manual02:Guard_M2_5,no,
+H9,GUARD M2.5,,Manual02:Guard_M2_5,no,
+J1,RJHSE5380,RJHSE5380,isn_t8_local:RJHSE5380,no,
+J10,142-0701-851,142-0701-851,isn_t8_local:142-0701-851,no,
+J2,1984633,1984633,isn_t8_local:1984633,no,RJ45 구성에서는 데이터 경로 미연결
+J20,LED ONLY 5V,B2B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,no,독립 5 V 표시 전용
+J3,1984633,1984633,isn_t8_local:1984633,no,RJ45 구성에서는 데이터 경로 미연결
+J4,1729128,1729128,isn_t8_local:1729128,no,
+J5,RJHSE5380,RJHSE5380,isn_t8_local:RJHSE5380,no,
+J6,1984633,1984633,isn_t8_local:1984633,no,RJ45 구성에서는 데이터 경로 미연결
+J7,1984633,1984633,isn_t8_local:1984633,no,RJ45 구성에서는 데이터 경로 미연결
+J8,1729128,1729128,isn_t8_local:1729128,no,
+L1,744272222,744272222,isn_t8_local:744272222,no,
+L10,744272222,744272222,isn_t8_local:744272222,no,
+L2,744272222,744272222,isn_t8_local:744272222,no,
+L3,744272222,744272222,isn_t8_local:744272222,no,
+L4,744272222,744272222,isn_t8_local:744272222,no,
+L5,120nH 5% 1206,AISC-1206-R12J-T,Resistor_SMD:R_1206_3216Metric,no,
+L6,120nH 5% 1206,AISC-1206-R12J-T,Resistor_SMD:R_1206_3216Metric,no,
+L7,744272222,744272222,isn_t8_local:744272222,no,
+L8,744272222,744272222,isn_t8_local:744272222,no,
+L9,744272222,744272222,isn_t8_local:744272222,no,
+R1,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R10,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R11,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R12,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R13,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R14,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R15,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R16,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R17,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R18,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R19,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R2,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R20,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R21,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R22,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R23,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R24,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R25,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R26,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R27,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R28,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R29,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R3,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R30,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R31,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R32,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R33,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R34,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R35,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R36,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R37,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R38,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R39,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R4,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R40,0 Ω,,Resistor_SMD:R_1206_3216Metric,no,
+R41,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R42,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R43,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R44,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R45,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R46,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R47,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R48,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R49,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R5,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R50,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R51,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R52,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R53,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R54,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R55,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R56,0 Ω,,Resistor_SMD:R_1206_3216Metric,yes,RJ45 기본 구성에서는 미장착
+R57,200 Ω / 2 W,CRM2512-FX-2000ELF,Resistor_SMD:R_2512_6332Metric,no,
+R58,200 Ω / 2 W,CRM2512-FX-2000ELF,Resistor_SMD:R_2512_6332Metric,no,
+R59,49.9 Ω 1%,,Resistor_SMD:R_1206_3216Metric,no,
+R6,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R7,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R8,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+R81,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,no,
+R82,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,no,
+R83,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,no,
+R84,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,no,
+R9,402 Ω 0.1%,RG3216P-4020-B-T1,Resistor_SMD:R_1206_3216Metric,no,
+SW1,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm
+SW2,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm
+SW3,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm
+SW4,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm
+SW5,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm
+SW6,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm
+SW7,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,no,CL-SB-22B-02T 단자 피치 2.50 mm

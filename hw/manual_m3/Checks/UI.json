@@ -1,0 +1,15 @@
+{
+ "results": {
+  "plots": 54,
+  "states": 16,
+  "formats": 3,
+  "invalid_rejections": 3
+ },
+ "test_viewports": [
+  390,
+  768,
+  1280,
+  1440
+ ],
+ "errors": []
+}

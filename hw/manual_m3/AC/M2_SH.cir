@@ -1,0 +1,24 @@
+* Coherent CM at the EUT, 1A AC. Choke branch is applied to resulting Y in Python.
+Itest 0 port AC 1
+Rdc port 0 1T
+Cin port 0 25p
+Cbus cm 0 6p
+R57 port r 200
+R58 port r 200
+Rdcsh sh 0 1T
+C10 r sh 100n
+C11 sh cm 100n
+Ltrace cm rf 46n
+Cout rf 0 2p
+Rsource rf sel .07
+Lsource sel out 6n
+Rrx out 0 50
+.control
+set numdgt=12
+set wr_vecnames
+set wr_singlescale
+ac lin 7986 150k 80meg
+wrdata M2_SH.rawtxt real(v(port)) imag(v(port)) real(v(out)) imag(v(out))
+quit
+.endc
+.end

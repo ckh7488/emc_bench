@@ -1,0 +1,13 @@
+Note: can't find the initialization file spinit.
+Note: itest: has no value, DC 0 assumed
+ Reference value :  2.14000e+07 Reference value :  7.43600e+07
+Note: No compatibility mode selected!
+
+
+Circuit: * 5uh sweepc. selected line with ideal ac source reference
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 10786
+ngspice-39 done

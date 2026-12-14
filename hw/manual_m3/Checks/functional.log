@@ -1,0 +1,7 @@
+8/8 default RJ45 conductors, two choke stages, taps, DNP, DC blocks and both L-C networks verified
+ISN 2 DATA load {'TERM_49', 'SH_NODE'} LEDs {81, 83}
+ISN 2 SH load {'TERM_49', 'CM_NODE_RF'} LEDs {81, 84}
+ISN 4 DATA load {'TERM_49', 'SH_NODE'} LEDs {82, 83}
+ISN 4 SH load {'TERM_49', 'CM_NODE_RF'} LEDs {82, 84}
+4/4 mirrored local main pairs, 2.675 mm branch centres, 32.6 mm straight section
+KiCad saved reports have no issues under project rules

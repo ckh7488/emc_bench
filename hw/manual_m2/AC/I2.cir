@@ -1,0 +1,28 @@
+* 2 pairs; coherent equal voltage all conductors
+Itest 0 port AC 1
+Ct0 port k0 100n
+Ra0 k0 node0 402
+Rsw0 node0 cm .07
+Ct1 port k1 100n
+Ra1 k1 node1 402
+Rsw1 node1 cm .07
+Ct2 port k2 100n
+Ra2 k2 node2 402
+Rsw2 node2 cm .07
+Ct3 port k3 100n
+Ra3 k3 node3 402
+Rsw3 node3 cm .07
+Lcomp cm sw 120n
+Lpost sw out 6n
+Rrx out 0 50
+
+Vbias vref 0 0
+.control
+set numdgt=12
+set wr_vecnames
+set wr_singlescale
+ac lin 7986 150k 80meg
+wrdata I2.rawtxt real(v(port)) imag(v(port)) real(v(out)) imag(v(out))
+quit
+.endc
+.end

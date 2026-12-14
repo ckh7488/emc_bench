@@ -1,0 +1,13 @@
+Note: can't find the initialization file spinit.
+Note: itest: has no value, DC 0 assumed
+
+Note: No compatibility mode selected!
+
+
+Circuit: * coherent cm at the eut, 1a ac. choke branch is applied to resulting y in python.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 7986
+ngspice-39 done
