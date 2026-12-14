@@ -1,0 +1,34 @@
+** Drc report for Preamp_GALI74.kicad_pcb **
+** Created on 2026-12-14T16:04:24 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 4 DRC violations **
+[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2098 mm)
+    Rule: board setup constraints hole; error
+    @(7.3550 mm, 89.7000 mm): Pad A12 [/GND] of J1 on F.Cu
+    @(6.2800 mm, 89.3900 mm): NPTH pad of J1
+[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2098 mm)
+    Rule: board setup constraints hole; error
+    @(7.3550 mm, 83.3000 mm): Pad A1 [/GND] of J1 on F.Cu
+    @(6.2800 mm, 83.6100 mm): NPTH pad of J1
+[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2098 mm)
+    Rule: board setup constraints hole; error
+    @(7.3550 mm, 89.7000 mm): Pad B1 [/GND] of J1 on F.Cu
+    @(6.2800 mm, 89.3900 mm): NPTH pad of J1
+[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2098 mm)
+    Rule: board setup constraints hole; error
+    @(7.3550 mm, 83.3000 mm): Pad B12 [/GND] of J1 on F.Cu
+    @(6.2800 mm, 83.6100 mm): NPTH pad of J1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,0 +1,119 @@
+﻿Ref,Method,MPN,Value,Footprint,Note
+C1,SMT,C1206C473K2RACTU,47n / 200 V,C_1206_3216Metric,47 nF 200 V. 전원 검출부 정격 유지
+C2,SMT,C5750X7R2A475K230KA,4u7 / 100 V,C_2220_TDK_PA4.30,4.7 µF 100 V. TDK 2220 전용 패드. 실효 용량은 시제품에서 확인
+C3,SMT,C5750X7R2A475K230KA,4u7 / 100 V,C_2220_TDK_PA4.30,4.7 µF 100 V. TDK 2220 전용 패드. 실효 용량은 시제품에서 확인
+C4,SMT,C5750X7R2A475K230KA,4u7 / 100 V,C_2220_TDK_PA4.30,4.7 µF 100 V. TDK 2220 전용 패드. 실효 용량은 시제품에서 확인
+C5,SMT,C5750X7R2A475K230KA,4u7 / 100 V,C_2220_TDK_PA4.30,4.7 µF 100 V. TDK 2220 전용 패드. 실효 용량은 시제품에서 확인
+C6,DNP,,FILTER DNP,C_2220_TDK_PA4.30_Trim,초도 미실장. 납·0 Ω 연결 금지. 전원 +선 필터 보강
+C7,SMT,YFF31AH2A105MT0Y0N,1u / 100 V,YFF31AH,"TDK 3단자 관통형 필터. 긴 방향 1→3, 가운데 2번 GND. 분리된 페이스트 두 곳 유지"
+C8,SMT,YFF31AH2A105MT0Y0N,1u / 100 V,YFF31AH,"TDK 3단자 관통형 필터. 긴 방향 1→3, 가운데 2번 GND. 분리된 페이스트 두 곳 유지"
+C10,SMT,GRM31C5C2A104JA01L,100n / 100 V,C_1206_3216Metric,"100 nF 100 V C0G. 같은 조건에서 각각 ±5% 이내, 두 값 차이가 평균의 1% 이내인 쌍 권장. 선별 불가 시 통보"
+C11,SMT,GRM31C5C2A104JA01L,100n / 100 V,C_1206_3216Metric,"100 nF 100 V C0G. 같은 조건에서 각각 ±5% 이내, 두 값 차이가 평균의 1% 이내인 쌍 권장. 선별 불가 시 통보"
+C12,DNP,,HF+ DNP,C_1206_3216Metric_Trim,초도 미실장. 납·0 Ω 연결 금지. 시험 대상 +선
+C13,DNP,,HF- DNP,C_1206_3216Metric_Trim,초도 미실장. 납·0 Ω 연결 금지. 시험 대상 −선
+C14,DNP,,P+ DNP,C_1206_3216Metric_Trim,초도 미실장. 납·0 Ω 연결 금지. 위상 조정 +선
+C15,DNP,,P- DNP,C_1206_3216Metric_Trim,초도 미실장. 납·0 Ω 연결 금지. 위상 조정 −선
+D1,SMT,SMCJ60CA,60 V bidir,D_SMC,Littelfuse 양방향 60 V. CA 접미사 확인
+D2,SMT,MMSZ5231B-7-F,5.1 V,D_SOD-123,5.1 V 제너. 1번 K가 ISO_VSS
+D3,SMT,BZG03C75-M3_A-08,75 V OUT,D_SMA,75 V 제너 SMA. 1번 K가 OUT_SENSE
+D4,SMT,DDZ9699S-7,12 V VGS,D_SOD-323,12 V 제너 SOD-323. 1번 K가 GATE_DRV
+D5,SMT,S1B-13-F,S1B,D_SMA,SMA 정류기. 1번 K가 SUP_NEG
+D6,SMT,SMCJ85A,85 V TVS,D_SMC,Littelfuse 단방향 85 V. 1번 K가 PROT_POS
+D7,SMT,SMAT70A-13-F,70 V TVS,D_SMA,단방향 SMA. 1번 K가 FUSED
+D13,SMT,BAV99-QR,RF limiter,SOT-23,"Nexperia SOT-23. 3번 RF_OUT, 1·2번 GND"
+D17,SMT,TSD36CDYFR,TSD36CDYFR,DYF0002A_L2,TI DYF 2핀 양방향. 45 µH 구간 양단
+D18,SMT,TSD36CDYFR,TSD36CDYFR,DYF0002A_L2,TI DYF 2핀 양방향. 45 µH 구간 양단
+D80,SMT,BAT54WS-7-F,BAT54WS,D_SOD-323,쇼트키. 1번 K가 IND_5V
+D81,SMT,LTST-C170KGKT,5uH GREEN,LED_0805_2012Metric,녹색 LED 0805. 1번 K가 표시 전원 리턴
+D82,SMT,LTST-C170KGKT,50uH GREEN,LED_0805_2012Metric,녹색 LED 0805. 1번 K가 표시 전원 리턴
+D83,SMT,LTST-C170KGKT,+ GREEN,LED_0805_2012Metric,녹색 LED 0805. 1번 K가 표시 전원 리턴
+D84,SMT,LTST-C170KGKT,- GREEN,LED_0805_2012Metric,녹색 LED 0805. 1번 K가 표시 전원 리턴
+D85,SMT,LTST-C170KGKT,CM GREEN,LED_0805_2012Metric,녹색 LED 0805. 1번 K가 표시 전원 리턴
+D86,SMT,LTST-C170KGKT,DM GREEN,LED_0805_2012Metric,녹색 LED 0805. 1번 K가 표시 전원 리턴
+F1,HAND,0477005.MXP,5 A T / 5 x 20,01110501Z_5x20_Pair,5 × 20 mm 지연형 5 A 1개와 01110501Z 클립 2개 필요
+H1,MECH,,M3 GND,M3_3.2_6.5_GND,M3 접지 고정 홀
+H2,MECH,,M3 GND,M3_3.2_6.5_GND,M3 접지 고정 홀
+H3,MECH,,M3 GND,M3_3.2_6.5_GND,M3 접지 고정 홀
+H4,MECH,,M3 GND,M3_3.2_6.5_GND,M3 접지 고정 홀
+H5,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 범위 덮개 체결 홀
+H6,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 범위 덮개 체결 홀
+H7,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 범위 덮개 체결 홀
+H8,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 범위 덮개 체결 홀
+H9,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 RF 덮개 체결 홀
+H10,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 RF 덮개 체결 홀
+H11,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 RF 덮개 체결 홀
+H12,MECH,,GUARD M2.5,Guard_M2_5,절연 M2.5 RF 덮개 체결 홀
+H13,MECH,,M3 GND,M3_3.2_6.5_GND,선택형 차폐판 접지 홀. 초도 차폐판 제외
+H14,MECH,,M3 GND,M3_3.2_6.5_GND,선택형 차폐판 접지 홀. 초도 차폐판 제외
+J1,HAND,1581-02,SUP BANANA,1581-02,입력 적·흑 1세트. 적색 1번. 각 잭 뒷단과 위쪽 패드를 각각 절연선으로 연결
+J2,HAND,1729128,SUP TERMINAL,1729128,입력 2극 단자 5.08 mm. J5가 아래일 때 왼쪽 1번 +
+J3,HAND,1581-02,EUT BANANA,1581-02,시험 대상 적·흑 1세트. 적색 1번. 각 잭 뒷단과 위쪽 패드를 각각 절연선으로 연결
+J4,HAND,1729128,EUT TERMINAL,1729128,시험 대상 2극 단자 5.08 mm. J5가 아래일 때 위쪽 1번 +
+J5,HAND,142-0701-851,RF OUT 50R,142-0701-851,수동 에지 장착. 기판 실두께 확인 후 중앙 신호와 상하 접지 다리 4곳 납땜
+J20,HAND,B2B-PH-K-S(LF)(SN),LED ONLY 5V,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,"독립 표시 전용 5 V. 1번 +5 V, 2번 표시 리턴. 짝 케이블 별도"
+JP1,HAND,H3185-05,5 / 50 POS,D3086_2xH3185_Park,위쪽 도금 홀에 소켓 2개 납땜. D3086-98 링크 1개. 아래 비도금 보관 홀에는 소켓 없음
+JP2,HAND,H3185-05,5 / 50 NEG,D3086_2xH3185_Park,위쪽 도금 홀에 소켓 2개 납땜. D3086-98 링크 1개. 아래 비도금 보관 홀에는 소켓 없음
+JP3,HAND,M20-9990245,PARK,Hybrid_park,세로 2핀 헤더 2개. 회색 RF 점퍼 보관
+JP4,HAND,M20-9990345,TO T1,Hybrid_posts,3핀 헤더 가운데 핀을 장착 전에 제거. 양끝 5.08 mm 유지
+JP5,HAND,M20-9990545,DIRECT,Header_5x1_254,개별 선 선택 헤더 1개. 빨간 RF 점퍼 2개는 JP6과 공유
+JP6,HAND,M20-9990545,SUM / DIFF,Header_5x1_254,CM·DM 선택 헤더 1개. 빨간 RF 점퍼 2개는 JP5와 공유
+JP10,HAND,M20-9990245,AUX 5 POS,Header_2x1_254,"범위 표시용 헤더. JP10 또는 JP11, JP12 또는 JP13에 점퍼 배치"
+JP11,HAND,M20-9990245,AUX 50 POS,Header_2x1_254,"범위 표시용 헤더. JP10 또는 JP11, JP12 또는 JP13에 점퍼 배치"
+JP12,HAND,M20-9990245,AUX 5 NEG,Header_2x1_254,"범위 표시용 헤더. JP10 또는 JP11, JP12 또는 JP13에 점퍼 배치"
+JP13,HAND,M20-9990245,AUX 50 NEG,Header_2x1_254,"범위 표시용 헤더. JP10 또는 JP11, JP12 또는 JP13에 점퍼 배치"
+JP14,HAND,M20-9990245,KEY DIR,Header_2x1_254,회색 손잡이 보조 접점. 주 신호와 전기적으로 분리
+JP15,HAND,M20-9990245,KEY MIX,Header_2x1_254,회색 손잡이 보조 접점. 주 신호와 전기적으로 분리
+JP16,HAND,M20-9990345,RF AUX DIR,Header_3x1_254,개별 선 표시. 주 신호와 전기적으로 분리
+JP17,HAND,M20-9990345,RF AUX MIX,Header_3x1_254,CM·DM 표시. 주 신호와 전기적으로 분리
+L1,SMT,SER2918H-153KL,15uH,SER2918H-153KL,Coilcraft 트레이 부품. 픽업 기준·흡착과 높이 확인. 3번은 기계 고정용으로 납땜
+L2,SMT,SER2918H-153KL,15uH,SER2918H-153KL,Coilcraft 트레이 부품. 픽업 기준·흡착과 높이 확인. 3번은 기계 고정용으로 납땜
+L3,SMT,SER2918H-153KL,15uH,SER2918H-153KL,Coilcraft 트레이 부품. 픽업 기준·흡착과 높이 확인. 3번은 기계 고정용으로 납땜
+L4,SMT,SER2918H-153KL,15uH,SER2918H-153KL,Coilcraft 트레이 부품. 픽업 기준·흡착과 높이 확인. 3번은 기계 고정용으로 납땜
+L5,SMT,SER2918H-153KL,15uH,SER2918H-153KL,Coilcraft 트레이 부품. 픽업 기준·흡착과 높이 확인. 3번은 기계 고정용으로 납땜
+L6,SMT,SER2918H-153KL,15uH,SER2918H-153KL,Coilcraft 트레이 부품. 픽업 기준·흡착과 높이 확인. 3번은 기계 고정용으로 납땜
+L7,HAND,,2.5uH wound,2.5uH_AirCoil_DNP,자동 실장 제외. 수제 공심 2.5 µH ±10% 및 첫 자기공진 120 MHz 이상 개별 확인 후 필수 장착
+L8,HAND,,2.5uH wound,2.5uH_AirCoil_DNP,자동 실장 제외. 수제 공심 2.5 µH ±10% 및 첫 자기공진 120 MHz 이상 개별 확인 후 필수 장착
+L9,HAND,,2.5uH wound,2.5uH_AirCoil_DNP,자동 실장 제외. 수제 공심 2.5 µH ±10% 및 첫 자기공진 120 MHz 이상 개별 확인 후 필수 장착
+L10,HAND,,2.5uH wound,2.5uH_AirCoil_DNP,자동 실장 제외. 수제 공심 2.5 µH ±10% 및 첫 자기공진 120 MHz 이상 개별 확인 후 필수 장착
+NT1,MECH,,SUP return bond,SUP_NEG_Bond,SUP_NEG와 GND를 잇는 PCB 동박. 별도 부품 없음
+Q1,SMT,IRFR4615TRLPBF,IRFR4615TRLPBF,TO-252-2,"DPAK. 1번 G, 2번 D 및 방열 탭 PROT_POS, 3번 S"
+R1,SMT,CRM2512-FX-4701ELF,4K7 / 2 W,R_2512_6332Metric,4.7 kΩ 2 W. 동작 중 발열 확인
+R2,SMT,CRM2512-FX-2001ELF,2K / 2 W,R_2512_6332Metric,2 kΩ 2 W ±1%. 정확한 품번의 공급 가능 여부 회신 필요. 대체품 임의 적용 금지
+R4,SMT,CRM2512-FX-1R00ELF,1R0 / 2 W,R_2512_6332Metric,1 Ω 2 W. 전원 필터 감쇠
+R5,SMT,CRM2512-FX-1R00ELF,1R0 / 2 W,R_2512_6332Metric,1 Ω 2 W. 전원 필터 감쇠
+R13,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬
+R14,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬
+R15,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬
+R16,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬
+R17,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬
+R18,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬
+R19,SMT,RC1206FR-0771R5L,71R5,R_1206_3216Metric,71.5 Ω CM 직렬
+R20,SMT,RC1206FR-0771R5L,71R5,R_1206_3216Metric,71.5 Ω CM 병렬
+R21,SMT,RC1206FR-0749R9L,49R9,R_1206_3216Metric,49.9 Ω DM 선택 시 CM 종단
+R22,SMT,RC1206FR-0771R5L,71R5,R_1206_3216Metric,71.5 Ω DM 직렬
+R23,SMT,RC1206FR-0771R5L,71R5,R_1206_3216Metric,71.5 Ω DM 병렬
+R24,SMT,RC1206FR-0749R9L,49R9,R_1206_3216Metric,49.9 Ω CM 선택 시 DM 종단
+R25,SMT,RC1206FR-0724R9L,24R9,R_1206_3216Metric,24R9
+R26,SMT,RC1206FR-0749R9L,49R9,R_1206_3216Metric,49R9
+R27,SMT,RC1206FR-07221RL,221R,R_1206_3216Metric,221R
+R28,SMT,RC1206FR-0723R7L,23R7,R_1206_3216Metric,23R7
+R29,SMT,RC1206FR-07221RL,221R,R_1206_3216Metric,221R
+R30,SMT,RC1206FR-0749R9L,49R9,R_1206_3216Metric,49.9 Ω −선 선택 시 +선 종단
+R31,SMT,RC1206FR-0749R9L,49R9,R_1206_3216Metric,49.9 Ω +선 선택 시 −선 종단
+R32,SMT,RC1206FR-071KL,1K,R_1206_3216Metric,1K
+R33,SMT,RC1206FR-071KL,1K,R_1206_3216Metric,1K
+R35,SMT,CRCW120630R0FKEAHP,30R,R_1206_3216Metric,30 Ω. 39 Ω과 혼입 주의. R35·R37끼리 가까운 측정값 우선
+R36,SMT,CRCW120639R0FKEAHP,39R,R_1206_3216Metric,39 Ω. 30 Ω과 혼입 주의. R36·R38끼리 가까운 측정값 우선
+R37,SMT,CRCW120630R0FKEAHP,30R,R_1206_3216Metric,30 Ω. 39 Ω과 혼입 주의. R35·R37끼리 가까운 측정값 우선
+R38,SMT,CRCW120639R0FKEAHP,39R,R_1206_3216Metric,39 Ω. 30 Ω과 혼입 주의. R36·R38끼리 가까운 측정값 우선
+R39,DNP,,A+ DNP,R_1206_3216Metric_Trim,초도 미실장. 납·0 Ω 연결 금지. 크기 조정 +선
+R40,DNP,,A- DNP,R_1206_3216Metric_Trim,초도 미실장. 납·0 Ω 연결 금지. 크기 조정 −선
+R81,SMT,RC0805FR-071K5L,1k50,R_0805_2012Metric,1k50
+R82,SMT,RC0805FR-071K5L,1k50,R_0805_2012Metric,1k50
+R83,SMT,RC0805FR-071K5L,1k50,R_0805_2012Metric,1k50
+R84,SMT,RC0805FR-071K5L,1k50,R_0805_2012Metric,1k50
+R85,SMT,RC0805FR-071K5L,1k50,R_0805_2012Metric,1k50
+R86,SMT,RC0805FR-071K5L,1k50,R_0805_2012Metric,1k50
+T1,SMT,TT1-6-KK81+,TT1-6-KK81+,TT1-6-KK81+,Mini-Circuits KK81. 몸체 표식은 6번. 기판 윗면에서 J5를 아래로 보면 왼쪽 아래
+T2,SMT,TT1-6-KK81+,TT1-6-KK81+,TT1-6-KK81+,Mini-Circuits KK81. 몸체 표식은 6번. 기판 윗면에서 J5를 아래로 보면 왼쪽 아래
+U1,SMT,LTC4359CMS8#PBF,LTC4359CMS8#PBF,MSOP-8_3x3mm_P0.65mm,MSOP-8. 1번 GATE. 4번 IN과 5번 SHDN이 퓨즈 뒤에 연결됨

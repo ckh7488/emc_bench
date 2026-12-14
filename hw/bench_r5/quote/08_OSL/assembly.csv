@@ -1,0 +1,29 @@
+﻿Ref,Method,MPN,Value,Footprint,Note
+H1,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+H2,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+H3,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+H4,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+J1,HAND,1581-02,1581-02_BANANA,Banana_Pair_Pomona_1581_02,1581-02 1세트(빨강·검정). 중심 간격 20 mm. 1 신호·2 GND. 짧은 선 두 개로 각각 터릿과 도금홀 연결
+J2,HAND,142-0701-851,BAN_OSL_SMA,SMA_Johnson_142-0701-851_EdgeMount,"BAN_OSL_SMA · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J3,HAND,61300211121,AUX_75R_150Rx2,WR_PHD_61300211121,"보조 75 Ω. 1=신호, 2=GND. 점퍼 금지"
+J4,HAND,RJHSE5380,RJHSE5380_CM,RJ45_Amphenol_RJHSE5380,8P8C의 8개 신호 핀이 모두 한 네트. 무전원 교정 전용. PoE·통신 장비 금지
+J5,HAND,61300211121,SH_GND_JMP,WR_PHD_61300211121,실드 연결용. 시험 전에는 캡 제거. J8~10과 독립
+J6,HAND,142-0701-851,RJ45_CM_SMA,SMA_Johnson_142-0701-851_EdgeMount,"RJ45_CM_SMA · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J7,HAND,142-0701-851,LOAD_150R_SMA,SMA_Johnson_142-0701-851_EdgeMount,"LOAD_150R_SMA · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J8,HAND,61300211121,JMP_50R,WR_PHD_61300211121,J2 49.9 Ω 선택. J8~10 중 캡 한 개 이하
+J9,HAND,61300211121,JMP_150R,WR_PHD_61300211121,J2 150 Ω 선택. J8~10 중 캡 한 개 이하
+J10,HAND,61300211121,JMP_SHORT,WR_PHD_61300211121,J2 단락 선택. J8~10 중 캡 한 개 이하
+J11,HAND,142-0701-851,STAR_SUM,SMA_Johnson_142-0701-851_EdgeMount,"STAR_SUM · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J12,HAND,142-0701-851,STAR_OUT_A,SMA_Johnson_142-0701-851_EdgeMount,"STAR_OUT_A · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J13,HAND,142-0701-851,STAR_OUT_B,SMA_Johnson_142-0701-851_EdgeMount,"STAR_OUT_B · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+R1,HAND,CRGP2512F150R,150R_2W,R_2512_6332Metric,150R_2W · 2512 수작업. 장착 전 저항 기록
+R2,HAND,CRGP2512F150R,150R_2W,R_2512_6332Metric,150R_2W · 2512 수작업. 장착 전 저항 기록
+R3,HAND,CRGP2512F150R,150R_2W,R_2512_6332Metric,150R_2W · 2512 수작업. 장착 전 저항 기록
+R4,HAND,CRGP2512F150R,150R_2W,R_2512_6332Metric,150R_2W · 2512 수작업. 장착 전 저항 기록
+R5,HAND,RC1206FR-0749R9L,49R9_1%,R_1206_3216Metric,49R9_1% · 1206 수작업. 장착 전 저항 기록
+R6,HAND,RC1206FR-0734R8L,34R8_1%,R_1206_3216Metric,34R8_1% · 1206 수작업. 장착 전 저항 기록
+R7,HAND,RC1206FR-0734R8L,34R8_1%,R_1206_3216Metric,34R8_1% · 1206 수작업. 장착 전 저항 기록
+R8,HAND,RC1206FR-0734R8L,34R8_1%,R_1206_3216Metric,34R8_1% · 1206 수작업. 장착 전 저항 기록
+R9,HAND,RC1206FR-0734R8L,34R8_1%,R_1206_3216Metric,34R8_1% · 1206 수작업. 장착 전 저항 기록
+R10,HAND,RC1206FR-0734R8L,34R8_1%,R_1206_3216Metric,34R8_1% · 1206 수작업. 장착 전 저항 기록
+R11,HAND,RC1206FR-0734R8L,34R8_1%,R_1206_3216Metric,34R8_1% · 1206 수작업. 장착 전 저항 기록

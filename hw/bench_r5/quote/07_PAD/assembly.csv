@@ -1,0 +1,17 @@
+﻿Ref,Method,MPN,Value,Footprint,Note
+H1,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+H2,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+H3,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+H4,MECH,,M3_GND,MountingHole_3.2mm_M3_Pad_Via,Ø3.2 M3 접지 홀. 지지대는 별도. 금속 체결 시 보드 GND와 연결
+J1,HAND,142-0701-851,A_150R,SMA_Johnson_142-0701-851_EdgeMount,"A_150R · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J2,HAND,142-0701-851,A_50R,SMA_Johnson_142-0701-851_EdgeMount,"A_50R · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J3,HAND,142-0701-851,B_150R,SMA_Johnson_142-0701-851_EdgeMount,"B_150R · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+J4,HAND,142-0701-851,B_50R,SMA_Johnson_142-0701-851_EdgeMount,"B_50R · 중심 1, 외피 2. 기판 끝에서 평행하게 수작업 납땜. 페이스트 제외"
+R1,HAND,CRGP2512F150R,150R_2W,R_2512_6332Metric,150R_2W · 2512 수작업. 장착 전 저항 기록
+R2,HAND,CRGP2512F680R,680R_2W,R_2512_6332Metric,680R_2W · 2512 수작업. 장착 전 저항 기록
+R3,HAND,CRCW120675R0FKEAHP,75R_0.75W,R_1206_3216Metric,75R_0.75W · 1206 수작업. 장착 전 저항 기록
+R4,HAND,RC1206FR-07330RL,330R_1%,R_1206_3216Metric,330R_1% · 1206 수작업. 장착 전 저항 기록
+R5,HAND,CRGP2512F150R,150R_2W,R_2512_6332Metric,150R_2W · 2512 수작업. 장착 전 저항 기록
+R6,HAND,CRGP2512F680R,680R_2W,R_2512_6332Metric,680R_2W · 2512 수작업. 장착 전 저항 기록
+R7,HAND,CRCW120675R0FKEAHP,75R_0.75W,R_1206_3216Metric,75R_0.75W · 1206 수작업. 장착 전 저항 기록
+R8,HAND,RC1206FR-07330RL,330R_1%,R_1206_3216Metric,330R_1% · 1206 수작업. 장착 전 저항 기록

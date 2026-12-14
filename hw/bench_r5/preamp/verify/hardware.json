@@ -1,0 +1,11 @@
+{
+  "checked_pins": 151,
+  "sma_lug_surfaces": 8,
+  "silk_or_via_conflicts": 0,
+  "relay_pitch_mm": 1.27,
+  "led_current_est_mA": 1.2999999999999998,
+  "led_current_upper_bound_mA": 3.6363636363636367,
+  "coil_pair_5V_mA": 56.17977528089887,
+  "min_coil_resistance_ohm": 160.20000000000002,
+  "max_driver_R_4V2_23C_ohm": 9.612000000000009
+}

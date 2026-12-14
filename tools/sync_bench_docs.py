@@ -2,15 +2,17 @@
 """Sync the offline user spec, ISN calculator, text views and agent handoff.
 
 Run from any directory. Requires Python 3.10+ and lxml.
-Use --check to verify a checkout without modifying it. --zip takes a path.
+Use --check for a read-only comparison and --zip PATH for the ISN review package.
 """
 import argparse
 import csv
 from hashlib import sha256
+from zipfile import ZipFile, ZIP_DEFLATED
 import json
 from pathlib import Path
 import re
-from zipfile import ZipFile, ZIP_DEFLATED
+import base64
+import xml.etree.ElementTree as ET
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,10 +22,10 @@ RESULTS = ROOT / "sim/isn_80/out"
 GROUPS = {"lisn":"LISN", "isn":"ISN", "probe":"프로브", "comb":"Comb", "coil":"코일 검사"}
 REFERENCE_FREQ = (.15, 1.5, 30, 37.15, 62.5, 80)
 BOARD_PAGES = {
-    "lisn":["01_LISN", "05_Limiter", "06_Attenuator", "09_CoilJig"],
-    "isn":["02_ISN", "07_LPad", "08_OSL", "10_Balun", "11_DiffCal", "05_Limiter", "06_Attenuator"],
-    "probe":["12_H20", "13_H10", "14_H05", "15_EProbe", "16_Preamp", "17_ProbeCal", "19_Ruler", "05_Limiter","06_Attenuator"],
-    "comb":["18_Comb","05_Limiter","06_Attenuator"],
+    "lisn":["01_LISN", "05_Limiter", "09_CoilJig"],
+    "isn":["02_ISN", "07_LPad", "08_OSL", "05_Limiter"],
+    "probe":["12_H20", "13_H10", "14_H05", "15_EProbe", "16_Preamp", "05_Limiter"],
+    "comb":["05_Limiter"],
     "coil":["09_CoilJig","01_LISN"]
 }
 
@@ -76,9 +78,10 @@ def board_title(stem):
 
 def body(doc, config):
     lines = ["# EMC 벤치 사용자 요구사항", "",
-        f"**v2.1 · {config['date']} · 설계 검토 중**　[화면용 명세](../doc/EMC_Spec.html) · [그림으로 보는 사용법](../doc/EMC_Map.html) · [보드별 문서](boards/)","",
+        f"**v2.4 · {config['date']} · 설계 검토 중**　[화면용 명세](../doc/EMC_Spec.html) · [그림으로 보는 사용법](../doc/EMC_Map.html) · [보드별 문서](boards/)","",
         "이 문서와 화면용 명세는 같은 사용자 요구사항이다. 사용자와 합의한 변경은 화면용 명세에 먼저 반영하고 `python tools/sync_bench_docs.py`로 이 문서를 갱신한다. 보드별 설계 선택은 사용자 요구와 잠정 가정의 범위를 바꾸지 않는 한 보드 문서에 기록한다.",
         "",
+        *[clean(p) for p in doc.xpath('//details[@class="r4scope"]/p')], "",
         "설계 가정은 후보를 비교할 기준이다. 계산만으로 실물 성능, 제작, 발주 또는 통전이 승인되지 않는다. 이번 비교는 비PoE 이더넷을 다룬다. 보호가 검증될 때까지 실제 PC와 계측기를 분리한다.", ""]
     for key, group in GROUPS.items():
         part = doc.get_element_by_id(key)
@@ -92,7 +95,7 @@ def body(doc, config):
         lines += ["| 항목 | 사용자 요구사항 |", "|---|---|"]
         for item in part.xpath('.//div[@class="req"]'):
             lines.append("| "+clean(item.find("dt"))+" | "+clean(item.find("dd"))+" |")
-        lines += ["", "관련 기판　"+" · ".join(f"[{board_title(s)}](boards/{s}.md)" for s in BOARD_PAGES[key]), ""]
+        lines += ["", ("별도 18과 함께 쓰는 수신 기판　" if key=="comb" else "관련 기판　")+" · ".join(f"[{board_title(s)}](boards/{s}.md)" for s in BOARD_PAGES[key]), ""]
         for detail in part.xpath('.//details[@class="note"]'):
             lines += ["<details><summary>"+clean(detail.find("summary"))+"</summary>", ""]
             for p in detail.xpath(".//p"):
@@ -127,15 +130,57 @@ def evidence(doc, config, data, page, handoff):
     for token in ['isn_t8_m9/isn_t8.kicad_pcb','isn_t8_m9/isn_t8.kicad_sch']:
         path = ROOT / 'hw/isn' / token
         check(sha256(path.read_bytes()).hexdigest()==source['board' if token.endswith('pcb') else 'schematic'], token)
-    field = page.split("const field=(()=>{",1)[1]
-    for token in ["4단 회전식","복전 시 출력 OFF","기동·복구 때는 항상", "판넬 2 D판","04C"]:
-        check(token not in field,token)
-    for token in ["J20","M2 윗면","M9 윗면","JP10 · JP12","SW1~4","05B","P2","저장 설정과 전원이 정상이면 자동 출력합니다","전원과 저장 설정","검증 전","비실드 RJ45","4포트 · 우선","±20°"]:
-        check(token in field,token)
-    for f in set(v for items in BOARD_PAGES.values() for v in items):
-        check((ROOT/"spec/boards"/(f+".md")).exists(), f)
+
+def check_receiver(doc, page, data):
+    snap=json.JSONDecoder().raw_decode(page.split("const SNAP=",1)[1])[0]
+    live=page.split("const field=(()=>{",1)[1]
+    check(len(data)==8 and all(len(rows)==6 for rows in data.values()),'legacy M1/M9 comparison')
+    check(all(set(map(float,rows))==set(REFERENCE_FREQ) for rows in data.values()),'ISN frequencies')
+    check('12종 13장' in page and '12종 13장' in clean(doc),'scope')
+    check('05A에는' in page and '05B는' in page,'RX selection')
+    check('증폭부 자체의 과출력을 먼저 제한' in clean(doc.get_element_by_id('probe')),'amp limits own output')
     for key in GROUPS:
-        check(key in field and doc.xpath(f'//article[@id="{key}"]'), key)
+        part=clean(doc.get_element_by_id(key))
+        if key=='coil':
+            check('송신 중인 포트' in part and '09 검사 지그' in part,'separate coil test')
+            continue
+        check(('05B' if key=='isn' else '05A') in part,key)
+        for token in ['별도 전원선 없이','큰 과입력에서는 VNA가 손상되지','제한하거나 끊는 방식 모두 허용','고정 감쇠 패드 없이','정격 50 Ω 시험 부하','최소 기준 신호','J2의 직류','단선']:
+            if token=='단선' and key in ['comb','probe']:
+                continue
+            check(token in part,(key,token))
+        for token in ['저항망','감쇠기 고장','LED 점검','감쇠 두 단','감쇠기 1단']:
+            check(token not in part,(key,token))
+    for token in ['감쇠기 1단','저항망 직류','RX M3','M3 전용','LED 점검','38.28 dB','06 → 05','저장한 경로를 복원','J8 두 핀','SW1~4','판넬 2 D판']:
+        check(token not in live,token)
+    for token in ['RX M4','M2.2a','02 ISN R1','J4.2와 J8.2','M4.1 단독','−8 dBm','05 보호·감도','0.011~0.060','R5','전류 프로브','아직 연결하지 않습니다']:
+        check(token in live,token)
+    check("if(v==='reamp'){m.amp=false;" in live,'restart')
+    check('m.profile=!m.profile;m.amp=false' in live,'invalid conditions')
+    for key in ['limiter','amp','h20','h10','h05','e']:
+        img=snap['imgs'][key].split(',',1)[1]
+        ET.fromstring(base64.b64decode(img,validate=True))
+    check(snap['A']['limiter']=={'w':38,'h':38,'ports':{'J1':[19,0],'J2':[19,38]}},'M4 outline/ports')
+    check(snap['A']['amp']['w']==snap['A']['amp']['h']==110,'R5 outline')
+    check(len([k for k in snap['B'] if k.startswith('05')])==2,'two copies')
+    for k in ['05A','05B']:
+        check('RX M4' in snap['B'][k]['code'],k)
+    for k in ['W7','W9','G1','N2']:
+        check('리미터' in str(snap['W'][k]),k)
+    check('05A J1' in snap['P']['amp'][2]['desc'],'J3 output')
+    for k in ['lisn','isn','probe','comb','coil']:
+        check(doc.get_element_by_id(k).xpath('.//h1'),k)
+    for link in doc.xpath('//a/@href'):
+        if link.startswith('http'):continue
+        if link.startswith('#'):
+            check(doc.get_element_by_id(link[1:],None) is not None,link)
+        else:
+            check((SPEC.parent/link.split('#')[0]).exists(),link)
+    for file in [*ROOT.glob('spec/boards/*.md'),*ROOT.glob('design/*.md')]:
+        for link in re.findall(r'\]\(([^)]+)\)',file.read_text(encoding='utf8')):
+            if link.startswith('http'):continue
+            check((file.parent/link.split('#')[0]).exists() or link=='../spec.md',(file,link))
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -156,6 +201,7 @@ def main():
     b=page.index(';\nconst fDemo=',a)
     page=page[:a]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+page[b:]
     evidence(doc,config,data,page,text)
+    check_receiver(doc,page,data)
     files = {MAP:page,ROOT/'spec/spec.md': body(doc, config),
              ROOT/'design/ISN_Handoff.md':"# 02 ISN 독립 검토 요청\n\n"+text.replace("\n• ","\n- ")+"\n",
              ROOT/'design/ISN_Target.json':json.dumps(config,ensure_ascii=False,indent=2)+"\n"}
@@ -174,6 +220,6 @@ def main():
                 out.write(RESULTS/f,'data/'+f)
             out.write(RESULTS.parent/'ISN_80_Study.html','ISN_80_Study.html')
             out.writestr('README.txt','두 HTML을 같은 폴더에 풀고 EMC_Spec.html부터 연다. ISN_Handoff.md는 독립 검토 요청문이다.\nISN_80_Study.html은 기존 계산의 근거다. 현행 조건은 EMC_Spec.html과 ISN_Target.json을 따른다.\ncurves.csv에서 prototype M1 및 M9가 기판별 계산이다. isolation.csv는 상대편 차단량이다.\nproposals.csv의 tap과 sense는 가정한 A와 B다. extra.csv의 feed_0p15는 직접 결합 0.15 pF 가정이다.\nsummary_tests.csv의 건수는 선정한 매개변수 사례 수다. 실측이나 생산 수율을 뜻하지 않는다.\n전체 회로 및 계산 자료는 https://github.com/ckh7488/emc_bench 의 hw, sim/isn_m9, sim/isn_80에 있다.\n')
-    print("EMC v2.1 verified: 5 procedures, 17 board specifications, 48 frequency/model points.")
+    print("EMC v2.4 verified: R5 paths, 5 procedures and 48 historical comparison points.")
 if __name__=='__main__':
     main()

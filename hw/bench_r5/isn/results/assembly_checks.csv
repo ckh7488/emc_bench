@@ -1,0 +1,3 @@
+board,pcb_sha256,sch_sha256,assembly_sha256,x_mm,y_mm,refs,SMT,HAND,DNP,MECH,paste_pads_smt,exclude_C55,worksheet_holes,vias,min_track_mm,min_PTH_radial_ring_mm,min_via_drill_to_SMD_rect_mm,J10_via_copper_to_pad_mm
+ISN_2P,adbeaae5cad22e7d23364662de30b1fdc7c06a9afbb6ef8740aa1cf6932a1ded,09508038aca230f01420594e8c7c9281a1fcd1830b49196c2d86f66aa699dc75,d3aa506179753402c6bec2ab387c4e8800f96d8c238078b8ee67a43558e143ba,108.0,213.0,46,32,8,5,1,68,2,53,87,0.18,0.225,0.375,0.175
+ISN_4P,7aa09f9ef13db1f4f22a9f53eb89ce5599c40f9a9bdfd25a29efd3729f65a857,ef3cd61a839261060756d401ec137b83dc80191dde7265ec80f2e0c2b4081972,60d8593be95dba7c814dbfa16a30a030ef0a9eda1e50f8205ff90270ddbe206a,126.0,213.0,66,50,8,7,1,108,2,69,111,0.18,0.225,0.375,0.175

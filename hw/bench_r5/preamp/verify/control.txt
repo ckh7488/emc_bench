@@ -1,0 +1,1 @@
+PASS boot hold, fresh request, starts, stop, measure lock, USB loss, manual reset, normal LED off, steady red trip only, emergency, ADC, bias, boost, timeout, rollover and GPIO mask

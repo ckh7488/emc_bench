@@ -1,0 +1,18 @@
+(footprint
+"Coil_LISN_2u5_Test"
+(version 20260206)
+(generator "emc_bench_h3")
+(generator_version "10.0")
+(layer "F.Cu")
+(descr "01 L7-L10 test position. Hole offsets (+/-13.325, -/+9.35) mm, 1.80 mm finished")
+(tags "CoilJig DUT Cradle AirCoil S2")
+(property "Reference" "J?" (at 0 -8 0) (layer "F.SilkS") (uuid "aedd62b9-1ac9-575c-a1b4-f106b25a3639") (effects (font (size 1 1) (thickness 0.15))))
+(property "Value" "01_L7-L10" (at 0 14.2 0) (layer "F.Fab") (uuid "77df0bdb-4e45-5397-81be-f071dd5c749d") (effects (font (size 1 1) (thickness 0.15))))
+(property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "b8ea4c3d-1e09-5e05-a807-c75ab4a8fd91") (effects (font (size 1 1) (thickness 0.15))))
+(property "Description" "LISN L7-L10 empty measurement site. No installed connector." (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "723a2d31-aa23-5f08-b207-9419dfbbf582") (effects (font (size 1 1) (thickness 0.15))))
+(attr through_hole)
+(pad "1" thru_hole circle (at -13.325 9.35) (size 3.6 3.6) (drill 1.8) (layers "*.Cu" "*.Mask") (uuid "878bac00-e469-58bc-a3f5-b964443ffe3e"))
+(pad "2" thru_hole circle (at 13.325 -9.35) (size 3.6 3.6) (drill 1.8) (layers "*.Cu" "*.Mask") (uuid "f88bccb8-7a08-5dba-b039-122c6bb9a8c4"))
+(fp_rect (start -15.5 -11.5) (end 15.5 11.5) (stroke (width .1) (type solid)) (fill no) (uuid "57bb54b4-dd91-5176-ad6c-50934c100bc0") (layer "F.Fab"))
+(fp_rect (start -15.725 -11.65) (end 15.725 11.65) (stroke (width .05) (type solid)) (fill no) (uuid "9ff876bc-ed59-5fa7-86d0-9b3fc053a765") (layer "F.CrtYd"))
+(fp_rect (start -15.5 -11.65) (end 15.5 11.65) (stroke (width .13) (type solid)) (fill no) (uuid "f898e3c7-fbcd-5e8b-995a-051e30bdcf33") (layer "F.SilkS")))

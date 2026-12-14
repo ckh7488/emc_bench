@@ -1,0 +1,5 @@
+(footprint "PH2"(version 20260206)(generator "pcbnew")(layer "F.Cu")(property "Reference" "REF**"(at 0 0)(layer "F.SilkS")(hide yes)(effects(font (size 1 1)(thickness .15)))) (property "Value" "PH2"(at 0 1)(layer "F.Fab")(hide yes)(effects(font(size 1 1)(thickness .15))))(attr through_hole)
+(fp_rect(start -2.25 -2.6)(end 4.25 2.6)(stroke(width 0.11)(type default))(fill no)(layer "F.Fab"))
+(fp_rect(start -2.25 -2.6)(end 4.25 2.6)(stroke(width 0.05)(type default))(fill no)(layer "F.CrtYd"))
+(pad "1" thru_hole roundrect (at 0.0 0.0 0)(size 1.2 1.75)(drill 0.75)(layers "*.Cu" "*.Mask")(roundrect_rratio 0.20))
+(pad "2" thru_hole oval (at 2.0 0.0 0)(size 1.2 1.75)(drill 0.75)(layers "*.Cu" "*.Mask")))

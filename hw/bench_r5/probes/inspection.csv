@@ -1,0 +1,5 @@
+probe,length_mm,width_mm,H_diam_mm,DC_expected,mask_F,mask_B,QR_decoded,ERC,DRC,unconnected,parity,body_edge_mm,ground_pad_edge_mm,ground_outer_mm,ground_inner_mm,ground_toe_mm,contact_toe_mm,via_land_to_mask_mm
+H20-1,115,24,20,short,3,2,H20-1,0,0,0,0,7.174,6.95,0.224,0.381,0.1962,0.464,0.15
+H10-1,115,16,10,short,3,2,H10-1,0,0,0,0,3.174,2.95,0.224,0.381,0.1962,0.464,0.15
+H05-1,115,12,5,short,3,2,H05-1,0,0,0,0,1.174,0.95,0.224,0.381,0.1962,0.464,0.15
+E-1,115,11,0,open,4,2,E-1,0,0,0,0,0.674,0.45,0.224,0.381,0.1962,0.464,0.15

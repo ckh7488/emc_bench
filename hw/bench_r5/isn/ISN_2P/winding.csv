@@ -1,0 +1,5 @@
+﻿pair,line,RJ EUT,TB EUT,T1 start RJ / TB,T1 finish,T2 start,T2 finish,CMC in,CMC out,T3 start,T3 finish RJ / TB,RJ AE,TB AE
+1,1,J1.1,J2.4,J1 / B1,P1,I1,O1,L1.1,L1.2,P1,J1 / B1,J5.1,J6.4
+1,2,J1.2,J2.3,J2 / B2,P2,I2,O2,L1.4,L1.3,P2,J2 / B2,J5.2,J6.3
+2,3,J1.3,J2.2,J3 / B3,P3,I3,O3,L2.1,L2.2,P3,J3 / B3,J5.3,J6.2
+2,6,J1.6,J2.1,J6 / B6,P6,I6,O6,L2.4,L2.3,P6,J6 / B6,J5.6,J6.1

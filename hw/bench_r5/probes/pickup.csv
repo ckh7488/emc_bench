@@ -1,0 +1,5 @@
+ID,In1_path_mm,uniform_Dk_90deg_MHz,uniform_Dk_180deg_MHz,ideal_circle_mm2,uniform_B_EMF_rel_H05_dB,example_center_height_mm,example_single_wire_emf_uV,example_opposed_pair_emf_uV
+H20-1,151.968,240.6,481.3,314.159,24.08,12.5,39.478,1.968
+H10-1,130.618,280.0,560.0,78.54,12.04,7.5,15.079,0.996
+H05-1,120.033,304.7,609.3,19.635,0.0,5.0,5.289,0.445
+E-1,107.7,339.6,679.1,,,,,

@@ -1,0 +1,13 @@
+(footprint "142-0701-851" (version 20241229) (generator "pcbnew") (layer "F.Cu")
+(descr "Cinch 0.062 in board end launch; board edge at Y = 0")
+
+(fp_text reference "REF**" (at 0 -1) (layer "F.SilkS") (effects (font (size 0.8 0.8))))
+(fp_text value "142-0701-851" (at 0 10.52) (layer "F.Fab") (effects (font (size 0.8 0.8))))
+(fp_rect (start -4.765 0) (end 4.765 9.52) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
+(fp_rect (start -5.1 -5) (end 5.1 9.8) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+(pad "1" smd rect (at 0 -1.05) (size 0.75 1.6)  (layers "F.Cu" "F.Mask"))
+(pad "2" smd rect (at -4.12 -2.48) (size 1.38 4.46)  (layers "F.Cu" "F.Mask"))
+(pad "3" smd rect (at -4.12 -2.48) (size 1.38 4.46)  (layers "B.Cu" "B.Mask"))
+(pad "4" smd rect (at 4.12 -2.48) (size 1.38 4.46)  (layers "F.Cu" "F.Mask"))
+(pad "5" smd rect (at 4.12 -2.48) (size 1.38 4.46)  (layers "B.Cu" "B.Mask"))
+)

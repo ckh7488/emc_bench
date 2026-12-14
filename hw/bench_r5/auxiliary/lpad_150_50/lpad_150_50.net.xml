@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>lpad_150_50.kicad_sch</source>
+    <date>2026-12-14T16:07:42</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>150 Ohm &lt;-&gt; 50 Ohm Minimum-Loss L-Pad x2</title>
+        <company>emc_bench</company>
+        <rev>2.0</rev>
+        <date>2026-12-14</date>
+        <source>lpad_150_50.kicad_sch</source>
+        <comment number="1" value="07 | 2 separate signal paths, common ground | nominal 150-to-50 ohm power loss 9.98 dB"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f4f1e7b-b61f-5984-b1c1-7a92a22d4634</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab05bdcc-f3c2-525f-8f43-a982050bd447</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66ea4d16-cc07-5127-b4ca-c4a3194ea944</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d22320d4-d43a-5ac2-9f74-641c3d52c9e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>A_150R</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38f480f0-f5ef-5971-bc41-120055b86a01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>A_50R</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f4d44443-aacf-58f2-a0a6-7e182e0854d0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>B_150R</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc74d314-9a01-524d-9711-2d5d9fedff70</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>B_50R</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>41a9a39e-0ffc-5ab1-8a46-897d2554dc25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>150R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F150R</field>
+        <field name="BOM_ID">BOM-46</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F150R"/>
+      <property name="BOM_ID" value="BOM-46"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8dd3f9ad-f337-5dc6-8756-12b5af87dd22</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>680R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F680R</field>
+        <field name="BOM_ID">BOM-51</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F680R"/>
+      <property name="BOM_ID" value="BOM-51"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>021f02e2-79ae-5108-b66a-25e50d21dc48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>75R_0.75W</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW120675R0FKEAHP</field>
+        <field name="BOM_ID">BOM-52</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW120675R0FKEAHP"/>
+      <property name="BOM_ID" value="BOM-52"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8e1fab4-5850-56cf-ae31-5187c739e794</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>330R_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-07330RL</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-07330RL"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2aa36197-1687-56b3-92d5-2a8441692e44</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>150R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F150R</field>
+        <field name="BOM_ID">BOM-46</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F150R"/>
+      <property name="BOM_ID" value="BOM-46"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85b7c3f5-a50c-52ef-954e-70ac7b26bc7b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>680R_2W</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F680R</field>
+        <field name="BOM_ID">BOM-51</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F680R"/>
+      <property name="BOM_ID" value="BOM-51"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8823a703-261c-55a0-9ddd-6f2c5d3e25b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>75R_0.75W</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW120675R0FKEAHP</field>
+        <field name="BOM_ID">BOM-52</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRCW120675R0FKEAHP"/>
+      <property name="BOM_ID" value="BOM-52"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f34cacde-ba12-5527-8199-5694ebbc5af1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>330R_1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-07330RL</field>
+        <field name="BOM_ID">BOM-65</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-07330RL"/>
+      <property name="BOM_ID" value="BOM-65"/>
+      <property name="Sheetname" value="lpad_150_50"/>
+      <property name="Sheetfile" value="lpad_150_50.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94e66bbf-427d-59e9-ad5e-c35b6b5b514c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="Conn_Coaxial">
+      <description>coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</description>
+      <footprints>
+        <fp>*BNC*</fp>
+        <fp>*SMA*</fp>
+        <fp>*SMB*</fp>
+        <fp>*SMC*</fp>
+        <fp>*Cinch*</fp>
+        <fp>*LEMO*</fp>
+        <fp>*UMRF*</fp>
+        <fp>*MCX*</fp>
+        <fp>*U.FL*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_Coaxial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="In" type="passive"/>
+        <pin num="2" name="Ext" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole_Pad">
+      <description>Mounting Hole with connection</description>
+      <footprints>
+        <fp>MountingHole*Pad*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole_Pad</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole with connection</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="input"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>Device.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>Mechanical.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/A_50" class="Default">
+      <node ref="J2" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/A_150" class="Default">
+      <node ref="J1" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/B_50" class="Default">
+      <node ref="J4" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/B_150" class="Default">
+      <node ref="J3" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="GND" class="Default">
+      <node ref="H1" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H4" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="J1" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,5 @@
+﻿board_no,probe,ref,fit,source,value,mpn_candidate,qty_per_board,assembly
+12,H20-1,J1,FIT,BOM-60,SMA 50R,142-0701-851,1,hand solder
+13,H10-1,J1,FIT,BOM-60,SMA 50R,142-0701-851,1,hand solder
+14,H05-1,J1,FIT,BOM-60,SMA 50R,142-0701-851,1,hand solder
+15,E-1,J1,FIT,BOM-60,SMA 50R,142-0701-851,1,hand solder

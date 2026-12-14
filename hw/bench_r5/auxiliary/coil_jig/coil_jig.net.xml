@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>coil_jig.kicad_sch</source>
+    <date>2026-12-14T16:07:39</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>09 - LISN L7-L10 / Series-through coil test</title>
+        <company>emc_bench</company>
+        <rev>2.0</rev>
+        <date>2026-12-14</date>
+        <source>coil_jig.kicad_sch</source>
+        <comment number="1" value="S2 | J3 = unpopulated 01 L7-L10 test position | TP5-9 independent, not inline"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="H1">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ffe4799-83be-56d9-a341-d2eed46dc5f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb1e22ea-a3be-5bf0-9988-02332715fb14</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72599c7d-ef3c-577f-9b57-1b2a01a9fca8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ccfe5fc-56f9-503b-85ce-1924944a505f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>PORT1_SMA</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52d850e5-e4d8-50ac-9c03-2735235b5430</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>PORT2_SMA</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ab7c7d8-67f9-561b-8734-a97dac5d34d4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>01_L7-L10</value>
+      <footprint>fixtures_local:Coil_LISN_2u5_Test</footprint>
+      <description>LISN L7-L10 empty measurement site. No installed connector.</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">fixtures_local:Coil_LISN_2u5_Test</field>
+        <field name="Datasheet"/>
+        <field name="Description">LISN L7-L10 empty measurement site. No installed connector.</field>
+      </fields>
+      <libsource lib="fixtures_local" part="CoilJig_DUT_Cradle" description="LISN L7-L10 empty measurement site. No installed connector."/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d88d9ccf-95ae-56a6-8b90-ae37af7622af</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>100R_0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-1000-B-T1</field>
+        <field name="BOM_ID">BOM-41</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-1000-B-T1"/>
+      <property name="BOM_ID" value="BOM-41"/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c15981d6-27a9-57f9-9627-b68c613312a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>100R_0.1%</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RG3216P-1000-B-T1</field>
+        <field name="BOM_ID">BOM-41</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RG3216P-1000-B-T1"/>
+      <property name="BOM_ID" value="BOM-41"/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0190a8f5-0538-5607-9c64-d6937ff937f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>CAL_OPEN</value>
+      <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
+      </fields>
+      <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1278cf8d-8bf5-511d-bcc7-ff131e941b6a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>CAL_SHORT</value>
+      <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
+      </fields>
+      <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6dbf95c3-19f9-5f27-9957-7a2fad176de9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>CAL_LOAD_50R</value>
+      <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
+      </fields>
+      <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>56de8335-a690-565b-9d36-db3fc2553d20</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>CAL_THRU_1</value>
+      <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
+      </fields>
+      <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7433bd8a-ae0a-5ff8-9638-f55513728430</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP9">
+      <value>CAL_THRU_2</value>
+      <footprint>fixtures_local:Cal_Pad_RF_1P</footprint>
+      <description>Single RF Calibration/Tap Pad</description>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Single RF Calibration/Tap Pad</field>
+      </fields>
+      <libsource lib="fixtures_local" part="RF_Pad_1P" description="Single RF Reference-Plane Calibration / Tap Pad"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value="coil_jig"/>
+      <property name="Sheetfile" value="coil_jig.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e46f0a67-b314-57ac-aa9d-61204853b926</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="Conn_Coaxial">
+      <description>coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</description>
+      <footprints>
+        <fp>*BNC*</fp>
+        <fp>*SMA*</fp>
+        <fp>*SMB*</fp>
+        <fp>*SMC*</fp>
+        <fp>*Cinch*</fp>
+        <fp>*LEMO*</fp>
+        <fp>*UMRF*</fp>
+        <fp>*MCX*</fp>
+        <fp>*U.FL*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_Coaxial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="In" type="passive"/>
+        <pin num="2" name="Ext" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole_Pad">
+      <description>Mounting Hole with connection</description>
+      <footprints>
+        <fp>MountingHole*Pad*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole_Pad</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole with connection</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="fixtures_local" part="CoilJig_DUT_Cradle">
+      <description>LISN L7-L10 empty measurement site. No installed connector.</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">01_L7-L10</field>
+        <field name="Footprint">fixtures_local:Coil_LISN_2u5_Test</field>
+        <field name="Datasheet"/>
+        <field name="Description">LISN L7-L10 empty measurement site. No installed connector.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="P1" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="fixtures_local" part="RF_Pad_1P">
+      <description>Single RF Reference-Plane Calibration / Tap Pad</description>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">RF_PAD</field>
+        <field name="Footprint">fixtures_local:Cal_Pad_RF_1P</field>
+        <field name="Datasheet"/>
+        <field name="Description">Single RF Reference-Plane Calibration / Tap Pad</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>Device.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>Mechanical.kicad_sym</uri>
+    </library>
+    <library logical="fixtures_local">
+      <uri>fixtures_local.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/CAL_50R" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="TP7" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/CAL_THRU" class="Default">
+      <node ref="TP8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="TP9" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="3" name="/DUT_P1" class="Default">
+      <node ref="J1" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="P1_1" pintype="passive"/>
+    </net>
+    <net code="4" name="/DUT_P2" class="Default">
+      <node ref="J2" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="P2_2" pintype="passive"/>
+    </net>
+    <net code="5" name="GND" class="Default">
+      <node ref="H1" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H4" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="J1" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="6" name="unconnected-(TP5-Pad1)" class="Default">
+      <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

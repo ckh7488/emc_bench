@@ -1,0 +1,465 @@
+{
+  "board": {
+    "path": "RX_M4/RX_M4.kicad_pcb",
+    "name": "RX_M4",
+    "sha256": "fa84cb35abc816589c6c6f327542ea37b556848eafd9a3c95dd69fd9e7b370b0",
+    "generator_version": "10.0",
+    "outline_bbox_mm": [
+      0.0,
+      0.0,
+      38.0,
+      38.0
+    ],
+    "width_mm": 38.0,
+    "height_mm": 38.0,
+    "area_mm2": 1444.0,
+    "board_stackup": {
+      "board_thickness_mm": 1.6
+    }
+  },
+  "parameters": {
+    "h_sub_mm": 1.5,
+    "t_cu_mm": 0.035,
+    "eps_r": 4.2,
+    "plate_mm": 10.0,
+    "plate_ref_mm": 15.0,
+    "coplanar_max_gap_mm": 3.0,
+    "rho_cu_ohm_m": 1.72e-08
+  },
+  "summary": {
+    "total_named_nets": 8,
+    "gnd_nets": [
+      "GND"
+    ],
+    "non_gnd_net_count": 7,
+    "nets_over_10mm_count": 3,
+    "nets_over_10mm": [
+      "/IN_SMA",
+      "/RF_CLAMP",
+      "/RF_OUT"
+    ],
+    "gnd_pour_area_mm2": {
+      "F.Cu": 1290.76,
+      "B.Cu": 1391.28
+    },
+    "footprint_count": 15,
+    "segment_count": 21,
+    "arc_count": 0,
+    "via_count": 64
+  },
+  "nets": {
+    "/IN_SMA": {
+      "pads": [
+        "C1.1",
+        "C3.1",
+        "J1.1",
+        "R1.1"
+      ],
+      "pad_count": 4,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 15.4307,
+        "B.Cu": 0.0,
+        "total": 15.4307
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 1.3959,
+        "C_same_pF": 0.43348,
+        "C_plate10_pF": 0.0161,
+        "C_plate15_pF": 0.01606,
+        "C_plate_used_pF": 0.0161,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 1.84548
+      },
+      "trace": {
+        "total_length_mm": 15.1548,
+        "mean_width_mm": 0.3513,
+        "min_width_mm": 0.29,
+        "over_gnd_frac": 1.0,
+        "via_count": 0,
+        "total_L_nH": 10.4233,
+        "total_R_dc_ohm": 0.0222,
+        "over_10mm": true,
+        "branches": [
+          {
+            "from_pad": "C1.1",
+            "to_pad": "C3.1",
+            "length_mm": 2.9,
+            "mean_width_mm": 0.52,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 1.776,
+            "R_dc_ohm": 0.00274,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C1.1",
+            "to_pad": "R1.1",
+            "length_mm": 5.2298,
+            "mean_width_mm": 0.34,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 3.6057,
+            "R_dc_ohm": 0.00756,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C1.1",
+            "to_pad": "J1.1",
+            "length_mm": 8.475,
+            "mean_width_mm": 0.3294,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 5.9296,
+            "R_dc_ohm": 0.01327,
+            "over_10mm": false
+          }
+        ]
+      }
+    },
+    "/RF_CLAMP": {
+      "pads": [
+        "C1.2",
+        "C2.1",
+        "C3.2",
+        "C4.1",
+        "D1.3",
+        "D2.3",
+        "D3.1"
+      ],
+      "pad_count": 7,
+      "segment_count": 10,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 16.3882,
+        "B.Cu": 0.0,
+        "total": 16.3882
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 1.87162,
+        "C_same_pF": 0.55189,
+        "C_plate10_pF": 0.0,
+        "C_plate15_pF": 0.0,
+        "C_plate_used_pF": 0.0,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 2.42351
+      },
+      "trace": {
+        "total_length_mm": 26.1575,
+        "mean_width_mm": 0.3664,
+        "min_width_mm": 0.29,
+        "over_gnd_frac": 1.0,
+        "via_count": 0,
+        "total_L_nH": 17.8282,
+        "total_R_dc_ohm": 0.03736,
+        "over_10mm": true,
+        "branches": [
+          {
+            "from_pad": "C1.2",
+            "to_pad": "C3.2",
+            "length_mm": 2.9,
+            "mean_width_mm": 0.52,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 1.776,
+            "R_dc_ohm": 0.00274,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C2.1",
+            "to_pad": "C4.1",
+            "length_mm": 2.9,
+            "mean_width_mm": 0.52,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 1.776,
+            "R_dc_ohm": 0.00274,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "D1.3",
+            "to_pad": "D2.3",
+            "length_mm": 2.925,
+            "mean_width_mm": 0.46,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 1.857,
+            "R_dc_ohm": 0.00312,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C1.2",
+            "to_pad": "D3.1",
+            "length_mm": 6.9575,
+            "mean_width_mm": 0.3619,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 4.749,
+            "R_dc_ohm": 0.00992,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "D1.3",
+            "to_pad": "D3.1",
+            "length_mm": 9.245,
+            "mean_width_mm": 0.3349,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 6.4221,
+            "R_dc_ohm": 0.01397,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C2.1",
+            "to_pad": "D1.3",
+            "length_mm": 9.4375,
+            "mean_width_mm": 0.3517,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 6.4993,
+            "R_dc_ohm": 0.01399,
+            "over_10mm": false
+          }
+        ]
+      }
+    },
+    "/RF_OUT": {
+      "pads": [
+        "C2.2",
+        "C4.2",
+        "J2.1",
+        "R2.1"
+      ],
+      "pad_count": 4,
+      "segment_count": 5,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 15.4307,
+        "B.Cu": 0.0,
+        "total": 15.4307
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 1.3959,
+        "C_same_pF": 0.43404,
+        "C_plate10_pF": 0.0161,
+        "C_plate15_pF": 0.01606,
+        "C_plate_used_pF": 0.0161,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 1.84604
+      },
+      "trace": {
+        "total_length_mm": 15.1548,
+        "mean_width_mm": 0.3513,
+        "min_width_mm": 0.29,
+        "over_gnd_frac": 1.0,
+        "via_count": 0,
+        "total_L_nH": 10.4233,
+        "total_R_dc_ohm": 0.0222,
+        "over_10mm": true,
+        "branches": [
+          {
+            "from_pad": "C2.2",
+            "to_pad": "C4.2",
+            "length_mm": 2.9,
+            "mean_width_mm": 0.52,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 1.776,
+            "R_dc_ohm": 0.00274,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C2.2",
+            "to_pad": "R2.1",
+            "length_mm": 5.2298,
+            "mean_width_mm": 0.34,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 3.6057,
+            "R_dc_ohm": 0.00756,
+            "over_10mm": false
+          },
+          {
+            "from_pad": "C2.2",
+            "to_pad": "J2.1",
+            "length_mm": 8.475,
+            "mean_width_mm": 0.3294,
+            "over_gnd_frac": 1.0,
+            "via_count": 0,
+            "L_nH": 5.9296,
+            "R_dc_ohm": 0.01327,
+            "over_10mm": false
+          }
+        ]
+      }
+    },
+    "unconnected-(D3-I{slash}O-Pad6)": {
+      "pads": [
+        "D3.6"
+      ],
+      "pad_count": 1,
+      "segment_count": 0,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 0.7756,
+        "B.Cu": 0.0,
+        "total": 0.7756
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 0.09578,
+        "C_same_pF": 0.03021,
+        "C_plate10_pF": 0.0,
+        "C_plate15_pF": 0.0,
+        "C_plate_used_pF": 0.0,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 0.12599
+      },
+      "trace": {
+        "total_length_mm": 0.0,
+        "mean_width_mm": 0.0,
+        "min_width_mm": 0.0,
+        "over_gnd_frac": 0.0,
+        "via_count": 0,
+        "total_L_nH": 0.0,
+        "total_R_dc_ohm": 0.0,
+        "over_10mm": false,
+        "branches": []
+      }
+    },
+    "unconnected-(D3-NC-Pad3)": {
+      "pads": [
+        "D3.3"
+      ],
+      "pad_count": 1,
+      "segment_count": 0,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 0.7756,
+        "B.Cu": 0.0,
+        "total": 0.7756
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 0.09578,
+        "C_same_pF": 0.04368,
+        "C_plate10_pF": 0.0,
+        "C_plate15_pF": 0.0,
+        "C_plate_used_pF": 0.0,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 0.13946
+      },
+      "trace": {
+        "total_length_mm": 0.0,
+        "mean_width_mm": 0.0,
+        "min_width_mm": 0.0,
+        "over_gnd_frac": 0.0,
+        "via_count": 0,
+        "total_L_nH": 0.0,
+        "total_R_dc_ohm": 0.0,
+        "over_10mm": false,
+        "branches": []
+      }
+    },
+    "unconnected-(D3-NC-Pad4)": {
+      "pads": [
+        "D3.4"
+      ],
+      "pad_count": 1,
+      "segment_count": 0,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 0.7756,
+        "B.Cu": 0.0,
+        "total": 0.7756
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 0.09578,
+        "C_same_pF": 0.03021,
+        "C_plate10_pF": 0.0,
+        "C_plate15_pF": 0.0,
+        "C_plate_used_pF": 0.0,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 0.12599
+      },
+      "trace": {
+        "total_length_mm": 0.0,
+        "mean_width_mm": 0.0,
+        "min_width_mm": 0.0,
+        "over_gnd_frac": 0.0,
+        "via_count": 0,
+        "total_L_nH": 0.0,
+        "total_R_dc_ohm": 0.0,
+        "over_10mm": false,
+        "branches": []
+      }
+    },
+    "unconnected-(D3-VP-Pad5)": {
+      "pads": [
+        "D3.5"
+      ],
+      "pad_count": 1,
+      "segment_count": 0,
+      "via_count": 0,
+      "layers": [
+        "F.Cu"
+      ],
+      "copper_area_mm2": {
+        "F.Cu": 0.7756,
+        "B.Cu": 0.0,
+        "total": 0.7756
+      },
+      "min_same_layer_gnd_gap_mm": 0.3005,
+      "min_xy_gnd_gap_mm": 0.0,
+      "capacitance": {
+        "C_opp_pF": 0.09578,
+        "C_same_pF": 0.01872,
+        "C_plate10_pF": 0.0,
+        "C_plate15_pF": 0.0,
+        "C_plate_used_pF": 0.0,
+        "C_via_tht_pF": 0.0,
+        "C_total_pF": 0.1145
+      },
+      "trace": {
+        "total_length_mm": 0.0,
+        "mean_width_mm": 0.0,
+        "min_width_mm": 0.0,
+        "over_gnd_frac": 0.0,
+        "via_count": 0,
+        "total_L_nH": 0.0,
+        "total_R_dc_ohm": 0.0,
+        "over_10mm": false,
+        "branches": []
+      }
+    }
+  }
+}

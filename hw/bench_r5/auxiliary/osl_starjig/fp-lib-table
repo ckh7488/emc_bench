@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "fixtures_local")(type "KiCad")(uri "${KIPRJMOD}/../fixtures_local.pretty")(options "")(descr "H3 Panel 2 Passive Fixtures Local Footprints"))
+)

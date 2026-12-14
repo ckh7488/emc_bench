@@ -1,0 +1,29 @@
+﻿maker,mpn,method,qty_2P,qty_4P,refs_2P,refs_4P,source,note
+Amphenol,RJE591885401,HAND,2,2,J1 J5,J1 J5,https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/rje591885xx1.pdf,
+Cinch,142-0701-851,HAND,1,1,J10,J10,https://www.cinch.com/media/drawings/products/rf-microwave/connectors/dr-ccs-john-142-0701-851.pdf,1.6 mm 기판 실물 끼움 확인
+JST,B2B-PH-K-S(LF)(SN),HAND,1,1,J20,J20,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf,
+NKK,MN32SS1G03,HAND,1,1,SW1,SW1,https://www.nkkswitches.com/wp-content/themes/impress-blank/search/inc/part.php?part_no=MN32SS1G03,기존 M2032SS1G03 대체
+VAC,T60004-L2030-W676,HAND,4,4,T1 T3 T2,T1 T3 T2,https://vacuumschmelze.com/03_Documents/Datasheets%20-%20Drawings/Cores/L2030-W676.pdf,"코어 단품 수량. T1 적층 2개, T2와 T3 각 1개. 맞춤 권선과 고정재는 별도"
+Coilcraft,1206CS-101XGRC,SMT,1,0,L51,,https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-(3216)/1206cs/1206cs-101/,
+Coilcraft,1206CS-121XGRC,SMT,0,1,,L51,https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-(3216)/1206cs/1206cs-121/,
+KEMET,C1206C103J1GACTU,SMT,4,8,C31 C32 C33 C36,C31 C32 C33 C36 C34 C35 C37 C38,https://www.digikey.kr/en/products/detail/kemet/C1206C103J1GACTU/2215030,
+KEMET,C1206C220F5GACTU,SMT,1,0,C52,,https://www.digikey.in/en/products/detail/kemet/C1206C220F5GACTU/18136287,
+KEMET,C1206C223J1GACTU,SMT,4,8,C11 C12 C13 C16,C11 C12 C13 C16 C14 C15 C17 C18,https://www.digikey.kr/ko/products/detail/kemet/C1206C223J1GACTU/5267609,
+KEMET,C1206C270F5GACTU,SMT,0,1,,C52,https://www.digikey.com/en/products/detail/kemet/C1206C270F5GACTU/3522857,
+KEMET,C1206C390F5GACTU,SMT,0,1,,C51,https://www.digikey.com/en/products/detail/kemet/C1206C390F5GACTU/2215794,
+KEMET,C1206C430F5GACTU,SMT,1,0,C51,,https://www.ariat-tech.nl/datasheet/2b/C1206C430F5GACTU.pdf#page=1,KEMET 부품 명세 재게시본. 구매처 공급 가능 여부 별도 확인
+Lite-On,LTST-C150KGKT,SMT,3,3,D81 D82 D83,D81 D82 D83,https://www.digikey.kr/ko/products/detail/liteon/LTST-C150KGKT/365085,
+Murata,GRM31C5C2A104JA01L,SMT,1,1,C54,C54,https://www.digikey.com/en/products/detail/murata-electronics/GRM31C5C2A104JA01L/7363059,
+Vishay,SS14-E3/61T,SMT,1,1,D80,D80,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SS14-E3-61T/1091668,
+Würth Elektronik,744272222,SMT,2,4,L1 L2,L1 L2 L3 L4,https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf,
+YAGEO,RT1206BRD07100RL,SMT,1,1,R54,R54,https://www.digikey.com/en/products/detail/yageo/RT1206BRD07100RL/5139452,
+YAGEO,RT1206BRD071KL,SMT,3,3,R81 R82 R83,R81 R82 R83,https://www.digikey.kr/ko/products/detail/yageo/RT1206BRD071KL/1079620,
+YAGEO,RT1206BRD07220RL,SMT,4,0,R11 R12 R13 R16,,https://www.digikey.com/en/products/detail/yageo/RT1206BRD07220RL/6617202,
+YAGEO,RT1206BRD07240RL,SMT,4,0,R31 R32 R33 R36,,https://www.digikey.kr/ko/products/detail/yageo/RT1206BRD07240RL/1079659,
+YAGEO,RT1206BRD07390RL,SMT,0,8,,R11 R12 R13 R16 R14 R15 R17 R18,https://www.digikey.com/en/products/detail/yageo/RT1206BRD07390RL/1079779,
+YAGEO,RT1206BRD07430RL,SMT,0,8,,R31 R32 R33 R36 R34 R35 R37 R38,https://www.digikey.com/en/products/detail/yageo/RT1206BRD07430RL/1079815,
+YAGEO,RT1206BRD0747R5L,SMT,1,0,R51,,https://www.digikey.com/en/products/detail/yageo/RT1206BRD0747R5L/6617235,
+YAGEO,RT1206BRD0749R9L,SMT,1,1,R52,R52,https://www.digikey.com/en/products/detail/yageo/RT1206BRD0749R9L/1079849,
+YAGEO,RT1206BRD0753R6L,SMT,0,1,,R51,https://www.digikey.com.au/en/products/detail/yageo/RT1206BRD0753R6L/1079877,
+Coilcraft,1206CS-151XGRC,TRIM_ONLY,0,0,,,https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-(3216)/1206cs/1206cs-151/,4쌍 DATA 저임피던스 실측 시 L51 150 nH ±2% 시험 후보
+YAGEO,RT1206BRD07102RL,TRIM_ONLY,0,0,,,https://www.arrow.com/en/products/rt1206brd07102rl/yageo.html,실드 저임피던스 실측 시 R54 102 Ω ±0.1% 시험 후보
