@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 이더넷 ISN · M9의 위상과 손납땜 위치</title>
+<style>
+:root{--ink:#132f3b;--green:#006f64;--light:#e5f4ed;--red:#aa451c;--edge:#d7e3e4;--soft:#526b75;--back:#f1f5f5}
+*{box-sizing:border-box}body{font:16px/1.53 'Pretendard','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;background:var(--back);margin:0;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:#11313a;color:white}.wrap,main{max-width:1130px;margin:auto;padding:0 24px}header .wrap,footer,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding-block:14px}header b{letter-spacing:.025em}header small{color:#ffdbb1}.tag,.step{font-size:13px;letter-spacing:.06em;font-weight:700;color:var(--green)}
+button{color:inherit;font:inherit;font-weight:650;font-size:14px;cursor:pointer;padding:9px 14px;border:1px solid #c7d8db;border-radius:10px;background:white;transition:background .12s}button:hover{background:#e9f3ef}button.on,#next{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:auto}button:focus-visible,input:focus-visible{outline:3px solid #e19739;outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 26px}.tabs button{background:transparent;color:var(--soft);border:none;border-bottom:3px solid var(--edge);border-radius:0}.tabs button.on{border-color:var(--green);color:var(--green)}.tabs button:hover{background:white}.tabs span{margin-right:6px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3.3vw,36px);letter-spacing:-.048em;line-height:1.32;margin:6px 0 8px}h2{font-size:19px;letter-spacing:-.025em;line-height:1.4}
+.sub,small,.muted{color:var(--soft)}small,.note{font-size:13px;line-height:1.62}.box{border:1px solid var(--edge);border-radius:18px;padding:22px 24px;background:white;min-width:0}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin:21px 0 14px}
+.grid.equal{grid-template-columns:1fr 1fr}.controls{display:flex;gap:5px;flex-wrap:wrap}.controls button{font-size:13px;padding:6px 11px}.minor{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px 0 12px}.label{color:var(--soft);font-size:14px;font-weight:650}
+.reading{font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.045em;font-weight:760;color:var(--green)}.reading.red,.red{color:var(--red)}
+.call{padding:14px 16px;border-radius:12px;background:var(--light);color:#155740;font-size:15px;line-height:1.65}.warn{background:#fff2e5;color:#843b16}aside .call{margin-top:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:16px 0}.stat{background:#f4f7f7;border-radius:12px;padding:13px}.stat b{display:block;font-size:22px;letter-spacing:-.04em;margin-top:3px}.stat small{display:block}
+.track{background:#edf2f4;height:25px;border-radius:4px;position:relative;margin:6px 0 4px}.track:before{content:'';position:absolute;inset:0 0 0 80%;background:#ffede2;border-left:2px dashed #c35519}.fill{position:absolute;left:0;top:5px;height:15px;border-radius:3px;background:#6f8394}.fill.new{background:var(--green)}.bar{margin:19px 0}.bar strong{font-size:22px}.fill.fail{background:#c95d32}
+svg{max-width:100%;height:auto;display:block;width:100%;font-family:inherit}svg text{font-weight:600}figure{margin:14px 0 0}.board{background:#f3f6f5;border-radius:12px;padding:6px}.board svg{max-height:310px}.center{text-align:center}b,strong{font-weight:720}.desc{margin-top:11px;color:var(--soft);font-size:14px}
+footer{margin:22px 0 12px}footer button{min-width:108px}#count{font-size:14px;font-weight:700}.foot{padding:4px 0 24px;font-size:12px;color:var(--soft)}details{margin-top:12px}summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--green)}details p{margin-top:8px;font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}th,td{padding:10px 7px;text-align:right;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--soft)}td{font-weight:650}.marker{font-weight:700;color:var(--green)}.key{display:flex;gap:15px;font-size:13px;justify-content:center;margin-top:8px}.key span:before{display:inline-block;width:17px;height:3px;vertical-align:middle;content:'';background:#8696a6;margin-right:6px}.key span:last-child:before{background:var(--green)}
+input{width:100%;accent-color:var(--green)}.tight{margin:10px 0}#graph{cursor:crosshair;touch-action:pan-y}.num{font-size:34px;letter-spacing:-.04em;color:var(--green)}
+@media(max-width:800px){.grid,.grid.equal{grid-template-columns:1fr}.wrap,main{padding:0 14px}.tabs{gap:2px;margin:9px 0 20px}.tabs span{display:none}.tabs button{font-size:13px;padding:9px 0}.box{padding:16px;border-radius:14px}.sub{font-size:15px}.grid{margin-top:16px;gap:10px}header .wrap{padding-block:11px}header small{font-size:12px}header b{font-size:14px}header .wrap{gap:4px}.stat{padding:10px}.stat b{font-size:20px}.row{gap:7px}footer{background:var(--back);padding:10px 0;position:sticky;bottom:0;margin:9px 0;z-index:3}.board svg{max-height:290px}footer button{min-width:85px}th,td{font-size:12px;padding:8px 3px}.minor{gap:6px}.controls button{padding:6px 8px}.reading{font-size:29px}.board svg{max-height:none}footer{position:static}#graph text{font-size:18px}}
+@media print{body{background:white}.tabs,footer,.controls,.foot{display:none}.box{break-inside:avoid}}
+</style></head>
+<body><header><div class="wrap"><b>02 이더넷 ISN　/　M9</b><small>설계 검토용　·　실측 전</small></div></header>
+<main><nav class="tabs" id="tabs" aria-label="단계"></nav><div id="page"></div>
+<footer><button id="prev">← 이전</button><span id="count" aria-live="polite"></span><button id="next">다음 →</button></footer>
+<div class="foot">EMC BENCH　·　2026.12.14　·　KiCad 배선 기반 등가회로 계산　·　모든 수치는 예측값</div></main>
+<script>
+const D=@@DATA@@;
+const el=id=>document.getElementById(id),f=(x,n=2)=>Number(x).toFixed(n).replace('-','−');
+function dipNote(){
+ const j=s.mode==='D4'?740:738;
+ const m=D.curves[s.mode+s.model+'0'][j][2],n=D.curves[s.mode+s.model+'1'][j][2];
+ return `${s.mode[1]}쌍에서 ${f((j+3)/20)} MHz의 분배 손실은 M8 ${f(m)} dB, M9 ${f(n)} dB야. ${f(n-m)} dB 차이라 수신 전압이 이전의 약 ${f(100*Math.pow(10,(m-n)/20),0)}%로 작아져.`
+}
+const labels=['위상','조정 위치','저주파','대역 한계','판단'];
+const s={p:0,mode:'D4',model:'S4P',setup:'RJ_1pF',lf:'open',load:'RC',pick:0,ix:2,band:1,hz:37.15,gap:0};
+const opt=(id,list)=>'<div class="controls">'+list.map(([a,b])=>`<button aria-pressed="${s[id]===a}" class="${s[id]===a?'on':''}" onclick='set("${id}",${JSON.stringify(a)})'>${b}</button>`).join('')+'</div>';
+const pair=()=>opt('mode',[['D4','4쌍'],['D2','2쌍']]),model=()=>opt('model',[['S4P','제조사 4포트'],['rev22a','등가회로']]);
+const stat=(a,b)=>`<div class="stat"><small>${a}</small><b>${b}</b></div>`;
+function set(k,v){s[k]=v;if(k==='band'){s.ix=v?2:0;s.hz=v?(s.mode==='D4'?37.15:37.05):30}
+ if(k==='mode'&&s.band)s.hz=v==='D4'?37.15:37.05;show()}
+function go(p){s.p=(p+5)%5;show();window.scrollTo(0,0)}
+function head(a,b){return `<div class="step">0${s.p+1}　/　05</div><h1>${a}</h1><p class="sub">${b}</p>`}
+function bar(title,degrees,now){let bad=Math.abs(degrees)>20;return `<div class="bar"><div class="row"><b>${title}</b><strong class="${bad?'red':now?'marker':''}">${f(degrees)}°</strong></div><div class="track"><div class="fill ${now?'new':''} ${bad?'fail':''}" style="width:${Math.abs(degrees)*4}%"></div></div></div>`}
+function overview(){
+ const key=s.mode+s.model+s.setup,a=D.old[key],b=D.new[key],delta=Math.abs(a[0])-Math.abs(b[0]);
+ return head('30 MHz에서 위상이 얼마나 달라졌나','센서가 보는 공통모드 임피던스의 각도야. 저항처럼 보일수록 0°에 가까워져.')+`
+ <div class="grid"><div class="box"><div class="row"><h2>30 MHz · 데이터 측정</h2>${pair()}</div>
+ <div class="minor">${opt('setup',[['RJ_1pF','기생용량 크게'],['RJ','기본값']])}${model()}</div>
+ ${bar('M8　이전 기판',a[0],false)}${bar('M9　이번 기판',b[0],true)}
+ <svg viewBox="0 0 500 34"><text x="0" y="14" fill="#536d78" font-size="13">0°</text><text x="400" y="14" fill="#ab4818" font-size="13" text-anchor="middle">20° 한계</text><text x="500" y="14" fill="#536d78" font-size="13" text-anchor="end">25°</text></svg>
+ <small>막대 길이는 각도의 절댓값이야. 25 Ω 기준 종단과 50 Ω 측정 부하를 썼고, 금속판과 부품 편차는 마지막 화면에서 함께 봐.</small></div>
+ <aside class="box"><div class="label">0°까지의 거리</div><div class="reading tight">${f(Math.abs(delta))}° ${delta>0?'감소':'증가'}</div>
+ <div class="stats">${stat('M9 입력 크기',f(b[1],1)+' Ω')}${stat('M9 분배 손실',f(b[2])+' dB')}</div>
+ <div class="call">기준은 130~170 Ω, 위상 ±20°, 분배 손실 8.5~10.5 dB야. 한 항목을 고칠 때 나머지 두 개도 같이 확인해야 해.</div>
+ <details><summary>두 모델이 왜 다르지?</summary><p>동일한 2.2 mH 초크에 대해 제조사가 제공한 4포트 데이터와 LTspice 등가회로를 각각 사용했어. 서로 다른 예측의 평균으로 판정하지 않았어. 두 모델의 차이와 실물 편차는 별개야.</p></details>
+ </aside></div><div class="call warn">기생용량은 커넥터 핀과 열린 스위치에 남는 작은 용량이야. 기본은 0.5 / 0.3 pF, 큰 조건은 1.0 / 0.7 pF를 가정했어. 완성품 실측값은 아직 없어.</div>`
+}
+function board(lf){
+ let svg='<svg viewBox="0 0 510 325" aria-label="센서 잭을 위로 둔 기판 뒷면 조립도" role="img"><rect x="53" y="10" width="406" height="310.8" rx="8" fill="#124a4b"/>';
+ const X=x=>53+(170-x)*2.8,Y=y=>10+(y-38)*2.8;
+ function box(x,y,w,h,c,r=1,stroke='none'){svg+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="${c}" stroke="${stroke}" rx="${r}"/>`}
+ function label(x,y,t,color='#fff',size=16){svg+=`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle">${t}</text>`}
+ const targets=lf?['R72','R71']:['C12','C14','L29','R62'];
+ for(const [name,[[x,y],side,pads]] of Object.entries(D.board)){
+ let focus=targets.includes(name),led=name==='R71'||name==='R72';
+ if(name.startsWith('H')){svg+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6" stroke="#99b7ab" stroke-width="3" fill="#f3f6f5"/>`;continue}
+ for(let [a,b,w,h] of pads)box(X(a),Y(b),2.8*w,2.8*h,focus?'#ffd571':side==='B'?'#ccd7cf':'#789f96',.65);
+ if(side==='B'&&(!led||s.lf==='linked')){
+ let v=Math.abs(pads[0][1]-pads[1][1])>1;
+ box(X(x),Y(y),v?4.2:7,v?7:4.2,focus?'#ffe193':name[0]==='C'?'#caa475':'#132c39',.3)}
+ }
+ box(X(98),Y(46),129,25,'#0e3738',5);label(X(98),Y(46)+5,'센서 잭 J1');
+ box(X(98),Y(141),162,25,'#0e3738',5);label(X(98),Y(141)+5,'통신 상대 잭 J5');
+ label(88,160,'측정', '#d6ede4',14);label(88,176,'J10','#d6ede4',13);
+ const places=lf?[[126,278],[384,278]]:[[370,126],[144,126],[144,201],[370,201]];
+ targets.forEach((k,i)=>{let [[x,y]]=D.board[k],[l,t]=places[i],a=X(x),b=Y(y),dx=a>l?1:-1;
+ svg+=`<path d="M${a} ${b} L${a+10*dx*-1} ${t} H${l}" stroke="#ffda78" stroke-width="1.6" fill="none"/><circle cx="${a}" cy="${b}" r="8.4" stroke="#ffdd6f" stroke-width="1.7" fill="none"/>`;
+ box(l,t,lf?97:70,28,'#ffe5a1',6);label(l,t+6,k+(lf?(s.lf==='linked'?' 0 Ω':' 비움'):''),'#442f0c',16)});
+ return svg+'</svg>'
+}
+function parts(){
+ const picks=[[2.2,6.8],[3.3,6.8],[4.7,6.8],[2.2,8.2],[2.2,10],[2.2,12]], [c,r]=picks[s.pick], z=D.changes[s.mode+s.model+'_'+c+'_'+r];
+ return head('손볼 곳을 기판 뒷면에 모았어','센서 잭을 위로 둔 채 기판을 책장처럼 뒤집어 봐. 측정 단자가 왼쪽에 보이면 맞아.')+`
+ <div class="grid equal"><div class="box"><div class="row"><h2>뒷면 · 데이터 위상 보정</h2><span class="tag">KiCad 패드 위치</span></div><figure class="board">${board(false)}</figure>
+ <div class="desc">위상 조정용 커패시터 <b>C12</b>는 신호가 합쳐지는 곳에 붙어 있어. 옆의 <b>C14 22 pF → L29 820 nH → R62 6.8 Ω</b>은 접지까지 한 줄로 이어져. R62가 공진을 줄여 줘.</div>
+ </div><aside class="box"><h2>한 부품만 바꿔 보면</h2><div class="minor">${pair()}${model()}</div>
+ ${opt('pick',picks.map(([c,r],i)=>[i,i===0?'초도값':i<3?'C12 · '+c+' pF':'R62 · '+r+' Ω']))}
+ <div class="minor"><b>C12　${c} pF</b><b>R62　${r} Ω</b></div>
+ <div class="stats">${stat('최대 위상 크기',f(z[0])+'°')}${stat('최소 임피던스',f(z[1])+' Ω')}${stat('최대 분배 손실',f(z[2])+' dB')}${stat('금속판 제외 30 MHz',f(z[3])+'°')}</div>
+ <small>불리한 예시로 기생용량이 크고 금속판은 5 mm까지 접근하며 저주파 보정을 켠 조건이야. 상대편은 다음 단계의 RC 가정이야. 부품은 표시값 그대로 계산했어.</small></aside></div>
+ <div class="call">초도값은 업체 실장 기준이야. 조정할 때 쓰는 C12와 R62는 둘 다 1206이야. 1008 코일 L29와 1206 커패시터 C14는 우선 그대로 둬. 두 데이터 모드가 공유하니 바꾼 뒤에는 양쪽을 다시 확인해.</div>`
+}
+
+function lf(){
+ const a=D.low[s.mode+s.model+s.lf+s.load],b=D.low[s.mode+s.model+(s.lf==='open'?'linked':'open')+s.load],on=s.lf==='linked';
+ return head('150 kHz에서 입력이 낮을 때만 두 자리를 연결해','통신 상대에 따라 센서 쪽에서 보이는 임피던스가 달라져. 같은 기판에서 두 저항을 넣기 전후를 비교해 봐.')+`
+ <div class="grid equal"><div class="box"><div class="row"><h2>뒷면 · 저주파 연결 저항</h2><span class="tag">각 1206 · 0 Ω</span></div>
+ <figure class="board">${board(true)}</figure><p class="desc">통신 상대 쪽 8가닥에 각각 1.8 kΩ 저항과 10 nF 커패시터를 직렬로 달았어. 4가닥씩 묶인 귀환점 두 곳을 R71과 R72로 접지해.</p></div>
+ <aside class="box"><div class="row">${pair()}${model()}</div>
+ <div class="minor">${opt('load',[['RC','상대편 RC 예시'],['25','25 Ω 기준']])}</div>${opt('lf',[['open','둘 다 비움 · 초도'],['linked','둘 다 연결']])}
+ <div class="minor"><b>150 kHz 입력</b><span class="reading ${a[0]<130?'red':''}">${f(a[0],1)} Ω</span></div>
+ <div class="stats">${stat((on?'비웠을 때':'연결했을 때')+' 150 kHz',f(b[0],1)+' Ω')}${stat('30 MHz 위상 변화량',f(Math.abs(a[1]-b[1]))+'°')}</div>
+ <div class="call ${a[0]<130?'warn':''}">${a[0]<130?'130 Ω 하한을 벗어나. 위에서 둘 다 연결한 결과도 확인해 봐.':s.load==='25'?'기준 종단에서 목표 안에 들어오면 일단 초도 상태를 유지해.':'이 가정에서는 하한을 넘겨. 실제 상대편과 두 데이터 모드에서 재확인이 필요해.'}</div>
+ <p class="desc">${s.load==='RC'?'75 Ω을 페어 수만큼 병렬로 놓고 1 nF를 직렬로 둔 가정이야. 실제 장치의 종단은 아직 몰라.':'25 Ω은 통신 상대 쪽에 둔 공통모드 시험값이야. 측정 단자에 다는 부하는 50 Ω이야.'}</p></aside></div>
+ <div class="call warn">초도에는 두 자리를 모두 비워 둬. 이때도 저항과 커패시터 8세트는 남아 있어. 하나만 연결하면 각 묶음의 조건이 달라져. 작업은 전원과 케이블을 모두 분리하고 방전 확인 후에 해.</div>`
+}
+function plot(){
+ const a=D.curves[s.mode+s.model+'0'],b=D.curves[s.mode+s.model+'1'],[low,high]=s.band?[30,80]:[.15,30],m=s.ix;
+ const i0=Math.round(low*20)-3,i1=Math.round(high*20)-3,j=Math.round(s.hz*20)-3;
+ const units=['°',' Ω',' dB'],v=[[-20,20],[130,170],[8.5,10.5]][m],q=s.band?[[-100,100],[0,400],[5,35]][m]:[[-25,25],[120,180],[8,11]][m];
+ const x=i=>58+500*(i-i0)/(i1-i0),y=r=>234-212*(r-q[0])/(q[1]-q[0]);
+ let g=`<svg id="graph" aria-label="M8과 M9 주파수별 비교" role="img" viewBox="0 0 580 275"><rect x="58" y="22" width="500" height="212" fill="#f4f7f7"/>`;
+ if(!s.band)g+=`<rect x="58" y="${y(v[1])}" width="500" height="${y(v[0])-y(v[1])}" fill="#d9f1e5"/>`;
+ for(let i=0;i<=4;i++){
+  const z=q[0]+(q[1]-q[0])*i/4;
+  g+=`<path d="M58 ${y(z)}H558" stroke="#c9d8d9" stroke-dasharray="4 4"/><text x="50" y="${y(z)+5}" text-anchor="end" font-size="14" fill="#586f7a">${z}</text>`}
+ for(let z of (s.band?[30,40,50,60,70,80]:[.15,5,10,15,20,25,30]))g+=`<text x="${x(Math.round(z*20)-3)}" y="256" font-size="14" text-anchor="middle" fill="#536d78">${z}</text>`;
+ g+=`<text x="556" text-anchor="end" y="274" font-size="12" fill="#536d78">MHz</text><text x="38" text-anchor="end" y="13" font-size="12" fill="#536d78">${units[m]}</text>`;
+ for(let [arr,col]of [[a,'#8295ab'],[b,'#006f64']]){
+  let path='';for(let i=i0;i<=i1;i++)path+=(i===i0?'M':'L')+x(i).toFixed(2)+','+y(arr[i][m]).toFixed(2);
+  g+=`<path d="${path}" stroke="${col}" fill="none" stroke-linejoin="round" stroke-width="2.7"/>`;
+ }
+ g+=`<path d="M${x(j)} 20V234" stroke="#b95020" stroke-dasharray="4 3"/>`;
+ for(let [arr,col]of [[a,'#8295ab'],[b,'#006f64']])g+=`<circle cx="${x(j)}" cy="${y(arr[j][m])}" r="5" fill="${col}" stroke="white" stroke-width="1.5"/>`;
+ el('chart').innerHTML=g+'</svg>';
+ el('read').innerHTML=stat('M8 · '+f(s.hz)+' MHz',f(a[j][m])+units[m])+stat('M9 · '+f(s.hz)+' MHz',f(b[j][m])+units[m]);
+ document.querySelectorAll('button[onclick*="hz"]').forEach(t=>{let ok=parseFloat(t.textContent)===s.hz;t.classList.toggle('on',ok);t.setAttribute('aria-pressed',ok)});el('range').value=s.hz;el('freq').textContent=f(s.hz)+' MHz';
+ el('graph').onclick=e=>{const z=e.currentTarget.getBoundingClientRect();s.hz=Math.round(20*(low+(high-low)*Math.min(1,Math.max(0,((e.clientX-z.left)/z.width*580-58)/500))))/20;plot()}
+}
+function curves(){return head('37 MHz 근처에서는 신호가 크게 줄어들어','분배 손실이 커질수록 같은 잡음을 넣어도 측정 단자에서 보이는 신호는 작아져.')+`
+ <div class="grid"><div class="box"><div class="row">${pair()}${model()}</div><div class="minor">${opt('band',[[0,'0.15~30 MHz'],[1,'30~80 MHz']])}
+ ${opt('ix',[[0,'위상'],[1,'입력 크기'],[2,'분배 손실']])}</div>
+ <div id="chart"></div><div class="key"><span>M8 이전 기판</span><span>M9 이번 기판</span></div>
+ <div class="minor"><label for="range" class="label">주파수 이동</label><b id="freq"></b></div>
+ <input type="range" id="range" min="${s.band?30:.15}" max="${s.band?80:30}" step=".05" oninput="s.hz=+this.value;plot()">
+ <div class="stats" id="read"></div></div>
+ <aside class="box"><h2>${s.band?'30 MHz 초과는 참고용':'목표 범위는 연한 녹색이야'}</h2>
+ <div class="minor">${opt('hz',(s.band?[s.mode==='D4'?37.15:37.05,44.4,60,80]:[.15,10,20,30]).map(h=>[h,h+' MHz']))}</div>
+ <p class="muted">${s.band?dipNote():'세 항목을 번갈아 눌러 봐. 30 MHz 위상이 개선돼도 다른 주파수의 임피던스와 손실은 같이 좋아진다고 볼 수 없어.'}</p>
+ <div class="call warn">실물에서 잡음이 약하게 보여도 이 주파수에서는 기판 자체가 원인일 수 있어. 잡음이 없다고 판정하거나 이 계산만으로 보정하지 마.</div>
+ <p class="desc">그래프는 기본 RJ45, 저주파 링크 미실장, 25 Ω 기준, 50 Ω 측정 부하, 부품 공칭값이야. 금속판 효과는 제외했어. 가로축은 0.05 MHz 간격이야.</p></aside></div>`}
+function verdict(){
+ let [a,b,c]=D.coverage;
+ return head('초도는 간격부터 확보하자','아래는 기본값, 부품 공차, 커넥터와 스위치 용량을 바꿔 본 결과야. 열마다 가장 불리한 조건은 다를 수 있어.')+`
+ <div class="grid"><article class="box"><div class="row"><h2>150 kHz~30 MHz</h2>${opt('gap',[[0,'금속판 10 mm'],[1,'5 mm 예외']])}</div>
+ <table><thead><tr><th>모드</th><th>입력 크기<br>Ω</th><th>최대 |위상|<br>°</th><th>분배 손실<br>dB</th></tr></thead><tbody>
+ ${[['D4','4쌍'],['D2','2쌍'],['S4','4쌍 실드'],['S2','2쌍 실드']].map(([k,t])=>{let [lo,hi,p,u,v]=D.bounds[k][s.gap];return `<tr><td>${t}</td><td>${f(lo,1)}~${f(hi,1)}</td><td class="${p>20?'red':'marker'}">${f(p)}</td><td>${f(u)}~${f(v)}</td></tr>`}).join('')}
+ </tbody></table><div class="call ${s.gap?'warn':''}">${s.gap?'금속판이 너무 가까우면 4쌍 위상이 한계를 넘어. 보정 부품을 바꾸기 전에 기판과 금속판 사이를 먼저 띄워.':'계산한 범위 안에서는 세 목표를 만족해. 4쌍의 최악 위상 여유는 0.30°라 실물에서도 통과한다고 보장할 수 없어.'}</div>
+ <p class="desc">통신 상대의 25 Ω 기준과, RJ45 저주파 연결 저항 두 개를 넣은 RC 예시를 포함했어. RC 예시에서 두 저항을 비운 경우와 단자대형의 RC 예시는 저주파에서 이탈해서 위 표와 분리했어.</p>
+ <details><summary>계산 조건과 한계</summary><p>부품 조합 99개에 두 제조사 모델과 기판 배선을 적용했어. 금속판과 두께는 이전 기판의 등가 입력 용량 변화로 추정했어. 실제 케이블, 자기 결합, 초크 로트, 접지 상태와 제조 수율은 이 표로 알 수 없어. 실드에 적용한 범위는 내부 설계 목표야.</p></details></article>
+ <aside class="box"><h2>5 mm까지 좁히면 얼마나 고칠 수 있나</h2>
+ <div class="minor"><div><span class="num">${a}</span><br><small>초도 그대로</small></div><div><span class="num">${b}</span><br><small>한 자리 이내</small></div><div><span class="num">${c}</span><br><small>두 자리 이내</small></div></div>
+ <p>기생용량이 큰 조건의 99개 조합별로 맞는 값을 골라 본 누적 개수야. <b>같은 부품값 하나가 모두를 해결하진 않아.</b></p>
+ <div class="call warn">계산에서는 어떤 부품에 오차가 있는지 미리 알아. 실물은 측정해서 찾아야 하니 이 숫자를 성공률로 볼 수 없어.</div>
+ <p class="desc">초도는 기판 아래 금속판과 10 mm 이상 떨어뜨릴 수 있게 준비해. 시제품에서 저주파 종단, 위상과 분배 손실을 먼저 확인하고, 100M·1G 통신과 보호·절연은 따로 검증해.</p>
+ </aside></div>
+ <div class="call">전용 비PoE 환경에서 사용해. 모드 전환은 모든 전원과 케이블을 분리하고 방전을 확인한 다음에 해. 연동 손잡이와 덮개를 체결하고 표시등은 모드 확인에만 써. 보호와 정격 확인 전에는 측정 단자를 50 Ω 시험 부하로 끝내고 실제 PC와 계측기 연결은 보류해.</div>`
+}
+function show(){
+ el('tabs').innerHTML=labels.map((t,i)=>`<button onclick="go(${i})" class="${s.p===i?'on':''}" ${s.p===i?'aria-current="step"':''}><span>0${i+1}</span>${t}</button>`).join('');
+ el('page').innerHTML=[overview,parts,lf,curves,verdict][s.p]();if(s.p===3)plot();
+ el('prev').disabled=s.p===0;el('count').textContent=(s.p+1)+' / 5';el('next').textContent=s.p===4?'처음으로 ↺':'다음 →'
+}
+el('prev').onclick=()=>go(s.p-1);el('next').onclick=()=>go(s.p+1);
+window.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(s.p+1);if(e.key==='ArrowLeft'&&s.p)go(s.p-1)});
+show()
+</script></body></html>

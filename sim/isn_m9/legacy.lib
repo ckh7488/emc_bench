@@ -1,0 +1,22 @@
+.subckt cm_choke_2m2 p_in n_in p_out n_out params: lw={choke_lw}
+* WE-SL5 rev 007.000. The two series RL sections are magnetically coupled.
+* 2.2 mH at 100 kHz +/-40%; fit typical |Zcm| at 2.5, 10 and 100 MHz.
+* Combined common-mode capacitance 3.97883721 pF. Differential leakage is a model range.
+* https://www.we-online.com/components/products/datasheet/744272222.pdf
+R_dcp p_in p_i 0.20
+R_dcn n_in n_i 0.20
+C_d1 p_in n_in 2.50p
+C_d2 p_out n_out 2.50p
+L_ap p_i p_m {0.0444366783*lw}
+L_an n_i n_m {0.0444366783*lw}
+K_a L_ap L_an {1-choke_ld/lw}
+L_bp p_m p_out {0.9555633217*lw}
+L_bn n_m n_out {0.9555633217*lw}
+K_b L_bp L_bn {1-choke_ld/lw}
+R_ap p_i p_m 7599.68026
+R_an n_i n_m 7599.68026
+R_bp p_m p_out 12581.87444
+R_bn n_m n_out 12581.87444
+C_wp p_in p_out 1.989418605p
+C_wn n_in n_out 1.989418605p
+.ends cm_choke_2m2
