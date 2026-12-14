@@ -112,7 +112,10 @@ def check_guide(p,w):
             save(p,w,'guide-'+key)
     assert p.locator('#sheet-cable .dfig td').all_text_contents()==[
         'J2 / J6','6','3','2','1','4쌍만 추가J3 / J7','8','7','5','4']
-    assert '8핀은 모두 J6 중심과 직결' in p.locator('#sheet-osl').inner_text()
+    fixture = p.locator('#sheet-osl').inner_text()
+    assert all(x in fixture for x in ('8핀은 모두 J6 중심과 직결','J8·9·10을 모두 뺀다','J1.1에 센서 +','지그와 VNA를 분리'))
+    power = p.locator('#sheet-lisn').inner_text()
+    assert '71.9 V' not in power and all(x in power for x in ('90→10%', '최대 전류', '직결', '모의 부하'))
     assert 'JP16 1–2' in p.locator('#sheet-switch').inner_text()
     assert p.locator('#desk .dform textarea').count()==12
     first=p.locator('#desk textarea').first
@@ -345,10 +348,29 @@ def test(browser,w):
             assert '고정 적색' in p.locator('#ports').text_content()
     p.close()
 
+def check_lisn_comparison(browser,w):
+    p=browser.new_page(offline=True,viewport={"width":w,"height":900})
+    errors=[]
+    p.on("pageerror",lambda e: errors.append(str(e)))
+    p.goto((D.parent/'hw/bench_r5/lisn/comparison/compare.html').as_uri())
+    assert '24.349' in p.locator('#finding').inner_text()
+    for i in range(5):
+        p.locator('button').nth(i).click()
+        fit(p,w)
+        if i==1:
+            assert '71.720' in p.locator('#finding').inner_text()
+            p.select_option('#l','5')
+            assert '42.895' in p.locator('#finding').inner_text()
+            p.select_option('#v','60')
+            assert '79.076' in p.locator('#finding').inner_text()
+    assert not errors,errors
+    p.close()
+
 def run_viewport(w):
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=BIN,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
         try:
+            check_lisn_comparison(b,w)
             test(b,w)
         finally:
             b.close()

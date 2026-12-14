@@ -8,7 +8,7 @@
 
 | 대상 | 가견적 기준 수신 경로 | 확인할 점 |
 |---|---|---|
-| 전원선 | 01 LISN M2.4 J5 → 05A | C14·15 각 5.6 pF. 전원 변동은 시험 부하에서 확인한다. |
+| 전원선 | 01 LISN M2.4 J5 → 05A | C14·15 각 5.6 pF. [상용기 비교](hw/bench_r5/lisn/comparison/README.md) · [센서 직결 기준 측정](hw/bench_r5/lisn/comparison/SENSOR.md) |
 | 이더넷 | 02 ISN R1.2 2쌍 또는 4쌍 J10 → 05B | 비PoE 전용. 0.15~30 MHz 필수, 30 MHz 초과~80 MHz 참고 |
 | 근접장 | 12~15 R3 중 하나 → 16 R5.4 J2 → J3 → 05A | 기동 시 우회. 30 MHz~1 GHz에서 위치와 변화량을 비교한다. |
 

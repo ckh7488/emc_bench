@@ -15,7 +15,7 @@ J1 → C1·3 병렬 → D1·2와 D3 → C2·4 병렬 → R3·4·5 → J2 순이�
 | 12 dB | 84.5 / 93.1 | −5.61 | 0.387 / 0.259 |
 | 16 dB | 68.1 / 154 | −9.69 | 0.242 / 0.161 |
 
-[지속파 계산](../lisn/M24/results/pads.csv)은 10 MHz에서 가용 +20 dBm인 50 Ω 신호원을 05에 넣었다. [과도 계산](../lisn/M24/results/pad_pulses.csv)은 24 V, 2.5 A → 0 A, 1 µs, DUT 0.1 µF, ESR 0.05 Ω, +선, 5 ns 동축과 J5 D13을 포함했다. 표의 05B는 동일 조립이라는 뜻이다. 02에 01의 전원 펄스를 가정하지 않는다.
+[지속파 계산](../lisn/M24/results/pads.csv)은 10 MHz에서 가용 +20 dBm인 50 Ω 신호원을 05에 넣었다. [과도 계산](../lisn/M24/results/pad_pulses.csv)은 24 V, 2.5 A → 0 A, 1 µs, DUT 0.1 µF, ESR 0.05 Ω, +선, 5 ns 동축과 J5 D13을 포함했다. 이 부하 급감은 [상용기와 비교한 가정 사례](../lisn/comparison/README.md)로 센서 실측이나 의무 재현 조건에 해당하지 않는다. 표의 05B는 동일 조립이라는 뜻이다. 02에 01의 전원 펄스를 가정하지 않는다.
 
 **초도는 16 dB**다. 12 dB는 감도에 약 4 dB 유리하지만 위의 지속파 예시에서 [LibreVNA SA 상한 −5 dBm](https://github.com/jankae/LibreVNA/blob/master/Documentation/UserManual/specsheet.tex#L107-L116)까지 약 0.61 dB만 남는다. 다이오드 모델이 바뀌면 넘어갈 수 있다. 16 dB도 과도 보호 보증은 없다. 부품값을 바꾸면 채널을 재표기하고 해당 채널의 모든 연결에서 아래 절차를 반복한다.
 

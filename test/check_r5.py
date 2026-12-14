@@ -114,6 +114,37 @@ class Review(unittest.TestCase):
             self.assertLess(float(cases[16]["out_Vpk"]),float(cases[12]["out_Vpk"]))
             self.assertAlmostEqual(float(cases[16]["DUT_max_V"]),float(cases[12]["DUT_max_V"]),places=3)
 
+    def test_matched_lisn_reference(self):
+        folder = R / "lisn/comparison"
+        data = {file.stem: rows(file) for file in (folder/"results").glob("*.csv")}
+        self.assertEqual(sum(map(len, data.values())), 1230)
+        # Compare cases with the same external network, not limits on a physical sensor.
+        model_order = [("direct", "0")] + [(name, u) for name in ("Tek", "M24", "trial") for u in ("5","50")]
+        scenarios = {}
+        for group in ("grid", "current", "partial", "ramps"):
+            for idx in range(0, len(data[group]), 7):
+                block = data[group][idx:idx+7]
+                self.assertEqual([(x["model"],x["uH"]) for x in block], model_order)
+                for field in "V A C_uF edge_us side end event source wire_nH esr step_ns remaining_A".split():
+                    self.assertEqual(len({x.get(field) for x in block}), 1, field)
+                first = block[0]
+                self.assertFalse(first["load_Vpk"])
+                self.assertTrue(all(x["load_Vpk"] for x in block[1:]))
+                self.assertTrue(all((x["V"]=="24") == bool(x["over_28p8_us"]) for x in block))
+                case = tuple(first.get(k,"0") for k in "event V A remaining_A C_uF edge_us".split())
+                self.assertNotIn(case, scenarios)
+                scenarios[case] = block
+        self.assertEqual(len(scenarios),108)
+        stress = scenarios[("fall","24","2.5","0","0.1","1")]
+        partial = scenarios[("fall","24","0.32","0.1","10","100")]
+        self.assertEqual([round(float(stress[i]["peak_V"]),2) for i in (0,2,4,6)],
+                         [25.81,77.39,71.72,28.14])
+        self.assertEqual([round(float(partial[i]["peak_V"]),3) for i in (2,4)], [24.397,24.349])
+        self.assertAlmostEqual(float(stress[4]["load_Vpk"]), .159, places=3)
+        self.assertEqual({(x["side"],x["end"]) for x in data["rf"]},
+                         {(side,end) for side in "+-" for end in ("50R","05A")})
+        self.assertIn("1,230행", (folder/"README.md").read_text(encoding="utf8"))
+
     def test_selected_assembly_and_dynamic_envelope(self):
         results = R / "lisn/M24/results"
         events = rows(results / "edges.csv")
