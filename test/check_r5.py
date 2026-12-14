@@ -161,7 +161,7 @@ class Review(unittest.TestCase):
             self.assertEqual(len(group), 3)
             self.assertAlmostEqual(float(group[0][field]), first, places=2)
             self.assertAlmostEqual(float(group[-1][field]), last, places=2)
-        # Check both independent readings on the matched 16 + 05A path.
+        # Retain the matched 16 + 05A comparison as a regression for the earlier model.
         stages = rows(R / "preamp/analysis/r54.csv")
         self.assertEqual([int(r["MHz"]) for r in stages], [30, 50, 100, 108])
         self.assertEqual(stages[0]["AMP_M42_dB"], "")
@@ -306,7 +306,7 @@ class Review(unittest.TestCase):
                 self.assertEqual(x[key], "0")
 
     def test_purchase_bom(self):
-        subprocess.run([sys.executable, "-B", Q / "bom.py", "--check"], check=True)
+        subprocess.run([sys.executable, "-B", ROOT / "tools/package_r5.py", "--check"], check=True)
 
     def test_quote_contents(self):
         scope = rows(Q / "scope.csv")

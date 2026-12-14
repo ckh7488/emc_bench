@@ -233,7 +233,7 @@ nav.row #tab4,nav.row #tab2{font-size:16px!important}
 <style>.v21label{font-size:12px;font-weight:bold;color:#256c63} @media(max-width:550px){.v21label{display:none}}</style></head>
 <body>
 <header><div class="wrap row between">
- <div class="row"><svg width="28" height="27" viewBox="0 0 30 28" aria-hidden="true"><rect width="30" height="28" rx="7" fill="var(--sc-accent)"/><path d="M4 15h5l3-9 5 16 3-10 2 3h4" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round"/></svg><a href="#guide/start" data-reset title="초기 위치로 돌아가기">처음으로</a><h1>EMC 벤치</h1><span class="v21label">R5 · v2.6</span><small class="dat">2026.12.14</small></div>
+ <div class="row"><svg width="28" height="27" viewBox="0 0 30 28" aria-hidden="true"><rect width="30" height="28" rx="7" fill="var(--sc-accent)"/><path d="M4 15h5l3-9 5 16 3-10 2 3h4" stroke="white" fill="none" stroke-width="2" stroke-linejoin="round"/></svg><a href="#guide/start" data-reset title="초기 위치로 돌아가기">처음으로</a><h1>EMC 벤치</h1><span class="v21label">R5 · v2.6</span><small class="dat">2026.12.15</small></div>
  <div class="row"><span class="status">시제품 · 부하 검증부터</span><button class="quiet" data-help>읽는 법</button><button class="copy" data-copy>질문용 번호 복사</button></div>
 </div></header>
 <main class="wrap">
@@ -1297,7 +1297,7 @@ const refs={
  coil:[['Elektrisola · 권선 피복과 납땜성','https://www.elektrisola.com/en/Enamelled-Wire/Info'],['Keysight 16047E · 리드를 물려 검사하는 예','https://www.keysight.com/us/en/assets/9018-01371/user-manuals/9018-01371.pdf#page=10'],['Coilcraft · 지그가 자기 공진에 미치는 영향','https://www.coilcraft.com/en-us/resources/application-notes/measuring-self-resonant-frequency/']]
 };
 const guideNotes={
- probe:'16 프리앰프 R5.4의 J2·J3는 도면 위치입니다. J1은 5 V 전원과 USB 데이터 입력입니다. 웹 예시에서 우회와 고정 증폭을 선택합니다. 빨간 D1은 감시 중인 전원·바이어스 이상을 표시합니다. MCU 구동은 실측 전입니다. 증폭과 우회 모두 05A가 최종 보호를 맡습니다. 고정 감쇠기 없이 조립한 16의 J2→J3 이득을 50 Ω에서 상용기와 비교합니다. 100 MHz에서 16 단독 계산 이득은 20.15 dB입니다. 05A 후단의 감도와 보호는 실측 전입니다. R3의 H 루프는 차폐 링 끝에 1 mm 틈이 있습니다. 틈을 막지 말고 손과 전기장의 영향을 확인합니다. 보호 경로에서 신호가 너무 약하면 측정을 중지합니다.',
+ probe:'16 프리앰프 R5.4의 J2·J3는 도면 위치입니다. J1은 5 V 전원과 USB 데이터 입력입니다. 웹 예시에서 우회와 고정 증폭을 선택합니다. 빨간 D1은 감시 중인 전원·바이어스 이상을 표시합니다. MCU 구동은 실측 전입니다. 증폭과 우회 모두 05A가 최종 보호를 맡습니다. 고정 감쇠기 없이 조립한 16의 J2→J3 이득을 50 Ω에서 상용기와 비교합니다. 100 MHz 구매 품번 기준 계산 이득은 16 단독 20.27 dB(전압 10.31배), 05A 직결 4.17 dB(1.62배)입니다. 05A 후단의 감도와 보호는 실측 전입니다. R3의 H 루프는 차폐 링 끝에 1 mm 틈이 있습니다. 틈을 막지 말고 손과 전기장의 영향을 확인합니다. 보호 경로에서 신호가 너무 약하면 측정을 중지합니다.',
  isn:'R1.2는 실측 전입니다. 실제 결선에 맞는 기판을 고르고 SW1으로 경로를 선택합니다. 보호캡과 주접점을 확인하고, 시험 통신용 PC와 측정 PC를 분리합니다. 05B는 SMA 외피의 접지 전류를 차단하지 않습니다.',
 
  coil:'09 R2는 01 L7~L10용 2.5 µH 공심 코일 한 개를 검사합니다. 도금홀 두 개의 중심 간 거리는 √(26.65² + 18.70²) ≈ 32.56 mm입니다. 접촉 저항, 리드 길이와 지그의 기생용량을 확인합니다. TP5~9는 별도 패드입니다. J3 위치와 양방향 경로를 따로 교정합니다. 05를 이 시험에 그대로 쓰지 않습니다.',
@@ -2049,12 +2049,12 @@ const desk=(()=>{
  const figures=(...pics)=>'<div class="dfig">'+pics.join('')+'</div>';
  const doc=(id,name,title,rev,lead,stop,body,go=[],demo='')=>({id,name,title,rev,lead,stop,body,go,demo});
  const off='RF 출력을 끄고 시험 전원·센서·표시 전원·USB 등 모든 공급을 분리한다. 무부하, 역급전 없음, 방전을 확인한 뒤에만 배선과 설정을 바꾼다.';
- const j20='J20의 1번은 독립 +5 V, 2번은 표시 전원 귀환이다.';
+ const j20='J20은 도통으로 1번 독립 +5 V와 2번 표시 귀환을 확인한다.';
  const first='초도에는 수신기와 일상용 PC를 분리한다. 05 J2는 독립 정격 50 Ω 시험 부하로 끝내고 검증된 시험용 계측 경로를 쓴다.';
  const pages=[
- doc('start','시작과 준비물','무엇을 측정할지 고른다','R5 · 12종 13장 · 2026.12.14',
+ doc('start','시작과 준비물','무엇을 측정할지 고른다','R5 · 12종 13장 · 2026.12.15',
  '센서가 정상 동작할 때의 잡음을 비교하는 사내 사전시험 절차다. 처음이면 02~03쪽에서 수신 보호와 감도를 확인한다. 검증한 경로는 아래에서 바로 고른다.',
- '이번 제작은 12종 13장이다. 조립 후 첫 검증은 실제 수신기를 분리하고 정격 시험 부하로 한다. 체크 표시는 읽은 순서만 남긴다.',
+ '한 세트는 12종 13장이다. 위탁 269곳과 수작업 94곳을 대조한다. 실제 수신기를 분리하고 정격 시험 부하로 시작한다.',
  routes(['lisn','04쪽　전원선 잡음','01 LISN　→　05A　·　+선과 −선을 따로 측정'],
         ['isn','06쪽　이더넷 잡음','02 ISN　→　05B　·　비PoE 2쌍 또는 4쌍 한 장'],
         ['probe','08쪽　기판 잡음 위치','12~15 중 하나　→　16　→　05A　·　비접촉 비교'],
@@ -2062,7 +2062,7 @@ const desk=(()=>{
         ['coil','12쪽　공심 코일 검사','09에 01용 코일 한 개　·　양방향 교정 전용'])+
  steps(['대상과 조건을 먼저 쓴다','시험 대상(DUT), 조립 판본·일련번호, 전원·부하, 통신량, 케이블 배치와 적용 규격을 기록한다. 비교할 두 조건 사이에는 한 항목만 바꾼다.'],
        ['실물과 준비물을 대조한다','01 M2.4, 02 R1.2 두 종류, 05 M4.2 두 장, 07~09 R2, 12~15 R3, 16 R5.4이다. 경로별 케이블·정격 시험 부하·독립 기준 신호·검증된 계측 경로와 해당 보정표를 준비한다.'],
-       ['수작업 위치를 대조한다','01 L7~L10은 자동 실장 제외(DNP)지만 검사 후 네 개 모두 장착한다. C14·15는 각 5.6 pF다. 02는 T1~T3와 SW1, 05는 SMA 양쪽, 16은 J2~4와 USB 고정 다리 4곳을 확인한다.'],
+       ['수작업 위치를 대조한다','01 L7~L10은 직접 감아 검사한 뒤 네 개 모두 장착한다. C14·15는 각 5.6 pF다. 02는 T1~T3와 SW1, 05는 SMA 양쪽, 16은 J2~4와 USB 고정 다리 4곳을 확인한다.'],
        ['시작과 끝을 구분한다','02쪽에서 장비 보호, 03쪽에서 수신 감도를 확인한다. 13쪽에서 판정하고 14쪽에 따라 종료한다. 15쪽은 한 조건당 한 장씩 쓴다.'])+
  tip('조립 수량','05A와 05B는 같은 기판 두 장이다. 02는 2쌍과 4쌍을 한 장씩 사용한다.'),['safe','receive','record']),
  doc('safe','첫 연결 검증','05 뒤에서 무엇이 남는지 확인한다','05A · 05B / M4.2',
@@ -2144,7 +2144,7 @@ const desk=(()=>{
  steps(['전원과 신호를 구분한다','08쪽대로 J2·J3를 연결한다. J1 USB 접지는 SMA 외피와 이어진다. 02쪽 PC 보호와 펌웨어·USB를 검증한다. 수신 데이터는 별도 LibreVNA에서 받는다.'],
  ['우회에서 확인한다','기동·리셋은 BYPASS다. STATUS로 상태를 읽고 접점을 대조한다. USB 500 mA 조건과 정격 시험 부하를 확인한 뒤 ARM DUMMY 500을 보내고 KEEP을 0.5초보다 짧게 반복한다.'],
  ['기록을 멈추고 전환한다','시험 부하에서 START 후 AMP와 실제 접점을 확인한다. MEASURE로 잠그고 END로 푼다. STOP은 잠금 해제 후 실행한다. 복전 시 자동으로 시작하지 않는다.'],
- ['신호와 바닥을 한 쌍으로 비교한다','같은 기준 신호에서 우회와 증폭 각각의 신호 대 잡음비를 잰다. 개선폭이 반복 편차보다 크고 포화·발진이 없는 구간만 증폭한다. 50 Ω 단독 이득 약 20 dB는 설계 목표다.'],
+ ['신호와 바닥을 한 쌍으로 비교한다','같은 기준 신호에서 우회와 증폭 각각의 신호 대 잡음비를 잰다. 개선폭이 반복 편차보다 크고 포화·발진이 없는 구간만 증폭한다. 100 MHz 계산 이득은 16 단독 20.27 dB(전압 10.31배), 05A 직결 4.17 dB(1.62배)다.'],
  ['이상이 있으면 즉시 차단한다','TRIP은 잠금 중에도 작동한다. 신호를 제거하고 원인을 수정한다. 잔류 전압을 확인한 뒤 CLEAR로 우회하고 첫 검사부터 다시 시작한다.'])+
  tip('검증 공백','30 MHz 이상 50 MHz 미만은 증폭 소자 표 값이 없다. 108 MHz 초과는 05의 실측이 필요하다. 각 경로의 입력·감도·잔류 출력을 따로 실측한다.'),['probe','safe','record'],'probe'),
  doc('osl','08 기준 부하','먼저 08의 부하와 단자를 확인한다','08 / OSL · StarJig R2',

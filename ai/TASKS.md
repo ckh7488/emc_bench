@@ -1,6 +1,6 @@
 # EMC 벤치 작업과 인계
 
-**2026-12-14 · v2.6**　[사용자 요구사항](../spec/spec.md) · [현재 상태](STATE.md) · [설계 검증](../design/design.md)
+**2026-12-15 · v2.6**　[사용자 요구사항](../spec/spec.md) · [현재 상태](STATE.md) · [설계 검증](../design/design.md)
 
 | 작업 | 상태 | 참조 |
 |---|---|---|
@@ -11,6 +11,7 @@
 | 05A·B | M4.2 두 장, 실물 검증 전 | [수신기 보호](../spec/boards/05_Limiter.md) |
 | 07~09 | R2 기구, 핀과 계산 | [지그](../hw/bench_r5/auxiliary/README.md) |
 | 12~16 | 프로브 4종 R3과 프리앰프 R5.4, MCU 빌드 완료. 장치 기록·USB 확인과 30 MHz~1 GHz 실측 전 | [보드별 검사](../test/README.md) |
+| 구매 및 조립 | 132품번 중 직접 구매 30품번. 위탁 269곳, 수작업 94곳 | [구매표](../output/r5/EMC_R5_BOM.xlsx) · [조립 ZIP](../output/r5/EMC_R5_Assembly_13.zip) · [계산 근거](../hw/bench_r5/quote/models.md) |
 | 가견적 | 총 12종 13장, 위탁 실장 269곳. 공정·수급 확인과 제작 승인 전 | [견적 준비](../hw/bench_r5/quote/README.md) · [현행 ZIP 대조](work/R5_PCB_USAGE_REVIEW.md) |
 
 ## 작업 원칙

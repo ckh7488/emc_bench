@@ -225,7 +225,7 @@ def check_receiver(doc, page):
             check(token not in part,(key,token))
     for token in ['감쇠기 1단','저항망 직류','RX M3','M3 전용','LED 점검','38.28 dB','06 → 05','저장한 경로를 복원','J8 두 핀','SW1~4','판넬 2 D판']:
         check(token not in live,token)
-    for token in ['RX M4','M2.4','02 ISN R1.2','실드형 RJ45','M4.2 단독','프리앰프 R5.4','고정 감쇠기 없이','20.15 dB','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
+    for token in ['RX M4','M2.4','02 ISN R1.2','실드형 RJ45','M4.2 단독','프리앰프 R5.4','고정 감쇠기 없이','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
         check(token in live,token)
     check("if(v==='reamp'){m.amp=false;" in live,'restart')
     check('m.profile=!m.profile;m.amp=false' in live,'invalid conditions')
@@ -306,6 +306,23 @@ def check_catalog(doc, page, config):
     overview = html.fromstring((bench / "EMC_13_R5.html").read_text(encoding="utf8"))
     counts = [f"{len(quote)}종", f"{qty}장", f"{smt}곳"]
     check(overview.xpath('//div[@class="metric"]/strong/text()') == counts, "overview vs quote")
+    with (bench / "quote/BOM.csv").open(encoding="utf-8-sig", newline="") as stream:
+        parts = list(csv.DictReader(stream))
+    for n in (len(parts), *(sum(int(r[k]) > 0 for r in parts) for k in ("직접 구매", "위탁 실장"))):
+        check(f"{n}품번" in clean(landing), ("catalog vs BOM", n))
+    with (bench / "quote/model_results.csv").open(encoding="utf-8-sig", newline="") as stream:
+        gains = {r["Parameter"]:float(r["Value"]) for r in csv.DictReader(stream)
+                 if r["Board"] == "16_AMP" and r["Case"] == "100MHz" and r["Unit"] == "dB"}
+    for key, node in [("AMP_with_05", "ampGain"), ("BYP_with_05", "bypassGain")]:
+        cell = overview.get_element_by_id(node)
+        check(float(cell.get("data-db")) == gains[key], ("overview slider", key))
+        check(f"{abs(gains[key]):.2f} dB" in clean(cell), ("overview gain", key))
+    for key in ("AMP_KEMET", "AMP_with_05"):
+        gain = f"{gains[key]:.2f} dB"
+        for text in [clean(overview), page.split("const desk=(()=>{", 1)[1],
+                     (bench / "preamp/README.md").read_text(encoding="utf8"),
+                     (ROOT / "test/R5_PROCEDURE_REVIEW.md").read_text(encoding="utf8")]:
+            check(gain in text, ("purchase model at 100 MHz", key, gain))
     check(version in clean(overview.find(".//header")), "overview version")
     check_board_drawings(bench, [
         ("spec", doc.xpath("//img/@src"), 2),

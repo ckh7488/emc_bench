@@ -1,5 +1,7 @@
 # EMC 벤치 설계와 검증 기준
 
+[최종 13장 조립 자료](../output/r5/EMC_R5_Assembly_13.zip) · [구매 품번과 측정 모델](../hw/bench_r5/quote/models.md) · [실장 위치와 구매 수량](../output/r5/EMC_R5_BOM.xlsx)
+
 **2026-12-14 · v2.6**　[사용자 요구사항](../spec/spec.md) · [보드별 설계 조건](../spec/boards/) · [사용 절차](../doc/EMC_Map.html)
 
 요구사항은 [EMC Spec v2.6](../doc/EMC_Spec.html)이 원본이다. [EMC Map](../doc/EMC_Map.html)의 사용 절차는 현행 가견적 구성을 기준으로 한다. 제품별 구현과 계산은 [R5 설계](../hw/bench_r5/README.md)와 [검증 현황](../test/README.md)에서 확인한다. 예전 승인과 판넬 조건은 해당 리비전에 한정한다.

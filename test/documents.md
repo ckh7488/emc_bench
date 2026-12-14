@@ -1,6 +1,6 @@
 # R5 문서와 설계 파일 검증
 
-**2026-12-14 · 명세 v2.6 · 시제품 가견적 12종 13장, 위탁 실장 269곳**　[문서 목록](../doc/index.html) · [한눈에 보기](../hw/bench_r5/EMC_13_R5.html) · [보드별 설계와 수량](../hw/bench_r5/README.md)
+**2026-12-15 · 명세 v2.6 · 시제품 가견적 12종 13장, 위탁 실장 269곳**　[문서 목록](../doc/index.html) · [한눈에 보기](../hw/bench_r5/EMC_13_R5.html) · [보드별 설계와 수량](../hw/bench_r5/README.md)
 
 **실물 확인은 정격 시험 부하에서 시작한다.** [절차와 최종 회로 대조](R5_PROCEDURE_REVIEW.md)에서 실측과 계산을 구분한다.
 
@@ -11,6 +11,8 @@
 | 사용자 요구사항 | [EMC Spec](../doc/EMC_Spec.html) | [텍스트 명세](../spec/spec.md)는 자동 생성한다. [지도](../doc/EMC_Map.html)에는 공통 기준·기준 제품과 ISN 목표 표를 동기화한다. |
 | 보드와 수량 | [CAD 검사표](../hw/bench_r5/CAD_checks.csv) · [가견적 범위](../hw/bench_r5/quote/scope.csv) | 01 M2.4, 02 R1.2 두 종류, 05 M4.2 두 장, 07~09 R2, 12~15 R3, 16 R5.4 |
 | 위탁 실장 | [업체 요청문](../hw/bench_r5/quote/RFQ.md) · [ZIP과 기판 대조](../ai/work/R5_PCB_USAGE_REVIEW.md) | 01은 69곳, 02는 32·50곳, 05는 12곳씩 두 장, 16은 94곳이다. BOM과 좌표는 한 장 기준이다. |
+| 구매와 조립 | [구매표](../output/r5/EMC_R5_BOM.xlsx) · [사내 조립 ZIP](../output/r5/EMC_R5_Assembly_13.zip) | 363곳에서 위탁 269곳, 수작업 94곳을 대조한다. 위탁 104품번과 직접 구매 30품번 중 공통 2품번을 합쳐 132품번이다. |
+| 품번별 계산 | [제조사 자료와 적용 범위](../hw/bench_r5/quote/models.md) · [결과](../hw/bench_r5/quote/model_results.csv) | 구매표를 적용한 소신호 등 110행이다. 아래 86개 결과표의 공차·과도 계산과 별도로 구분한다. |
 | 시험과 결과 | [입력 조건](cases_r5.csv) · [결과 목록](results_r5.csv) · [별도 M2.3 비교](../hw/bench_r5/lisn/M23/ROBUSTNESS.md) | 입력 2,374행과 원본의 지정 행·열을 대조하고, 결과표 86개의 행 수와 SHA-256을 확인했다. M2.3 계산은 두 목록과 별도로 관리한다. |
 
 01 M2.4는 C14·C15 각 5.6 pF를 달고 고정 감쇠를 05 M4.2로 옮겼다. 05A·B 모두 R3·R5 68.1 Ω, R4 154 Ω이다. 02 R1.2 두 판은 SW1에 Ø1.90 mm 홀을 쓴다. 16 R5.4는 전원 피드백을 포함해 94곳을 위탁한다.
@@ -64,3 +66,13 @@ python -B test/check_ui.py
 인쇄본은 15쪽이다. 첫 장의 작업 5개는 04·06·08·10·12쪽으로 이동한다. 한글과 단자 표시, 쪽 번호, 마지막 기록지의 빈칸을 확인한다. 기록지의 텍스트 저장은 작업 조건 요약용이다. [측정 데이터 형식 제안](../doc/measurement-data-format.md)과 주파수별 원본은 별도로 관리한다.
 
 가견적 파일이나 계산표가 바뀌면 해당 원본에서 변경 이유와 새 결과를 먼저 확인한다. [PCB 대조 기록](../ai/work/R5_PCB_USAGE_REVIEW.md)과 결과 목록의 검증값은 대조를 마친 파일에 맞춰 갱신한다.
+
+## 제작 자료 갱신
+
+아래 명령은 저장소 루트에서 실행한다. 바뀐 원본에 해당하는 단계부터 진행한다.
+
+1. 기판이나 실장표가 바뀌면 KiCad 10과 Python의 `sexpdata`로 `python hw/bench_r5/check_projects.py`, `python hw/bench_r5/quote/build.py` 순으로 다시 만든다. 위탁 BOM, 좌표, 페이스트와 실제 제조층을 대조한다. 수량표만 갱신할 때는 `python hw/bench_r5/quote/bom.py`를 쓴다.
+2. `python hw/bench_r5/quote/bom.py --check`로 정격·수량·위치와 견적 ZIP을 검사한다. 구매 엑셀의 실장 위치와 준비 자재를 수정했다면 수식을 다시 계산하고 저장한다. CSV만 고쳐도 엑셀은 자동으로 바뀌지 않는다.
+3. 구매 품번이나 모델이 바뀐 경우 [계산 재현 방법](../hw/bench_r5/quote/models.md#재현)에 따라 해당 모델의 유효 범위를 확인한다. 표와 수신 전력 계산기의 단독·직결 기준을 구분한다.
+4. `python tools/print_r5.py`로 화면과 같은 인쇄본을 만든다. `python tools/package_r5.py`로 [조립 ZIP](../output/r5/EMC_R5_Assembly_13.zip)을 갱신한다. `python tools/package_r5.py --check`는 구매표의 저장된 수량과 ZIP 안의 최신 절차서·도면·조립표를 대조한다.
+5. `python tools/sync_bench_docs.py --check`와 `python test/check_ui.py`로 링크와 화면을 확인한다. 동기화 검사는 lxml, 화면 검사와 PDF 출력은 Playwright 및 Chromium을 사용한다.

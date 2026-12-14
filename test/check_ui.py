@@ -3,6 +3,7 @@
 Set CHROMIUM to an installed Chromium executable, or run playwright install chromium.
 Set QA_IMAGES to an output folder for optional reference screenshots.
 """
+import csv
 import json
 import os
 from pathlib import Path
@@ -26,6 +27,8 @@ def press(locator):
 
 def check_catalog(p,w):
     p.goto((D/'index.html').as_uri())
+    assert p.locator('nav.files a').count()==4
+    assert '132품번' in p.locator('aside.note').inner_text()
     cards=p.locator('section[aria-label="현행 문서"] a')
     assert cards.count()==3
     fit(p,w)
@@ -33,10 +36,16 @@ def check_catalog(p,w):
     cards.locator('h2').filter(has_text='한눈에 보기').click()
     assert p.locator('.metric strong').all_text_contents()==['12종','13장','269곳']
     assert 'R5.4' in p.locator('body').text_content()
-    p.locator('#level').fill('-70')
-    assert p.locator('#amp').text_content()=='−65.94'
-    assert p.locator('#bypass').text_content()=='−86.20'
-    for i,token in enumerate(('4.06 dB','M2.4','R1.2')):
+    with (D.parent/'hw/bench_r5/quote/model_results.csv').open(encoding='utf-8-sig') as f:
+        gains={r['Parameter']:float(r['Value']) for r in csv.DictReader(f)
+               if r['Board']=='16_AMP' and r['Case']=='100MHz'}
+    for level in (-60, -70, -90, -40):
+        if level != -60:
+            p.locator('#level').fill(str(level))
+        for key,model in [('amp','AMP_with_05'),('bypass','BYP_with_05')]:
+            expected=f"{level+gains[model]:.2f}".replace('-','−')
+            assert p.locator('#'+key).text_content()==expected
+    for i,token in enumerate((f"{gains['AMP_with_05']:.2f} dB",'M2.4','R1.2')):
         p.locator(f'button[data-k="{i}"]').click()
         assert p.locator('article:visible').count()==1
         assert token in p.locator('article:visible').inner_text()

@@ -2,16 +2,14 @@
 
 ## R5.4 초도 실장
 
-R36~R39 고정 감쇠망과 D3·D4의 자리 및 분기 배선을 제거했다. 구판 PCB와 실장표를 섞지 않는다.
+[위탁 BOM](../quote/16_AMP/SMT_BOM.csv)의 94곳과 [자체 조립 위치](../quote/16_AMP/assembly.csv)의 J2·J3·J4를 구분한다. J1의 실드 고정 다리 4곳은 별도 납땜과 접합 검사가 필요하다. C28과 C29는 각각 입력과 출력의 직류 차단용이다.
 
-| 참조 | R5.2 | R5.4 부품 | 실장 |
-|---|---|---|---|
-| L7 | 33 nH | [1206CS-270XGRC](https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-%283216%29/1206cs/1206cs-270/) 27 nH ±2% | 1206 위탁 |
-| L8 | 2.2 nH | [744760033A](https://www.we-online.com/components/products/datasheet/744760033A.pdf) 3.3 nH ±0.2 nH | 0805 위탁 |
-| R35 | 15 Ω | [ERJP06F27R0V](https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJP06F27R0V) 27 Ω ±1%, 0.5 W | 0805 위탁 |
-| C32 | 10 pF | [C0805C479C5GACTU](https://search.kemet.com/download/specsheet/C0805C479C5GACTU#page=1) 4.7 pF C0G ±0.25 pF | 0805 위탁 |
-
-D1은 [LTST-C150KRKT](https://www.digikey.kr/en/products/detail/lite-on-inc/LTST-C150KRKT/386761) 적색 상면발광 한 개다. R5.1과 동일하게 L9에 [744760027A](https://www.we-online.com/components/products/datasheet/744760027A.pdf) 2.7 nH ±0.2 nH를 위탁 실장하고, R34에 [ERJP08F1300V](https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJP08F1300V) 130 Ω 1% 0.66 W를 위탁 실장한다. 두 부품의 패드는 0805와 1206 그대로다. 필요시 기존 3.3 nH와 150 Ω도 같은 패드에서 비교할 수 있다.
+| 위치 | 발주 품번 | 값과 확인 사항 |
+|---|---|---|
+| C28·C29 | C0805C104K5RACTU | 100 nF, 50 V, X7R, ±10%, 0805 |
+| L7·L8·L9 | 1206CS-270XGRC, 744760033A, 744760027A | 순서대로 27 nH, 3.3 nH, 2.7 nH |
+| R34·R35·C32 | ERJP08F1300V, ERJP06F27R0V, C0805C479C5GACTU | 순서대로 130 Ω, 27 Ω, 4.7 pF |
+| D1·U2 | LTST-C150KRKT, `TBD62003AFWG,EL` | 적색 상면 발광, D1의 1번은 음극. U2는 쉼표까지 한 품번이다. |
 
 [좌표표](verify/positions.csv)에서 R35와 C32를 대조한다. 두 부품은 병렬이며 출력 RF_EQ는 K2.14로 이어진다.
 

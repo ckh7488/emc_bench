@@ -1,4 +1,10 @@
 temp/
 ai/ref/
-# KiCad editor session state
-hw/bench_r5/**/*.kicad_prl
+# Local KiCad views and editor locks
+*.kicad_prl
+~*.lck
+__pycache__/
+
+# Working exports. The shared R5 copies live in output/r5/.
+/outputs/*/EMC_R5_Assembly_13.zip
+/outputs/*/EMC_R5_BOM.xlsx
