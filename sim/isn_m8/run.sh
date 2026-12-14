@@ -42,6 +42,8 @@ if [[ -n "$vendor" ]]; then
   python3 model_check.py "$sample" "$vendor"
   python3 paired_paths.py "$sample" "$vendor"
   python3 model_lab.py work/ISN_M8_Models.html
+  python3 hand_check.py "$sample" "$vendor"
+  python3 hand_map.py work/ISN_M8_Hand.html
 else
   echo "WE-SL5 secondary model not supplied. Only the 4-port file was checked."
 fi

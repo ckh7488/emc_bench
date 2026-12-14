@@ -1,0 +1,106 @@
+﻿Ref,Function,Footprint,Side,Size_rule,Neighbor,Nearest_pad_gap_mm
+C1,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C2,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C3,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C4,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C5,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C6,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C7,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C8,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C10,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C11,직류 차단,Capacitor_SMD:C_1206_3216Metric,F,탈부착,,
+C12,데이터 공통 출력 보상,Capacitor_SMD:C_0603_1608Metric,B,제거만,C14,0.75
+C13,실드 보상,Capacitor_SMD:C_0805_2012Metric,F,제거만,,
+C14,데이터 공통 출력 보상,Capacitor_SMD:C_0603_1608Metric,B,제거만,C12,0.75
+C21,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R2,0.58
+C22,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R4,0.58
+C23,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R6,0.58
+C24,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R8,0.58
+C25,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R10,0.58
+C26,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R12,0.58
+C27,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R14,0.58
+C28,4쌍 전용 저항 병렬 보상,Capacitor_SMD:C_0603_1608Metric,F,제거만,R16,0.58
+D80,표시 전원 보호,Diode_SMD:D_SOD-323,F,개별 확인,,
+D81,모드 표시 LED,LED_SMD:LED_0805_2012Metric,F,제거만,,
+D82,모드 표시 LED,LED_SMD:LED_0805_2012Metric,F,제거만,,
+D83,모드 표시 LED,LED_SMD:LED_0805_2012Metric,F,제거만,,
+D84,모드 표시 LED,LED_SMD:LED_0805_2012Metric,F,제거만,,
+J1,센서 RJ45,isn_t8_local:RJE591885401,F,개별 확인,,
+J2,직접 배선 단자,isn_t8_local:1984633,F,개별 확인,,
+J3,직접 배선 단자,isn_t8_local:1984633,F,개별 확인,,
+J4,센서 실드와 GND,isn_t8_local:1729128,F,개별 확인,,
+J5,통신 상대 RJ45,isn_t8_local:RJE591885401,F,개별 확인,,
+J6,직접 배선 단자,isn_t8_local:1984633,F,개별 확인,,
+J7,직접 배선 단자,isn_t8_local:1984633,F,개별 확인,,
+J8,상대 GND,isn_t8_local:1729128,F,개별 확인,,
+J10,측정 SMA,isn_t8_local:142-0701-851,F,개별 확인,,
+J20,독립 5 V 표시 전원,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,F,개별 확인,,
+L1,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L2,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L3,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L4,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L7,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L8,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L9,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L10,공통모드 초크,isn_t8_local:744272222,F,개별 확인,,
+L11,실드 보상,Manual02:AISC_1206,F,탈부착,,
+L12,페어별 공용 보상,Manual02:Coilcraft_1008CS,B,탈부착,H6,13.7119
+L13,페어별 공용 보상,Manual02:Coilcraft_1008CS,B,탈부착,L12,15.46
+L14,페어별 공용 보상,Manual02:Coilcraft_1008CS,B,탈부착,C12,1.57
+L15,페어별 공용 보상,Manual02:Coilcraft_1008CS,B,탈부착,R60,2.17
+L21,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R2,0.7
+L22,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R4,0.7
+L23,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R6,0.7
+L24,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R8,0.7
+L25,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R10,0.7
+L26,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R12,0.7
+L27,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R14,0.7
+L28,4쌍 전용 위상 보상,Manual02:Coilcraft_1008CS,F,탈부착,R16,0.7
+R1,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R2,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R3,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R4,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R5,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R6,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R7,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R8,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R9,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R10,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R11,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R12,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R13,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R14,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R15,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R16,측정 분압,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R17,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R18,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R19,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R20,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R21,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R22,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R23,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R24,경로 선택 링크,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R33,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R34,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R35,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R36,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R37,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R38,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R39,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R40,RJ45 상대편 0 Ω 연결 유지,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R57,실드 분압,Resistor_SMD:R_2512_6332Metric,F,탈부착,,
+R58,실드 분압,Resistor_SMD:R_2512_6332Metric,F,탈부착,,
+R59,비선택 출력 종단,Resistor_SMD:R_1206_3216Metric,F,탈부착,,
+R60,2쌍 고저항 귀환,Resistor_SMD:R_1206_3216Metric,B,탈부착,,
+R61,2쌍 고저항 귀환,Resistor_SMD:R_1206_3216Metric,B,탈부착,,
+R81,표시 전류 제한,Resistor_SMD:R_0805_2012Metric,F,제거만,,
+R82,표시 전류 제한,Resistor_SMD:R_0805_2012Metric,F,제거만,,
+R83,표시 전류 제한,Resistor_SMD:R_0805_2012Metric,F,제거만,,
+R84,표시 전류 제한,Resistor_SMD:R_0805_2012Metric,F,제거만,,
+SW1,페어 선택,Manual02:CL-SB-22B-02T,F,개별 확인,,
+SW2,페어 선택,Manual02:CL-SB-22B-02T,F,개별 확인,,
+SW3,페어 선택,Manual02:CL-SB-22B-02T,F,개별 확인,,
+SW4,페어 선택,Manual02:CL-SB-22B-02T,F,개별 확인,,
+SW5,측정 신호 선택,Manual02:CL-SB-22B-02T,F,개별 확인,,
+SW6,표시용 연동 접점,Manual02:CL-SB-22B-02T,F,개별 확인,,
+SW7,표시용 연동 접점,Manual02:CL-SB-22B-02T,F,개별 확인,,

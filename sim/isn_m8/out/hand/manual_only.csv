@@ -1,0 +1,9 @@
+﻿Source,Ref,Value,Package,Candidate,External_terminal,One_external_C_per_line,Return,Keep_0ohm
+OPTION ONLY,R41,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J6.1,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R33
+OPTION ONLY,R42,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J6.2,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R34
+OPTION ONLY,R43,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J6.3,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R35
+OPTION ONLY,R44,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J6.4,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R36
+OPTION ONLY,R45,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J7.1,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R37
+OPTION ONLY,R46,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J7.2,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R38
+OPTION ONLY,R47,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J7.3,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R39
+OPTION ONLY,R48,1.8 kΩ ±1%,1206,RC1206FR-071K8L,J7.4,10 nF ±5% 검토용 · 정격과 절연 미확정,J8 GND · 그룹 귀환,R40

@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 이더넷 ISN · M8 손납땜 지도</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132f3c;background:#f3f6f6;font:16px/1.55 "Pretendard","Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all}
+main{max-width:1080px;margin:auto;padding:15px 24px}header,.row,footer,nav,.cluster{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px}header{border-bottom:1px solid #cbd8db;color:#036359;font-size:14px;font-weight:bold;padding-bottom:12px}
+nav,.cluster{justify-content:flex-start}nav{margin:14px 0 18px}button{font:inherit;font-size:15px;font-weight:bold;cursor:pointer;border-radius:7px;padding:8px 14px;border:1px solid #cfdbde;background:white;color:#284855}button:hover{border-color:#007769}button[aria-pressed=true],#next{background:#006e63;color:white;border-color:#006e63}button:disabled{opacity:.45;cursor:default}
+h1{font-size:clamp(22px,3vw,29px);line-height:1.45;letter-spacing:-.04em;margin:0 0 4px}
+p{margin:4px 0 13px;color:#3a5560}.flag,.tag{background:#ffecd6;color:#8a440e;border-radius:6px;font-size:13px;padding:4px 10px}
+.box{background:#fff;border:1px solid #cfdbde;border-radius:13px;overflow:hidden}#top{padding:13px 16px 3px}#top button{font-size:14px;padding:6px 11px}#top button.on{background:#9a490d;color:white;border-color:#9a490d}
+.note{font-size:13px;color:#54717c}.sheet{padding:10px 16px}#image svg{width:100%;height:auto;display:block}svg text{font-family:inherit}svg g[role=button]{cursor:pointer;outline:0}g:focus .touch,g:hover .touch{stroke:white;stroke-width:2}
+.soft{padding:11px 16px;background:#e8f3f1;color:#12554e;min-height:48px;font-size:15px}.msg{border-left:4px solid #d87621;background:#fff2df;color:#733b0a;margin:13px 0;padding:11px 14px;font-size:15px}
+footer{margin:14px 0;color:#526871;font-size:14px}.aside{border-top:1px solid #dce2e5;color:#546b72;font-size:13px;padding-top:10px}summary{font-weight:bold;cursor:pointer}details{padding:8px 0}a{color:#12695f}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;border-bottom:1px solid #d8e5e6;padding:9px 12px}td:first-child,th:first-child{text-align:left}th{background:#f0f4f5}tr.sel{background:#e2f5ee;font-weight:bold;color:#046458}.chip{display:inline-block;border:1px solid #dae6e7;margin:0 4px 3px 0;padding:2px 8px;border-radius:5px;font-weight:700}.hi{background:#e0f2ea;color:#116555}
+#keys{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 10px}#keys button{font-size:13px;padding:5px 12px}
+@media(max-width:670px){main{padding:13px 10px}header{font-size:12px}.flag{font-size:11px}body,.soft,.msg{font-size:14px}
+button{font-size:13px;padding:7px 9px}nav button{flex:1;padding:8px 2px}nav{gap:4px}#top{padding:10px 9px 4px}#top button{font-size:13px;padding:6px 9px}.sheet{padding:5px}#keys{padding:4px 8px 9px;gap:4px}#keys button{font-size:12px;padding:5px 8px}.note{font-size:12px}
+td,th{padding:7px 4px;font-size:13px}.soft{padding:10px}.aside{font-size:12px}.tag{font-size:12px}}
+</style>
+<main><header><span>EMC 벤치　/　02 이더넷 ISN · M8</span><span class="flag">RJ45 시제품 · 발주 검토 중</span></header>
+<nav id="nav"></nav><h1 id="title"></h1><p id="intro"></p>
+<div class="box"><div class="row" id="top"></div><div class="sheet" id="image"></div><div id="keys"></div><div class="soft" id="read" aria-live="polite"></div></div>
+<div class="msg" id="caution"></div><footer><button id="prev">← 이전</button><span id="count"></span><button id="next">다음 →</button></footer>
+<div class="aside"><span class="chip hi">1008 · 1206 · 2512　탈부착</span><span class="chip">0603 · 0805　제거만</span><span class="chip">특수 부품　개별 확인</span>
+<details><summary>손대기 전에 확인할 것</summary><p>기판 앞면에서 J1 센서 잭이 위, J5 상대편 잭이 아래야. 이 지도는 KiCad 앞면·뒷면의 해당 구간만 확대했어. 숫자는 패드 사이의 도면상 거리야. 인두와 부품 몸체 사이의 작업 여유는 조립 상태에 따라 달라져.</p>
+<p>기존 전원과 표시용 5 V, 케이블을 모두 분리하고 방전을 확인해. 작업 후에는 인접 패드 간 납땜 쇼트와 단선, 덮개 및 스위치 위치를 확인해. 비PoE 전용이야. 보호와 절연이 검증될 때까지 실사용 PC와 계측기 연결은 보류해.</p>
+<p>RJ45 초도 실장 105곳 중 크기 기준으로 60곳은 탈부착, 19곳은 제거만 가능해. 초크·스위치·커넥터 등 26곳은 개별 확인해. 초도는 업체 양면 실장을 가정했어. 0603은 떼면 직접 원복하기 어려워. 작은 부품을 제거하는 방법은 기본 조정 순서에서 제외했어. 1008은 칩 저항과 열에 대한 특성이 달라. <a href="https://www.coilcraft.com/en-us/resources/application-notes/soldering-surface-mount-components/">코일 제조사의 재작업 지침</a>을 확인해.</p></details>
+<details><summary>계산에 사용한 조건과 한계</summary><p>4쌍 150 kHz 시험은 통신 상대에 75 Ω 4개를 병렬로 묶고 1 nF를 직렬로 단 조건이야. 실제 상대의 종단을 측정한 값은 없어. 30 MHz 위상은 상대 25 Ω, RF 측정단 50 Ω, 핀당 0.50 pF, 열린 접점당 0.30 pF가 기본이야. 큰 용량을 가정한 경우에는 1.00 pF와 0.70 pF를 사용했어.</p>
+<p>공장 초도는 옵션 부품을 전부 비워. 추가 시험에서는 저항 8개 뒤에 10 nF를 각 가닥별로 두고 네 가닥씩 두 그룹으로 귀환하는 모델을 사용했어. 외부 배선의 인덕턴스와 기생용량은 가정값이야. 두 모델 모두 실측 전이고, 절연·보호·통신 성능은 확정되지 않았어.</p></details>
+기판 67dbef1 · 2026.12.14　|　모든 위치 번호는 부품표 기준이야. 실제 실크에는 일부 번호가 없어.</div></main>
+<script>
+const D=<!--CAD-->,el=id=>document.getElementById(id),part=k=>D.cad[k],bp=(id)=>part(id).pos
+let page=0,option=0,side=0,sel='R41',front='L21',rear='L12',test=0
+function btn(label,on,action,cls=''){return `<button class="${cls}" aria-pressed="${Boolean(on)}" onclick="${action}">${label}</button>`}
+const list=(prefix,n,len)=>Array.from({length:len},(_,i)=>prefix+(n+i)),Rs=list('R',41,8),Ls=list('L',21,8),Bs=list('L',12,4)
+function rect(x,y,w,h,c,s='none',r=4,d=1){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${s}" stroke-width="${d}"/>`}
+function text(x,y,t,c='white',d=16,w=650){return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${d}" font-weight="${w}" fill="${c}">${t}</text>`}
+const svg=(w,h,t)=>`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="KiCad 실장 위치">${t}</svg>`
+const green='#79f4ce',amber='#ffbe6b',base='#123d3d',light='#c5dbd7',gold='#f1d29a'
+const body=(k,X,Y,sc,type,col,add=true)=>{
+ let t='',x=X(bp(k)[0]),y=Y(bp(k)[1])
+ if(add)t+=rect(x-sc*(type=='L'?1.35:.79),y-sc*1.52,sc*(type=='L'?2.70:1.58),sc*3.04,col,'none',1.4)
+ for(let [a,b,w,h] of part(k).pads)t+=rect(X(a)-w*sc/2,Y(b)-h*sc/2,w*sc,h*sc,type=='C'?'#c7b7a0':gold,'none',1.4)
+ if(type=='L')t+=rect(x-sc*1.08,y-sc*.43,sc*2.16,sc*.86,'#764b29','none',1.2)
+ return t
+}
+function target(k,a,b,w,h,t,selected){
+ return `<g tabindex="0" role="button" aria-label="${k}" onclick="pick('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick('${k}')}">${t}<rect class="touch" x="${a}" y="${b}" width="${w}" height="${h}" rx="5" fill="transparent" stroke="${selected?'#fff':'transparent'}" stroke-width="2"/></g>`
+}
+function positions(){
+ let small=innerWidth<650,cols=small?2:4,w=cols*234+14,h=small?422:223,t=rect(0,0,w,h,base,'none',10)
+ for(let j=0;j<4;j++){
+  const xc=124+j%cols*234,y=12+Math.floor(j/cols)*199,sc=13,X=a=>xc+(a-(71+j*18))*sc,Y=b=>y+118+(b-120.85)*sc
+  t+=rect(xc-111,y,222,186,'#1a4c4a','#316361',8)
+  t+=text(xc,y+23,`${j+1}번 쌍　·　${j<2?'왼쪽 J6':'오른쪽 J7'}`,light,15)
+  t+=rect(xc-45,y+34,90,26,'#0f3134','#63908d')+text(xc,y+52,'초크 L'+(7+j),light,13)
+  for(let k of D.order.slice(4*j,4*j+4)){
+   let is=Rs.includes(k),col=is?amber:green,u=X(bp(k)[0]),v=Y(bp(k)[1])
+   let a=body(k,X,Y,sc,'R',is?'#c06221':'#0db594',!is||option)
+   a+=text(u,y+83,k,col,15,750)+text(u,y+168,is?(option?'1.8k':'비움'):'0 Ω',col,15,700)
+   t+=is?target(k,u-21,y+65,42,111,a,k===sel):a
+  }
+ }
+ t+=text(w/2,h-6,'↓  J5 상대편 랜선 잭이 있는 가장자리  ↓',light,13,500)
+ return svg(w,h,t)
+}
+function coils(){
+ const back=side===1,small=innerWidth<650,cols=small?2:4,w=cols*234+14,h=small?420:222
+ let t=rect(0,0,w,h,base,'none',10)
+ for(let i=0;i<4;i++){
+  const j=back?3-i:i,xc=124+i%cols*234,y=10+Math.floor(i/cols)*199,sc=11.4,cx=(back?62:71)+18*j
+  const X=x=>xc+(back?-1:1)*(x-cx)*sc,Y=a=>y+96+(a-91.38)*sc
+  t+=rect(xc-111,y,222,186,'#1a4c4a','#316361',8)
+  if(back){
+   t+=text(xc,y+24,(j+1)+'번 쌍 · 공용',light,15)
+   for(const k of ['C12','C14','R60','R61'])if(Math.abs(bp(k)[0]-cx)<8){
+    t+=body(k,X,Y,sc,k[0],'#838d88')+text(X(bp(k)[0])+(k==='C12'?32:k==='C14'?-32:41),Y(bp(k)[1])+5,k,light,12)
+   }
+  }else{
+   t+=text(xc,y+20,`${j+1}번 쌍`,light,14)
+   for(const k of ['C'+(21+j*2),'C'+(22+j*2),'R'+(j*4+2),'R'+(j*4+4)]){
+    t+=body(k,X,Y,sc,k[0],'#738887')
+    if(k[0]==='R')t+=text(X(bp(k)[0])+(bp(k)[0]<cx?28:-28),Y(bp(k)[1])+7,k,light,12)
+   }
+   t+=rect(xc-20,y+36,40,94,'#0e3637','#63908d',6)+text(xc,y+88,'SW'+(1+j),light,13)
+  }
+  for(let k of back?['L'+(12+j)]:['L'+(21+2*j),'L'+(22+2*j)]){
+   let u=X(bp(k)[0]),v=Y(bp(k)[1]),a=body(k,X,Y,sc,'L','#d88b4f')+text(back?u+45:u,back?v+6:v+39,k,amber,16,750)
+   t+=target(k,u-24,v-24,back?92:48,back?48:71,a,k===(back?rear:front))
+  }
+ }
+ return svg(w,h,t+text(w/2,h-6,back?'좌우로 뒤집은 뒷면 · J5가 아래':'덮개 아래 구간 · J5가 아래',light,13,500))
+}
+function pick(k){if(page===0)sel=k;else if(side)rear=k;else front=k;render()}
+function go(k){page=k;render()}
+function render(){
+ el('nav').innerHTML=['1206 저항','1008 코일','계산 결과'].map((k,i)=>btn((i+1)+'　'+k,page===i,`go(${i})`)).join('')
+ let h,p,t,im,keys=[],info,note
+ if(page===0){
+  h=option?'보정 시험에서만 양끝 8곳을 채워':'첫 조립은 각 묶음의 가운데 두 곳만 채워'
+  p='앞면에서 상대편 랜선 잭 J5를 아래로 둬. 초록색 0 Ω은 그대로 두고, 주황색 자리는 처음에 비워 둬.'
+  t=`<div class="cluster">${btn('공장 조립',!option,'option=0;render()')+btn('추가 보정 가정',option,'option=1;render()',option?'on':'')}</div><span class="note">앞면 · 부품을 눌러 위치 확인</span>`
+  im=positions();keys=Rs
+  let a=D.gaps[sel],i=keys.indexOf(sel)
+  info=`<b>${sel} · 1206</b>　직접 배선 단자 J${6+Math.floor(i/4)}의 ${1+i%4}번으로 이어져. 가장 가까운 ${a.nearest}는 0 Ω이고 두 패드 가장자리는 ${a.pad_gap_mm.toFixed(2)} mm 떨어져 있어.`
+  note=option?'시험 후보는 각 가닥의 1.8 kΩ 저항과 외부 10 nF 커패시터 한 쌍씩, 총 8세트야. J6·J7 각 핀에서 커패시터를 하나씩 거쳐 J8 접지로 돌아가. 저항만 붙이면 효과가 거의 없어. 단자대를 통신용으로 함께 쓸 수 없고, 원복할 때는 저항 8개도 떼야 해.':'RJ45 기본형은 R41~R48을 모두 비워. 이 8곳의 회로도 값 0 Ω은 직접 배선용으로 조립할 때만 쓰는 값이야. 시제품에서는 먼저 부품을 추가하지 않고 측정해.'
+ }else if(page===1){
+  h=side?'뒤쪽 공용 코일은 4개야':'앞면의 4쌍 전용 코일은 8개야'
+  p=side?'기판을 책장처럼 좌우로 뒤집었어. 왼쪽부터 L15, L14, L13, L12야.':'각 스위치 양옆에 한 개씩 있어. 기판에 덮개와 연동 손잡이가 달려 있다면 작업 전에 분리해야 해.'
+  t=`<div class="cluster">${btn('앞면 1.8 µH',side===0,'side=0;render()')+btn('뒷면 1.5 µH',side===1,'side=1;render()')}</div><span class="note">주황색 코일 · 패드 위치 기준</span>`
+  im=coils();keys=side?Bs.slice().reverse():Ls
+  const k=side?rear:front,a=D.gaps[k]
+  info=`<b>${k} · 1008</b>　${side?'2쌍과 4쌍 공용':'4쌍 전용'} · ${side?'1.5':'1.8'} µH ±2%　|　가장 가까운 패드는 ${a.nearest}, 간격은 ${a.pad_gap_mm.toFixed(2)} mm야.`
+  note=side?'C12·C14는 작은 0603 커패시터야. 하나만 빼도 기본 조건의 30 MHz 위상이 계산상 ±20°를 벗어날 수 있어. 원래대로 유지해.':'앞면 코일은 위쪽 저항과 0.70 mm밖에 떨어져 있지 않아. 바로 옆 0603은 직접 재장착 범위 밖이야. 초도에서는 모두 원래 값으로 둬.'
+ }else{
+  h=test?'코일 교체만으로 위상이 해결되진 않았어':'저주파에선 저항과 커패시터가 함께 필요해'
+  p=test?'4쌍 · 상대 25 Ω · 30 MHz 입력 임피던스 위상 · 제조사 4포트 계산':'4쌍 · 가정한 상대편 종단 · 150 kHz 입력 임피던스 크기 · 목표 130~170 Ω'
+  t=`<div class="cluster">${btn('저주파 보정',!test,'test=0;render()')+btn('코일 교체 비교',test,'test=1;render()')}</div><span class="tag">시뮬레이션 · 실측 전</span>`
+  let rows=test?Object.entries(D.coils):Object.entries(D.compare),labels=test?['원래 값','앞 8개 → 1.5 µH','앞 8개 → 2.2 µH','뒤 4개 → 1.2 µH','뒤 4개 → 1.8 µH','뒤 0603 C12 제거']:['기본 조립','저항 8개만','저항 + 외부 C 8개']
+  im='<table><thead><tr><th>비교 조건</th>'+(test?'<th>기본</th><th>큰 기생용량</th>':'<th>4포트</th><th>등가회로</th>')+'</tr></thead><tbody>'+rows.map(([k,r],i)=>`<tr class="${i===(test?0:2)?'sel':''}"><td>${labels[i]}</td>${r.map(x=>'<td>'+x.toFixed(2)+(test?'°':' Ω')+'</td>').join('')}</tr>`).join('')+'</tbody></table>'
+  info=test?'각 행에서 한 종류만 바꿨어. 큰 기생용량은 핀당 1 pF, 열린 접점당 0.7 pF 가정이야. 바꿔 본 코일 중 이 조건에서 ±20°를 만족한 경우는 없었어.':'4쌍 추가 보정안에서 기판 부품의 공칭값과 편차 '+D.cases+'가지 조건을 비교했어. 150~500 kHz의 5개 확인점 중 최솟값은 '+D.minimum.toFixed(2)+' Ω이야. 가정한 상대편에서 하한까지 여유가 '+(D.minimum-130).toFixed(2)+' Ω 남았어.'
+  note=test?'1008 코일을 교체할 수 있어도 코일값을 바꾸면 다른 주파수의 크기와 손실도 달라져. 먼저 측정 지그와 접지, 커넥터를 확인해.':'4쌍 저주파 하한 미달이 반복되고 지그와 상대편의 영향까지 구분한 뒤에만 추가 보정을 검토해. 조립한 회로의 절연과 기생성분, 실제 100M·1G 통신은 별도 확인이 필요해.'
+ }
+ el('title').innerText=h;el('intro').innerText=p;el('top').innerHTML=t;el('image').innerHTML=im;el('read').innerHTML=info;el('caution').innerText=note
+ el('keys').innerHTML=keys.map(k=>btn(k,k===(page===0?sel:side?rear:front),`pick('${k}')`)).join('')
+ el('prev').disabled=page===0;el('count').innerText=(page+1)+' / 3';el('next').innerText=page===2?'처음으로 ↺':'다음 →'
+}
+el('next').onclick=()=>go((page+1)%3);el('prev').onclick=()=>go(Math.max(0,page-1));window.onresize=render
+render()
+</script></html>

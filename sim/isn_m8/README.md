@@ -2,7 +2,7 @@
 
 2026년 12월 14일　·　**조건부 개선, 제작 보류**
 
-[KiCad 변경과 실장](../../hw/isn/isn_t8_m8/README.md)　[두 제조사 모델 교차 검증](MODELS.md)　[기본 결과](out/summary.csv)　[조건별 한계](out/bounds.csv)　[전체 부품표](results/bom.csv)
+[KiCad 변경과 실장](../../hw/isn/isn_t8_m8/README.md)　[두 제조사 모델 교차 검증](MODELS.md)　[기본 결과](out/summary.csv)　[조건별 한계](out/bounds.csv)　[전체 부품표](results/bom.csv)　[RJ45 초도 실장과 손납땜 범위](HAND.md)
 
 목표는 4쌍 30 MHz에서 센서가 보는 공통모드 입력 임피던스 위상을 ±20° 이내로 줄이는 것이다. 분배 손실은 20 log₁₀(|센서 전압| / |수신 전압|)이다. 비교한 [Teseq ISN T8-Cat6 공개 사양](https://www.ametek-cts.com/-/media/ametekcts/importdata/documents/datasheets/teseq/isn_t8-cat6_datasheet_e05.pdf?la=en&revision=d91754f6-c603-46d0-af7d-0bf27478181d)은 150 kHz~30 MHz 비실드에서 150 ±20 Ω, 0 ±20°, 9.5 ±1 dB다. 특정 상용기 실측과의 일치, 실드 규격 또는 인증 적합성은 판정하지 않았다. 프로젝트의 사용자 명세는 그대로 유지했다.
 
