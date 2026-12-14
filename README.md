@@ -2,7 +2,7 @@
 
 **R5 · 2026-12-14 · 명세 v2.6 · 12종 13장 모두 시제품 제작 권고**
 
-[제작 판단·업체 확인 사항](hw/bench_r5/quote/README.md) · [업체용 가견적 ZIP · 위탁 실장 269곳](hw/bench_r5/quote/EMC_RFQ_13.zip) · [자체 조립 구매표](hw/bench_r5/quote/hand_order.csv) · [수작업 94곳 체크시트](test/r5_independent/assembly_check.csv)
+[제작 판단·업체 확인 사항](hw/bench_r5/quote/README.md) · [업체용 가견적 ZIP · 위탁 실장 269곳](hw/bench_r5/quote/EMC_RFQ_13.zip) · [구매 BOM 엑셀](outputs/01a27407-51e9-72c2-b0be-72790ab63976/EMC_R5_BOM.xlsx) · [통합 CSV](hw/bench_r5/quote/BOM.csv) · [자체 조립 구매표](hw/bench_r5/quote/hand_order.csv) · [수작업 94곳 체크시트](test/r5_independent/assembly_check.csv)
 
 [절차별 최종 검토](test/R5_PROCEDURE_REVIEW.md) · [R5 사용 절차서](doc/EMC_Map.html) · [인쇄본 PDF](output/pdf/EMC_R5_Procedure.pdf) · [문서 목록](doc/index.html) · [한눈에 보기](hw/bench_r5/EMC_13_R5.html) · [보드별 설계와 수량](hw/bench_r5/README.md) · [검증 현황](test/README.md)
 

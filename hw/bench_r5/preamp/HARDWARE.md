@@ -25,7 +25,7 @@ R35의 2번 패드에서 K2의 14번 핀까지 상면 0.29 mm 배선은 약 13.2
 | U6 MCP1661T-E/OT | SOT-23-5, 1 SW, 2 GND, 3 FB, 4 EN, 5 VSW. D2 캐소드가 BOOST다. | [Microchip 표 3-1](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20005315B.pdf) |
 | U7 MIC5209YM | SOIC-8 가변형, 1 EN, 2 IN, 3 OUT, 4 ADJ, 5~8 접지. R21 1 Ω은 C22·23 공통 직렬 ESR이다. | [Microchip 표 3-1 및 출력 안정성](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MIC5209-500mA-Low-Noise-LDO-Regulator-DS20005720B.pdf) |
 | U8 GALI-74+ | SOT-89, 1 RF 입력, 2·4 접지, 3 RF 출력과 바이어스. 탭의 접지 납땜을 확인한다. | [Mini-Circuits](https://www.minicircuits.com/pdfs/GALI-74%2B.pdf) |
-| U2 TBD62003AFWG-EL | FWG형 1.27 mm 피치, 1·2 입력, 8 GND, 9 공통 V5, 16 K_SINK, 15 BOOST_G. Q1 P채널로 U6 EN을 구동한다. | [Toshiba](https://toshiba.semicon-storage.com/info/TBD62003AFWG_datasheet_en_20150724.pdf?did=29886&prodName=TBD62003AFWG) |
+| U2 TBD62003AFWG,EL | FWG형 1.27 mm 피치, 1·2 입력, 8 GND, 9 공통 V5, 16 K_SINK, 15 BOOST_G. Q1 P채널로 U6 EN을 구동한다. | [Toshiba](https://toshiba.semicon-storage.com/info/TBD62003AFWG_datasheet_en_20150724.pdf?did=29886&prodName=TBD62003AFWG) |
 | K1·2 1462051-2 | HF3 53, 단안정 50 Ω 5 V. 1 V5, 11 K_SINK, 6 공통, 20 우회, 14 증폭. 상면 기준 1.27 mm 피치 양쪽 16개 패드 좌표를 확인했다. | [TE 부품](https://www.te.com/en/product-1462051-2.html) · [단안정 접점도와 50 Ω 패턴 3~4쪽](https://media.onlinecomponents.com/productfiles/mf-PB/PB-HF351.pdf#page=3) |
 | D1 LTST-C150KRKT | 적색 상면발광 3.2 × 1.6 mm. 캐소드 표식을 오른쪽 1번 GND에 맞춘다. 2번 A는 R7로 간다. 보드에 광학 홀이 없어 역장착형 C230은 쓰지 않는다. | [Lite-On 도면](https://www.mouser.com/datasheet/2/239/Lite-On-LTST-C150KRKT-1175298.pdf) · [특성표](https://optoelectronics.liteon.com/upload/download/DS-22-99-0149/LTST-C150KRKT.pdf) |
 

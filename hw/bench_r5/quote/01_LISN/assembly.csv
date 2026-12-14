@@ -78,7 +78,7 @@ L10,HAND,,2.5uH wound,2.5uH_AirCoil_DNP,자동 실장 제외. 수제 공심 2.5 
 NT1,MECH,,SUP return bond,SUP_NEG_Bond,SUP_NEG와 GND를 잇는 PCB 동박. 별도 부품 없음
 Q1,SMT,IRFR4615TRLPBF,IRFR4615TRLPBF,TO-252-2,"DPAK. 1번 G, 2번 D 및 방열 탭 PROT_POS, 3번 S"
 R1,SMT,CRM2512-FX-4701ELF,4K7 / 2 W,R_2512_6332Metric,4.7 kΩ 2 W. 동작 중 발열 확인
-R2,SMT,CRM2512-FX-2001ELF,2K / 2 W,R_2512_6332Metric,2 kΩ 2 W ±1%. 정확한 품번의 공급 가능 여부 회신 필요. 대체품 임의 적용 금지
+R2,SMT,35212K0FT,2K / 2 W,R_2512_6332Metric,TE Connectivity 3521 (5-2176070-6). 2 kΩ ±1% 2 W 2512. OUT 감지 경로
 R4,SMT,CRM2512-FX-1R00ELF,1R0 / 2 W,R_2512_6332Metric,1 Ω 2 W. 전원 필터 감쇠
 R5,SMT,CRM2512-FX-1R00ELF,1R0 / 2 W,R_2512_6332Metric,1 Ω 2 W. 전원 필터 감쇠
 R13,SMT,RC1206FR-07180RL,180R,R_1206_3216Metric,180 Ω. 15 µH 코일 병렬

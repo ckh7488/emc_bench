@@ -7,6 +7,7 @@ import math
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -303,6 +304,9 @@ class Review(unittest.TestCase):
             self.assertGreater(float(x["body_edge_mm"]), 0)
             for key in ("ERC", "DRC", "unconnected", "parity"):
                 self.assertEqual(x[key], "0")
+
+    def test_purchase_bom(self):
+        subprocess.run([sys.executable, "-B", Q / "bom.py", "--check"], check=True)
 
     def test_quote_contents(self):
         scope = rows(Q / "scope.csv")

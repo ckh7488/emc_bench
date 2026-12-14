@@ -80,7 +80,7 @@ def main():
         assert ("dnp" in first(part,'attr',[])) == (bom[ref]['KiCad_DNP']=='yes')
     smt = {x['ref']:x['mpn'] for x in assembly if x['method']=='SMT'}
     assert smt == {ref:bom[ref]['MPN_if_specified'] for ref in smt}
-    src = records(HERE/'smt_sources.csv')
+    src = records(CAD/'smt_sources.csv')
     assert all(len(x['refs'].split()) == int(x['qty']) for x in src)
     assert smt == {ref:x['mpn'] for x in src for ref in x['refs'].split()}
     quote = HERE.parent/'quote/01_05_smt.csv'

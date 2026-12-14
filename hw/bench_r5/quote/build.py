@@ -1,8 +1,5 @@
 """Regenerate the 13-board RFQ after check_projects.py (KiCad 10, sexpdata)."""
-from collections import defaultdict
-import csv
 import hashlib
-import json
 from pathlib import Path
 import re
 import shutil
@@ -12,20 +9,11 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 import sexpdata as sx
 
+import bom
+from bom import rows, write
+
 Q = Path(__file__).resolve().parent
 H = Q.parent
-
-
-def rows(p):
-    with p.open(encoding="utf-8-sig") as src:
-        return list(csv.DictReader(src))
-
-
-def write(p, data):
-    with p.open("w", encoding="utf-8-sig", newline="") as dst:
-        out = csv.DictWriter(dst, fieldnames=list(data[0]))
-        out.writeheader()
-        out.writerows(data)
 
 
 def items(tree, name):
@@ -39,6 +27,7 @@ def plot(src, dest, layers):
 
 
 def build(d):
+    summary, parts_db = bom.collect(), bom.catalog()
     outer = d / "EMC_RFQ_13"
     outer.mkdir()
     scope, reports = rows(Q / "scope.csv"), rows(H / "CAD_checks.csv")
@@ -76,16 +65,17 @@ def build(d):
         board = sx.loads(src.read_text(encoding="utf8"), nil=None, true=None)
         parts = {items(f, "property")[0][2]: f for f in items(board, "footprint")}
         refs = {r["Ref"] for r in smt}
-        groups = defaultdict(list)
+        groups = bom.smt_bom(ass, parts_db)
         placements = []
         count = 0
         for r in smt:
             ref, mpn = r["Ref"], r["MPN"]
             f = parts[ref]
             assert mpn and f[1].split(":")[-1] == r["Footprint"], (code, ref, f[1])
+            fields = {prop[1]: prop[2] for prop in items(f, "property")}
+            assert fields.get("MPN", fields.get("MPN_candidate")) == mpn, (code, ref, mpn)
             assert items(f, "layer")[0][1] == "F.Cu"
             x, y, angle = (items(f, "at")[0][1:] + [0])[:3]
-            groups[mpn].append(ref)
             placements.append(dict(Ref=ref, MPN=mpn, Package=r["Footprint"], X_mm=f"{x:.6f}",
                                    Y_mm=f"{-y:.6f}", Rotation_deg=f"{angle:.6f}", Side="top"))
         for ref, f in parts.items():
@@ -107,8 +97,7 @@ def build(d):
         assert emitted == refs and count == paste.count("D03*"), (code, refs ^ emitted, count, paste.count("D03*"))
         shutil.copy2(g, folder / (code + "_SMT_F_Paste.gbr"))
         write(folder / "SMT_POS.csv", placements)
-        write(folder / "SMT_BOM.csv", [dict(Manufacturer_Part_Number=k, Quantity=len(v),
-                                          References=" ".join(v)) for k, v in groups.items()])
+        write(folder / "SMT_BOM.csv", groups)
         rec.update(SMT_per_board=len(smt), nMPN_per_board=len(groups), paste_pads=count, flashes=count)
         print(code, len(smt), len(groups), count, flush=True)
     write(outer / "index.csv", [dict(list(r.items())[:9]) for r in scope])
@@ -121,6 +110,8 @@ def build(d):
         shutil.copy2(p, Q / p.relative_to(outer))
     write(Q / "scope.csv", scope)
     shutil.copy2(pack, Q / pack.name)
+    write(Q / "BOM.csv", summary)
+    bom.check()
     print(hashlib.sha256(pack.read_bytes()).hexdigest())
 
 

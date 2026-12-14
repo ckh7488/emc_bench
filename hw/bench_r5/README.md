@@ -2,7 +2,7 @@
 
 **2026-12-14**　[한눈에 보기](EMC_13_R5.html) · [사용자 요구사항](../../doc/EMC_Spec.html) · [R5 사용 절차서](../../doc/EMC_Map.html) · [A4 인쇄본](../../output/pdf/EMC_R5_Procedure.pdf) · [전체 테스트](../../test/README.md) · [조립 범위](quote/README.md) · [업체 가견적 요청 초안](quote/RFQ.md)
 
-**현행 12종 13장 모두 시제품 제작을 권한다.** [업체 확인 사항과 시제품 판단 근거](quote/README.md) · [자체 조립 구매표](quote/hand_order.csv) · [수작업 94곳 체크시트](../../test/r5_independent/assembly_check.csv)
+**현행 12종 13장 모두 시제품 제작을 권한다.** [업체 확인 사항과 시제품 판단 근거](quote/README.md) · [통합 BOM](quote/BOM.csv) · [자체 조립 구매표](quote/hand_order.csv) · [수작업 94곳 체크시트](../../test/r5_independent/assembly_check.csv)
 
 아래 한 세트는 [기판·회로도 검사표](CAD_checks.csv), [견적 수량표](quote/scope.csv)와 [가견적 ZIP](quote/EMC_RFQ_13.zip)이 일치하는 구성이다. 성능 목표는 [명세 v2.6](../../spec/spec.md)을 따른다. 업체의 가공·부품 수급 확인과 실물 검증이 남았다. 발주·제작·통전·장비 연결은 승인 전이다.
 

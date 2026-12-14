@@ -783,7 +783,7 @@
  (property "Footprint" "Resistor_SMD:R_2512_6332Metric" (at 238.76 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
  (property "Datasheet" "" (at 238.76 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
  (property "Description" "Resistor" (at 238.76 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
- (property "MPN" "CRM2512-FX-2001ELF" (at 238.76 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (property "MPN" "35212K0FT" (at 238.76 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
  (property "BOM ID" "ADD" (at 238.76 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1ffbea9b-288f-5fe9-93fa-8fd10e5c98ad")) (pin "2" (uuid "66479f92-d389-5d2e-a4bc-d5936f10ed17")) (instances (project "lisn_main" (path "/a2854eae-da33-5c20-9e5b-50e63f83bc5f" (reference "R2") (unit 1)))))
 (symbol (lib_id "Device:C") (at 271.78 101.6 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2ef44df2-1987-564d-9f89-86c13aed8aaf")
  (property "Reference" "C1" (at 274.18 100.7 0) (effects (font (size 1.2 1.2)) (justify left)))

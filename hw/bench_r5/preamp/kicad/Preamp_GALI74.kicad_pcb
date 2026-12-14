@@ -9386,7 +9386,7 @@
 				)
 			)
 		)
-		(property "MPN_candidate" "GRM21BR71H104KA01L"
+		(property "MPN_candidate" "C0805C104K5RACTU"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17594,7 +17594,7 @@
 				)
 			)
 		)
-		(property "MPN_candidate" "TBD62003AFWG-EL"
+		(property "MPN_candidate" "TBD62003AFWG,EL"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20135,7 +20135,7 @@
 				)
 			)
 		)
-		(property "MPN_candidate" "GRM21BR71H104KA01L"
+		(property "MPN_candidate" "C0805C104K5RACTU"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

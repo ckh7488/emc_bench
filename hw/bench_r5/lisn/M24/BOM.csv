@@ -85,7 +85,7 @@ R16,180R,RC1206FR-07180RL,Resistor_SMD:R_1206_3216Metric,no,180 Ω. 15 µH 코�
 R17,180R,RC1206FR-07180RL,Resistor_SMD:R_1206_3216Metric,no,180 Ω. 15 µH 코일 병렬
 R18,180R,RC1206FR-07180RL,Resistor_SMD:R_1206_3216Metric,no,180 Ω. 15 µH 코일 병렬
 R19,71R5,RC1206FR-0771R5L,Resistor_SMD:R_1206_3216Metric,no,71.5 Ω CM 직렬
-R2,2K / 2 W,CRM2512-FX-2001ELF,Resistor_SMD:R_2512_6332Metric,no,2 kΩ 2 W ±1%. 정확한 품번의 공급 가능 여부 회신 필요. 대체품 임의 적용 금지
+R2,2K / 2 W,35212K0FT,Resistor_SMD:R_2512_6332Metric,no,TE Connectivity 3521 (5-2176070-6). 2 kΩ ±1% 2 W 2512. OUT 감지 경로
 R20,71R5,RC1206FR-0771R5L,Resistor_SMD:R_1206_3216Metric,no,71.5 Ω CM 병렬
 R21,49R9,RC1206FR-0749R9L,Resistor_SMD:R_1206_3216Metric,no,49.9 Ω DM 선택 시 CM 종단
 R22,71R5,RC1206FR-0771R5L,Resistor_SMD:R_1206_3216Metric,no,71.5 Ω DM 직렬

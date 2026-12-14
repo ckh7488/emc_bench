@@ -36,7 +36,8 @@ revopts={'R2':r2,'R3':r3}
 def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
         eq=(150.,33),dL=1.,dR=1.,hf_stress=None,rv=47.,rd1=150.,rd2=150.,
         trim=(15.,8.2),srf=1.,tol=(1.,1.),branch=1.,match=3.3,ln=1.,l9=0.,
-        beta=1.,cbp=.30,stub=3.19,c9p=.17,rb=10000.,r2stub=False,hfVSWR='TE',p4=None,dv=0.30,dp=1.7,arm=1.49,sites=2,empty_pf=0.,conduct=1.9306e-6,match_dcr=None):
+        beta=1.,cbp=.30,stub=3.19,c9p=.17,rb=10000.,r2stub=False,hfVSWR='TE',p4=None,dv=0.30,dp=1.7,arm=1.49,sites=2,empty_pf=0.,conduct=1.9306e-6,match_dcr=None,
+        block_z=None,l5_dcr=1.20,l9_dcr=None):
  # Loss model assumptions at 1 GHz: 0.14 dB/100 mm copper + 0.30 dielectric.
  w=2j*np.pi*freq*1e6;gh=freq/1000
  ee=3.165*elec
@@ -71,7 +72,9 @@ def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
  ab=.95
  C=1e-7*kcap
  cb=.18
- block=cat(cp(cb),series(.04+w*.65e-9*kp+1/(w*C)),cp(cb))
+ # A vendor part impedance replaces the component, keeping the two land parasitics.
+ if block_z is None:block_z=.04+w*.65e-9*kp+1/(w*C)
+ block=cat(cp(cb),series(block_z),cp(cb))
  # Coilcraft Document 158. Extra capacitance accounts for board loading at L6.
  def coil(p,scale=1.):
   r1s,r2s,cap,ind,k=p
@@ -94,7 +97,7 @@ def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
  def choke(l,srf_mhz,dcr,damp):
   return par(dcr+w*l,1/(w*kp/(l*(2*np.pi*srf_mhz*1e6)**2)),damp)
  zl4=choke(470e-6,3.2,1.60,rd1)
- zl5=choke(10e-6,25,1.20,rd2)
+ zl5=choke(10e-6,25,l5_dcr,rd2)
  fcp=(1/((550e6*2*np.pi)**2*470e-9)-.075e-12)
  zl6=par(coil((35,1.3,.075,470,.000602)),1/(w*fcp*kp*srf))
  # V9 alias rail treated as AC ground beyond R30.
@@ -117,7 +120,7 @@ def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
   return cat(cp(pad),series(zi),cp(pad))
  # A: K1 pad x=16.5, L9 pads 19.965/21.635, C28 24.625/26.525, U8 29.5.
  if l9:
-  chain=cat(tl(3.465),small_L(l9,beta,c9p),bleed(stub),tl(2.990),block,tl(2.975))
+  chain=cat(tl(3.465),small_L(l9,beta,c9p,l9_dcr),bleed(stub),tl(2.990),block,tl(2.975))
  else:
   # Retain prior lumped 0.48 pF. r2stub=True includes 1.5275 mm trace and .30 pF explicitly.
   ble=bleed(1.5275) if r2stub else cat(cp(.48),shunt(1/rb))
