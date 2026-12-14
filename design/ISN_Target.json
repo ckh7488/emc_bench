@@ -1,5 +1,5 @@
 {
-  "document": "EMC Spec v2.1",
+  "document": "EMC Spec v2.2",
   "date": "2026-12-14",
   "status": "provisional_engineering_target",
   "scope": "ISN, unshielded data pairs in common mode, evaluate both configurations independently",
@@ -91,5 +91,14 @@
     ],
     "above_30_through_80": "validated trend only"
   },
-  "status_current": "M9 fails full objective. A and B require measured core and assembly data. No production release."
+  "status_current": "M9 fails full objective. A and B require measured core and assembly data. No production release.",
+  "manual_rework_inch": {
+    "scope": "two-terminal chips, post-assembly",
+    "remove_only": [
+      "0603"
+    ],
+    "minimum_replace": "0805",
+    "under_0603": "no hand work",
+    "initial_fit": "fixed BOM"
+  }
 }

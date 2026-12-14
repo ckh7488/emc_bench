@@ -1,0 +1,33 @@
+{
+  "kicad": "10.0.8",
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "rules_unchanged": true,
+  "footprints": 109,
+  "nets_unchanged": true,
+  "changed": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R35",
+    "R37"
+  ],
+  "switch_valid": 8,
+  "switch_mismatch": 8,
+  "tracks": 465,
+  "vias": 93,
+  "sha256": {
+    "lisn_main.kicad_pcb": "740395cd0fe38e6dc9a3e75c7d29edfa511a8a13381b9e668cfcc9d002227c3f",
+    "lisn_main.kicad_sch": "0f77d7388eeb1ed2045345a4819ada96f1ef79c8a7af6468a9555012e9a9a952",
+    "BOM.csv": "597678a7b8824834437e68255d9910588bba2323f884dcbea21acff6e850e187"
+  }
+}

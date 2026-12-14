@@ -1,0 +1,60 @@
+{
+  "document": "EMC Spec v2.2",
+  "date": "2026-12-14",
+  "status": "provisional_engineering_target",
+  "board": "M2.1",
+  "operating_envelope": {
+    "DC_V_max": 60,
+    "A_max": 2.5,
+    "receiver_ohm": 50,
+    "channels": [
+      "+",
+      "-"
+    ],
+    "diagnostics": [
+      "CM",
+      "DM"
+    ]
+  },
+  "manual_rework_inch": {
+    "scope": "two-terminal chips, post-assembly",
+    "remove_only": [
+      "0603"
+    ],
+    "minimum_replace": "0805",
+    "under_0603": "no hand work",
+    "initial_fit": "fixed BOM"
+  },
+  "comparison": [
+    {
+      "uH": 5,
+      "reference": "Tekbox TBL0510-1",
+      "url": "https://www.tekbox.com/product/TBL0510-1_Manual.pdf",
+      "MHz": [
+        0.15,
+        108
+      ],
+      "impedance": "CISPR 25:2016 Annex E, AN",
+      "reference_end_MHz": 100,
+      "internal_extrapolation_to_MHz": 108,
+      "Z_error_pct": 20,
+      "phase_error_deg": null,
+      "isolation": "DUT to source, receiver 50 ohm, Fig. 6 comparative only"
+    },
+    {
+      "uH": 50,
+      "reference": "Tekbox TBL5016-1",
+      "url": "https://www.tekbox.com/product/TBL5016-1_LISN-Manual.pdf",
+      "MHz": [
+        0.15,
+        30
+      ],
+      "impedance": "CISPR 16-1-2:2014 4.4, 50 ohm parallel 50 uH, 5 ohm bypassed",
+      "Z_error_pct": 20,
+      "phase_error_deg": 11.5,
+      "min_isolation_dB": 40,
+      "isolation": "source to receiver, DUT terminated in 50 ohm, subtract internal attenuation per 4.8. Compare all source/EUT combinations. Model uses total VDF as proxy."
+    }
+  ],
+  "measurement": "Record path-specific VDF, corrected residual, repeatability and noise floor. No claim of certified equivalence."
+}

@@ -38,19 +38,20 @@ h1{font-size:36px;line-height:1.35;letter-spacing:-.03em;margin:0 0 12px}
 <main>
   <section class="intro"><h1>EMC 벤치 문서</h1>
   <p class="lead">먼저 명세에서 기준을 확인하고, 사용법에서 실제 연결 위치와 순서를 살펴보세요.</p>
-  <p class="meta">2026-12-14 · 01 LISN M2 · 02 ISN M9 · 제작과 통전 보류</p></section>
+  <p class="meta">2026-12-14 · 01 LISN M2.1 · 02 ISN M9 · 제작과 통전 보류</p></section>
   <section class="list" aria-label="현행 문서">
     <a class="card" href="EMC_Spec.html">
-      <div class="card-head"><span>2026-12-14</span><span class="badge done">v2.1 · 설계 검토</span></div>
-      <h2>EMC Spec · 사용자 요구사항</h2><p>다섯 가지 시험의 요구사항과 이더넷 ISN의 상용기 비교 목표를 확인합니다.</p>
+      <div class="card-head"><span>2026-12-14</span><span class="badge done">v2.2 · 설계 검토</span></div>
+      <h2>EMC Spec · 사용자 요구사항</h2><p>다섯 가지 시험의 요구사항과 LISN·ISN의 상용기 비교 목표를 확인합니다.</p>
       <div class="card-foot">문서 열기 →</div>
     </a>
     <a class="card" href="EMC_Map.html">
-      <div class="card-head"><span>2026-12-14</span><span class="badge done">v2.1 · 사용 절차</span></div>
-      <h2>EMC Map · 단계별 사용법</h2><p>기판 단자와 결선을 그림으로 보고, 2쌍과 4쌍의 계산값을 주파수별로 비교합니다.</p>
+      <div class="card-head"><span>2026-12-14</span><span class="badge done">v2.2 · 사용 절차</span></div>
+      <h2>EMC Map · 단계별 사용법</h2><p>기판 단자와 결선을 그림으로 보고, LISN에서 바뀐 부품과 ISN의 주파수별 계산값을 확인합니다.</p>
       <div class="card-foot">문서 열기 →</div>
     </a>
   </section>
+  <aside class="note"><b>LISN M2.1은 실측 전입니다.</b> 50 µH 최대 위상 오차가 계산상 12.85°에서 9.78°로 줄었습니다. <a href="EMC_Map.html#use/lisn/1">사용 절차에서 ‘목표와 계산값’ 선택 →</a></aside>
   <aside class="note"><b>ISN은 설계 검토 중입니다.</b> 비실드 2쌍과 4쌍 모두 80 MHz까지 상용기 수치를 잠정 목표로 정했습니다. 현재 M9의 차단량은 목표에 미달합니다. <a href="../sim/isn_80/ISN_80_Study.html">M1·M9 계산과 후보 비교 →</a></aside>
   <details class="note"><summary style="cursor:pointer"><b>이전 설계 문서 7개</b>　2026-12-12까지의 기록</summary>
   <p>공통 제어기를 쓰던 판넬의 도면과 당시 검토 기록입니다. 새 기판의 배선이나 제작에 사용하지 마세요.</p>
