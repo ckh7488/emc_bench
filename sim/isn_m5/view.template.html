@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 이더넷 ISN · M5 설계 검토</title>
+<style>
+:root{--ink:#122f35;--mut:#536972;--g:#087a70;--line:#d8e1df;--bg:#f2f5f4;--orange:#934817}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{max-width:1280px;margin:auto;padding:22px 3vw 42px}header{display:flex;align-items:center;gap:15px;margin-bottom:17px}.logo{padding:8px 11px;background:#08675f;color:white;border-radius:9px;font-size:20px;font-weight:800}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.9px}h2{font-size:19px;letter-spacing:-.5px}h3{font-size:16px;margin-bottom:7px}small,.sub,footer{font-size:13px;color:var(--mut)}.badge{margin-left:auto;color:#884112;background:#fff2de;border:1px solid #ecdac1;padding:6px 10px;font-size:13px;font-weight:700;border-radius:6px}
+nav,.row,.switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}nav{margin-bottom:18px;border-bottom:1px solid #c8d6d4;gap:22px}button{cursor:pointer;font:inherit;font-weight:650;color:var(--mut);background:white;border:1px solid #d2dddb;border-radius:7px;padding:7px 13px}button:hover{color:var(--g);border-color:var(--g)}button.on{background:var(--g);color:#fff;border-color:var(--g)}nav button,nav button.on{border:none;border-radius:0;background:transparent;font-size:16px;padding:10px 4px;border-bottom:3px solid transparent}nav button.on{color:var(--g);border-color:var(--g)}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.cards,.cols,.boardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.cols{grid-template-columns:1fr 1fr}.boardgrid{grid-template-columns:1.68fr 1fr;align-items:start}.big{font-size:26px;font-weight:750;letter-spacing:-.65px;display:block;line-height:1.6;color:var(--g)}.row{justify-content:space-between}.mini button{font-size:13px;padding:6px 11px}.plot svg{display:block;width:100%;touch-action:pan-y}.plot{position:relative}.charthead{min-height:46px}.data{font-size:14px;font-weight:600;color:var(--g);line-height:1.4;min-height:20px}.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);flex-wrap:wrap}.legend b:before{content:'';display:inline-block;width:25px;margin:0 5px 4px 0;border-top:3px solid var(--g)}.legend b.old:before{border-top:2px dashed #87929f}
+table{font-size:14px;width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:9px 10px;border-bottom:1px solid #e3eae9}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-size:13px;background:#f2f7f6}tr:last-child td{border-bottom:0}.table{overflow:auto;margin-top:10px}tr.sel td{background:#e4f5f0;color:#075c55;font-weight:700}.tip,.warn{font-size:14px;border-radius:8px;background:#e6f4ef;color:#0e534e;padding:12px 15px;margin-top:13px}.warn{background:#fff3e2;color:#804918}.blurb{color:#3a555e;font-size:14px;margin-top:8px}article+article{margin-top:12px}footer{margin-top:20px}#pcb{width:100%;display:block;margin:9px 0}.lyr{display:none}.lyr.on{display:block}.rest{stroke:#83a09d}.sh{stroke:#ff9387}.rf{stroke:#ffc15e}.dam{stroke:#ff9ec2}.aux{stroke:#61898b}.sig1,.sig2{stroke:#43e8c9}.sig3,.sig4{stroke:#8ebdff}.hidden{display:none}#layertext{min-height:82px}input{accent-color:var(--g)}.pill{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.4px}details{margin-top:13px}summary{color:#126b62;font-weight:700;cursor:pointer}a{color:var(--g)}.track{width:100%;height:21px;display:block}strong{font-weight:750}#pcb text{font-family:system-ui}.scale{margin:9px 0;max-width:350px;width:100%}.good{color:#09776c}.bad{color:#a34918}.mono{font-variant-numeric:tabular-nums}
+@media(max-width:860px){.boardgrid,.cols{grid-template-columns:1fr}.card{padding:14px}.big{font-size:21px}main{padding:16px 3vw 32px}nav{gap:12px}h1{font-size:21px}}
+@media(max-width:620px){body{font-size:14px}h1{font-size:18px}header{flex-wrap:wrap;gap:9px}.badge{margin:0;font-size:12px}nav{gap:6px;justify-content:space-between}nav button,nav button.on{font-size:14px}button{font-size:13px;padding:7px 10px}.cards{grid-template-columns:1fr;gap:7px}.cards .card{padding:10px 13px}.cards .big{display:inline-block;font-size:19px;float:right;line-height:1.25}.cards .sub{clear:both;padding-top:5px}.row{gap:10px}h2{font-size:17px}table{font-size:13px}}
+</style><main>
+<header><div class="logo">02</div><div><h1>이더넷 노이즈 측정기 · ISN</h1><div class="sub">M5 &nbsp; / &nbsp; 4층 양면 실장 &nbsp; · &nbsp; 2026.12.13</div></div><div class="badge">설계 후보　실물 검증 전</div></header>
+<nav id="nav"><button>성능 비교</button><button>기판 4층</button><button>공차 시험</button><button>실장과 검증</button></nav>
+<section>
+<div class="row"><div class="switch" id="mode"><button>1G · 4쌍</button><button>100M · 2쌍</button><button>실드 · 4쌍</button><button>실드 · 2쌍</button></div><div class="switch mini" id="band"><button>0.15~30 MHz　필수</button><button>30~80 MHz　참고</button></div></div>
+<div id="stats" class="cards"></div>
+<div class="row"><div id="bandnote" class="sub"></div><div class="legend"><b>M5 · 새 4층</b><b class="old">M4 · 이전 2층</b></div></div>
+<div class="cols">
+<div class="card"><div class="charthead"><h2>입력 임피던스 크기　Ω</h2><div class="sub">센서에서 본 공통모드 부하</div></div><div class="plot" id="zplot"></div><div class="data" id="zread"></div></div>
+<div class="card"><div class="charthead"><h2>수신 전압 ÷ 입력 전압　dB</h2><div class="sub">50 Ω 수신 종단 · 전압이 1/3이면 −9.54 dB</div></div><div class="plot" id="hplot"></div><div class="data" id="hread"></div></div>
+</div>
+<article class="card"><h2 id="tbltitle"></h2><div id="all"></div><p class="tip" id="takeaway"></p></article>
+<article class="card"><h3>입력 기생용량이 더 붙으면</h3><div class="sub">센서 단자와 GND 사이에 추가한 값이야. 기판 두께 공차나 케이블의 예상 용량과 구분해서 봐야 해.</div><div class="row"><input class="scale" aria-label="추가 입력 용량" type="range" min="0" max="15" value="0" step=".5" id="extra"><b id="extraText"></b><button id="zero">기본값 복귀</button></div><div id="sens"></div></article>
+</section>
+<section hidden>
+<div class="boardgrid"><div class="card">
+<div class="row"><div class="switch mini" id="layers"><button>앞면</button><button>내층 1</button><button>내층 2</button><button>뒷면</button></div><label><input id="bodies" type="checkbox" checked> 부품 표시</label></div>
+%%BOARD%%
+<div class="sub">위에서 투시한 방향으로 통일했어. 실장 시 뒷면은 좌우가 바뀌어. 선과 구리 영역은 KiCad에서 읽었고 부품은 간략화했어.</div></div>
+<div><article class="card"><span class="pill">LAYER VIEW</span><h2 id="layerhead"></h2><p id="layertext" class="blurb"></p><div class="tip">공용 보상 코일은 네 개야. 100M을 골랐을 때만 뒷면 감쇠 저항 두 개를 연결해. 1G에서도 한쪽 끝이 매달려 있던 100M 전용 코일을 뺐어.</div></article>
+<article class="card"><h3>접지면만 바꾼 비교</h3><div class="sub">같은 365 Ω·47 pF 초기 조합과 같은 격자로 계산했어. 최종값은 실장과 검증 탭에 있어.</div><div class="table"><table><tr><th>항목</th><th>첫 배치</th><th>부분 제거</th></tr><tr><td>1G 입력군 용량</td><td>15.45 pF</td><td>13.31 pF</td></tr><tr><td>1G 최대 위상 크기</td><td>32.6°</td><td>8.1°</td></tr><tr><td>100M · 30 MHz</td><td>178.6 Ω</td><td>158.2 Ω</td></tr></table></div></article>
+<article class="card"><h3>실드는 이렇게 구분해</h3><p class="blurb">센서 잭 금속 외피와 센서 실드 단자(J4.1)는 같은 측정점이야. 옆의 J4.2와 상대편 J8 두 핀, 상대 잭 외피는 기준 접지야. 센서 실드를 기준 접지에도 직접 묶으면 측정 경로가 우회돼.</p></article></div></div>
+</section>
+<section hidden>
+<article class="card"><h2>기본 검토　·　부품과 제조 공차</h2><p class="blurb">각 모드별 부품군 양끝 조합 32개와 개별 부품 편차 32개를 계산했어. 가장 낮고 높은 조건은 더 촘촘히 재검사했어. 표의 범위에는 기판 두께에 따른 입력 용량 근사치도 포함해.</p><div id="tol"></div><div id="tolnote" class="tip"></div><div class="sub">초크 열은 100 kHz 인덕턴스 ±40%를 모델에 넣은 별도 32개 조합이야. 고주파 특성 전체를 ±40%로 가정하지 않았어. 공차 시험에는 0.25 mm 격자를 썼어. 표본 개수로 양산 수율을 추정할 수 없어.</div></article>
+<div class="cols"><div class="card"><h3>부품에 적용한 허용오차</h3><div id="ratings"></div></div><div class="card"><h3>기판 제조 기준</h3><p class="blurb">JLC04161H-7628 · 1.6 mm 4층을 기준으로 했어. 완성 두께 1.44~1.76 mm의 차이를 가운데 코어에 배정한 근사야. 외층과 내층 간격은 0.2104 mm로 고정했어.</p><div id="widths"></div><p class="sub">폭 1.05 mm, 간격 0.30 mm의 평행 직선부 단면만 계산했어. 100 Ω ±10%는 업체와 협의할 제어 목표야. 잭, 꺾임, 분기, 접지면이 비는 구간의 보증은 별도로 확인해야 해.</p></div></div>
+<article class="card"><h2>별도 시험　·　측정 환경과 모델 가정</h2><p class="blurb">아래는 부품 공차에 포함하지 않았어. 잭과 접점의 용량은 보증값이 없어. 금속판의 영향은 기존 용량과 일부 겹칠 수 있어.</p><div id="other"></div><p class="warn">여러 악조건을 겹친 행은 이전 기판과 비교하기 위한 한계 시험이야. 이 행 하나로 일반 제작의 성패를 판정하지 않아.</p></article>
+</section>
+<section hidden>
+<article class="card"><h2>실장할 고정값</h2><div id="bom"></div><p class="tip">두 모드 모두 기판 한 장에 실장해. RJ45와 직접 배선은 조립 시 0 Ω 링크를 다르게 넣는 두 가지 실장안이야. 동작 중에는 바꾸지 않아.</p></article>
+<article class="card"><h2>실물에서 확인할 것</h2><p class="blurb">① 전원과 케이블을 분리하고 방전을 확인한 뒤 선택해. 덮개를 끼우고 독립 5 V 표시 전원으로 모드 LED와 실크를 대조해. LED는 보조 접점의 위치만 알려줘.</p><p class="blurb">② 전용 지그와 VNA로 센서 쪽 입력 임피던스, 위상, SMA 전달비를 각 모드에서 확인해. 케이블 방향과 기준면을 고정하고 30 MHz 위는 별도 보정표로 관리해.</p><p class="blurb">③ PoE가 없는 전용 상대 장치를 써. 직결 대비 100M과 1G의 패킷 오류, 재협상, 링크 끊김을 비교해. 일반 사내망에 연결하지 않아.</p><div class="warn">계산은 50 Ω 부하 기준이야. 계측기 보호와 실제 허용 레벨을 확인할 때까지 시제품의 신호는 시험 부하에서 끝내.</div></article>
+<article class="card"><h2>통신선 · 차동 계산</h2><div id="diff"></div><p class="sub">비교 기준은 기존 모델의 권선당 50.6 nH야. 초크의 사양서에는 1 MHz에서 누설 130 nH 대표값이 있어. 표에는 모델에 넣는 방법에 따른 차이도 담았어. 0.15~100 MHz에서 페어별 최악값이야. 실제 초크의 다포트 모델과 잭 내부 결합을 확인하지 못했어. 통신 합격은 실측으로 판정해.</p></article>
+<article class="card"><h2>기판과 모델 검증</h2><div id="test"></div><div id="mesh"></div><p class="sub">네 층 정전장과 회로를 결합한 계산이야. 공통모드 초크는 제조사 대표값에 맞춘 모델이고, 도금 홀의 수직 표면과 커넥터 내부의 전자기장 등은 별도 근사야. 실물과 수치의 일치를 보장하지 않아.</p></article>
+</section><footer>EMC BENCH　/　02 ISN M5　·　보드 145 × 111 mm　·　검토용　·　PoE 금지</footer></main>
+<script>
+const d=%%DATA%%;
+const $=id=>document.getElementById(id),names=['1G · 4쌍','100M · 2쌍','실드 · 4쌍','실드 · 2쌍'],keys=['D4','D2','S4','S2'],num=(n,k=2)=>(+n).toFixed(k).replace('-','−'),span=(v,k=1)=>num(Math.min(...v),k)+'~'+num(Math.max(...v),k),tab=(head,rows,sel=-1)=>'<div class="table"><table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===sel?'sel':'')+'">'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function buttons(id,cb){let a=[...$(id).querySelectorAll('button')];a.forEach((b,i)=>b.onclick=()=>{a.forEach((el,j)=>{el.classList.toggle('on',j===i);el.setAttribute('aria-pressed',String(j===i))});cb(i)});a[0].click()}
+const calc=([f,x,y,a,b],pf=0)=>[f,Math.hypot(x,y)/Math.hypot(1-y*2*Math.PI*f*pf*1e-6,x*2*Math.PI*f*pf*1e-6),20*Math.log10(Math.hypot(a,b))];
+let mode=0,band=0,point=30,live=[];
+function plot(id,idx,series){
+ const x0=band?30:.15,x1=band?80:30,w=530,h=237,left=46,right=510,T=15,B=202;
+ let values=series.flatMap(a=>a.map(v=>v[idx]));
+ let step=idx===1?(band?50:10):(band?5:1),lo=Math.floor(Math.min(...values,idx===1?(band?105:130):-9.542)/step)*step,hi=Math.ceil(Math.max(...values,idx===1?(band?210:170):-9.542)/step)*step;
+ if(idx===1&&!band){lo=120;hi=180}
+ if(idx===2&&!band){lo=Math.min(lo,-13);hi=-8}
+ let X=f=>left+(f-x0)/(x1-x0)*(right-left),Y=z=>B-(z-lo)/(hi-lo)*(B-T);
+ let svg='<svg viewBox="0 0 530 237" aria-label="'+(idx===1?'임피던스':'전압 전달비')+' 비교 곡선"><g font-size="13" fill="#506871">';
+ if(idx===1){let l=band?105:130,u=band?210:170;svg+='<rect x="'+left+'" y="'+Y(u)+'" width="'+(right-left)+'" height="'+(Y(l)-Y(u))+'" fill="'+(band?'#fcf2df':'#def2eb')+'"/>'}
+ for(let v=lo;v<=hi;v+=step){svg+='<path d="M'+left+','+Y(v)+' H'+right+'" stroke="#d9e3e2"/><text x="38" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>'}
+ for(let f of band?[30,40,50,60,70,80]:[.15,5,10,15,20,25,30])svg+='<text x="'+X(f)+'" y="222" text-anchor="middle">'+f+'</text>';
+ svg+='<text x="275" y="236" text-anchor="middle" font-size="11">MHz</text>';
+ let t=idx===1?150:-9.542;
+ svg+='<path d="M'+left+','+Y(t)+' H'+right+'" stroke="#9e8447" stroke-dasharray="3 4"/>';
+ for(let n=1;n>=0;n--)svg+='<path fill="none" stroke="'+(n?'#87929f':'#087a70')+'" stroke-width="'+(n?2.35:3.1)+'" '+(n?'stroke-dasharray="6 5"':'')+' d="'+series[n].map(([f,...a],i)=>(i?'L':'M')+X(f).toFixed(2)+','+Y(a[idx-1]).toFixed(2)).join('')+'"/>';
+ svg+='<line id="'+id+'cursor" y1="'+T+'" y2="'+B+'" stroke="#395157" stroke-width="1" stroke-dasharray="2 2"/><circle id="'+id+'dot" r="4.8" fill="#057468" stroke="#fff" stroke-width="1.4"/></g></svg>';
+ $(id+'plot').innerHTML=svg;
+ let chart=$(id+'plot').firstChild;
+ chart.onpointermove=e=>{let r=chart.getBoundingClientRect();point=Math.max(x0,Math.min(x1,x0+((e.clientX-r.left)/r.width*w-left)/(right-left)*(x1-x0)));sync()};
+ live.push(()=>{let a=series.map(s=>s[Math.min(s.length-1,Math.max(0,Math.round((point-x0)/.05)))]);let x=X(a[0][0]),v=$(id+'cursor');v.setAttribute('x1',x);v.setAttribute('x2',x);$(id+'dot').setAttribute('cx',x);$(id+'dot').setAttribute('cy',Y(a[0][idx]));$(id+'read').textContent=num(a[0][0])+' MHz　M5 '+num(a[0][idx])+'　/　M4 '+num(a[1][idx])+(idx===1?' Ω':' dB')});
+}
+function sync(){live.forEach(fn=>fn())}
+function extra(){
+ let pf=+$('extra').value;$('extraText').textContent='입력에 +'+num(pf,1)+' pF';
+ let data=[d.now,d.older].map((o,i)=>{let s=o[keys[mode]].filter(k=>k[0]<=30).map(v=>calc(v,pf)[1]),guard=Math.min(Math.min(...s)-130,170-Math.max(...s));return [i?'이전 M4':'새 M5',span(s,2),num(s.at(-1)),(guard>0?'잔여 ':'이탈 ')+num(Math.abs(guard))+' Ω']});
+ $('sens').innerHTML=tab(['0.15~30 MHz','범위 Ω','30 MHz Ω','가까운 경계까지'],data,0)
+}
+function draw(){
+ let k=keys[mode],series=[d.now,d.older].map(v=>v[k].filter(([f])=>band?f>=30:f<=30).map(p=>calc(p)));
+ let rows=keys.map((q,i)=>{let n=d.nominal.find(t=>t.name==='nominal_'+q),t=d.older[q].filter(([f])=>band?f>=30:f<=30).map(p=>calc(p));
+ return [names[i],span(t.map(z=>z[1])),num(band?n.Zref_min:n.Z_min,1)+'~'+num(band?n.Zref_max:n.Z_max,1),num(band?n.Z80:n.Z30),num(band?n.H_ref_min:n.H_min)+'~'+num(band?n.H_ref_max:n.H_max)]});
+ let n=d.nominal.find(t=>t.name==='nominal_'+k),margin=Math.min(+n.Z_min-130,170-n.Z_max),t=rows[mode];
+ let cards=[['입력 임피던스',t[2]+' Ω','이전 기판 '+t[1]+' Ω'],[band?'80 MHz에서':'필수 범위 안쪽 여유',band?t[3]+' Ω':num(margin)+' Ω',band?'참고 기준 105~210 Ω':'하한 130 Ω · 상한 170 Ω'],['수신 전압비',t[4]+' dB','주파수별 보정표 필요']];
+ $('stats').innerHTML=cards.map(([a,b,c])=>'<div class="card"><strong>'+a+'</strong><span class="big">'+b+'</span><div class="sub">'+c+'</div></div>').join('');
+ $('bandnote').textContent=band?'살구색은 비교용 범위야. 그래프를 짚으면 같은 주파수에서 두 값을 볼 수 있어.':'연두색이 필수 범위야. 그래프를 짚으면 같은 주파수에서 두 값을 볼 수 있어.';
+ live=[];plot('z',1,series);plot('h',2,series);sync();extra();
+ $('tbltitle').textContent=band?'30~80 MHz · 참고용':'0.15~30 MHz · 설계 목표';
+ $('all').innerHTML=tab(['측정 모드','이전 M4 Ω','새 M5 Ω',band?'80 MHz Ω':'30 MHz Ω','새 M5 전달비 dB'],rows,mode);
+ $('takeaway').className=band?'warn':'tip';
+ $('takeaway').textContent=band?((mode===0?'49~53 MHz에서 전달비 변동은 6.01에서 1.37 dB로 줄었어. 51 MHz 부근은 여전히 약 210 Ω이야. ':mode===1?'100M의 봉우리는 약 383에서 321 Ω으로 낮아졌어. ':'실드는 80 MHz에서 이전보다 더 크게 벗어나. ')+'30 MHz 위는 보정 후 추세만 비교해. 감쇠가 깊으면 잡음이 있어도 수신기 바닥에 묻힐 수 있어. 신호가 안 보이는 구간은 전류 프로브로 다시 확인해.'):mode===0?'1G에서 30 MHz에 1 pF를 더했을 때의 국소 변화율은 −0.71에서 −0.66 Ω/pF로 줄었어. 30 MHz 위가 궁금하면 참고 대역을 눌러 봐.':mode===1?'100M은 두 페어만 측정해. 남는 코일은 각 측정 페어에 병렬로 합쳐지고, 두 저항이 공진을 줄여. 30 MHz에서는 M4보다 전달비가 약 1.2 dB 낮아져서 새 보정표가 필요해.': '센서 실드에 들어오는 공통모드 성분을 따로 보는 경로야. 데이터 쪽 선택 위치에 따라 비선택 경로가 미세하게 달라져.'
+}
+function checks(){
+ let rr=d.tolerance,krows=k=>rr.filter(v=>v.mode===k),bounds=a=>num(Math.min(...a.map(q=>+q.fab_min)))+'~'+num(Math.max(...a.map(q=>+q.fab_max)));
+ $('tol').innerHTML=tab(['필수 대역 Ω','같은 방향 공차','개별 편차','초크 별도 시험'],keys.map((k,i)=>[names[i],...['lot','mix','lf'].map(q=>bounds(krows(k).filter(v=>v.family===q)))]));
+ let ok=rr.filter(v=>v.family!=='lf'),fails=ok.filter(v=>v.fab_min<130||v.fab_max>170);
+ $('tolnote').textContent='기본 시험 전체 '+bounds(ok)+' Ω　·　'+(fails.length?'범위 밖 결과가 있어.':'검토한 기본 조건은 모두 130~170 Ω 안이야.')+' 가장 촘촘한 격자로 다시 계산한 경계 조건 8개는 '+bounds(d.replay)+' Ω이야.';
+ $('ratings').innerHTML=tab(['부품','정격','공차'],[['측정 저항 ×16','392 Ω','±0.1%'],['100M 감쇠 저항 ×2','1.5 kΩ','±0.1%'],['공용 코일 ×4','1.8 µH','±2%'],['데이터 보상 ×2','56 pF','±1%'],['직류 차단','100 nF','±5%'],['실드 코일 · 보상','270 nH · 39 pF','±2%'],['실드 분압 · 종단','200 Ω · 49.9 Ω','±1%']]);
+ $('widths').innerHTML=tab(['두께','직선부 차동값','1G 입력군 변화'],d.diff_section.filter(r=>r.scenario==='laid_out').sort((a,b)=>a.finished_board_mm-b.finished_board_mm).map(v=>[num(v.finished_board_mm)+' mm',num(v.Zdiff)+' Ω',num(d.thickness.find(t=>t.pairs==='4'&&+t.finished_board_mm===+v.finished_board_mm).delta_pF,3)+' pF']));
+ let other={terminal:'직접 배선 실장',contact_low:'잭 0.2 · 접점 0.15 pF',contact_high:'잭 1.0 · 접점 0.7 pF',plate10:'10 mm 금속판 추가',amp_return:'보상 접지 귀환 6 nH',short:'상대편 공통모드 단락',open:'상대편 공통모드 개방',shield_terminal:'실드 단자 입력',stacked_M4:'이전과 같은 복합 악조건'};
+ $('other').innerHTML=tab(['별도 조건 Ω',...names],Object.entries(other).map(([k,v])=>[v,...keys.map(t=>{let a=d.other.find(r=>r.name===k+'_'+t);return a?'<span class="'+(a.Z_min<130||a.Z_max>170?'bad':'good')+'">'+num(a.Z_min,1)+'~'+num(a.Z_max,1)+'</span>':'—'})]));
+ $('bom').innerHTML=tab(['기능','부품 번호','수량','위치','제조사 품번'],d.parts.filter(r=>['센서 RJ45','통신 상대 RJ45','측정 분압','100M 전용 감쇠','페어별 공용 보상','데이터 보상','공통모드 초크','실드 보상','실드 분압','비선택 출력 종단'].includes(r.Function)).map(r=>[r.Function,r.Refs.split(' ').length>4?r.Refs.split(' ')[0]+' 외 '+(r.RJ_count-1)+'개':r.Refs,r.RJ_count,r.Side==='B'?'뒷면':'앞면',r.MPN]));
+ $('diff').innerHTML=tab(['1G 페어','S21 · 50.6 nH','S21 · 65 nH','S21 · 130 nH','S21 · 160 nH','S11 · 50.6 nH'],[1,2,3,4].map(j=>{let q=n=>d.differential.find(v=>v.name===n+'_p'+j+'_D4'),a=q('nom'),s=n=>d.leakage.find(v=>v.name==='ls'+n+'_p'+j+'_D4').S21_min;return ['페어 '+j,...[a.S21_min,s(65),s(130),q('leak').S21_min,a.S11_max].map(v=>num(v)+' dB')]}));
+ let g=d.geometry;
+ $('test').innerHTML='<p class="blurb">풋프린트 '+g.footprints+'개 · 배선 '+g.segments+'구간 · 비아 '+g.vias+'개 · 회로도 넷 '+g.nets+'개</p><div class="tip">KiCad 프로젝트 규칙 위반·미연결·회로도 불일치 0건. 스위치 위치 128개 가운데 4개가 정상 조합이야. 연동 손잡이와 덮개를 움직여 확인한 81개 위치에서 모델 간섭은 없었어.</div>';
+ $('mesh').innerHTML=tab(['수치 계산 격자',...names],d.field.map(r=>[num(r.pitch,4)+' mm',...keys.map(k=>num(d.nominal.find(n=>n.name==='same_'+r.grid+'_'+k).deltaZ_mesh,3)+' Ω')]))+'<p class="sub">각 값은 가장 촘촘한 격자와 비교한 30 MHz 이하 최대 차이야. 실제 측정 오차와는 달라.</p>';
+}
+$('extra').oninput=extra;$('zero').onclick=()=>{$('extra').value=0;extra()};
+buttons('nav',i=>document.querySelectorAll('main>section').forEach((s,j)=>s.hidden=i!==j));
+buttons('layers',i=>{
+ document.querySelectorAll('.lyr').forEach((e,j)=>e.classList.toggle('on',i===j));
+ $('layerhead').textContent=['앞면 · 통신 경로와 선택기','내층 1 · 센서 쪽 접지면을 비움','내층 2 · 뒷면 부품의 귀환 경로','뒷면 · 보상과 100M 감쇠'][i];
+ $('layertext').textContent=['위가 센서 잭(J1), 아래가 통신 상대 잭(J5)이야. 청록색 두 쌍은 100M에서도 쓰고 파란색 두 쌍은 1G에서 추가로 써. 측정 출력은 오른쪽 SMA(J10)야.','밝은 녹색이 GND야. 센서 입력과 저항, 스위치 바로 아래는 비워서 측정 신호가 접지로 새는 용량을 줄였어.','두 내층의 구리 영역을 같은 모양으로 맞췄어. 중앙에서 위로 올라온 두 갈래가 보상 커패시터와 100M 감쇠 저항의 접지 쪽이야.','주황색이 공용 코일 네 개(L12~L15), 분홍색이 100M 감쇠 저항(R60·R61)이야. 가운데 보상 커패시터(C12·C14)는 두 모드에 모두 쓰여.'][i]
+});
+$('bodies').onchange=()=>document.querySelectorAll('.bodies').forEach(t=>t.classList.toggle('hidden',!$('bodies').checked));
+buttons('mode',i=>{mode=i;draw()});buttons('band',i=>{band=i;point=band?51:30;draw()});checks();
+</script></html>

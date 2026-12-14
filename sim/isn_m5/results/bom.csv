@@ -1,0 +1,124 @@
+﻿Ref,Function,Value,MPN,Footprint,Side,Status_RJ,Status_TB,X_mm,Y_mm
+C1,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,67.65,75.4
+C2,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,74.35,75.4
+C3,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,85.65,75.4
+C4,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,92.35,75.4
+C5,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,103.65,75.4
+C6,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,110.35,75.4
+C7,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,121.65,75.4
+C8,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,128.35,75.4
+C10,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,165.5,52.0
+C11,직류 차단,100 nF / 100 V,GRM31C5C2A104JA01L,Capacitor_SMD:C_1206_3216Metric,F,fit,fit,165.5,58.5
+C12,데이터 보상,56 pF 1% C0G,C0603C560F5GACTU,Capacitor_SMD:C_0603_1608Metric,B,fit,fit,97.15,96.55
+C13,실드 보상,39 pF 2% C0G,C0805C390G1GACTU,Capacitor_SMD:C_0805_2012Metric,F,fit,fit,164.55,72.6
+C14,데이터 보상,56 pF 1% C0G,C0603C560F5GACTU,Capacitor_SMD:C_0603_1608Metric,B,fit,fit,98.85,96.55
+D80,표시 전원 보호,BAT54WS,BAT54WS-7-F,Diode_SMD:D_SOD-323,F,fit,fit,44.0,59.0
+D81,모드 표시 LED,2P GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,F,fit,fit,41.0,84.0
+D82,모드 표시 LED,4P GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,F,fit,fit,41.0,95.5
+D83,모드 표시 LED,DAT GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,F,fit,fit,141.0,71.0
+D84,모드 표시 LED,SH GREEN,LTST-C170KGKT,LED_SMD:LED_0805_2012Metric,F,fit,fit,155.0,71.0
+H1,고정 구멍,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,F,mechanical,mechanical,30.0,43.0
+H2,고정 구멍,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,F,mechanical,mechanical,165.0,43.0
+H3,고정 구멍,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,F,mechanical,mechanical,30.0,144.0
+H4,고정 구멍,M3 / GND,,isn_t8_local:M3_GND_3.2_6.5,F,mechanical,mechanical,165.0,144.0
+H5,고정 구멍,GUARD M2.5,,Manual02:Guard_M2_5,F,mechanical,mechanical,47.0,78.0
+H6,고정 구멍,GUARD M2.5,,Manual02:Guard_M2_5,F,mechanical,mechanical,47.0,101.0
+H7,고정 구멍,GUARD M2.5,,Manual02:Guard_M2_5,F,mechanical,mechanical,136.75,80.75
+H8,고정 구멍,GUARD M2.5,,Manual02:Guard_M2_5,F,mechanical,mechanical,136.75,102.0
+H9,고정 구멍,GUARD M2.5,,Manual02:Guard_M2_5,F,mechanical,mechanical,160.0,79.0
+H10,고정 구멍,GUARD M2.5,,Manual02:Guard_M2_5,F,mechanical,mechanical,160.0,101.0
+J1,센서 RJ45,RJE591885401,RJE591885401,isn_t8_local:RJE591885401,F,fit,fit,98.0,46.0
+J2,직접 배선 단자,1984633,1984633,isn_t8_local:1984633,F,fit,fit,77.0,43.28
+J3,직접 배선 단자,1984633,1984633,isn_t8_local:1984633,F,fit,fit,129.5,43.28
+J4,센서 실드와 GND,1729128,1729128,isn_t8_local:1729128,F,fit,fit,146.079999,42.3
+J5,통신 상대 RJ45,RJE591885401,RJE591885401,isn_t8_local:RJE591885401,F,fit,fit,98.0,141.0
+J6,직접 배선 단자,1984633,1984633,isn_t8_local:1984633,F,fit,fit,66.5,143.72
+J7,직접 배선 단자,1984633,1984633,isn_t8_local:1984633,F,fit,fit,119.0,143.72
+J8,상대 GND,1729128,1729128,isn_t8_local:1729128,F,fit,fit,141.0,144.7
+J10,측정 SMA,142-0701-851,142-0701-851,isn_t8_local:142-0701-851,F,fit,fit,170.0,89.9
+J20,독립 5 V 표시 전원,LED ONLY 5V,B2B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,F,fit,fit,37.0,59.0
+L1,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,71.0,100.5
+L2,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,89.0,100.5
+L3,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,107.0,100.5
+L4,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,125.0,100.5
+L7,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,71.0,111.5
+L8,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,89.0,111.5
+L9,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,107.0,111.5
+L10,공통모드 초크,744272222,744272222,isn_t8_local:744272222,F,fit,fit,125.0,111.5
+L11,실드 보상,270 nH 2%,AISC-1206-R27G-T,Manual02:AISC_1206,F,fit,fit,165.5,66.5
+L12,페어별 공용 보상,1.8 uH 2%,1008CS-182XGRC,Manual02:Coilcraft_1008CS,B,fit,fit,62.0,92.1
+L13,페어별 공용 보상,1.8 uH 2%,1008CS-182XGRC,Manual02:Coilcraft_1008CS,B,fit,fit,80.0,92.1
+L14,페어별 공용 보상,1.8 uH 2%,1008CS-182XGRC,Manual02:Coilcraft_1008CS,B,fit,fit,98.0,92.1
+L15,페어별 공용 보상,1.8 uH 2%,1008CS-182XGRC,Manual02:Coilcraft_1008CS,B,fit,fit,116.0,92.1
+R1,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,66.25,80.6
+R2,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,64.5,87.0
+R3,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,75.75,80.6
+R4,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,77.5,87.0
+R5,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,84.25,80.6
+R6,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,82.5,87.0
+R7,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,93.75,80.6
+R8,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,95.5,87.0
+R9,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,102.25,80.6
+R10,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,100.5,87.0
+R11,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,111.75,80.6
+R12,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,113.5,87.0
+R13,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,120.25,80.6
+R14,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,118.5,87.0
+R15,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,129.75,80.6
+R16,측정 분압,392 Ω 0.1%,TNPW1206392RBEEA,Resistor_SMD:R_1206_3216Metric,F,fit,fit,131.5,87.0
+R17,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,69.15,61.0
+R18,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,72.85,61.0
+R19,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,87.15,61.0
+R20,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,90.85,61.0
+R21,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,105.15,61.0
+R22,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,108.85,61.0
+R23,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,123.15,61.0
+R24,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,126.85,61.0
+R25,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,65.75,61.0
+R26,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,76.25,61.0
+R27,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,83.75,61.0
+R28,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,94.25,61.0
+R29,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,101.75,61.0
+R30,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,112.25,61.0
+R31,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,119.75,61.0
+R32,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,130.25,61.0
+R33,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,69.15,120.85
+R34,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,72.85,120.85
+R35,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,87.15,120.85
+R36,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,90.85,120.85
+R37,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,105.15,120.85
+R38,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,108.85,120.85
+R39,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,123.15,120.85
+R40,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,fit,DNP,126.85,120.85
+R41,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,65.75,120.85
+R42,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,76.25,120.85
+R43,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,83.75,120.85
+R44,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,94.25,120.85
+R45,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,101.75,120.85
+R46,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,112.25,120.85
+R47,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,119.75,120.85
+R48,경로 선택 링크,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,fit,130.25,120.85
+R49,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,64.15,100.5
+R50,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,77.85,100.5
+R51,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,82.15,100.5
+R52,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,95.85,100.5
+R53,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,100.15,100.5
+R54,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,113.85,100.5
+R55,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,118.15,100.5
+R56,검사용 미실장,0 Ω,RC1206JR-070RL,Resistor_SMD:R_1206_3216Metric,F,DNP,DNP,131.85,100.5
+R57,실드 분압,200 Ω / 2 W,CRM2512-FX-2000ELF,Resistor_SMD:R_2512_6332Metric,F,fit,fit,153.0,47.5
+R58,실드 분압,200 Ω / 2 W,CRM2512-FX-2000ELF,Resistor_SMD:R_2512_6332Metric,F,fit,fit,158.6,47.5
+R59,비선택 출력 종단,49.9 Ω 1%,RC1206FR-0749R9L,Resistor_SMD:R_1206_3216Metric,F,fit,fit,151.2,87.8
+R60,100M 전용 감쇠,1500 Ω 0.1%,TNPW12061K50BEEA,Resistor_SMD:R_1206_3216Metric,B,fit,fit,114.9125,87.4
+R61,100M 전용 감쇠,1500 Ω 0.1%,TNPW12061K50BEEA,Resistor_SMD:R_1206_3216Metric,B,fit,fit,132.9125,87.4
+R81,표시 전류 제한,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,F,fit,fit,41.0,80.5
+R82,표시 전류 제한,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,F,fit,fit,41.0,99.0
+R83,표시 전류 제한,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,F,fit,fit,141.0,74.5
+R84,표시 전류 제한,1k50,RC0805FR-071K5L,Resistor_SMD:R_0805_2012Metric,F,fit,fit,155.0,74.5
+SW1,페어 선택,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,71.0,89.6
+SW2,페어 선택,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,89.0,89.6
+SW3,페어 선택,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,107.0,89.6
+SW4,페어 선택,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,125.0,89.6
+SW5,측정 신호 선택,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,158.8,89.9
+SW6,표시용 연동 접점,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,51.0,89.6
+SW7,표시용 연동 접점,CL-SB-22B-02T,CL-SB-22B-02T,Manual02:CL-SB-22B-02T,F,fit,fit,142.0,89.9
