@@ -1,0 +1,19 @@
+{
+ "board": "effffda439d7df49edf93b7ca3b79a052ee1c1d1b56f18ced40222a8f1f3d327",
+ "schematic": "76f19f2bebc06f3625d4001edb42fee9a0950eabfc16db4b370b9a0feeb74bdb",
+ "footprints": 123,
+ "segments": 505,
+ "vias": 65,
+ "nets": 110,
+ "labels": 123,
+ "rear": [
+  "C12",
+  "C14",
+  "L12",
+  "L13",
+  "L14",
+  "L15",
+  "R60",
+  "R61"
+ ]
+}

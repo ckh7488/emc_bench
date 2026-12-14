@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 이더넷 ISN M6 · 4층 설계 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#192f40;font:15px/1.58 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}main{margin:24px auto 52px;width:min(1140px,96%)}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.045em;margin:5px 0}h2{font-size:18px;margin:0 0 9px}a{color:#126856}header{padding:0 5px 17px}.brand{font-weight:750;font-size:13px;letter-spacing:.03em;color:#07685e}.flag{display:inline-block;margin-left:8px;border-radius:5px;background:#e0e9ef;color:#486072;padding:2px 8px;font-size:12px}.small,header p,.note{font-size:14px;color:#4b6170}.block{background:white;border:1px solid #d6e1e6;border-radius:15px;margin:0 0 15px;padding:20px;overflow:hidden}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.tabs{display:flex;gap:4px;flex-wrap:wrap}button,.chip{font:inherit;font-size:14px;font-weight:680;color:#344f61;border:1px solid transparent;background:#edf2f5;border-radius:8px;padding:8px 14px;cursor:pointer}button:hover{border-color:#849dac}button[aria-pressed=true]{background:#143c50;color:white}.metrics button[aria-pressed=true]{background:#dff4ed;color:#006851;border:1px solid #80baa5}.metrics button{background:white;border-color:#dce5e8}.summary{margin:15px 0 5px;font-size:16px;min-height:26px}.inset{background:#f4f8fb;border-radius:10px;padding:12px 15px;margin:12px 0}.inset b{color:#16516a}.read{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.val{padding:9px 14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #dce5e8;border-radius:10px;gap:5px;flex-wrap:wrap}.val b{font-size:21px;line-height:1.2}.tag{font-size:14px;font-weight:700}.tag:before{content:"";display:inline-block;width:21px;margin:0 6px 4px 0;border-top:3px solid currentColor}.v0{color:#617185}.v0:before{border-top-style:dashed}.v1{color:#007761}.v2{color:#b34d0c}#plot{display:block;width:100%;touch-action:pan-y;cursor:crosshair}#chart{margin-top:5px}input{accent-color:#007761;min-width:70px;margin:0 6px;flex:1}label{font-weight:650}output{color:#00605b;font-weight:750;min-width:80px}#atbar{display:flex;align-items:center;gap:4px;margin:1px 0 13px}#atbar button{font-size:13px;padding:5px 10px}#capbar{display:flex;align-items:center;gap:5px}#capbar button{font-size:13px;padding:4px 10px}#remark{font-size:13px;color:#456272;margin:6px 0}#hint{font-size:13px;color:#4a6474;margin:4px 0 0}.scroll{overflow:auto;margin:0 -3px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #e3eaed}th{background:#f1f5f7;color:#495e6c;font-weight:620}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}details{padding-top:14px;border-top:1px solid #dbe4ea;margin-top:14px}summary{cursor:pointer;font-weight:750;margin-bottom:5px}details p{margin:9px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cols p{margin:8px 0}.note{margin-top:11px}footer{text-align:center;font-size:13px;color:#4f6875}.faint{color:#718490}#hard{font-weight:700}#nom{padding-top:3px}.tag.no:before{display:none}
+@media(max-width:740px){body{font-size:14px}main{width:97%;margin-top:12px}.block{padding:12px 10px}.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:5px}.metrics{grid-template-columns:repeat(3,1fr)}button,.chip{font-size:13px;padding:7px 6px}.row{gap:7px}.summary{font-size:14px}.small,header p,.note{font-size:13px}.val{padding:8px 3px;justify-content:center}.tag{font-size:12px}.tag:before{width:14px;margin-right:3px}.val b{font-size:16px}.read{gap:5px}#atbar button{padding:4px 6px;font-size:12px}#atbar label{display:none}.cols{grid-template-columns:1fr;gap:7px}.inset{padding:10px}output{min-width:59px}#capbar{flex-wrap:wrap}#capbar label{font-size:13px}.flag{margin-left:3px}.brand{font-size:12px}td,th{font-size:13px;padding:7px}#atbar{gap:3px;flex-wrap:wrap}.small a{display:inline-block}}
+nav{display:flex;gap:6px;background:#dfebef;border-radius:11px;padding:5px;margin:0 0 15px}nav button{background:transparent;flex:1}nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #142d4120;color:#006657}.read .v2::before{border-top-style:dotted}.tag.v1{color:#007761}section[hidden],.isHidden{display:none!important}.lyr{display:none}.lyr.on{display:block}.lyr path{fill:none}.sig1,.sig2{stroke:#48eacc}.sig3,.sig4{stroke:#95baf8}.rest{stroke:#83a09d}.sh{stroke:#ff9387}.rf{stroke:#ffc15e}.dam{stroke:#ff9ec2}.aux{stroke:#61898b}.boardBox{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-top:12px}.boardBox svg{width:100%;display:block;background:#0e2d31;border-radius:10px}.toggle{display:flex;align-items:center;gap:7px;font-size:13px}.toggle input{width:16px;height:16px;min-width:16px;flex:0 0 16px;accent-color:#007761}.focus{pointer-events:none}.teal{color:#006957}.tag.no:first-child{font-weight:750}.warn{color:#a04718}.asides{display:grid;grid-template-columns:1fr 1fr;gap:15px}.asides .inset{margin:12px 0 0}h3{font-size:16px;margin:13px 0 4px}.block p+p{margin-top:9px}table{margin:4px 0}td.active{background:#edf8f3;color:#00694d;font-weight:750}.note strong{color:#933b14}.block.under{margin-top:12px}.keyline{margin-bottom:14px}.boardBox p{font-size:14px}.boardBox .inset{margin-top:10px}.node{color:#295565;font-size:13px}.sectionIntro{font-weight:500;color:#3b5364;margin-bottom:13px}summary{color:#25485b}.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.pills span{padding:4px 9px;border-radius:7px;background:#e1f1ee;color:#17645d;font-size:13px}.charthead p{font-size:14px}.lefty td,.lefty th{text-align:left}#atbar{gap:8px}.val{min-height:46px}.val .tag{white-space:nowrap}.brand{letter-spacing:.04em}.small a{font-weight:650}.fbtn{border:1px solid #d5e4e4}#intro{line-height:1.5}.wide{width:100%}.diagram{border-radius:8px;margin-bottom:8px}.boardBox button{font-size:13px;padding:7px 11px}#transfermessage{margin-top:11px}#nom{margin-top:6px}.block{scroll-margin:10px}.v2{color:#b05217}
+@media(max-width:830px){.boardBox,.asides{grid-template-columns:1fr}.boardBox{gap:10px}.asides{gap:2px}.asides p{font-size:14px}nav{gap:2px;padding:3px}nav button{font-size:13px;padding:8px 2px}#atbar{gap:4px}.val .tag{font-size:11px}.boardBox .tabs{display:flex;gap:4px}.boardBox .tabs button{flex:1}.block{border-radius:12px}}
+</style></head><body><main>
+<header><div class="brand">EMC 벤치　/　02 이더넷 ISN　<span class="flag">M6 · 4층 · 설계 검토</span></div><h1>80 MHz까지, 센서의 부하와 수신 손실</h1><p id="intro">계산상 1G의 50 MHz 봉우리와 100M의 고주파 상승을 줄였다. 0.15–30 MHz가 설계 목표 대역이며 그 위는 보정 후 비교하는 구간이다.</p></header>
+<nav id="nav"><button>성능 비교</button><button>기판 4층</button><button>공차와 여유</button><button>실장과 검증</button></nav>
+<section><div class="block">
+<div class="row"><div class="tabs" id="modes"><button>1G · 4쌍</button><button>100M · 2쌍</button><button>실드 · 4쌍 위치</button><button>실드 · 2쌍 위치</button></div><div class="tabs metrics" id="metrics"><button>입력 임피던스</button><button>수신 손실</button><button>입력 위상</button></div></div>
+<p id="lead" class="summary"></p>
+<div id="chart"><svg id="plot" role="img" aria-label="주파수에 따른 세 후보 비교"></svg></div>
+<div id="atbar"><label for="freq">읽을 위치</label><output id="fval" for="freq"></output><input id="freq" aria-label="주파수 MHz" type="range" min="0" max="1597" step="1" value="1597"><button data-f="30">30</button><button data-f="50">50</button><button data-f="70">70</button><button data-f="80">80 MHz</button></div>
+<div class="read" id="numbers"></div><p id="remark"></p>
+<div class="inset"><div id="capbar"><label for="cap">M6 입력에 추가</label><input type="range" id="cap" min="0" max="5" step="0.05" value="1"><output id="cval" for="cap">1.00 pF</output><button id="reset">0 pF</button></div><p id="hint"></p></div>
+<div class="row" id="nom"><h2 id="nomtitle">공칭값</h2><span class="small">추가 용량 0 pF 고정</span></div>
+<div class="scroll"><table><thead><tr><th>설계</th><th>0.15–30 MHz<br>입력 크기 Ω</th><th>30–80 MHz<br>입력 크기 Ω</th><th>80 MHz<br>입력 Ω</th><th>80 MHz<br>손실 dB</th><th>80 MHz<br>위상 °</th><th>0.15–30 MHz<br>최대 절대 위상 °</th></tr></thead><tbody id="nomrows"></tbody></table></div>
+
+<p class="note" id="transfermessage"></p>
+</div>
+<div class="block"><h2>네 경로를 한눈에</h2><div class="scroll" id="overview"></div><p class="note">변경 전후는 같은 시험 조건에서 계산했다. 1G의 80 MHz 위상은 −48.9°이고, 잭과 접지판의 영향을 함께 고려하면 105 Ω 아래로 내려가는 조건도 있다. 자세한 값은 ‘공차와 여유’에서 볼 수 있다. 입력 임피던스의 크기와 위상이 달라지면 센서 자체의 노이즈 전압도 달라질 수 있다. 수신 손실 보정은 이 부하 차이를 없애지 못한다.</p>
+<details><summary>80 MHz의 기준과 보정 방법</summary><p>수신 손실은 센서 단자의 공통모드 전압을 측정 단자에서 받은 전압으로 나누고 dB로 표시했다. 손실이 9.54 dB라면 수신 전압은 입력 전압의 약 1/3이다.</p><p>비실드용 <a href="https://www.ametek-cts.com/-/media/ametekcts/importdata/documents/datasheets/teseq/isn_t8-cat6_series_datasheet_2024-12-13_en.pdf">Teseq ISN T8-Cat6</a>의 30–80 MHz 비교 범위는 105–210 Ω, 분배손실 7.5–11.5 dB다. 이 제품은 CDN 용도도 갖는다. 이 수치로 우리 기판의 인증 여부를 판단하지 않으며 실드에는 비교선을 표시하지 않는다.</p><p>먼저 실물 기판을 연결한 지그의 입력 임피던스와 전달비를 VNA로 확인한다. 30 MHz 이상은 전류 프로브와 비교한다. 수신기의 잡음 바닥에 묻혔거나 측정 지그를 바꾸면 결과가 크게 달라지는 구간은 판단을 보류한다.</p></details></div></section>
+<section hidden><div class="block"><div class="row"><h2>접지면과 두 초크 사이의 배선</h2><div id="revision" class="tabs"><button>M5 · 이전</button><button>M6 · 변경</button></div></div>
+<div class="boardBox"><div>
+<div class="tabs keyline" id="layers"><button>앞면</button><button>내층 1</button><button>내층 2</button><button>뒷면</button></div>
+<div class="diagram" id="before">%%OLD%%</div><div class="diagram" id="after">%%NEW%%</div>
+<div class="row"><label class="toggle"><input type="checkbox" checked id="bodies">부품 위치</label><label class="toggle"><input type="checkbox" checked id="highlight">비교 영역</label><span class="node">앞면에서 투시한 방향</span></div>
+</div><div><h2 id="layername"></h2><p id="layermsg"></p><div class="inset"><b>노란 점선 안쪽을 비교해 보자</b><p>뒷면에서 M5와 M6를 바꾸면 초크 사이를 덮던 접지 동박의 차이가 보인다. 가운데에는 보상 부품의 접지로 이어지는 길을 남겼다.</p></div><div class="scroll" id="mid"></div><p class="small">초크 사이 여덟 선이 접지와 만드는 정전용량의 합계다. 센서 입력에 그대로 붙는 단일 커패시터로 해석할 수 없다.</p></div></div>
+</div>
+<div class="block"><h2>부품과 접지면 중 어디서 차이가 났나</h2><p class="sectionIntro">M5에서 부품만 바꾸면 1G의 50 MHz 봉우리는 줄어도 80 MHz는 102.7 Ω에 그친다. 접지면만 바꾸면 30–80 MHz에서 228.4 Ω까지 올라간다. 둘을 같이 바꿔야 이번 결과가 나온다.</p><div id="trial" class="scroll"></div>
+<div class="asides"><div class="inset"><b>같은 4층, 같은 표면 배선</b><p>기판은 145 × 111 mm다. 뒷면 접지 금지 영역의 끝을 보드 좌표 100.2 mm에서 112.05 mm로 옮겼다. 두 내층도 110.35 mm에서 112.05 mm까지 비우고 중앙 접지 연결부 폭을 조정했다.</p></div><div class="inset"><b>신호 경로를 확인할 때</b><p>센서 잭 J1의 실드는 실드 단자 J4의 1번에 연결된다. J4의 2번, 상대편 단자 J8의 두 핀과 잭 J5의 실드는 기준 접지다. 측정 출력은 SMA J10 하나이고 선택하지 않은 쪽은 49.9 Ω으로 종단한다.</p></div></div>
+</div></section>
+<section hidden><div class="block"><h2>통상 부품 공차와 기판 두께</h2><p class="sectionIntro">같은 방향으로 값이 움직이는 32조건, 부품마다 따로 움직이는 32조건을 각 경로에 적용했다. 아래 범위에는 두께 편차의 근사값과 경계 조건 재검사도 포함했다.</p><div class="scroll" id="tols"></div><p id="tolnote" class="note"></p>
+<details open><summary>사용한 부품 공차</summary><div class="scroll" id="ratings"></div><p class="small">통신선 보상 커패시터 1 pF는 ±0.1 pF가 ±10%다. 초크의 ±40%는 저주파 인덕턴스에 한정했다. 초크 고주파 특성은 제조사 대표 곡선에 맞춘 등가회로로 고정했다. 부품별 편차는 확률이나 수율을 의미하지 않는다.</p></details></div>
+<div class="block"><h2>실제 잭과 접점이 가정과 다르면</h2><p class="sectionIntro">기준 가정은 RJ45 핀당 0.5 pF, 스위치 열린 접점당 0.3 pF다. 아래 조건은 모델의 민감도를 보여주며 제조 공차와 구분한다.</p><div class="scroll" id="other"></div><p class="note">입력에 용량 한 개를 추가한 첫 화면의 계산과 각 핀에 분산해 넣은 이 표의 계산은 연결 위치가 다르다. </p><h2>기판 아래에 접지 금속판을 놓으면</h2><div class="scroll" id="plane"></div><p class="note">뒷면에서 금속판까지의 거리를 바꿨다. 센서 쪽 8가닥에 1 V를 걸고 다른 도체는 접지한 상태에서, 같은 격자로 계산한 금속판 유무의 용량 차이만 1G 입력에 더했다. 10 mm에서 두 해상도의 추정치는 약 0.6 pF다. 금속판 용량 전체를 더한 별도 계산은 기존 접지 효과가 중복될 수 있어 이 표에서 제외했다. 실제 지지대, 케이블과 접지 연결의 영향은 실물로 확인해야 한다.</p>
+<h2>부품 공차와 접지판이 겹치면</h2><p>아래 표는 1G의 각 대역에서 가장 낮았던 값이다. 기본 잭·접점과 용량이 더 큰 가정을 같은 부품 공차 64조건으로 비교했다. 30 MHz 위에서 비실드 상용품의 비교 하한 105 Ω을 벗어나는 경우가 있다.</p>
+<div class="scroll" id="clearance"></div><p class="note">핀당 0.65 pF와 접점당 0.40 pF는 민감도를 보기 위한 가정이다. 제조사에서 보장한 최댓값은 아직 확인되지 않았다. 기판 아래에 금속판을 둘 경우 간격을 고정하고 그 상태에서 다시 측정한다.</p>
+<details><summary>620 nH로 1G 여유를 더 늘리면</summary><p>같은 1 pF에서 공용 코일과 100M 전용 감쇠 저항을 함께 바꿔 봤다. 1G에 불리한 높은 용량과 100M에 불리한 낮은 용량을 나눠 비교했다.</p><div class="scroll" id="trade"></div><p class="note">1G 쪽은 10 mm 금속판과 큰 용량, 100M 쪽은 금속판 없이 작은 용량을 가정했다. 각각 공칭과 두 가지 부품 공차 조합을 계산한 결과다. 이번에는 100M의 고주파 상승과 수신 손실을 덜 키우는 560 nH를 채택했다.</p></details></div></section>
+<section hidden><div class="block"><h2>실장값과 구매 품번</h2><div class="scroll lefty" id="bom"></div><p class="note">RJ45를 쓰는 기본 실장과 직접 배선을 쓰는 실장은 서로 다른 링크를 사용한다. 미실장 링크를 임의로 채우지 않는다. 데이터선 보상 코일 4개, 보상 커패시터 2개와 실드 보상 부품 2개의 값이 바뀌었다.</p><details><summary>공유 부품과 추가 저항 비교</summary><p id="searchmsg"></p><div class="scroll" id="candidates"></div><p class="note">추가 저항은 공용 코일 4개에 하나씩 병렬로 넣는 가상 비교다. 부품을 추가할 때 필요한 패드와 배선은 포함하지 않았다. 후보 표는 46개 주파수에서 계산한 축약 회로 결과이고, 첫 화면은 실제 넷리스트를 다시 풀어 얻었다.</p></details></div>
+<div class="block"><h2>통신과 기준 접지의 영향</h2><p class="sectionIntro">각 페어의 차동 신호를 100 MHz까지 계산했다. 수신 신호 대 잡음비와 오류율을 확인하려면 실제 100M 및 1G 링크가 필요하다.</p><div class="scroll" id="diff"></div><p class="note">표의 nH는 각 권선에 가정한 차동 누설 인덕턴스다. 50.6 nH는 비교용으로 이어온 가정이다. 제조사 대표 누설값 130 nH를 해석하는 방법에 따라 65 nH와 130 nH를 따로 계산했다.</p><div class="scroll" id="ae"></div><p class="note"><b>통신 상대에 전달되는 공통모드 전압은 1G에서 1.55 dB, 100M에서 1.67 dB 커졌다.</b> 표의 값은 센서 쪽에 공통모드 신호를 넣고 상대편을 25 Ω으로 종단했을 때의 값이다. 더 음수일수록 상대편에 덜 전해진다. 이 계산만으로 반대 방향의 규격상 감결합 성능을 확정할 수 없다.</p></div>
+<div class="block"><h2>검증 범위와 남은 일</h2><div class="pills" id="checklist"></div><div class="scroll" id="mesh"></div>
+<p class="note">네 구리층의 정전용량 행렬과 핀 사이의 배선 저항·인덕턴스를 ngspice 회로에 넣었다. 공통모드 초크는 제조사 대표값에 맞춘 등가회로로 계산했다. <a href="https://www.we-online.com/en/components/products/WE-SL5">제조사 4포트 파일</a>과의 대조, 전체 구조의 3차원 전파 해석과 실물 측정은 남아 있다. 격자 간 차이는 수치 해상도 차이를 나타낸다.</p>
+<p class="inset"><b>시제품 확인 순서</b><br>먼저 케이블과 전원을 모두 분리하고 방전을 확인한다. 손잡이와 덮개를 확인한 뒤 비PoE 전용 상대와 외부 50 Ω 시험 부하로 검증한다. 접지판 높이와 케이블을 고정하고, 장비 보호와 허용 입력 확인 후 VNA로 입력 임피던스·위상·분배손실을 측정한다. 마지막으로 직결 대비 링크 오류와 재협상을 확인한다.</p>
+<p class="small"><a href="https://www.coilcraft.com/getmedia/8b8dc5bb-0e94-4194-b919-ac2586274005/spice_1008cs.pdf">Coilcraft 보상 코일</a>　·　<a href="https://abracon.com/Magnetics/new/AISC-1206.pdf">Abracon 실드 코일</a>　·　<a href="https://www.we-online.com/components/products/datasheet/744272222.pdf">Würth 공통모드 초크</a>　·　<a href="https://jlcpcb.com/features/4-layer-pcb">기판 적층 예시</a></p></div></section>
+<footer>EMC BENCH　/　02 ISN M6　·　2026.12.13　·　비PoE 전용 검토 시안</footer></main>
+
+<script>
+const d=%%DATA%%, $=id=>document.getElementById(id),keys=['D4','D2','S4','S2'],title=['1G · 4쌍','100M · 2쌍','실드 · 4쌍 위치','실드 · 2쌍 위치'],labels=['기존 M5','변경 M6','M6 + 1 pF'],colors=['#63788d','#007761','#bd5312'],units=[' Ω',' dB','°'];
+let mode=0,metric=0,layer=3,version=1,currentX,graphData,xpos,ypos,ch,topY;
+const freq=i=>(15+5*i)/100;
+function table(where,head,mat,hilite=-1){
+ $(where).innerHTML='<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+mat.map((r,i)=>'<tr>'+r.map(v=>'<td'+(i===hilite?' class="active"':'')+'>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const curves={},stats={},num=(v,n=1)=>fmt(Number(v),n),span=(a,b,n=1)=>num(a,n)+'–'+num(b,n),lookup=(rows,name)=>rows.find(r=>r.name===name),n6=k=>lookup(d.nominal,'nominal_'+k),n5=k=>lookup(d.nom5,'nominal_'+k),one=(k,v)=>d.comparison.find(r=>r.mode===k&&r.version===v);
+for (const key of keys){
+ let rows=[d.older[key],d.now[key]].map(r=>r.map(([f,x,y,u,v])=>[x,y,-20*Math.log10(Math.hypot(u,v))]));
+ curves[key]=[rows[0],rows[1],rows[1]];
+ stats[key]=[n5(key),n6(key)].map((r,i)=>{const b=one(key,i?'M6':'M5');return [span(r.Z_min,r.Z_max),span(r.Zref_min,r.Zref_max),num(r.Z80),num(-b.H80,2),num(b.phase80),num(r.phase_abs_max)]});
+}
+const lead=[
+['1G에서 기존 50 MHz 부근의 봉우리가 사라졌다. 변경한 M6는 80 MHz에서 '+num(n6('D4').Z80)+' Ω이다.','100M에서는 약 '+num(n6('D2').Zpeak_MHz)+' MHz에서 최고점에 도달한다. 거기서 80 MHz까지 '+num(n6('D2').peak_over_80_ohm,2)+' Ω 내려간다.','센서 잭 실드를 측정한다. 4쌍 위치에서 M6의 80 MHz 부하는 '+num(n6('S4').Z80)+' Ω이다.','센서 잭 실드를 측정한다. 2쌍 위치에서도 M6의 80 MHz 부하는 '+num(n6('S2').Z80)+' Ω이다.'],
+keys.map(k=>'80 MHz의 수신 손실이 '+num(-one(k,'M5').H80,2)+' dB에서 '+num(-one(k,'M6').H80,2)+' dB로 줄었다. 같은 입력에서 손실이 작을수록 수신 전압이 크다.'),
+keys.map(k=>'M6의 입력 위상은 30 MHz에서 '+num(n6(k).phase30_deg)+'°, 80 MHz에서 '+num(n6(k).phase80_deg)+'°다. '+(k[0]==='D'?'고주파로 갈수록 용량성 성분이 커진다.':'실드는 통신선과 별도 보상 회로를 쓴다.'))
+];
+function rows(){
+ const k=keys[mode],r=n6(k);
+ $('nomtitle').textContent=title[mode]+' 공칭값';
+ $('nomrows').innerHTML=stats[k].map((v,i)=>'<tr><td><span class="tag v'+i+'">'+labels[i]+'</span></td>'+v.map(u=>'<td>'+u+'</td>').join('')+'</tr>').join('');
+ $('transfermessage').textContent='30 MHz 입력에서 1 pF당 국소 변화량은 M5 '+num(n5(k).slope30,2)+' Ω, M6 '+num(r.slope30,2)+' Ω이다. '+(k[0]==='D'?'80 MHz에 입력 병렬 용량을 '+num(one(k,'M6').cap_to_105_pF,2)+' pF 더하면 105 Ω에 닿는다.':'실드 단자를 따로 연결하면 연결선이 추가되므로 같은 구성에서 보정해야 한다.');
+}
+function choose(container,idx){[...$(container).children].forEach((s,i)=>s.setAttribute('aria-pressed',i===idx?'true':'false'))}
+function fmt(v,n=1){return v.toFixed(n).replace('-','−')}
+function at(){
+ const i=+$('freq').value,f=freq(i);$('fval').textContent=f.toFixed(2)+' MHz';
+ $('numbers').innerHTML=labels.map((s,k)=>'<div class="val"><span class="tag v'+k+'">'+s+'</span><b class="v'+k+'">'+fmt(graphData[k][i],metric===1?2:1)+units[metric]+'</b></div>').join('');
+ const x=xpos(f);$('cursor').innerHTML='<path stroke="#223f50" stroke-width="1.2" stroke-dasharray="3 3" d="M'+x+' '+topY+'V'+ch+'"/>'+graphData.map((r,k)=>'<circle cx="'+x+'" cy="'+ypos(r[i])+'" r="4.5" stroke="#fff" stroke-width="1.6" fill="'+colors[k]+'"/>').join('');
+}
+function render(){
+ choose('modes',mode);choose('metrics',metric);rows();
+ const k=keys[mode],data=curves[k],c=+$('cap').value,mob=$('chart').clientWidth<680,shield=mode>=2;
+ $('cval').textContent=c.toFixed(2)+' pF';labels[2]='M6 + '+Number(c.toFixed(2))+' pF';
+ $('lead').textContent=lead[metric][mode];
+ const notes=['센서에서 본 공통모드 임피던스 크기다. 초록 띠는 30 MHz까지의 설계 목표 130–170 Ω이다.'+(shield?'':' 파란 띠는 비실드 상용품의 비교 범위 105–210 Ω이다.'),'센서 단자의 공통모드 전압을 50 Ω 수신 전압으로 나눈 값의 dB 표시다. 값이 클수록 수신 신호가 작다.'+(shield?'':' 파란 띠는 비실드 상용품의 분배손실 범위다.'),'입력 임피던스의 위상이다. 0°에 가까울수록 저항 성분이 지배적이다. 음수는 용량성, 양수는 유도성이다.'];
+ $('remark').textContent=notes[metric];
+ $('hint').textContent=metric===1?'입력 한 지점에 병렬로 용량을 더해도 입력 전압 대비 수신 전압의 비는 유지된다. 입력 임피던스나 위상 탭에서 변화를 확인할 수 있다.':'입력 한 지점에 접지로 이어지는 용량을 가정했다. 실제 부품 공차와는 별개다.'+(mode===0?' 80 MHz를 선택한 뒤 용량을 움직이면 두 후보의 여유 차이가 보인다.':'');
+ graphData=data.map((r,k)=>r.map(([a,b,loss],i)=>{
+  if(metric===1)return loss;
+  const w=2*Math.PI*freq(i)*1e-6*(k===2?c:0),re=1-w*b,im=w*a,div=re*re+im*im,zr=a/div,zi=(b*re-a*im)/div;
+  return metric===0?Math.hypot(zr,zi):Math.atan2(zi,zr)*180/Math.PI;
+ }));
+ const lo=Math.min(...graphData.flat()),hi=Math.max(...graphData.flat());
+ let min,max,dy;
+ if(metric===0){dy=shield?50:(mode===1?50:25);min=Math.min(100,Math.floor((lo-3)/dy)*dy);max=Math.max(shield?200:225,Math.ceil((hi+5)/dy)*dy)}
+ else if(metric===1){min=shield?9:5;max=shield?15:30;dy=shield?1:5}
+ else{dy=shield?10:20;min=Math.min(-dy,Math.floor((lo-1)/dy)*dy);max=Math.max(dy,Math.ceil((hi+1)/dy)*dy)}
+ let W=$('chart').clientWidth,H=mob?262:306,l=mob?37:52,r=mob?22:33;ch=H-30;topY=30;
+ xpos=f=>l+(W-l-r)*(f-.15)/79.85;ypos=t=>topY+(max-t)/(max-min)*(ch-topY);
+ currentX=x=>Math.min(1597,Math.max(0,Math.round((x-l)/(W-l-r)*1597)));
+ let s='',x=xpos,y=ypos;
+ function band(f1,f2,bot,up,fill){s+='<rect x="'+x(f1)+'" y="'+y(up)+'" width="'+(x(f2)-x(f1))+'" height="'+(y(bot)-y(up))+'" fill="'+fill+'"/>'}
+ function txt(a,b,t,anchor='middle',fill='#547080'){s+='<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+fill+'" font-size="'+(mob?11:12)+'">'+t+'</text>'}
+ function path(d,col,w=1,dash=''){s+='<path d="'+d+'" stroke="'+col+'" fill="none" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>'}
+ if(metric===0){band(.15,30,130,170,'#dff2eb');if(!shield)band(30,80,105,210,'#e7f2fa')}
+ if(metric===1&&!shield){band(.15,30,8.5,10.5,'#e1eff8');band(30,80,7.5,11.5,'#e1eff8')}
+ for(let n=min;n<=max;n+=dy){path('M'+l+' '+y(n)+'H'+x(80),'#d7e1e6');txt(l-7,y(n)+4,n,'end')}
+ for(let f of [.15,10,20,30,40,50,60,70,80]){let u=x(f);path('M'+u+' '+topY+'V'+ch,f===30?'#8099a7':'#e6ebef',1,f===30?'4 3':'');if(!mob||![10,50,70].includes(f))txt(u,ch+18,f)}
+ txt(l-7,18,['Ω','dB','°'][metric],'end');txt(x(15),18,'목표 대역');txt(x(55),18,'참고 대역');txt(W-1,18,'MHz','end');
+ if(metric!==1)path('M'+l+' '+y(metric===0?150:0)+'H'+x(80),'#71918c',1.2,'3 4');
+ graphData.forEach((series,k)=>{if(k===2&&(!c||metric===1))return;path(series.map((v,i)=>(i?'L':'M')+x(freq(i)).toFixed(2)+' '+y(v).toFixed(2)).join(''),colors[k],k===0?2.2:2.65,k===0?'6 4':(k===2?'4 3':''))});
+ $('plot').setAttribute('viewBox','0 0 '+W+' '+H);$('plot').innerHTML=s+'<g id="cursor"></g>';at();
+}
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+[...$('metrics').children].forEach((b,i)=>b.onclick=()=>{metric=i;render()});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{$('freq').value=20*Number(b.dataset.f)-3;at()});
+$('plot').onpointermove=e=>{if(e.pointerType!=='touch'||e.buttons>0){$('freq').value=currentX(e.clientX-$('plot').getBoundingClientRect().left);at()}};
+$('plot').onpointerdown=e=>{$('freq').value=currentX(e.clientX-$('plot').getBoundingClientRect().left);at()};
+$('freq').oninput=at;$('cap').oninput=render;$('reset').onclick=()=>{$('cap').value=0;render()};
+
+function details(){
+ table('overview',['측정 경로','M5 · 30–80 MHz Ω','M6 · 30–80 MHz Ω','M6 · 80 MHz 손실','M6 · 80 MHz 위상'],keys.map((k,i)=>[title[i],stats[k][0][1],stats[k][1][1],stats[k][1][3]+' dB',stats[k][1][4]+'°']));
+ table('mid',['격자 mm','M5 · pF','M6 · pF'],d.field.map((r,i)=>[num(r.pitch,4),num(d.midpoint[i].m5_mid_pF,2),num(r.mid_ground_pF,2)]),2);
+ let cases=['M5','old_copper','M5_values','shield_only','A_on_M6','B_on_M6','M6'];
+ table('trial',['조건','1G · 80 MHz Ω','100M · 30–80 MHz 최대 Ω','실드 4쌍 · 80 MHz Ω','1G · 80 MHz 손실 dB','100M · 80 MHz 손실 dB'],cases.map((s,i)=>{
+  function cell(k){return s==='M6'?n6(k):s==='M5'?n5(k):lookup(s==='old_copper'?d.old_copper:d.layout_trial,s+'_'+k)}
+  function loss(k){return s==='M5'?-one(k,'M5').H80:-cell(k).H80_dB}
+  return [['M5 기판과 부품','M5 기판에 M6 부품','M6 기판에 M5 부품','M6 기판과 실드만 변경','M6 기판에 1.2 µH · 18 pF · 1 kΩ','M6 기판에 820 nH · 4.7 pF · 5.6 kΩ','M6 최종 후보'][i],num(cell('D4').Z80),num(cell('D2').Zref_max),num(cell('S4').Z80),num(loss('D4'),2),num(loss('D2'),2)]}),6);
+ function range(rows,lo,hi,n=1){return span(Math.min(...rows.map(v=>+v[lo])),Math.max(...rows.map(v=>+v[hi])),n)}
+ const base=d.tolerance.filter(v=>v.family!=='lf').concat(d.replay.filter(v=>v.group==='base'));
+ const lf=d.tolerance.filter(v=>v.family==='lf').concat(d.replay.filter(v=>v.group==='lf'));
+ table('tols',['측정 경로','기본 · 0.15–30 MHz Ω','기본 · 30–80 MHz Ω','80 MHz 손실 dB','초크 별도 · 0.15–30 MHz Ω'],keys.map((k,i)=>{
+  const a=base.filter(v=>v.mode===k),b=lf.filter(v=>v.mode===k);
+  return [title[i],range(a,'fab_min','fab_max',2),range(a,'ext_fab_min','ext_fab_max',2),span(-Math.max(...a.map(v=>+v.H80_dB)),-Math.min(...a.map(v=>+v.H80_dB)),2),b.length?range(b,'fab_min','fab_max',2):'별도 시험 없음']
+ }));
+ const bad=base.concat(lf).filter(v=>v.fab_min<130||v.fab_max>170);
+ $('tolnote').textContent='기본 256조건과 통신선 초크 64조건을 풀고 각 그룹의 대역별 경계를 10 kHz 간격으로 재검사했다. '+(bad.length?'130–170 Ω을 벗어난 결과가 있다.':'확인한 범위에서 0.15–30 MHz의 네 경로가 130–170 Ω 안에 있었다.');
+ table('ratings',['물리 부품','공칭값','적용 공차'],[['분압 저항 16개','392 Ω','±0.1%'],['100M 감쇠 저항 2개','1.5 kΩ','±0.1%'],['통신선 보상 코일 4개','560 nH','±2%'],['통신선 보상 커패시터 2개','1 pF','±0.1 pF'],['실드 보상 코일','47 nH','±2%'],['실드 보상 커패시터','4.7 pF','±0.1 pF'],['직류 차단 커패시터','100 nF','±5%'],['실드 분압 · 미선택 종단','200 Ω · 49.9 Ω','±1%'],['기판 완성 두께','1.6 mm','±10%를 코어에 배분'],['공통모드 초크 저주파 인덕턴스','2.2 mH','±40% · 별도 시험']]);
+ const tests=['nominal','terminal','pin_low','pin_high','contact_020','contact_040','jack_low','jack_high','contact_high','short','open','shield_terminal'];
+ table('other',['조건','1G · 0.15–30 MHz Ω','1G · 80 MHz Ω','100M · 최대 30–80 MHz Ω','실드 4쌍 · 80 MHz Ω'],tests.map((s,i)=>{
+ const take=k=>i===0?n6(k):lookup(d.other,s+'_'+k);
+ const v=take('D4'),u=take('D2'),w=take('S4');
+ return [['기본 RJ45','직접 배선 실장','핀 0.35 pF','핀 0.65 pF','접점 0.20 pF','접점 0.40 pF','핀 0.35 · 접점 0.20 pF','핀 0.65 · 접점 0.40 pF','큰 편차 가정 · 핀 1.0 · 접점 0.7 pF','상대 공통모드 단락','상대 공통모드 개방','실드 단자 J4 입력'][i],v?span(v.Z_min,v.Z_max):'—',v?num(v.Z80):'—',u?num(u.Zref_max):'—',w?num(w.Z80):'—']}),0);
+ table('plane',['접지판 간격','계산 격자 mm','1G 추가 pF','1G 0.15–30 MHz Ω','1G 80 MHz Ω'],d.plate.filter(r=>r.mode==='D4'&&(r.grid==='geo'||+r.h_mm>0)).map(r=>[+r.h_mm?r.h_mm+' mm':'판 없음',r.grid==='geo'?'0.3125':'0.2500',num(r.delta_pF,3),span(r.Z_min,r.Z_max),num(r.Z80)]));
+ table('clearance',['간격','기본 · 30 MHz 이하 Ω','기본 · 30–80 MHz Ω','큰 용량 · 30 MHz 이하 Ω','큰 용량 · 30–80 MHz Ω'],[0,5,10,20].map(h=>[h?h+' mm':'판 없음',...['nominal','upper'].flatMap(j=>['Z_min','ext_min'].map(key=>num(Math.min(...d.clearance.filter(r=>r.jack===j&&+r.h_mm===h).map(r=>+r[key])),2)))]));
+ table('trade',['공용 코일','100M 감쇠','1G · 30–80 MHz 최소 Ω','100M · 30–80 MHz 최대 Ω','100M · 80 MHz 최대 손실 dB'],[560,620].map(l=>{
+ const pick=(k,j)=>d.trade.filter(v=>v.mode===k&&v.jack===j&&+v.L_nH===l);
+ const large=pick('D4','higher'),small=pick('D2','lower');
+ return [l+' nH',large[0].R_ohm+' Ω',num(Math.min(...large.map(v=>+v.plate10_ext_min)),2),num(Math.max(...small.map(v=>+v.ext_fab_max)),2),num(Math.max(...small.map(v=>-v.H80_dB)),2)]}),0);
+ table('bom',['기능','위치','값','제조사 품번','RJ45 수량','직결 수량'],d.parts.filter(v=>v.MPN&&(+v.RJ_count||+v.TB_count)).map(v=>[v.Function,v.Refs,v.Value,v.MPN,v.RJ_count,v.TB_count]));
+ $('searchmsg').textContent='같은 PCB의 통신선 보상값 '+Number(d.search[0].evaluated).toLocaleString('ko')+'개 조합과 코일 병렬 저항을 가정한 '+Number(d.search[1].evaluated).toLocaleString('ko')+'개 조합을 비교했다. 30 MHz까지의 여유와 80 MHz 수신 손실, 부품 종류를 함께 고려했다.';
+ const found=d.shortlist.filter(v=>v.case==='weighted');
+ table('candidates',['후보','공용 코일','보상 커패시터','분압 Ω','100M 저항 Ω','1G · 80 MHz Ω','100M · 최고 Ω','100M · 80 MHz 손실 dB'],[d.shortlist[0],found[0],found.find(v=>+v.parallel_R_ohm_or_0>0)].map((v,i)=>[['실장 후보','가중 점수 우선','추가 '+num(v.parallel_R_ohm_or_0,0)+' Ω 병렬'][i],+v.L_nH+' nH',+v.each_pF+' pF',(+v.Ra_ohm)+' / '+(+v.Rb_ohm),+v.damping_ohm,num(v.D4_Z80),num(v.D2_ext_max),num(-v.D2_H80,2)]),0);
+ table('diff',['1G 경로','M5 · 50.6 nH','M6 · 50.6 nH','M6 · 65 nH','M6 · 130 nH','M6 · 160 nH'],[1,2,3,4].map(j=>{
+ const pick=(arr,prefix)=>num(lookup(arr,prefix+'_p'+j+'_D4').S21_min,2)+' dB';
+ return ['페어 '+j,pick(d.diff5,'nom'),pick(d.differential,'nom'),pick(d.leakage,'ls65'),pick(d.leakage,'ls130'),pick(d.differential,'leak')]}));
+ table('ae',['상대편 전압 ÷ 입력','M5 · 30 MHz 이하 최대','M6 · 30 MHz 이하 최대','M6 · 80 MHz'],['D4','D2'].map((k,i)=>[title[i],num(n5(k).ae_dB,2)+' dB',num(n6(k).ae_dB,2)+' dB',num(n6(k).to_AE_80,2)+' dB']));
+ $('checklist').innerHTML=['회로 검사 통과','배선 · 회로 일치','풋프린트 '+d.geometry.footprints+'개','배선 '+d.geometry.segments+'구간','비아 '+d.geometry.vias+'개','기구 간섭 81조건'].map(t=>'<span>'+t+'</span>').join('');
+ table('mesh',['격자','1G · 0.15–30 MHz 차이','1G · 30–80 MHz 차이','100M · 30–80 MHz 차이'],d.field.map(r=>{
+ const pick=k=>lookup(d.nominal,'same_'+r.grid+'_'+k);return [num(r.pitch,4)+' mm',num(pick('D4').deltaZ_mesh,3)+' Ω',num(pick('D4').deltaZ_ext,3)+' Ω',num(pick('D2').deltaZ_ext,3)+' Ω']}));
+}
+function updateBoard(){
+ choose('layers',layer);choose('revision',version);$('before').hidden=!!version;$('after').hidden=!version;
+ document.querySelectorAll('.diagram').forEach(p=>p.querySelectorAll('.lyr').forEach((v,i)=>v.classList.toggle('on',i===layer)));
+ document.querySelectorAll('.bodies').forEach(v=>v.classList.toggle('isHidden',!$('bodies').checked));document.querySelectorAll('.focus').forEach(v=>v.classList.toggle('isHidden',!$('highlight').checked));
+ $('layername').textContent=['M5','M6'][version]+' · '+['앞면의 신호 경로','첫 번째 내부 접지면','두 번째 내부 접지면','뒷면 보상 회로와 기준 접지'][layer];
+ $('layermsg').textContent=['위쪽이 센서 J1, 아래쪽이 상대 잭 J5다. 초록색 두 쌍은 100M과 1G에 모두 쓰고 파란색 두 쌍은 1G에서 더 쓴다. 오른쪽 끝에는 측정 출력 J10이 있다.','위쪽 입력부는 접지면을 비웠다. 1차와 2차 초크 사이의 창을 늘리고 보상 회로의 접지로 연결되는 가운데 구리 폭을 줄였다.','첫 번째 내층과 같은 모양으로 접지를 비웠다. 가운데는 통신선 보상 커패시터의 접지 비아와 연결된다.','주황색은 공용 보상 코일, 분홍색은 100M 전용 감쇠 저항이다. 노란 점선 안의 짙은 부분은 뒷면에 접지 동박이 없는 곳이다.'][layer];
+}
+[...$('layers').children].forEach((b,i)=>b.onclick=()=>{layer=i;updateBoard()});[...$('revision').children].forEach((b,i)=>b.onclick=()=>{version=i;updateBoard()});$('bodies').onchange=updateBoard;$('highlight').onchange=updateBoard;
+function nav(j){choose('nav',j);document.querySelectorAll('main>section').forEach((v,i)=>v.hidden=i!==j);if(!j)render();if(j===1)updateBoard()}
+[...$('nav').children].forEach((b,i)=>b.onclick=()=>nav(i));
+window.addEventListener('resize',()=>{if($('chart').clientWidth)render()});details();nav(0);
+
+</script></body></html>
