@@ -5,6 +5,7 @@ import io
 import json
 import math
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -30,8 +31,12 @@ class Review(unittest.TestCase):
     def test_cad_reports_match_boards(self):
         results = rows(R / "CAD_checks.csv")
         self.assertEqual(len(results), 12)
-        self.assertEqual({x["PCB"] for x in results},
-                         {p.relative_to(R).as_posix() for p in R.rglob("*.kicad_pcb")})
+        quoted = {x["PCB"] for x in results}
+        self.assertIn("lisn/LISN_M22a/lisn_main.kicad_pcb", quoted)
+        # The trial board is documented separately. No other unlisted board is expected.
+        trial = "lisn/M23/lisn_main.kicad_pcb"
+        self.assertNotIn(trial, quoted)
+        self.assertEqual(quoted | {trial}, {p.relative_to(R).as_posix() for p in R.rglob("*.kicad_pcb")})
         for x in results:
             board = R / x["PCB"]
             with self.subTest(board=x["ID"]):
@@ -41,6 +46,66 @@ class Review(unittest.TestCase):
                     self.assertEqual(int(x[key]), 0, key)
                 self.assertEqual(int(x["Qty"]), 2 if x["ID"] == "05A+05B" else 1)
         self.assertEqual(sum(int(x["Qty"]) for x in results), 13)
+
+    def test_lisn_trial_is_separate(self):
+        trial = R / "lisn/M23"
+        self.assertNotIn(digest(trial / "lisn_main.kicad_pcb"), {x["PCB_SHA256"] for x in rows(Q / "scope.csv")})
+        quoted = {x["Ref"]: x["Method"] for x in rows(Q / "01_LISN/assembly.csv")}
+        candidate = {x["ref"]: x["method"] for x in rows(trial / "assembly.csv")}
+        self.assertEqual((quoted["C6"], candidate["C6"]), ("DNP", "SMT"))
+        for ref in ("C14", "C15"):
+            self.assertEqual((quoted[ref], candidate[ref]), ("DNP", "DNP"))
+        self.assertCountEqual([(x["ref"], x["trial_method"], float(x["nominal_pF"]))
+                               for x in rows(trial / "trial_56.csv")],
+                              [("C14", "HAND", 5.6), ("C15", "HAND", 5.6)])
+        summary = {x["design"]: x for x in rows(trial / "results/joint_summary.csv") if x["group"] == "all"}
+        for name in ("M23", "local56"):
+            cases = rows(trial / f"results/joint_{name}.csv")
+            self.assertEqual(len(cases), int(summary[name]["rows"]))
+            self.assertEqual(sum(x["overall_ok"] == "0" for x in cases), int(summary[name]["joint_fails"]))
+            self.assertAlmostEqual(max(float(x["Z"]) for x in cases if x["uH"] == "5"),
+                                   float(summary[name]["Z5_pct"]), places=5)
+
+        stress = rows(trial / "results/joint_stress.csv")
+        worst = max(float(x["max_Z5_pct"]) for x in stress if x["design"] == "local56")
+        ac = [x for x in rows(R / "lisn/ac.csv") if x["mode"] in ("+", "-") and
+              x["end"] == "RX_M4" and x["uH"] == "50" and float(x["C15_pF"]) == 0]
+        power = [x for x in rows(R / "lisn/power.csv") if x["case"] == "filter_stress" and
+                 x["end"] == "RX_M4" and float(x["added_C6_uF"]) == 0]
+        values = [f"{float(summary[key]['Z5_pct']):.2f}%" for key in ("M23", "local56")]
+        values += [f"{worst:.2f}%", f"{min(float(x['iso_min_dB']) for x in ac):.2f} dB",
+                   f"{min(float(x['iso_dB']) for x in power):.2f} dB"]
+        for path in (ROOT / "spec/boards/01_LISN.md", ROOT / "spec/spec.md", ROOT / "ai/STATE.md",
+                     ROOT / "design/design.md", R / "README.md"):
+            text = path.read_text(encoding="utf-8").split("<details>\n<summary>2026-12-12")[0]
+            for value in values:
+                self.assertIn(value, text, (path, value))
+
+    def test_evidence_index(self):
+        results = rows(ROOT / "test/results_r5.csv")
+        self.assertEqual(len({x["path_in_hw_bench_r5"] for x in results}), len(results))
+        guide = (ROOT / "test/documents.md").read_text(encoding="utf-8")
+        self.assertIn(f"결과표 {len(results)}개", guide)
+        for x in results:
+            path = R / x["path_in_hw_bench_r5"]
+            with self.subTest(report=x["path_in_hw_bench_r5"]):
+                self.assertEqual(digest(path), x["sha256"])
+                self.assertEqual(len(rows(path)), int(x["data_rows"]))
+
+        sources = {}
+        inputs = rows(ROOT / "test/cases_r5.csv")
+        self.assertEqual(len(inputs), len({x["id"] for x in inputs}))
+        self.assertIn(f"{len(inputs):,}행", guide)
+        for x in inputs:
+            name = x["hw/bench_r5 아래 원본"]
+            if name not in sources:
+                sources[name] = rows(R / name)
+            index = int(x["헤더 포함 행"]) - 2
+            self.assertTrue(0 <= index < len(sources[name]), x["id"])
+            record = sources[name][index]
+            for pair in x["저장된 입력과 분류값"].split(" | "):
+                key, value = pair.split("=", 1)
+                self.assertEqual(record[key], value, (x["id"], name, key))
 
     def test_lisn_and_isn_use_same_receiver(self):
         lisn = R / "lisn"
@@ -75,11 +140,33 @@ class Review(unittest.TestCase):
         self.assertEqual([x for x in points if int(x["Hz"]) in (50000000, 100000000)],
                          rows(a / "M4_50_100.csv"))
         parts = {x["ref"]: x["mpn_candidate"] for x in rows(R / "preamp/BOM.csv")}
-        self.assertEqual(len(parts), 103)
-        for ref in ("R37", "R39"):
-            self.assertEqual(parts[ref], "RC0805FR-0723R7L")
+        self.assertEqual(len(parts), 97)
+        self.assertTrue(parts.keys().isdisjoint({"R36", "R37", "R38", "R39", "D3", "D4"}))
+        pcb = (R / "preamp/kicad/Preamp_GALI74.kicad_pcb").read_text(encoding="utf-8")
+        self.assertNotRegex(pcb, r'\(gr_text\s+"(?:R3[6-9]|D[34])"')
         self.assertEqual(parts["D1"], "LTST-C150KRKT")
+        self.assertEqual((parts["L7"], parts["L8"]), ("1206CS-270XGRC", "744760033A"))
+        self.assertEqual((parts["R35"], parts["C32"]), ("ERJP06F27R0V", "C0805C479C5GACTU"))
+        self.assertTrue(all(x["fit"] == "FIT" for x in rows(R / "preamp/BOM.csv")))
+        assembly = rows(Q / "16_AMP/assembly.csv")
+        self.assertEqual({x["Ref"]: x["MPN"] for x in assembly}, parts)
+        self.assertEqual({x["Method"] for x in assembly}, {"HAND", "SMT"})
+        pads = rows(R / "preamp/verify/pads.csv")
+        self.assertEqual({(x["ref"], x["pin"]) for x in pads if x["net"] == "RF_EQ"},
+                         {("K2", "14"), ("R35", "2"), ("C32", "2")})
+        self.assertEqual(len(rows(a / "tolerance_r53.csv")), 13)
+        self.assertEqual((parts["L9"], parts["R34"]), ("744760027A", "ERJP08F1300V"))
         self.assertEqual(len(rows(a / "gain.csv")), 7)
+        samples = {int(x["MHz"]): x for x in rows(a / "probe_band.csv")}
+        self.assertEqual((min(samples), max(samples)), (30, 3000))
+        self.assertEqual(samples[30]["R5_3_AMP_dB"], "")
+        for freq, ref in [(100, 20.2), (500, 20.0), (1000, 19.8)]:
+            x = samples[freq]
+            self.assertEqual(float(x["TBWA2_20_dB"]), ref)
+            self.assertAlmostEqual(float(x["R5_3_AMP_dB"])-ref, float(x["delta_vs_TBWA2_dB"]), places=3)
+        for freq, sample in samples.items():
+            self.assertEqual(sample["RX4_model"], "in_band" if freq <= 108 else "extrapolated")
+            self.assertEqual(sample["use"], "core" if freq <= 1000 else "exploratory")
         self.assertEqual(len(rows(a / "large.csv")), 664)
         self.assertEqual(len(rows(a / "coordination.csv")), 192)
         self.assertEqual(len(rows(RX / "CW_50.csv")), 238)
@@ -102,6 +189,10 @@ class Review(unittest.TestCase):
         self.assertEqual(len(scope), 12)
         self.assertEqual({x["PCB_SHA256"] for x in scope},
                          {x["PCB_SHA256"] for x in rows(R / "CAD_checks.csv")})
+        report = ROOT / "ai/work/R5_PCB_USAGE_REVIEW.md"
+        self.assertIn(digest(Q / "EMC_RFQ_13.zip"), report.read_text(encoding="utf-8").split("## 이전 대조 기록")[0])
+        audit = {x["board"]: x for x in rows(ROOT / "ai/work/R5_PCB_USAGE_CHECKS.csv")}
+        self.assertCountEqual(audit, [x["code"] for x in scope])
         boards = placements = flashes = 0
         with ZipFile(Q / "EMC_RFQ_13.zip") as outer:
             self.assertIsNone(outer.testzip())
@@ -114,6 +205,9 @@ class Review(unittest.TestCase):
                 self.assertEqual(idx, {key: rec[key] for key in idx})
                 code = rec["code"]
                 qty, n = int(rec["qty"]), int(rec["SMT_per_board"])
+                for source, target in (("qty", "qty"), ("SMT_per_board", "smt_per_board"),
+                                       ("flashes", "paste_d03_per_board"), ("PCB_SHA256", "PCB_SHA256")):
+                    self.assertEqual(rec[source], audit[code][target], (code, source))
                 self.assertEqual(qty, 2 if code == "05_RX" else 1)
                 boards += qty
                 folder = base + code + "/"
@@ -150,14 +244,21 @@ class Review(unittest.TestCase):
                 placements += n * qty
                 flashes += paste.count("D03*") * qty
             self.assertCountEqual(outer.namelist(), sorted(allowed))
-        self.assertEqual((boards, placements, flashes), (13, 259, 709))
+        self.assertEqual((boards, placements, flashes), (13, 253, 695))
 
     def test_control_host(self):
         with tempfile.TemporaryDirectory() as d:
-            exe = Path(d) / "amp_test"
-            subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
-                            "amp.c", "test.c", "-o", str(exe)], cwd=R / "preamp/control", check=True)
-            subprocess.run([str(exe)], check=True)
+            src = R / "preamp/control"
+            files = [str(src / name) for name in ("amp.c", "test.c")]
+            if not shutil.which("cc") and shutil.which("cl"):
+                # Keep MSVC object files in the same temporary directory as the binary.
+                exe = Path(d) / "amp_test.exe"
+                command = ["cl", "/nologo", "/std:c11", "/W4", "/WX", "/TC", *files, "/Fe:" + str(exe)]
+            else:
+                exe = Path(d) / "amp_test"
+                command = ["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic", *files, "-o", str(exe)]
+            subprocess.run(command, cwd=d, check=True)
+            subprocess.run([str(exe)], cwd=d, check=True)
 
 
 if __name__ == "__main__":

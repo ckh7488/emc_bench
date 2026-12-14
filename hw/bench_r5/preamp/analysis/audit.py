@@ -47,7 +47,8 @@ for r in sorted(comps):
  else:assert m==f.GetFieldText('MPN_candidate')==bom[r]['mpn_candidate'],(r,m,f.GetFieldText('MPN_candidate'),bom[r]['mpn_candidate'])
  assert q.findtext('footprint')==f.GetFPIDAsString() and q.findtext('value')==f.GetValue(),r
  assert f.GetPath().AsString().endswith('/'+q.findtext('tstamps')),r
- assert not f.IsDNP() and (r in tp or bom[r]['fit']=='FIT')
+ assert not f.IsDNP(),r
+ assert r in tp or bom[r]['fit']=='FIT'
  coords.append([r,f.GetValue(),m,f.GetFPIDAsString(),*pt(f.GetPosition()),f.GetOrientationDegrees(),f.GetLayerName()])
  for a in f.Pads():
   if not a.GetNumber():continue
@@ -55,19 +56,18 @@ for r in sorted(comps):
   conn[key]=n
   foot.append([r,key[1],n,*pt(a.GetPosition()),*pt(a.GetSize()),a.GetOrientationDegrees()])
 assert schmap==conn
-expected={'U9':{'1':'VBUS_RAW','2':'GND','3':'VBUS_RAW','4':'unconnected-(U9-NC-Pad4)','5':'VPROT'},'U8':{'1':'RF_IN','2':'GND','3':'RF_DC','4':'GND'},'K1':{'6':'PROBE','20':'BYPASS','14':'AMP_IN'},'K2':{'6':'RECEIVER','20':'BYPASS','14':'AO4'},'C29':{'1':'RF_DC','2':'AMP_OUT'},'L8':{'1':'AMP_OUT','2':'RF_MATCH'},'L7':{'1':'RF_MATCH','2':'EQ'},'R34':{'1':'EQ','2':'GND'},'C30':{'1':'VBUS_RAW','2':'GND'},'C31':{'1':'VPROT','2':'GND'},'FB1':{'1':'VPROT','2':'V5'}}
+expected={'U9':{'1':'VBUS_RAW','2':'GND','3':'VBUS_RAW','4':'unconnected-(U9-NC-Pad4)','5':'VPROT'},'U8':{'1':'RF_IN','2':'GND','3':'RF_DC','4':'GND'},'K1':{'6':'PROBE','20':'BYPASS','14':'AMP_IN'},'K2':{'6':'RECEIVER','20':'BYPASS','14':'RF_EQ'},'C29':{'1':'RF_DC','2':'AMP_OUT'},'L8':{'1':'AMP_OUT','2':'RF_MATCH'},'L7':{'1':'RF_MATCH','2':'EQ'},'R34':{'1':'EQ','2':'GND'},'C30':{'1':'VBUS_RAW','2':'GND'},'C31':{'1':'VPROT','2':'GND'},'FB1':{'1':'VPROT','2':'V5'}}
 expected.update({'L9':{'1':'AMP_IN','2':'IN_MATCH'},'R33':{'1':'IN_MATCH','2':'GND'},'C28':{'1':'IN_MATCH','2':'RF_IN'}})
 assert {(r,pin) for (r,pin),n in conn.items() if n=='AMP_IN'}=={('K1','14'),('L9','1')}
 assert {(r,pin) for (r,pin),n in conn.items() if n=='IN_MATCH'}=={('L9','2'),('R33','1'),('C28','1')}
 for r,n in zip(sorted(tp),'GND V9 POST BOOST V5 GND'.split()):expected[r]={'1':n}
 for r in ('R35','C32'):expected[r]={'1':'RF_MATCH','2':'RF_EQ'}
-assert {r for (r,pin),n in conn.items() if n=='RF_EQ'}=={'D3','D4','R35','C32','R36','R37'}
-assert {r for (r,pin),n in conn.items() if n=='AO4'}=={'R39','R38','K2'}
-assert {(r,pin) for (r,pin),n in conn.items() if n=='RS'}=={('R37','2'),('R39','1')}
-expected.update({'D3':{'1':'GND','2':'GND','3':'RF_EQ'},'D4':{'1':'GND','2':'GND','3':'RF_EQ'},'R36':{'1':'RF_EQ','2':'GND'},'R37':{'1':'RF_EQ','2':'RS'},'R39':{'1':'RS','2':'AO4'},'R38':{'1':'AO4','2':'GND'}})
+assert {r for (r,pin),n in conn.items() if n=='RF_EQ'}=={'R35','C32','K2'}
+assert not {'R36','R37','R38','R39','D3','D4'}.intersection(bom)
 expected.update({'D1':{'1':'GND','2':'LED_A'},'R7':{'1':'STAT_LED','2':'LED_A'},'U1':{'20':'STAT_LED','18':'RLY_EN','19':'RF_PWR','21':'BOOST_CMD','22':'BIAS_EN'}})
 assert bom['D1']['mpn_candidate']=='LTST-C150KRKT' and bom['R7']['mpn_candidate']=='RC1206FR-071KL'
-assert bom['R37']['mpn_candidate']==bom['R39']['mpn_candidate']=='RC0805FR-0723R7L'
+for r,mpn in {'L7':'1206CS-270XGRC','L8':'744760033A','R35':'ERJP06F27R0V','C32':'C0805C479C5GACTU'}.items():
+ assert bom[r]['mpn_candidate']==mpn,r
 for r,ps in expected.items():
  for pin,n in ps.items():assert conn[r,pin]==n
 assert {r for (r,pin),n in conn.items() if n=='VBUS_RAW'}=={'J1','C1','C30','U3','U9'}
@@ -81,7 +81,7 @@ out('connector_pins.csv','ref pin net',[[r,pin,n] for (r,pin),n in sorted(conn.i
 vias=[t for t in b.GetTracks() if t.GetClass()=='PCB_VIA'];cnt=collections.Counter(ref(t) for t in vias)
 out('vias.csv','net x_mm y_mm diameter_mm drill_mm',[[ref(t),*pt(t.GetStart()),t.GetWidth(k.F_Cu)/1e6,t.GetDrillValue()/1e6] for t in vias])
 layers={k.F_Cu:k.In1_Cu,k.B_Cu:k.In2_Cu}
-rf=['RS','AO4','IN_MATCH','RF_MATCH','RF_EQ','EQ','BYPASS','PROBE','RECEIVER','RF_IN','RF_DC','AMP_IN','AMP_OUT']
+rf=['IN_MATCH','RF_MATCH','RF_EQ','EQ','BYPASS','PROBE','RECEIVER','RF_IN','RF_DC','AMP_IN','AMP_OUT']
 traces=[];checked=0;exc=0;gaps=[];widths=set()
 for t in b.GetTracks():
  if t.GetClass()=='PCB_VIA':continue
@@ -112,7 +112,7 @@ def padsize(w,h,d):
  assert d%90==0
  return (h,w) if d%180 else (w,h)
 mins=[]
-for r in ['L9','L7','R34','C32','R35','R30','L8','R33','R36','R37','R38','R39','D3','D4','R31','R32','C28','C29','L6','L5','L4','R15','R19',*sorted(tp)]:
+for r in ['L9','L7','R34','C32','R35','R30','L8','R33','R31','R32','C28','C29','L6','L5','L4','R15','R19',*sorted(tp)]:
  candidates=[]
  for a,pin,net,x,y,w,h,d in foot:
   if a!=r:continue
@@ -124,7 +124,7 @@ for r in ['L9','L7','R34','C32','R35','R30','L8','R33','R36','R37','R38','R39','
  dist,pin,z,other=min(candidates)
  mins.append([r,pin,z,other,round(dist,5)])
 out('hand_clearance.csv','ref pin nearest_ref other_pin min_pad_gap_mm',mins)
-assert all(row[-1]>=2.0 for row in mins[:14]),mins[:14]
+assert all(row[-1]>=2.0 for row in mins[:8]),mins[:8]
 assert not any('0603' in c[3] for c in coords if c[0][0] in 'RCL')
 summary=dict(dc_pads=len(tp),KiCad=k.Version(),components=len(bom),logical_pins=len(conn),connector_pins=sum(r.startswith('J') for r,pin in conn),physical_pads=len(foot),ground_vias=cnt['GND'],vias=len(vias),rf_width_mm=sorted(widths),rf_plane_samples=checked,rf_via_excluded=exc,rf_unexpected_gaps=len(gaps),via_drill_pad_overlaps=len(over),board_mm=dims,layers=b.GetCopperLayerCount(),board_thickness_mm=b.GetDesignSettings().GetBoardThickness()/1e6)
 print(summary)

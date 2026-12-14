@@ -1,8 +1,8 @@
 {
-  "document": "EMC Spec v2.4",
+  "document": "EMC Spec v2.6",
   "date": "2026-12-14",
   "status": "provisional_engineering_target",
-  "scope": "ISN, unshielded data pairs in common mode, evaluate both configurations independently",
+  "scope": "R5 non-PoE unshielded data pairs in common mode, each configuration separately. Only 0.15 through 30 MHz is required. Above 30 through 80 MHz is reference only.",
   "pairs": [
     2,
     4
@@ -27,7 +27,8 @@
       "VDF_dB": [
         8.5,
         10.5
-      ]
+      ],
+      "r5_use": "required"
     },
     {
       "min_MHz": 30,
@@ -45,7 +46,8 @@
       "VDF_dB": [
         7.5,
         11.5
-      ]
+      ],
+      "r5_use": "reference_only"
     }
   ],
   "CM_decoupling_AE_to_EUT_min_dB": {
@@ -91,5 +93,5 @@
     ],
     "above_30_through_80": "validated trend only"
   },
-  "status_current": "R1 uses separate 2-pair and 4-pair boards. M9 and A/B are historical comparisons. R1 and RX M4.1 require measurement. No production release."
+  "status_current": "R1.1 uses separate 2-pair and 4-pair boards. Each board connects both EUT and AE. Use off-the-shelf hardware, PCB ground stitching and a removable stock cap on SW1. M9 and A/B are historical comparisons. R1.1 and RX M4.1 require measurement. No production release."
 }

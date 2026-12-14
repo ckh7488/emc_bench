@@ -1,5 +1,5 @@
 """Read-only checks for the four KiCad near-field probe candidates.
-Use --qr for a physical-layer preview decode (requires Inkscape, libzbar and Pillow).
+Use --qr for a physical-layer preview decode (Pillow with resvg-py and zxing-cpp, or Inkscape and libzbar).
 No claims about actual print quality or RF response.
 """
 import argparse
@@ -134,6 +134,13 @@ def check_copper(pcb, yc, diameter):
         if layer == "In1.Cu":
             assert float(field(route, "width")) == .267
         connections.append(((layer, *xy(route, "start")), (layer, *xy(route, "end"))))
+    # Feed stitching stops before the sensing area. Exclude the QR and SMA ends.
+    rows = [sorted(xy(v)[0] for v in vias if field(v, "net") == "GND"
+                   and xy(v)[0] >= 26 and abs(xy(v)[1] - yc - offset) < 1e-5)
+            for offset in (-1.87, 1.87)]
+    assert rows[0] == rows[1] and rows[0][0] == 26
+    assert rows[0][-1] == (108.5 - diameter if diameter else 108.7)
+    assert all(0 < b-a <= 1.74 for a, b in zip(rows[0], rows[0][1:]))
     for point in sig_vias:
         connections.append((("F.Cu", *point), ("In1.Cu", *point)))
     pos = ("F.Cu", 1.5, yc)
@@ -176,6 +183,18 @@ def decode_qr(svg, yc):
     from io import BytesIO
     import subprocess
     from PIL import Image
+    try:
+        import resvg_py
+        import zxingcpp
+    except ImportError:
+        pass
+    else:
+        raw = resvg_py.svg_to_bytes(svg_path=str(svg), width=3450, dpi=96, background="white")
+        bitmap = Image.open(BytesIO(raw)).convert("L")
+        roi = bitmap.crop((370, int(yc * 30) - 130, 632, int(yc * 30) + 130))
+        codes = zxingcpp.read_barcodes(roi.point(lambda v: 255 if v >= 155 else 0))
+        assert len(codes) == 1, (svg, len(codes))
+        return codes[0].text
     raw = subprocess.check_output(["inkscape", str(svg), "--export-width=3450", "--export-type=png", "--export-filename=-"])
     bitmap = Image.open(BytesIO(raw)).convert("L")
     roi = bitmap.crop((370, int(yc * 30) - 130, 632, int(yc * 30) + 130))
@@ -279,7 +298,7 @@ def verify(name, width, diameter, decode):
             if ly[1].endswith(".Cu") or ly[1].startswith("dielectric")] == [.035, .20, .018, 1.094, .018, .20, .035]
     edge = [g for g in nodes(pcb, "gr_line") if field(g, "layer") == "Edge.Cuts"]
     assert len(edge) == 4 and {xy(g, k) for g in edge for k in ("start","end")} == {(0,0),(0,width),(115,0),(115,width)}
-    assert field(child(pcb,'title_block'),'rev') == 'R2'
+    assert field(child(pcb,'title_block'),'rev') == 'R3'
     check_copper(pcb, width/2, diameter)
     check_smasks(folder, name, width / 2, diameter)
     clearances = check_fitting(pcb, width / 2)

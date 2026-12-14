@@ -34,6 +34,29 @@ def get(node,name):
 def point(node,name='at'):
     return tuple(map(float,get(node,name)[1:3]))
 
+def check_return_via(pcb, fp):
+    # Same-net copper can pass DRC even when the drill opens inside a hand-solder pad.
+    pad=next(p for p in find(fp,'pad') if p[1]=='2')
+    if get(pad,'net')[1]!='GND':
+        return
+    x,y=point(fp)
+    at=get(fp,'at')
+    angle=math.radians(float(at[3]) if len(at)>3 else 0)
+    c,s=math.cos(angle),math.sin(angle)
+    px,py=point(pad)
+    w,h=point(pad,'size')
+    distances=[]
+    for via in find(pcb,'via'):
+        vx,vy=point(via)
+        dx,dy=vx-x,vy-y
+        u,v=c*dx-s*dy-px,s*dx+c*dy-py
+        gap=math.hypot(max(abs(u)-w/2,0),max(abs(v)-h/2,0))
+        assert gap-float(get(via,'size')[1])/2>=.25-1e-6, (x,y,vx,vy)
+        if get(via,'net')[1]=='GND':
+            distances.append(math.hypot(u,v))
+    assert distances and math.isclose(min(distances),1.2375,abs_tol=1e-6), (x,y)
+
+
 def check_cad():
     nets={}
     values={}
@@ -54,6 +77,7 @@ def check_cad():
             assert c.findtext('footprint')==fp[1],(board,ref)
             assert bom[ref]['mpn']==mpn and bom[ref]['method']==('HAND' if mpn else 'MECH')
             if ref.startswith('R'):
+                check_return_via(p,fp)
                 values[board,ref]=float(c.findtext('value').split('_')[0].replace('R','.'))
             for pad in find(fp,'pad'):
                 if find(pad,'net'):

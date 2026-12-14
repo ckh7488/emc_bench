@@ -1,8 +1,10 @@
 # 11 100 Ω 차동 교정판
 
-[사용자 요구사항](../spec.md) · [화면용 명세](../../doc/EMC_Spec.html#isn) · [사용 절차](../../doc/EMC_Map.html#use/isn/1)
+[사용자 요구사항](../spec.md) · [화면용 명세](../../doc/EMC_Spec.html#isn) · [현행 R5 수신 절차](../../doc/EMC_Map.html#guide/receive)
 
-2026-12-14 · 제품별 설계와 확인 조건 · 제작 및 통전 보류
+2026-12-14 · [R5 가견적 12종 13장](../../hw/bench_r5/README.md)에서 제외 · 제작 및 통전 보류
+
+차동 경로를 별도로 검토할 때 쓰는 자료다.
 
 ## 구현 조건
 

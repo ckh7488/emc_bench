@@ -1,21 +1,28 @@
 {
+  "revision": "R5.3",
   "small_signal_dB": [
-    13.00871472,
-    14.41704027
+    19.80902211,
+    20.60331346
   ],
-  "split_pad_dB": 7.3715091222738005,
-  "matched_minus8dBm": {
-    "Vrms": 0.08901946956877224,
-    "mA": 2.4982883395107045,
-    "per_resistor_mW": 0.14792223766784315,
-    "pct_of_125mW": 0.11833779013427452
+  "fixed_pad": false,
+  "DNP": [],
+  "RF_protection_verified": false,
+  "historical_R5_2": {
+    "matching_loss_dB": 1.2108756250382655,
+    "DNP": [
+      "D3",
+      "D4"
+    ]
   },
-  "Pav20dBm": {
-    "J3_50R_max_dBm": 3.37176,
-    "M4stress_to108_max_dBm": 0.16869,
-    "M4stress_extrapolated_max_dBm": 0.36431,
-    "single_fault_M4stress_to108_max_dBm": 2.27971,
-    "single_fault_M4stress_extrapolated_max_dBm": 2.27971
-  },
-  "transient_cases": 664
+  "historical_R5_1_only": {
+    "split_pad_dB": 7.3715091222738005,
+    "Pav20dBm": {
+      "J3_50R_max_dBm": 3.37176,
+      "M4stress_to108_max_dBm": 0.16869,
+      "M4stress_extrapolated_max_dBm": 0.36431,
+      "single_fault_M4stress_to108_max_dBm": 2.27971,
+      "single_fault_M4stress_extrapolated_max_dBm": 2.27971
+    },
+    "transient_cases": 664
+  }
 }

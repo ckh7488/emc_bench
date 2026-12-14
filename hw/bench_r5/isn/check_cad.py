@@ -1,4 +1,4 @@
-"""Run KiCad ERC, DRC with refill and parity, then compare the two netlists with R1."""
+"""Run KiCad ERC, DRC with refill and parity, then compare the two netlists with the R1 electrical baseline."""
 import hashlib
 import json
 from pathlib import Path
@@ -8,9 +8,10 @@ import tempfile
 from xml.etree import ElementTree as ET
 
 HERE=Path(__file__).resolve().parent
-# From ISN_R1/check/ISN_{2,4}P.xml. Includes every net assignment, component value and footprint.
-R1={2:"2c82b47b7c917c3f5f450eda10bad17a5cdc822cab6f8daa7dd0cc6e2eb10254",
-    4:"9b0acc7fec77df4de8493f2a894ada3dd393f76db4f96536caf052cca7797e2d"}
+# R1 reference XML with only the retired mechanical single-pin GND terminal removed.
+# All remaining pins, component values and footprint IDs are part of this signature.
+ELECTRICAL={2:"e939742bd0b45b1ddb31f4305b2b55a7557b49a20875ae29c0bee3cfe1cce807",
+            4:"cf27e46c5b1ef494524f104a40eca8265d74182ad80ec7fd1493598091fdb0fe"}
 
 def check(tmp,k):
     board=f"ISN_{k}P"
@@ -26,8 +27,8 @@ def check(tmp,k):
     pins=sorted((z.get("ref"),z.get("pin"),n.get("name")) for n in root.findall("nets/net") for z in n.findall("node"))
     bom=sorted((c.get("ref"),c.findtext("value"),c.findtext("footprint")) for c in root.findall("components/comp"))
     signature=hashlib.sha256(json.dumps([pins,bom],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
-    assert signature==R1[k], (board,signature)
-    print(board,"R1 match",len(pins),"pins and",len(bom),"components")
+    assert signature==ELECTRICAL[k], (board,signature)
+    print(board,"R1.2 electrical match",len(pins),"pins and",len(bom),"components")
 
 if __name__=="__main__":
     subprocess.run(["kicad-cli","version"],check=True)

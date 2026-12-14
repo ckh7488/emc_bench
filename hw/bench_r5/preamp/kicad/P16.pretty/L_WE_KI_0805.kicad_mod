@@ -1,5 +1,5 @@
 (footprint "L_WE_KI_0805" (version 20241229) (generator "pcbnew") (layer "F.Cu")
-(descr "WE-KI 744760033A 0.92 x 1.20 mm, central gap 0.75 mm")
+(descr "WE-KI 0805A 0.92 x 1.20 mm, central gap 0.75 mm")
 (attr smd)
 (fp_text reference "REF**" (at 0 -1.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.13))))
 (fp_text value "L_WE_KI_0805" (at 0 1.9) (layer "F.Fab") (effects (font (size 0.8 0.8))))

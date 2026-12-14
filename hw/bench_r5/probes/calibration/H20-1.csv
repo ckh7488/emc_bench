@@ -1,2 +1,2 @@
 ﻿probe_id,revision,status,run_id,timestamp,frequency_Hz,reference_line,termination,reference_dBm,measured_dBm,reference_minus_measured_dB,spacer_mm,orientation_deg,x_mm,y_mm,preamp_path,cable_id,limiter_rev,uncertainty_dB,notes
-H20-1,R2,UNMEASURED,,,,,,,,,,,,,,,,,
+H20-1,R3,UNMEASURED,,,,,,,,,,,,,,,,,

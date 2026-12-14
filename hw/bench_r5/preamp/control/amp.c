@@ -9,6 +9,7 @@ void amp_reset(struct AmpState *s, uint32_t now) {
     go(s,BYPASS,now);
     s->last_request=true;
     s->last_clear=true;
+    s->stop_pending=false;
 }
 static bool bias_ok(struct AmpInputs a) {
     if (a.v9 < 8350 || a.v9 > 8900 || a.post < 4100 || a.post > 6000) return false;
@@ -25,15 +26,20 @@ uint32_t amp_step(struct AmpState *s, struct AmpInputs a, uint32_t now) {
     const bool new_clear=a.clear && !s->last_clear;
     s->last_request=a.request;
     s->last_clear=a.clear;
-    /* Inhibit the whole drive on a fault. A power failure is not a timed shutdown. */
-    if (a.emergency || (a.adc_fresh && (a.v5<4200 || a.v5>5300)) ||
+    const bool discharged=a.boost<=1000 && a.v9<=1000 && a.post<=1000;
+    const bool invalid=a.v5<4200 || a.v5>5300 || a.boost<0 || a.boost>10500 ||
+        a.v9<0 || a.v9>8900 || a.post<0 || a.post>6000 ||
+        (int64_t)a.v9-(int64_t)a.post>4240;
+    if (s->stage==AMP && a.stop) s->stop_pending=true;
+    if (s->stage!=AMP) s->stop_pending=false;
+    /* Absolute limits apply on both edges and while clearing a latched fault. */
+    if (a.emergency || (a.adc_fresh && invalid) ||
         (s->stage!=BYPASS && s->stage!=TRIP && !online)) go(s,TRIP,now);
-    else if (s->stage>=BOOST_WAIT && s->stage<=AMP && a.boost>10500) go(s,TRIP,now);
-    else if (s->stage>=BIAS_WAIT && s->stage<=AMP &&
-             (!boost_ok || a.v9>8900 || a.post>6000)) go(s,TRIP,now);
-    else if (s->stage==BIAS_WAIT && (int64_t)a.v9-(int64_t)a.post > 4240) go(s,TRIP,now);
-    else if ((s->stage==AMP || s->stage==RELAY_WAIT) && !bias_ok(a)) go(s,TRIP,now);
-    else if (s->stage>=SWITCH_WAIT && s->stage<=AMP && a.stop && !a.measuring) {
+    else if (s->stage>=BIAS_WAIT && s->stage<=BIAS_OFF && !boost_ok) go(s,TRIP,now);
+    else if ((s->stage==AMP || s->stage==RELAY_WAIT || s->stage==RELAY_OFF) &&
+             !bias_ok(a)) go(s,TRIP,now);
+    else if (s->stage>=SWITCH_WAIT && s->stage<=AMP &&
+             (a.stop || s->stop_pending) && !a.measuring) {
         /* Abort without energizing any previously off rail. */
         if (s->stage==SWITCH_WAIT) go(s,BYPASS,now);
         else if (s->stage==BOOST_WAIT) go(s,BOOST_OFF,now);
@@ -44,7 +50,7 @@ uint32_t amp_step(struct AmpState *s, struct AmpInputs a, uint32_t now) {
     else if (s->stage>=SWITCH_WAIT && s->stage<=RELAY_WAIT && t>500) go(s,TRIP,now);
     else switch(s->stage) {
         case BYPASS:
-            if (online && new_request && !a.measuring && !a.stop && !a.clear) go(s,SWITCH_WAIT,now);
+            if (online && discharged && new_request && !a.measuring && !a.stop && !a.clear) go(s,SWITCH_WAIT,now);
             break;
         case SWITCH_WAIT: /* VSW has no ADC. Apply an explicit dwell. */
             if (t>=20) go(s,BOOST_WAIT,now);
@@ -63,7 +69,7 @@ uint32_t amp_step(struct AmpState *s, struct AmpInputs a, uint32_t now) {
         case BIAS_OFF: if (t>=20) go(s,BOOST_OFF,now); break;
         case BOOST_OFF: if (t>=20) go(s,BYPASS,now); break;
         case TRIP:
-            if (source && new_clear && !a.request && !a.measuring) go(s,BYPASS,now);
+            if (source && discharged && !a.stop && new_clear && !a.request && !a.measuring) go(s,BYPASS,now);
             break;
         default: go(s,TRIP,now); break;
     }

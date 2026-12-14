@@ -10,7 +10,7 @@ enum AmpPin {
     RELAY_EN=1u<<0, RF_POWER=1u<<1, LED=1u<<2, BOOST_CMD=1u<<10, BIAS_EN=1u<<11,
     POWER_MASK=RELAY_EN|RF_POWER|BOOST_CMD|BIAS_EN
 };
-struct AmpState { enum AmpStage stage; uint32_t since; bool last_request, last_clear; };
+struct AmpState { enum AmpStage stage; uint32_t since; bool last_request, last_clear, stop_pending; };
 struct AmpInputs {
     /* Host actions must be fresh. A held request on boot, disconnect or TRIP cannot restore gain. */
     bool request, stop, clear, measuring, emergency;

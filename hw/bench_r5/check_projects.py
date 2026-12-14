@@ -34,9 +34,18 @@ def check(board0):
         row=[label,2 if rel.stem=='RX_M4'else 1,rel.as_posix(),dc['kicad_version'],*stats,digest(board0),digest(board0.with_suffix('.kicad_sch'))]
         print(label,stats,flush=True)
         return row
+def quote_boards():
+    history = {'lisn/M23', 'lisn/LISN_M22a', 'limiter/RX_M4'}
+    pcbs = [p for p in root.rglob('*.kicad_pcb') if p.parent.relative_to(root).as_posix() not in history]
+    if (root / 'lisn/M24/lisn_main.kicad_pcb' not in pcbs or
+            root / 'limiter/RX_M42/RX_M4.kicad_pcb' not in pcbs or
+            len(pcbs) != len(ids) or {p.stem for p in pcbs} != set(ids)):
+        raise ValueError('Unexpected R5 quote board list. Check project paths before updating CAD_checks.csv.')
+    return pcbs
+
+
 if __name__=='__main__':
-    pcbs=list(root.rglob('*.kicad_pcb'))
-    assert len(pcbs)==len(ids) and set(ids)=={p.stem for p in pcbs}
+    pcbs=quote_boards()
     with concurrent.futures.ThreadPoolExecutor(3) as pool:rows=sorted(pool.map(check,pcbs))
     assert sum(row[1]for row in rows)==13
     with (root/'CAD_checks.csv').open('w',encoding='utf-8-sig',newline='')as f:

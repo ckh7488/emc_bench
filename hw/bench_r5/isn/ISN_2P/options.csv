@@ -6,5 +6,5 @@ W,L1..L2,"2 leads per footprint, 1-2 and 4-3",4,절연 점퍼 전용. 두 개를
 W,R31 group,120 ohm,4,점퍼용 후단 종단. 2P는 R31 32 33 36만
 BOTH,T1,VAC T60004-L2030-W676,2,한 곳에 두 코어 적층. 7턴
 BOTH,T2 + T3,VAC T60004-L2030-W676,2,각 1개. 10턴
-BOTH,H1,Al or Cu wall + conductive M3 fasteners,4,1개 격벽과 별도 접지점 개수
-BOTH,SW1 cover,transparent cap + 4 insulated M2.5 posts,1,표시 영역 가리지 않기
+BOTH,SW1 washer,pgb 009021N00006000185,1,PA DIN 9021 M6 평와셔. 토글 나사는 동봉한 1/4-40 너트 사용
+BOTH,SW1 cap,Caplugs VC-687-16,1,전원 차단·방전 후 설정하고 와셔에 씌움. 양 위치에서 레버 비접촉과 유지 확인

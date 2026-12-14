@@ -33,7 +33,7 @@ pins('R21','V9 ESR_OUT');pins('R30','V9 POST')
 for idx,name in enumerate(('V9','POST','BOOST','V5')):
  adc=['ADC_9V','ADC_POST','ADC_BOOST','ADC_VBUS'][idx]
  pins('R'+str(22+idx*2),name+' '+adc);pins('R'+str(23+idx*2),adc+' GND')
-for r,sig,active,sgn in [('K1','PROBE','AMP_IN',1),('K2','RECEIVER','AO4',-1)]:
+for r,sig,active,sgn in [('K1','PROBE','AMP_IN',1),('K2','RECEIVER','RF_EQ',-1)]:
  check(r,{1:'V5',6:sig,11:'K_SINK',14:active,20:'BYPASS',**{p:'GND' for p in [2,5,7,10,12,13,15,17,19,21,22]}})
  f=b.FindFootprintByReference(r);x,y=pt(f.GetPosition())
  for pad in f.Pads():

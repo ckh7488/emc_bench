@@ -2,12 +2,12 @@
 J1,RJ45,RJE591885401,8P8C_EUT,1,0,36,8,IO,Amphenol 8P8C 비PoE 실드 잭. EUT 실드 ES
 J2,TB4,1984633,TB4_N,0,1,21.25,6.0,IO,direct cable alternative
 J4,SH terminal,1729128,TB2_N,0,1,75.08,6.0,IO,shield on pin 1 only
-T1,7T / 7T,T60004-L2030-W676,T1_2P,1,1,36,44,MAG,"VAC 코어 2개 적층, 7회 통과 + 감지 7회. 코어 단품을 2개 산정. 완성 권선은 맞춤 제작"
+T1,7T / 7T,T60004-L2030-W676,T1_2P,1,1,36,44,MAG,"VAC 코어 2개 적층, 7회 통과 + 감지 7회. 코어 단품을 2개 산정. 시판 꼬임선을 직접 감아 조립"
 J5,RJ45,RJE591885401,8P8C_AE,1,0,36,205,IO,Amphenol 8P8C 비PoE 실드 잭. AE 실드 GND
 J6,TB4,1984633,TB4_S,0,1,50.75,207.0,IO,direct cable alternative
 J8,SH terminal,1729128,TB2_S,0,1,70.0,207.0,IO,shield on pin 1 only
-T3,10T block,T60004-L2030-W676,T3_2P,1,1,36,169,MAG,"VAC 코어 1개, 10회 통과. 완성 권선은 맞춤 제작"
-T2,10T block,T60004-L2030-W676,T2_2P,1,1,36,96,MAG,"VAC 코어 1개, 10회 통과. 완성 권선은 맞춤 제작"
+T3,10T block,T60004-L2030-W676,T3_2P,1,1,36,169,MAG,"VAC 코어 1개, 10회 통과. 시판 꼬임선을 직접 감아 조립"
+T2,10T block,T60004-L2030-W676,T2_2P,1,1,36,96,MAG,"VAC 코어 1개, 10회 통과. 시판 꼬임선을 직접 감아 조립"
 L1,2.2mH,744272222,WE_SL5,1,1,24.0,139,CM,pin 1 in / pin 2 out / pin 4 in / pin 3 out
 R11,220,RT1206BRD07220RL,H1206,1,1,19.95,70,D,common shunt
 C11,22n,C1206C223J1GACTU,H1206,1,1,14.8,70,D,shunt DC block
@@ -30,7 +30,7 @@ R51,47.5,RT1206BRD0747R5L,H1206,1,1,66,42.7,RF,sense burden
 C51,43p,C1206C430F5GACTU,H1206,1,1,66,47.1,RF,adjust 1 C0G
 L51,100nH,1206CS-101XGRC,L1206,1,1,74,42.7,RF,adjust 2 series
 C52,22p,C1206C220F5GACTU,H1206,1,1,78.3,47.1,RF,fixed HF compensation
-SW1,ON-ON,MN32SS1G03,NKK_3PDT,1,1,89,38,RF,"NKK 3PDT ON-ON, 금접점, 03 수직 PCB 단자. 접점·레버 방향 확인"
+SW1,ON-ON,MN32SS1G03,NKK_3PDT,1,1,89,38,RF,"NKK 3PDT ON-ON, 금접점, 03 수직 PCB 단자. 접점·레버 확인 후 기성 와셔와 보호캡 장착"
 R52,49.9,RT1206BRD0749R9L,H1206,1,1,91.4,28,RF,unselected output
 J10,RF 50R,142-0701-851,SMA_edge,1,1,108,40.35,RF,Cinch 50 Ω SMA. 두께·끼움 확인 후 양면 GND 수납땜. 페이스트 제외
 C54,100n,GRM31C5C2A104JA01L,H1206,1,1,71,16.6,SH,DC block
@@ -44,4 +44,3 @@ D82,GREEN,LTST-C150KGKT,LED,1,1,94.5,64,LED,position only
 R82,1k,RT1206BRD071KL,H1206,1,1,94.5,68.3,LED,indicator current
 D83,GREEN,LTST-C150KGKT,LED,1,1,101.5,64,LED,position only
 R83,1k,RT1206BRD071KL,H1206,1,1,101.5,68.3,LED,indicator current
-H1,GND BAR,M3 conductive stand-off set,Wall_2P,1,1,36,123.5,BOND,별도 맞춤 도전 격벽 1개. M3 접지 4곳. 기성 MPN 없음

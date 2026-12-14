@@ -3,7 +3,9 @@ Amphenol,RJE591885401,HAND,2,2,J1 J5,J1 J5,https://cdn.amphenol-cs.com/media/wys
 Cinch,142-0701-851,HAND,1,1,J10,J10,https://www.cinch.com/media/drawings/products/rf-microwave/connectors/dr-ccs-john-142-0701-851.pdf,1.6 mm 기판 실물 끼움 확인
 JST,B2B-PH-K-S(LF)(SN),HAND,1,1,J20,J20,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf,
 NKK,MN32SS1G03,HAND,1,1,SW1,SW1,https://www.nkkswitches.com/wp-content/themes/impress-blank/search/inc/part.php?part_no=MN32SS1G03,기존 M2032SS1G03 대체
-VAC,T60004-L2030-W676,HAND,4,4,T1 T3 T2,T1 T3 T2,https://vacuumschmelze.com/03_Documents/Datasheets%20-%20Drawings/Cores/L2030-W676.pdf,"코어 단품 수량. T1 적층 2개, T2와 T3 각 1개. 맞춤 권선과 고정재는 별도"
+pgb-Europe,009021N00006000185,ACCESSORY,1,1,SW1,SW1,https://www.pgb-europe.com/en-gb/248966/washer-din-9021-m-6-pa6-64-18-16,DIN 9021 PA6.6 평와셔 6.4 × 18 × 1.6 mm. 스위치 동봉 너트로 고정
+Caplugs,VC-687-16,ACCESSORY,1,1,SW1,SW1,https://caplugs.au/product/vinyl-caps/,내경 17.45 mm 길이 25.4 mm. 와셔 외주에 씌워 양 위치에서 레버 비접촉·유지 확인
+VAC,T60004-L2030-W676,HAND,4,4,T1 T3 T2,T1 T3 T2,https://vacuumschmelze.com/03_Documents/Datasheets%20-%20Drawings/Cores/L2030-W676.pdf,"코어 단품 수량. T1 적층 2개, T2와 T3 각 1개. 시판 꼬임선과 비전도 고정재로 자체 조립"
 Coilcraft,1206CS-101XGRC,SMT,1,0,L51,,https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-(3216)/1206cs/1206cs-101/,
 Coilcraft,1206CS-121XGRC,SMT,0,1,,L51,https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-(3216)/1206cs/1206cs-121/,
 KEMET,C1206C103J1GACTU,SMT,4,8,C31 C32 C33 C36,C31 C32 C33 C36 C34 C35 C37 C38,https://www.digikey.kr/en/products/detail/kemet/C1206C103J1GACTU/2215030,

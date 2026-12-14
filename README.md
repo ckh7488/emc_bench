@@ -1,28 +1,45 @@
 # EMC 벤치
 
-**R5 · 2026-12-14 · 시제품 12종 13장**　[테스트 케이스 검토](test/README.md) · [입력 조건 CSV](test/cases_r5.csv) · [설계 원본](hw/bench_r5/README.md) · [부품과 가견적](hw/bench_r5/quote/README.md)
+**R5 · 2026-12-14 · 명세 v2.6 · 시제품 가견적 12종 13장, 위탁 실장 253곳**
 
-전원선과 통신선의 잡음을 측정하고 근접장 프로브로 발생 위치를 찾는 사내 사전시험 벤치다. 이번 범위는 프로브 4종과 프리앰프까지다. 콤브는 제외했다. 가견적 자료를 준비했고 실제 제작, 동작 시험과 수신기 연결은 아직 진행하지 않았다.
+[절차별 최종 검토](test/R5_PROCEDURE_REVIEW.md) · [R5 사용 절차서](doc/EMC_Map.html) · [인쇄본 PDF](output/pdf/EMC_R5_Procedure.pdf) · [문서 목록](doc/index.html) · [한눈에 보기](hw/bench_r5/EMC_13_R5.html) · [보드별 설계와 수량](hw/bench_r5/README.md) · [검증 현황](test/README.md)
 
-| 측정 대상 | 사용 경로 | 보호 방식 |
+전원선과 비PoE 이더넷의 잡음을 비교하고 근접장 프로브로 발생 위치를 찾는 사내 사전시험 벤치다. **제작·통전은 승인 전이다. 보호 검증 전까지 실제 VNA와 PC를 연결하지 않는다.** 이전 판넬의 제작 승인은 R5에 적용되지 않는다.
+
+| 대상 | 가견적 기준 수신 경로 | 확인할 점 |
 |---|---|---|
-| 전원선 | 01 LISN → 05A | 증폭 없이 직류 차단과 신호 제한 |
-| 이더넷 | 02 ISN 2쌍 또는 4쌍 → 05B | 비PoE 전용, 직류 차단과 신호 제한 |
-| 근접장 | 12~15 중 하나 → 16 프리앰프 → 05A | 증폭 중에는 16이 먼저 출력을 제한한다. 우회 중에도 05A가 남는다. |
+| 전원선 | 01 LISN M2.2a J5 → 05A | 고정 감쇠망 포함. 24 V에서 초도 검증한다. |
+| 이더넷 | 02 ISN R1.1 2쌍 또는 4쌍 J10 → 05B | 비PoE 전용. 0.15~30 MHz 필수, 30 MHz 초과~80 MHz 참고 |
+| 근접장 | 12~15 R3 중 하나 → 16 R5.3 J2 → J3 → 05A | 기동 시 우회. 30 MHz~1 GHz에서 위치와 변화량을 비교한다. |
 
-05A와 05B는 같은 무전원 리미터 두 장이다. 05A 입력 두 개를 동시에 연결하지 않는다. 16은 기동 시 우회하고, 전원·바이어스 이상이 감지되면 증폭을 끄고 적색 LED로 표시한다. LED는 RF 출력 자체를 감시하지 않는다.
+05A와 05B는 같은 무전원 리미터 M4.1 두 장이다. 05A J1에는 01 J5와 16 J3 중 하나만 연결한다. 16은 증폭·우회·무전원 모두 05A를 거친다. 적색 LED는 전원·바이어스 이상을 알리며 RF 과입력을 감지하지 않는다.
+
+**01 후속 시험 후보는 견적에서 제외했다.** [M2.3 기본안과 C14·C15 각 5.6 pF 시험안](hw/bench_r5/lisn/M23/ROBUSTNESS.md)은 계산 단계다. [M2.2a 조립표](hw/bench_r5/lisn/ORDER.md)와 섞어 쓰지 않는다.
+
+## 작업대에서 보는 순서
+
+[첫 연결과 보호](doc/EMC_Map.html#guide/safe)에서 시험 부하로 확인할 사항을 읽고 [경로별 보정](doc/EMC_Map.html#guide/receive)을 확인한다. 기판 그림을 누르면 단자가 확대된다. 아래 쪽 번호는 A4 인쇄본과 같다.
+
+| 작업 | 쪽 | 바로 열기 |
+|---|---|---|
+| 01 전원선 | 04~05 | [전원과 센서](doc/EMC_Map.html#guide/lisn) · [링크와 RF 점퍼표](doc/EMC_Map.html#guide/switch) |
+| 02 비PoE 이더넷 | 06~07 | [2쌍·4쌍과 SW1](doc/EMC_Map.html#guide/isn) · [단자대와 실드 핀](doc/EMC_Map.html#guide/cable) |
+| 12~16 근접장 | 08~09 | [프로브 위치 재현](doc/EMC_Map.html#guide/probe) · [우회와 증폭](doc/EMC_Map.html#guide/amp) |
+| 07~09 무전원 지그 | 10~12 | [08 기준 부하](doc/EMC_Map.html#guide/osl) · [07 변환 방향](doc/EMC_Map.html#guide/lpad) · [09 코일](doc/EMC_Map.html#guide/coil) |
+
+[결과 판정](doc/EMC_Map.html#guide/result)과 [이상 대응·종료](doc/EMC_Map.html#guide/end)를 확인하고 [기록지](doc/EMC_Map.html#guide/record)를 조건별로 저장한다. 입력은 새로고침하면 지워진다. 화면은 실제 기판을 제어하지 않는다.
 
 ## 검토 순서
 
-1. [사람 명세 v2.4](spec/spec.md)에서 사용 범위를 확인한다. [그림으로 보는 사용법](doc/EMC_Map.html)과 [화면용 명세](doc/EMC_Spec.html)는 같은 폴더에 내려받아 연다. [한눈에 보기](hw/bench_r5/EMC_13_R5.html)는 단독으로 열린다.
-2. [테스트 케이스 검토](test/README.md)에서 실제 사용 조건과 모델에 추가된 가정을 구분한다. 조건 CSV에서 ID를 찾으면 가정한 입력 위치, 부품 고장, 원본 행을 볼 수 있다. 실제 VNA와 PC를 연결하기 전에 정격 시험 부하에서 정상 신호, 기동·정지 및 모드 전환을 확인한다.
-3. [가견적 요청문](hw/bench_r5/quote/RFQ.md)과 [업체용 ZIP](hw/bench_r5/quote/EMC_RFQ_13.zip)을 확인한다. 제조 공정과 부품 수급을 확인한 뒤 발주를 판단한다.
+1. [화면용 명세 v2.6](doc/EMC_Spec.html)와 [R5 사용 절차서](doc/EMC_Map.html)을 같은 폴더에 두고 연다. [텍스트 명세](spec/spec.md)는 화면용 명세에서 만든다. 상용기와는 05 앞에서 같은 조건으로 비교하고, 실제 감도와 보호는 케이블과 05를 포함해 확인한다.
+2. [시험 조건](test/README.md)과 [입력 목록](test/cases_r5.csv)에서 실제 사용과 가상 고장을 구분한다. 05 J2에 독립 정격 50 Ω 시험 부하를 두고 정상 운전, 기동·정지, 부하 급변과 증폭·우회 전환을 검증한다. PC의 USB 전원과 접지 경로는 별도로 확인한다.
+3. [조립 범위](hw/bench_r5/quote/README.md)와 [가견적 요청문](hw/bench_r5/quote/RFQ.md)을 [가견적 ZIP](hw/bench_r5/quote/EMC_RFQ_13.zip)과 대조한다. 업체 공정과 부품 수급을 확인한 뒤 발주를 판단한다.
 
 ## 자료 관리
 
-[현재 상태](ai/STATE.md) · [작업 기준](ai/TASKS.md) · [설계와 검증](design/design.md) · [기존 문서](doc/index.html)
+[현재 상태](ai/STATE.md) · [작업 기준](ai/TASKS.md) · [설계와 검증](design/design.md) · [문서 검증 방법](test/documents.md)
 
-- 화면용 명세가 요구사항 원본이다. 합의한 변경은 원본에 반영하고 `python tools/sync_bench_docs.py`로 텍스트 명세와 결선도의 목표 표를 맞춘다. `--check`는 변경 없이 확인한다.
-- R5 실물 후보는 [hw/bench_r5](hw/bench_r5/)에 모았다. 원격 저장소의 과거 보드, 공통 제어기, 판넬과 승인 기록은 이력 확인용이다. [ISN M1·M9 비교](sim/isn_80/README.md)와 [비교 조건](design/ISN_Target.json)을 R1의 실측값으로 사용하지 않는다.
+- 화면용 명세가 요구사항 원본이다. 합의한 변경은 원본에 반영하고 `python tools/sync_bench_docs.py`로 텍스트 명세와 결선도의 공통 기준·ISN 목표 표를 맞춘다. `--check`는 변경 없이 확인한다.
+- R5 실물 후보는 [hw/bench_r5](hw/bench_r5/)에 모았다. 과거 보드, 공통 제어기, 판넬과 승인 기록은 이력 확인용이다. [ISN M1·M9 비교](sim/isn_80/README.md)와 [비교 조건](design/ISN_Target.json)을 R1.1의 실측값으로 사용하지 않는다.
 - `python tools/sync_bench_docs.py --zip temp/EMC_ISN_Handoff.zip`은 기존 ISN 비교 자료와 사용자 문서를 묶는다. R5 전체 설계는 이 저장소의 현재 버전을 사용한다.
 - 임시 작업은 `temp/`에서 한다. `ai/ref/`는 비공개로 유지한다. 원본 제조사 모델을 확보하는 방법은 [기존 모델 안내](sim/isn_m9/README.md)에 있다.

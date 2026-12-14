@@ -18,7 +18,7 @@ STATUS: done
    - **PCB 물리 사양:** 정확히 `60.00 × 45.00 mm`, 4모서리 M3 접지 홀 (`Ø3.2 mm` 드릴 / `Ø6.5 mm` GND 패드, 모서리 `4.5 mm` 중심), 전면 `B.Cu` 솔리드 GND 평면 + 능동/디커플링 SMD→B.Cu GND 비아 **38개**(부유 비아 0개; `C16` 전용 `0.3/0.6 mm` GND 비아 포함), 총 `1,553` 트랙 세그먼트 / `136` 비아, USB 차동쌍 매칭 길이 `/USB_DM = 5.329 mm` vs `/USB_DP = 5.085 mm` (`L1→U1` 비아 0개, Δ = `0.244 mm`; 커넥터 포함 총합 `16.367 mm` vs `16.638 mm`, Δ = `0.271 mm`).
    - **실크스크린:** `B.SilkS`에 `"CTRL_COMMON Rev1 60x45"`, `"CTRL_1(LISN) / CTRL_2(ISN)"`, `"J_CTRL 2x8 R2 | 5V VBUS / 3V3 / RLY1-7 / ADC"` 표기, `F.SilkS`에 `"DFU"`, `"J_CTRL"`, `"SWD"`, `"SPARE"`, `"PWR"`, `"STAT"` 배치(동박/솔더마스크 겹침 0건).
    - **첫 제작 기본 검사 및 최종 보강 (A1/A2 + §2/§4 완료, [H2_ctrl_vcheck.md](H2_ctrl_vcheck.md)):** `U1`(48핀)·`U2`(16핀 역순 `I1↔O1..I7↔O7`)·`J1`(16핀+4SH, 독립 5.1 kΩ `CC1/CC2`)·`U4`(5핀)·`U3`(6핀)·`D1/D2`(패드 1=K, 2=A)·`L1`·`SW1` 전 핀 3중 교차 검증 **불일치 0건**; `J2`를 키잉 박스 헤더 **`61201621621` (`732-2095-ND`, `Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical`)**로 교체(`C2/D2/R9/C13` 미세 이동, 코트야드 겹침 0건, `H2/H4` M3 나사머리 이격 `1.25 / 1.27 mm ≥ 1.2 mm`, 3-보드 16/16핀 직결 1:1 일치); ST `USBLC6-2SC6` 데이터시트 권장 회로에 따라 **`U3` 핀 5 (`/VBUS_RAW`) 직인접 `C16` (`100 nF / 50 V 1206 X7R`, `C1206C104K5RACTU`, `BOM-67`)** 및 전용 `0.3/0.6 mm` GND 비아(`C16.2` 패드 끝 `0.55 mm ≤ 1.0 mm`) 추가 반영(`J1` VBUS 패드 끝 `2.31 mm ≤ 5.0 mm`로 V-Check 항목 4a `/VBUS_RAW` **`통과` 승격**, `J2.3` `/+3V3`은 수신측 LISN U2 인접 100 nF 존재·CTRL_2 NC·정적 DC 2.8–4.0 mA로 조치 불필요); V-Check 항목 6 **PASS**, 지연/보류 문구 0건, `--check-signoff` **exit 0**.
-4. **USB 500 mA VBUS 전류 예산 양 보드 모두 PASS ([verify_ctrl_vbus.py](../../temp/H2-CTRL/verify_ctrl_vbus.py)):**
+4. **USB 500 mA VBUS 전류 예산 양 보드 모두 PASS (`temp/H2-CTRL/verify_ctrl_vbus.py`):**
    - **`CTRL_1` (LISN R2):** 열거 전/기본 `30.18 mA` 공칭 / `36.00 mA` 최악 (< 100 mA), 최악 유효 모드(`5 µH + −선`, `RLY_1+5+6`) **`260.46 mA` 공칭 / `304.66 mA` 최악** (여유 `195.34 mA`), **7개 전 코일 동시 여자 고장 조건**에서도 **`316.64 mA` 공칭 / `370.21 mA` 최악** (< 500 mA, 여유 `129.79 mA`) → **PASS**.
    - **`CTRL_2` (통합 `ISN_T8`):** 열거 전/기본 `27.38 mA` 공칭 / `32.00 mA` 최악 (< 100 mA), 최악 유효 모드(`4쌍 + 실드`, `RLY_1+2+3`) **`181.93 mA` 공칭 / `212.31 mA` 최악** (여유 `287.69 mA`; G4 보수적 LED 10/15 mA 기준 환산 시 `188.93 / 223.31 mA`) → **PASS**.
 
@@ -73,7 +73,7 @@ STATUS: done
 
 ## CTRL_1(LISN R2) 및 CTRL_2(ISN_T8) USB 500 mA 전류 예산
 
-산출 스크립트: [verify_ctrl_vbus.py](../../temp/H2-CTRL/verify_ctrl_vbus.py) → 결과 JSON: [vbus_budget.json](../../temp/H2-CTRL/vbus_budget.json)
+산출 스크립트: `temp/H2-CTRL/verify_ctrl_vbus.py` → 결과 JSON: `temp/H2-CTRL/vbus_budget.json`
 
 - **기준 파라미터:** `STM32F072CBT6` (`24.3 mA` typ / `27.9 mA` max @ 48 MHz USB FS), `AP2112K-3.3` (`0.08 / 0.10 mA`), `PWR_LED + STAT_LED` (`1 kΩ` ×2 → `3.0 / 4.0 mA`), `LISN_MAIN` `+3V3` 센서(`INA241A3` + NTC ×2 → `2.8 / 4.0 mA`). 코일 정격(±10% 저항): `G2RL-1-E DC5` (`62.5 Ω`, `80.0 mA`), `HF3 1462051-2` (`178 Ω`, `28.1 mA`), `G6K-2F-RF-DC5` (`237 Ω`, `21.1 mA`), `IM03GR` (`178 Ω`, `28.1 mA`).
 
@@ -106,12 +106,12 @@ STATUS: done
 | 검증 항목 | 실행 명령 | 결과 | 근거 파일 |
 |---|---|---|---|
 | XML 넷리스트 추출 | `kicad-cli sch export netlist --format kicadxml` | **성공 (exit 0)** · 50풋프린트 / 63네트 (`C16` 포함) | [ctrl_common.net.xml](../../hw/ctrl/ctrl_common/ctrl_common.net.xml) |
-| 회로도 ERC | `kicad-cli sch erc --format json --exit-code-violations` | **오류 0, 경고 0 (exit 0)** | [erc.json](../../temp/H2-CTRL-final/erc.json) |
-| PCB DRC + 패리티 | `kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations` | **오류 0, 경고 0, 미연결 0, 패리티 0 (exit 0)** | [drc.json](../../temp/H2-CTRL-final/drc.json) |
+| 회로도 ERC | `kicad-cli sch erc --format json --exit-code-violations` | **오류 0, 경고 0 (exit 0)** | `temp/H2-CTRL-final/erc.json` |
+| PCB DRC + 패리티 | `kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json --exit-code-violations` | **오류 0, 경고 0, 미연결 0, 패리티 0 (exit 0)** | `temp/H2-CTRL-final/drc.json` |
 | 자동 V-Check + Signoff | `python -B tools/vcheck.py` + `--check-signoff` | **항목 6 PASS, 표시 22/22 서명 완료 (exit 0)** · `/VBUS_RAW` `통과` 승격 (`C16.1` `2.31 mm`) | [H2_ctrl_vcheck.md](H2_ctrl_vcheck.md) |
-| 넷리스트·패키지 자동 검증 | `python temp/H2-CTRL/verify_netlist.py` | **PASS** (금지 패키지 0건, 38핵심 네트·16핀 `J_CTRL` 일치) | [verify_netlist.py](../../temp/H2-CTRL/verify_netlist.py) |
+| 넷리스트·패키지 자동 검증 | `python temp/H2-CTRL/verify_netlist.py` | **PASS** (금지 패키지 0건, 38핵심 네트·16핀 `J_CTRL` 일치) | `temp/H2-CTRL/verify_netlist.py` |
 | 잠금 파일(`.lck`) 정리 | `hw/ctrl/` 전체 검사 | **0건** | — |
-| 전·후면 플롯 | `kicad-cli pcb export svg` | 생성 완료 | [front.svg](../../temp/H2-CTRL/ctrl_common_front.svg) · [back.svg](../../temp/H2-CTRL/ctrl_common_back.svg) |
+| 전·후면 플롯 | `kicad-cli pcb export svg` | 생성 완료 | front.svg (`temp/H2-CTRL/ctrl_common_front.svg`) · back.svg (`temp/H2-CTRL/ctrl_common_back.svg`) |
 
 ### 2) `ai/bom_v2.csv` 대조표 (`CTRL_COMMON` 1매 및 `CTRL_1 + CTRL_2` 2매 합계)
 

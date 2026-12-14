@@ -1,0 +1,12 @@
+Range_guard matched 4
+RF_guard matched 4
+5 uH vs guard 0
+50 uH vs guard 0
++ vs guard and each other 0 0 0
+  nominal pins vs red / grey 0 0
+- vs guard and each other 0 0 0
+  nominal pins vs red / grey 0 0
+CM vs guard and each other 0 0 0
+  nominal pins vs red / grey 0 0
+DM vs guard and each other 0 0 0
+  nominal pins vs red / grey 0 0

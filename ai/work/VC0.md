@@ -3,9 +3,9 @@ STATUS: done
 # VC0: Standalone 3D Electrostatic Solver (`laplace_3d.py`) & Automated 6-Item PCB V-Check (`vcheck.py`)
 
 - **산출물 (Exclusive write paths):**
-  - [tools/laplace_3d.py](file:///d:/emc_bench/tools/laplace_3d.py) — 독립 실행 3D 유한체적(FV) 정전용량 솔버 (`∇·(ε ∇V) = 0`, `C_eff = 2W / V²`)
-  - [tools/vcheck.py](file:///d:/emc_bench/tools/vcheck.py) — 6대 자동 검증 + 제작 DFM 하드 게이트 + `--check-signoff` 커밋 게이트 CLI
-  - [tools/vcheck_boards.json](file:///d:/emc_bench/tools/vcheck_boards.json) — 판넬 2 전 9종 보드 검증 프로파일 (`spec/spec.md`, `design/design.md`, `ai/work/P3.md`, `V1`–`V4` 기준)
+  - [tools/laplace_3d.py](../../tools/laplace_3d.py) — 독립 실행 3D 유한체적(FV) 정전용량 솔버 (`∇·(ε ∇V) = 0`, `C_eff = 2W / V²`)
+  - [tools/vcheck.py](../../tools/vcheck.py) — 6대 자동 검증 + 제작 DFM 하드 게이트 + `--check-signoff` 커밋 게이트 CLI
+  - [tools/vcheck_boards.json](../../tools/vcheck_boards.json) — 판넬 2 전 9종 보드 검증 프로파일 (`spec/spec.md`, `design/design.md`, `ai/work/P3.md`, `V1`–`V4` 기준)
   - 스크래치 검증 산출물: `temp/VC0/` (`laplace_bench.json`, `lisn_{pos,neg}_3d.json`, `test_lisn_vcheck.{md,json}`, `test_ctrl_vcheck.{md,json}`, `test_all9_vcheck.{md,json}`, `test_coiljig_3d_vcheck.{md,json}`)
 - **독립성 확인:** `tools/laplace_3d.py` 및 `tools/vcheck.py` 내 `temp/` import **0건** (Python 3.12.6 stdlib + `numpy 2.4.4` + `shapely 2.1.2` + `tools.pcb_parasitics`만 사용; `scipy`/`pyamg` 미설치 환경에서 순수 NumPy 3D 기하 다중격자 MG-PCG 백엔드로 동작).
 

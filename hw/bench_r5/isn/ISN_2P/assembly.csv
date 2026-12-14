@@ -2,12 +2,12 @@
 J1,RJE591885401,HAND,Amphenol 8P8C 비PoE 실드 잭. EUT 실드 ES
 J2,,DNP,단자대 대체 조립 전용. RJ 조립은 미실장
 J4,,DNP,단자대 대체 조립 전용. RJ 조립은 미실장
-T1,T60004-L2030-W676,HAND,"VAC 코어 2개 적층, 7회 통과 + 감지 7회. 코어 단품을 2개 산정. 완성 권선은 맞춤 제작"
+T1,T60004-L2030-W676,HAND,"VAC 코어 2개 적층, 7회 통과 + 감지 7회. 코어 단품을 2개 산정. 시판 꼬임선을 직접 감아 조립"
 J5,RJE591885401,HAND,Amphenol 8P8C 비PoE 실드 잭. AE 실드 GND
 J6,,DNP,단자대 대체 조립 전용. RJ 조립은 미실장
 J8,,DNP,단자대 대체 조립 전용. RJ 조립은 미실장
-T3,T60004-L2030-W676,HAND,"VAC 코어 1개, 10회 통과. 완성 권선은 맞춤 제작"
-T2,T60004-L2030-W676,HAND,"VAC 코어 1개, 10회 통과. 완성 권선은 맞춤 제작"
+T3,T60004-L2030-W676,HAND,"VAC 코어 1개, 10회 통과. 시판 꼬임선을 직접 감아 조립"
+T2,T60004-L2030-W676,HAND,"VAC 코어 1개, 10회 통과. 시판 꼬임선을 직접 감아 조립"
 L1,744272222,SMT,"Würth WE-SL5 2.2 mH. 패드 1·4는 EUT, 2·3은 AE. 리플로 실장"
 R11,RT1206BRD07220RL,SMT,YAGEO 1206 박막 220 Ω 0.1% 25 ppm/°C. 쌍 내 동일 로트 권장
 C11,C1206C223J1GACTU,SMT,KEMET 1206 C0G 22nF 100 V 5%
@@ -30,7 +30,7 @@ R51,RT1206BRD0747R5L,SMT,YAGEO 1206 박막 47.5 Ω 0.1% 25 ppm/°C
 C51,C1206C430F5GACTU,SMT,"KEMET 1206 C0G 43pF 50 V 1%. 공급 확인 우선, 임의 대체 금지"
 L51,1206CS-101XGRC,SMT,Coilcraft 1206CS 100nH 2%. C51과 구분
 C52,C1206C220F5GACTU,SMT,KEMET 1206 C0G 22pF 50 V 1%
-SW1,MN32SS1G03,HAND,"NKK 3PDT ON-ON, 금접점, 03 수직 PCB 단자. 접점·레버 방향 확인"
+SW1,MN32SS1G03,HAND,"NKK 3PDT ON-ON, 금접점, 03 수직 PCB 단자. 접점·레버 확인 후 기성 와셔와 보호캡 장착"
 R52,RT1206BRD0749R9L,SMT,YAGEO 1206 박막 49.9 Ω 0.1% 25 ppm/°C
 J10,142-0701-851,HAND,Cinch 50 Ω SMA. 두께·끼움 확인 후 양면 GND 수납땜. 페이스트 제외
 C54,GRM31C5C2A104JA01L,SMT,Murata 1206 C0G 100nF 100 V 5%
@@ -44,4 +44,3 @@ D82,LTST-C150KGKT,SMT,Lite-On 녹색 1206. 음극 K는 좌측 1번 IND0
 R82,RT1206BRD071KL,SMT,YAGEO 1206 박막 1k Ω 0.1% 25 ppm/°C
 D83,LTST-C150KGKT,SMT,Lite-On 녹색 1206. 음극 K는 좌측 1번 IND0
 R83,RT1206BRD071KL,SMT,YAGEO 1206 박막 1k Ω 0.1% 25 ppm/°C
-H1,,MECH,별도 맞춤 도전 격벽 1개. M3 접지 4곳. 기성 MPN 없음

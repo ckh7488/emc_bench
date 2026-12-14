@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>D:\emc_bench\hw\bench_r5\limiter\RX_M42\RX_M4.kicad_sch</source>
+    <date>2026-12-14T20:56:58</date>
+    <tool>Eeschema 10.0.0</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>05 RX  /  Passive limiter with 16 dB output pad</title>
+        <company>emc_bench   /   ENGINEERING REVIEW</company>
+        <rev>M4.2</rev>
+        <date>2026-12-14</date>
+        <source>RX_M4.kicad_sch</source>
+        <comment number="1" value="Pilot   /   Test on rated load first"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</datasheet>
+      <description>Murata 100nF 100V C0G 1206 +/-5%</description>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="BOM_ID">RX4-C</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</field>
+        <field name="Description">Murata 100nF 100V C0G 1206 +/-5%</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="BOM_ID" value="RX4-C"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b4c8130f-936a-5f5e-bdb9-d296fe82ebe2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</datasheet>
+      <description>Murata 100nF 100V C0G 1206 +/-5%</description>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="BOM_ID">RX4-C</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</field>
+        <field name="Description">Murata 100nF 100V C0G 1206 +/-5%</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="BOM_ID" value="RX4-C"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7069088c-939a-5973-a462-e9592ebe656c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</datasheet>
+      <description>Murata 100nF 100V C0G 1206 +/-5%</description>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="BOM_ID">RX4-C</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</field>
+        <field name="Description">Murata 100nF 100V C0G 1206 +/-5%</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="BOM_ID" value="RX4-C"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c9a3244-526b-59f8-9dd7-26e263bca753</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n 100V</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</datasheet>
+      <description>Murata 100nF 100V C0G 1206 +/-5%</description>
+      <fields>
+        <field name="MPN">GRM31C5C2A104JA01L</field>
+        <field name="BOM_ID">RX4-C</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">https://www.murata.com/en-global/products/productdetail?partno=GRM31C5C2A104JA01L</field>
+        <field name="Description">Murata 100nF 100V C0G 1206 +/-5%</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM31C5C2A104JA01L"/>
+      <property name="BOM_ID" value="RX4-C"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f64ad4c2-18d3-51b2-982c-019b35fa2f84</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>BAT15-04W</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf</datasheet>
+      <description>BAT15-04W series pair, pin 3 RF, pins 1 and 2 to GND</description>
+      <fields>
+        <field name="MPN">BAT1504WH6327XTSA1</field>
+        <field name="BOM_ID">RX4-BAT</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf</field>
+        <field name="Description">BAT15-04W series pair, pin 3 RF, pins 1 and 2 to GND</field>
+      </fields>
+      <libsource lib="fixtures_local" part="BAT15_04W_Pair" description="RF Schottky pair SOT323"/>
+      <property name="MPN" value="BAT1504WH6327XTSA1"/>
+      <property name="BOM_ID" value="RX4-BAT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f26865b-0c20-5c23-bedf-1bb2ba66590c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>BAT15-04W</value>
+      <footprint>Package_TO_SOT_SMD:SOT-323_SC-70</footprint>
+      <datasheet>https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf</datasheet>
+      <description>BAT15-04W series pair, pin 3 RF, pins 1 and 2 to GND</description>
+      <fields>
+        <field name="MPN">BAT1504WH6327XTSA1</field>
+        <field name="BOM_ID">RX4-BAT</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf</field>
+        <field name="Description">BAT15-04W series pair, pin 3 RF, pins 1 and 2 to GND</field>
+      </fields>
+      <libsource lib="fixtures_local" part="BAT15_04W_Pair" description="RF Schottky pair SOT323"/>
+      <property name="MPN" value="BAT1504WH6327XTSA1"/>
+      <property name="BOM_ID" value="RX4-BAT"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3d693a8-99fb-5082-8084-da3c05f6d88e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>NUP2114UCMR6T1G</value>
+      <footprint>Package_TO_SOT_SMD:TSOT-23-6</footprint>
+      <fields>
+        <field name="MPN">NUP2114UCMR6T1G</field>
+        <field name="BOM_ID">BOM-39</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="fixtures_local" part="NUP2114UCMR6T1G" description="5V 0.8pF 12A Low-Cap RF ESD/TVS Array TSOP-6"/>
+      <property name="MPN" value="NUP2114UCMR6T1G"/>
+      <property name="BOM_ID" value="BOM-39"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04e34e7d-5434-5708-9569-59d9471c3083</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ce65b51-62db-571e-8a27-879bc8ad6408</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e6eeb16f-e77d-55b4-97c1-43e8b11b43d4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1412e55f-fe0e-5d40-a29b-e63498c2e23a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>M3_GND</value>
+      <footprint>MountingHole:MountingHole_3.2mm_M3_Pad_Via</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="BOM_ID"/>
+        <field name="Footprint">MountingHole:MountingHole_3.2mm_M3_Pad_Via</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole_Pad" description="Mounting Hole with connection"/>
+      <property name="MPN" value=""/>
+      <property name="BOM_ID" value=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*Pad*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba745984-f69e-5a72-a24d-856b36965865</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>SMA INPUT</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d588ee3-c4db-5397-a605-2967ef3d9dfa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>SMA OUT</value>
+      <footprint>fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</footprint>
+      <datasheet>https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</datasheet>
+      <description>Edge-launch SMA Jack 50 ohm 1.6mm PCB</description>
+      <fields>
+        <field name="MPN">142-0701-851</field>
+        <field name="BOM_ID">BOM-60</field>
+        <field name="Footprint">fixtures_local:SMA_Johnson_142-0701-851_EdgeMount</field>
+        <field name="Datasheet">https://www.belfuse.com/resources/datasheets/cinchconnectivitysolutions/johnson/ds-ccs-joh-142-0701-851.pdf</field>
+        <field name="Description">Edge-launch SMA Jack 50 ohm 1.6mm PCB</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="142-0701-851"/>
+      <property name="BOM_ID" value="BOM-60"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2409732a-179f-51ae-af3b-58301559315a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1M</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F1M0</field>
+        <field name="BOM_ID">BOM-51</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F1M0"/>
+      <property name="BOM_ID" value="BOM-51"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89ba35a1-5935-56e9-883a-30faf189821a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>1M</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">CRGP2512F1M0</field>
+        <field name="BOM_ID">BOM-51</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="CRGP2512F1M0"/>
+      <property name="BOM_ID" value="BOM-51"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83a96fca-6f6d-5ef1-9407-e14d9d675a12</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>68R1</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0768R1L</field>
+        <field name="BOM_ID">M42-R3</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0768R1L"/>
+      <property name="BOM_ID" value="M42-R3"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ac03a6e9-bffe-5b0b-9ab7-396fa3c16675</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>154R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-07154RL</field>
+        <field name="BOM_ID">M42-R4</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-07154RL"/>
+      <property name="BOM_ID" value="M42-R4"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89590d20-c787-57dc-9b8e-226f5025bc3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>68R1</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-0768R1L</field>
+        <field name="BOM_ID">M42-R5</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC1206FR-0768R1L"/>
+      <property name="BOM_ID" value="M42-R5"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RX_M4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>660cfbce-ad7f-5751-a019-03f08b5c7763</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="Conn_Coaxial">
+      <description>coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</description>
+      <footprints>
+        <fp>*BNC*</fp>
+        <fp>*SMA*</fp>
+        <fp>*SMB*</fp>
+        <fp>*SMC*</fp>
+        <fp>*Cinch*</fp>
+        <fp>*LEMO*</fp>
+        <fp>*UMRF*</fp>
+        <fp>*MCX*</fp>
+        <fp>*U.FL*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_Coaxial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="In" type="passive"/>
+        <pin num="2" name="Ext" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole_Pad">
+      <description>Mounting Hole with connection</description>
+      <footprints>
+        <fp>MountingHole*Pad*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole_Pad</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole with connection</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="fixtures_local" part="BAT15_04W_Pair">
+      <description>RF Schottky pair SOT323</description>
+      <docs>https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAT15-04W</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-323_SC-70</field>
+        <field name="Datasheet">https://www.infineon.com/assets/row/public/documents/24/49/infineon-bat15-04w-ds-en.pdf</field>
+        <field name="Description">RF Schottky pair SOT323</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A1" type="passive"/>
+        <pin num="2" name="K2" type="passive"/>
+        <pin num="3" name="COM" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="fixtures_local" part="NUP2114UCMR6T1G">
+      <description>5V 0.8pF 12A Low-Cap RF ESD/TVS Array TSOP-6</description>
+      <docs>https://www.onsemi.com/pdf/datasheet/nup2114-d.pdf</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">NUP2114UCMR6T1G</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6</field>
+        <field name="Datasheet">https://www.onsemi.com/pdf/datasheet/nup2114-d.pdf</field>
+        <field name="Description">5V 0.8pF 12A Low-Cap RF ESD/TVS Array TSOP-6</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="VN" type="passive"/>
+        <pin num="3" name="NC" type="no_connect"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="VP" type="passive"/>
+        <pin num="6" name="I/O" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym</uri>
+    </library>
+    <library logical="fixtures_local">
+      <uri>${KIPRJMOD}/fixtures_local.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/IN_SMA" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/PAD_IN" class="Default">
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/RF_CLAMP" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="D1" pin="3" pinfunction="COM_3" pintype="passive"/>
+      <node ref="D2" pin="3" pinfunction="COM_3" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="IO1_1" pintype="passive"/>
+    </net>
+    <net code="4" name="/RF_OUT" class="Default">
+      <node ref="J2" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="GND" class="Default">
+      <node ref="D1" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="D2" pin="2" pinfunction="K2_2" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="VN_2" pintype="passive"/>
+      <node ref="H1" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="H4" pin="1" pinfunction="1_1" pintype="input"/>
+      <node ref="J1" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+    </net>
+    <net code="6" name="unconnected-(D3-I/O-Pad6)" class="Default">
+      <node ref="D3" pin="6" pinfunction="I/O_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="7" name="unconnected-(D3-NC-Pad3)" class="Default">
+      <node ref="D3" pin="3" pinfunction="NC_3" pintype="no_connect"/>
+    </net>
+    <net code="8" name="unconnected-(D3-NC-Pad4)" class="Default">
+      <node ref="D3" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="9" name="unconnected-(D3-VP-Pad5)" class="Default">
+      <node ref="D3" pin="5" pinfunction="VP_5" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

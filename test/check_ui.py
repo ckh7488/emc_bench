@@ -1,4 +1,4 @@
-"""Use Playwright to check the two offline HTML documents at mobile and desktop widths.
+"""Check the offline index, overview, spec and usage map at mobile and desktop widths.
 
 Set CHROMIUM to an installed Chromium executable, or run playwright install chromium.
 Set QA_IMAGES to an output folder for optional reference screenshots.
@@ -24,37 +24,206 @@ def save(page,w,key):
 def press(locator):
     locator.evaluate('(e)=>e.click()')
 
+def check_catalog(p,w):
+    p.goto((D/'index.html').as_uri())
+    cards=p.locator('section[aria-label="현행 문서"] a')
+    assert cards.count()==3
+    fit(p,w)
+    save(p,w,'catalog')
+    cards.locator('h2').filter(has_text='한눈에 보기').click()
+    assert p.locator('.metric strong').all_text_contents()==['12종','13장','253곳']
+    assert 'R5.3' in p.locator('body').text_content()
+    p.locator('#level').fill('-70')
+    assert p.locator('#amp').text_content()=='−49.86'
+    assert p.locator('#bypass').text_content()=='−70.13'
+    for i,token in enumerate(('20.14 dB','M2.2a','R1.1')):
+        p.locator(f'button[data-k="{i}"]').click()
+        assert p.locator('article:visible').count()==1
+        assert token in p.locator('article:visible').inner_text()
+        fit(p,w)
+        if i==1:save(p,w,'overview-lisn')
+    for detail in p.locator('details').all():
+        detail.locator('summary').click()
+        fit(p,w)
+    assert p.locator('img').evaluate_all('(xs) => xs.length === 6 && xs.every(x => x.naturalWidth > 0)')
+    p.go_back()
+    cards.locator('h2').filter(has_text='EMC Map').click()
+    p.locator('#sheet-start').wait_for(state='visible')
+    assert p.locator('#tab4').get_attribute('aria-pressed')=='true'
+    fit(p,w)
+    save(p,w,'guide')
+    p.go_back()
+    cards.locator('h2').filter(has_text='EMC Spec').click()
+    p.locator('article#common').wait_for(state='visible')
+
+
+def check_guide(p,w):
+    p.goto((D/'EMC_Map.html').as_uri())
+    ids = 'start safe receive lisn switch isn cable probe amp osl lpad coil result end record'.split()
+    assert p.locator('#dselect option').evaluate_all('xs=>xs.map(x=>x.value)') == ids
+    assert p.locator('#desk article').count() == len(ids)
+    assert p.locator('#desk a[href^="#guide/"]').evaluate_all(
+        '(xs,ids)=>xs.every(x=>ids.includes(x.hash.split("/")[1]))', ids)
+    assert p.locator('#desk .droutes a').count() == 5
+    p.locator('#desk .droutes a').first.click()
+    p.wait_for_selector('#sheet-lisn:visible')
+    p.locator('#sheet-lisn input').first.check()
+    assert '1 / 5' in p.locator('#dseen').inner_text()
+    p.locator('#sheet-lisn .ddemo').click()
+    p.locator('#uc #heading').wait_for(state='visible')
+    assert p.locator('#uc [data-k=comb]').count()==0
+    p.locator('#uc .dreturn a').first.click()
+    p.locator('#sheet-lisn').wait_for(state='visible')
+    assert p.locator('#sheet-lisn input').first.is_checked()
+    p.locator('[data-resetchecks]').click()
+    assert not p.locator('#sheet-lisn input').first.is_checked()
+    for key in ids:
+        if w>980:
+            p.locator(f'.dside a[href="#guide/{key}"]').click()
+        else:
+            p.locator('#dselect').select_option(key)
+        sheet=p.locator('#sheet-'+key)
+        sheet.wait_for(state='visible')
+        assert p.locator('#desk article:visible').count()==1
+        assert sheet.locator('.dstop').is_visible()
+        fit(p,w)
+        assert sheet.evaluate('e=>e.scrollWidth <= e.clientWidth+1'), (w,key)
+        for board in sheet.locator('.dboard').all():
+            assert 'NaN' not in board.inner_html()
+            board.click()
+            assert p.locator('#dzoom[open] :is(svg,img)').count()==1
+            p.locator('#dzoom [data-enlarge]').click()
+            p.wait_for_function("""() => {
+                const pane = document.querySelector("#dzoom .magnify")
+                return pane && pane.scrollWidth > pane.clientWidth
+            }""")
+            fit(p,w)
+            p.keyboard.press('Escape')
+        if key in ('switch','osl'):
+            wanted = (['JP5 2–3, 4–5','JP5 1–2, 3–4','JP6 2–3, 4–5','JP6 1–2, 3–4']
+                      if key=='switch' else ['모두 열기','J8만 닫기','J9만 닫기','J10만 닫기'])
+            for i,choice in enumerate(wanted):
+                sheet.locator('.dchoices button').nth(i).click()
+                assert choice in sheet.locator('.dstate').inner_text()
+                count = (2 if i<2 else 4) if key=='switch' else int(i>0)
+                assert sheet.locator('.dstate line').count()==count
+                fit(p,w)
+        if key in ('switch','isn','probe','osl','record'):
+            save(p,w,'guide-'+key)
+    assert p.locator('#sheet-cable .dfig td').all_text_contents()==[
+        'J2 / J6','6','3','2','1','4쌍만 추가J3 / J7','8','7','5','4']
+    assert '8핀은 모두 J6 중심과 직결' in p.locator('#sheet-osl').inner_text()
+    assert 'JP16 1–2' in p.locator('#sheet-switch').inner_text()
+    assert p.locator('#desk .dform textarea').count()==12
+    first=p.locator('#desk textarea').first
+    first.fill('경로 확인 · 05A')
+    p.locator('#tab2').click()
+    p.locator('#tab4').click()
+    assert first.input_value()=='경로 확인 · 05A'
+    with p.expect_download() as item:
+        p.locator('[data-export]').click()
+    assert '경로 확인 · 05A' in item.value.path().read_text(encoding='utf-8-sig')
+    p.once('dialog',lambda dialog:dialog.accept())
+    p.locator('[data-clear]').click()
+    assert first.input_value()==''
+    p.emulate_media(media='print')
+    assert p.locator('#desk article:visible').count()==len(ids)
+    assert p.locator('.dside').is_hidden()
+    p.emulate_media(media='screen')
+    p.locator('details.darchive summary').click()
+    p.locator('details.darchive a').click()
+    p.locator('#uc [data-k=comb]').wait_for(state='visible')
+    assert 'R5 범위 밖' in p.locator('#uc p.scope').inner_text()
+    p.emulate_media(media='print')
+    assert p.locator('#desk').is_hidden()
+    p.emulate_media(media='screen')
+
+
 def test(browser,w):
     p=browser.new_page(viewport={'width':w,'height':850},reduced_motion='reduce')
     p.set_default_timeout(3400)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.goto((D/'EMC_Spec.html').as_uri()+'#lisn')
+    check_catalog(p,w)
+    assert p.locator('article#common:visible .rulegroup li').count()==12
+    assert p.locator('#common .model a').count()==5
+    assert p.locator('nav [aria-current]').get_attribute('href')=='#common'
+    fit(p,w)
+    save(p,w,'common')
     for k in KEYS:
         p.evaluate("k=>location.hash='#'+k",k)
         p.wait_for_selector('article#'+k+':visible')
         assert p.locator('article:visible').count()==1
+        if k=='lisn':
+            panel=p.locator('#lisn').text_content()
+            assert all(token in panel for token in ('가견적 기준','M2.2a','M2.3 기본안 · 견적 제외','5.6 pF','21.47%'))
+        if k=='probe':
+            panel=p.locator('#probe')
+            assert '50 Ω 기준 약 20 dB' in panel.inner_text()
+            assert '30 MHz~1 GHz' in panel.inner_text() and '3 GHz' in panel.inner_text()
+            assert panel.locator('img').evaluate_all('(xs) => xs.length === 2 && xs.every(x => x.naturalWidth > 0)')
+        if k=='isn':
+            panel=p.locator('#isn')
+            assert panel.locator('.checks div').all_text_contents()==['0.15 MHz35 dB 이상','1.5 MHz55 dB 이상','30 MHz55 dB 이상']
+            assert panel.locator('details.gear summary b').all_text_contents()==['02','07','08','05B']
+            side=panel.locator('.designside')
+            assert 'R1.1' in side.inner_text() and '고정 감쇠기' in side.inner_text()
+            assert '05B' in side.text_content() and '50 Ω' in side.text_content()
+            assert '격벽' not in panel.inner_text()
+            save(p,w,'isn-spec')
         if k=='probe':
             for v in ('AMP','BYPASS'):
                 p.locator('[data-am='+v+']').click()
                 assert json.loads(p.locator('#acmd').text_content())['mode']==v
         fit(p,w)
+    check_guide(p,w)
     p.goto((D/'EMC_Map.html').as_uri()+'#use/lisn/1')
     use=p.locator('#uc')
     assert '시제품 견적 후보 12종 13장' in use.locator('summary').first.text_content()
+    use.locator('.scope > summary').click()
+    use.locator('.rules > summary').click()
+    assert use.locator('.rules li').count()==12 and use.locator('.rules a').count()==5
+    fit(p,w)
+    use.locator('.scope > summary').click()
     # The static circuit data and the interactive walk-through share one HTML file.
     js=Path(D/'EMC_Map.html').read_text(encoding='utf-8')
     data=json.JSONDecoder().raw_decode(js.split('const SNAP=',1)[1])[0]
+    ports=json.JSONDecoder().raw_decode(js.split('const A={...SNAP.A,...',1)[1])[0]['lisn']['ports']
+    assert [ports[f'J{j}.{pin}'] for j in (1,2) for pin in (1,2)]==[[11,134],[31,134],[42,146],[47.08,146]]
     assert data['P']['coil'][2]['pins']=={'1':'DUT_P1','2':'DUT_P2'}
     assert data['A']['coil']['ports']['J1']==[0,16.5]
     assert data['A']['coil']['ports']['J2']==[75,16.5]
-    assert all('R2' in data['B'][k]['code'] for k in ('07','08','09','12','13','14','15'))
+    assert all('R2' in data['B'][k]['code'] for k in ('07','08','09'))
+    assert all(data['B'][k]['code'].endswith('R3') for k in ('12','13','14','15'))
     assert all('M4.1' in data['B'][k]['code'] and data['B'][k]['state']=='시제품 견적 후보' for k in ('05A','05B'))
-    assert data['B']['16']['code'].endswith('R5')
+    assert data['B']['16']['code'].endswith('R5.3')
     assert '42 mm' not in js and '30 mm' not in js and 'D1 명령 표시' not in js
     for k in KEYS:
+        if k=='comb':
+            p.locator('details.darchive summary').click()
+            p.locator('details.darchive a').click()
         use.locator('[data-k='+k+']').first.click()
         fit(p,w)
+        if k in ('lisn','isn'):
+            use.locator('#open').click()
+            form=use.locator('form')
+            form.locator('[name=mhz]').fill('30')
+            form.locator('.absolute summary').click()
+            for field,value in dict(raw=26,factor=14,limit=42,error=1,repeat=1).items():
+                form.locator('[name='+field+']').fill(str(value))
+            answer=use.locator('#answer')
+            assert '40.00 dBµV' not in answer.text_content()
+            form.locator('[name=cal]').select_option('1')
+            assert '40.00 dBµV · 여유 2.00 dB' in answer.text_content()
+            assert '판정을 보류' in answer.text_content()
+            assert use.locator('dialog[open]').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            save(p,w,k+'level')
+            form.locator('[name=mhz]').fill('30.01')
+            assert form.locator('[name=cal]').input_value()=='0'
+            assert not form.locator('[name=raw]').input_value()
+            if k=='isn':
+                assert not form.locator('.absolute').is_visible()
+            use.locator('#done').click()
         if k!='coil':
             use.locator('#e06').click()
             pop=p.locator('#map06')
@@ -135,6 +304,15 @@ def test(browser,w):
             name=use.locator('#heading').text_content()
             if name in seen: break
             seen.append(name)
+            if k=='lisn' and t==11:
+                hint=use.locator('#hint').text_content()
+                assert '고정 감쇠가 없는 구성' in hint and '견적용 M2.2a' in hint
+            if k=='isn':
+                assert '전류 프로브' not in name and 'M9' not in name
+                if '통신 상대 쪽 잡음' in name:
+                    assert '55 dB 이상' in use.locator('#art').text_content()
+                    assert 'RF 과입력 제한' in use.locator('#art').text_content()
+                    save(p,w,'isn-decoupling-')
             assert 'NaN' not in use.locator('#art').inner_html()
             fit(p,w)
             if (k,t) in (('lisn',0),('isn',0),('isn',2),('probe',0),('probe',1),('probe',5),('probe',13)):
@@ -145,6 +323,8 @@ def test(browser,w):
             nxt=use.locator('.next')
             if nxt.is_disabled():break
             press(nxt)
+        if k=='isn':
+            assert any('통신 상대 쪽 잡음' in name for name in seen)
         assert len(seen)==dict(lisn=12,isn=14,probe=16,comb=13,coil=10)[k],(k,len(seen))
         assert not errors,errors
         print(w,k,len(seen),'steps,',count,'connector views',flush=True)
@@ -177,4 +357,4 @@ if __name__=='__main__':
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(run_viewport,[384,1150,320]))
-    print('OK · three viewports · 65 steps per viewport · restart, R5 faults, RX limits, tables and pin maps')
+    print('OK · three viewports · 15 sheets · 65 diagram steps · export, restart, R5 faults, RX limits, tables and pin maps')

@@ -12,12 +12,12 @@ def bom():
             assert part
             a[part,case]+=1
             p.append([ref,z.findtext('value'),part,case,2])
-    assert sum(a.values())==11
+    assert sum(a.values())==(14 if pad16 else 11)
     assert m['D1']==m['D2']=='BAT1504WH6327XTSA1' and m['D3']=='NUP2114UCMR6T1G'
     assert all(m['C'+str(k)]=='GRM31C5C2A104JA01L'for k in range(1,5))
     assert m['R1']==m['R2']=='CRGP2512F1M0'
-    table('../BOM.csv','MPN Package Per_board For_05A_05B',[(x,y,k,k*2) for (x,y),k in a.items()])
-    table('../Positions.csv','Reference Value MPN Package Qty_05A_05B',p)
+    table('../BOM.csv' if pad16 else 'historical_BOM.csv','MPN Package Per_board For_05A_05B',[(x,y,k,k*2) for (x,y),k in a.items()])
+    table('../Positions.csv' if pad16 else 'historical_Positions.csv','Reference Value MPN Package Qty_05A_05B',p)
 def screen():
     assert Path('RX4.lib').read_text()==model()
     rows=[]

@@ -1,0 +1,14 @@
+(version 1)
+
+# 60 V bench design rules. Keep the bare-board supply copper separated from
+# the RF reference and host circuitry.
+(rule "60 V power to reference and signal copper"
+    (condition "A.hasNetclass('Bus60') != B.hasNetclass('Bus60')")
+    (constraint clearance (min 0.60mm))
+    (constraint creepage (min 0.60mm)))
+
+# Edge-launch SMA lands are pulled back >= 0.25 mm from the milled board edge.
+(rule "Face-mounted SMA contact lands"
+    (condition "A.Type == 'Pad' && A.memberOfFootprint('J5')")
+    (constraint edge_clearance (min 0.25mm)))
+

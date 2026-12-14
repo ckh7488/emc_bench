@@ -36,7 +36,7 @@ revopts={'R2':r2,'R3':r3}
 def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
         eq=(150.,33),dL=1.,dR=1.,hf_stress=None,rv=47.,rd1=150.,rd2=150.,
         trim=(15.,8.2),srf=1.,tol=(1.,1.),branch=1.,match=3.3,ln=1.,l9=0.,
-        beta=1.,cbp=.30,stub=3.19,c9p=.17,rb=10000.,r2stub=False,hfVSWR='TE',p4=None,dv=0.30,dp=1.7,arm=1.49,sites=2,conduct=1.9306e-6):
+        beta=1.,cbp=.30,stub=3.19,c9p=.17,rb=10000.,r2stub=False,hfVSWR='TE',p4=None,dv=0.30,dp=1.7,arm=1.49,sites=2,empty_pf=0.,conduct=1.9306e-6,match_dcr=None):
  # Loss model assumptions at 1 GHz: 0.14 dB/100 mm copper + 0.30 dielectric.
  w=2j*np.pi*freq*1e6;gh=freq/1000
  ee=3.165*elec
@@ -108,8 +108,9 @@ def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
   load=par(rb,1/(w*cbp*kp*1e-12))
   u=tl(length)
   return shunt((u[2]*load+u[3])/(u[0]*load+u[1]))
- def small_L(val,ratio,pad):
-  dcr,q,sr={2.2:(.03,50,6.0),3.3:(.03,60,6.0),3.9:(.06,60,6.0),4.7:(.06,60,5.8)}[val]
+ def small_L(val,ratio,pad,rdc=None):
+  dcr,q,sr={2.2:(.03,50,6.0),2.7:(.07,35,6.0),3.3:(.03,60,6.0),3.9:(.06,60,6.0),4.7:(.06,60,5.8)}[val]
+  if rdc is not None:dcr=rdc
   i=val*1e-9
   esr=dcr+(2*np.pi*1e9*i/q-dcr)*np.sqrt(gh)
   zi=par(esr+w*i*ratio,1/(w/((sr*1e9*2*np.pi)**2*i)))
@@ -123,9 +124,10 @@ def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
   chain=cat(tl(4),ble,tl(4.05),block,tl(3.05))
  A=sc(cat(left,chain,cp(.10)))
  # B: common start excluding AMP-only outputs, U8 pin 3, bias, C29, L8, L7/R34 shunt, R35||C32, K2.
- start=cat(tl(5.4-ab-.835),small_L(match,ln,.17),tl(5.6-.835))
+ start=cat(tl(5.4-ab-.835),small_L(match,ln,.17,match_dcr),tl(5.6-.835))
  q=cat(start,eq2(),tl(5-.9125),series2(),tl(2.5-.9125))
  if p4 is None:
+  # R5.3 R35.2 to K2.14 includes 1.5875 mm already in q.
   route=cat(tl(7.62*np.sqrt(2)+.88))
  else:
   sh,sr,end=p4
@@ -140,6 +142,10 @@ def ext(freq,z=50.132,kp=1.,loss=1.,kcap=1.,elec=1.,relay=1.,bias=1.,
    run_to_K2=4.24
   def grounded(v):return 1/par(v+w*1.25e-9*kp,1/(w*.12e-12*kp))
   def arms():
+   if not sites:
+    # Unpopulated D3/D4 still leave two open traces and two lands.
+    aa=tl(arm)
+    return cat(cp(2*empty_pf),shunt(2*aa[2]/aa[0]))
    dz=1/(2*conduct+w*2*dv*1e-12)+w*(dp)*1e-9
    aa=tl(arm)
    y=(aa[2]*dz+aa[3])/(aa[0]*dz+aa[1])

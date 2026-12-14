@@ -1,8 +1,10 @@
 # 17 프로브용 기준 선로
 
-[사용자 요구사항](../spec.md) · [화면용 명세](../../doc/EMC_Spec.html#probe) · [사용 절차](../../doc/EMC_Map.html#use/probe/1)
+[사용자 요구사항](../spec.md) · [화면용 명세](../../doc/EMC_Spec.html#probe) · [현행 위치 비교](../../doc/EMC_Map.html#guide/probe) · [보조 도구 예시](../../doc/EMC_Map.html#use/probe/7)
 
-2026-12-14 · 제품별 설계와 확인 조건 · 제작 및 통전 보류
+2026-12-14 · [R5 가견적 12종 13장](../../hw/bench_r5/README.md)에서 제외 · 제작 및 통전 보류
+
+프로브 측정용 선택 사항이다.
 
 ## 구현 조건
 

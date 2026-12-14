@@ -1,16 +1,16 @@
 {
   "dc_pads": 6,
-  "KiCad": "10.0.8",
-  "components": 103,
-  "logical_pins": 353,
+  "KiCad": "10.0.0",
+  "components": 97,
+  "logical_pins": 339,
   "connector_pins": 31,
-  "physical_pads": 358,
+  "physical_pads": 344,
   "ground_vias": 207,
   "vias": 270,
   "rf_width_mm": [
     0.29
   ],
-  "rf_plane_samples": 2809,
+  "rf_plane_samples": 2501,
   "rf_via_excluded": 44,
   "rf_unexpected_gaps": 0,
   "via_drill_pad_overlaps": 0,
