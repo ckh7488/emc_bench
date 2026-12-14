@@ -1,4 +1,8 @@
-# 01 LISN M2.2 · 초도 보드에서 조정할 수 있는 범위
+# 01 LISN M2.2a · 초도 보드에서 조정할 수 있는 범위
+
+[초도 검토와 부하 전류 급감 계산](FINAL_REVIEW.md) · [가공 파일 대조](out/fabrication.json) · [조립 구분표](out/assembly_groups.csv)
+
+M2.2 대비 U1의 SHDN을 IN에 연결했다. 아래 수치는 수정 후 같은 조건에서 다시 계산했다. 부하 전류 급감 모델은 전원부 과도현상 검토용이며 RF 주파수 응답은 별도 배선 모델을 쓴다.
 
 [실측 파일 분석과 부품 위치](../../doc/LISN_M22.html) · [회로도·PCB·부품표](../../hw/lisn/lisn_m22/) · [사용 조건](../../spec/boards/01_LISN.md) · 2026-12-14
 
@@ -87,6 +91,8 @@
 ```sh
 python sim/lisn_m21/rework.py
 python sim/lisn_m22/check.py
+python sim/lisn_m22/fabrication.py
+python sim/lisn_m22/release.py
 python sim/lisn_m22/divider.py
 python sim/lisn_m22/screen.py
 python sim/lisn_m22/trim.py

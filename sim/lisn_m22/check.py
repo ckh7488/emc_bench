@@ -29,6 +29,9 @@ def verify(d):
     for k,n in NEW.items():
         gold[k+'.1']='/'+n
         gold[k+'.2']='/GND'
+    assert gold['U1.5']=='unconnected-(U1-~{SHDN}-Pad5)'
+    assert gold['U1.4']==gold['U1.2']=='/FUSED'
+    gold['U1.5']=gold['U1.4']
     gold.update({'H13.1':'/GND','H14.1':'/GND'})
     assert topology(net)==gold
     new=read(PCB/board)
@@ -68,7 +71,7 @@ def verify(d):
     res=subprocess.check_output([sys.executable,str(M2/'Scripts/validation.py')],cwd=d,text=True)
     assert res.count('LISN ')==8 and 'NETLIST CHECKS PASS 1' in res
     status=dict(kicad=drc['kicad_version'],ERC=0,DRC=0,unconnected=0,parity=0,rules_unchanged=True,
-         footprints=len(fs),old_node_assignments_unchanged=True,trim=list(NEW),moved=['J1','J2'],
+         footprints=len(fs),existing_pin_changes={'U1.5':'/FUSED'},trim=list(NEW),moved=['J1','J2'],
          switch_valid=8,switch_mismatch=8,tracks=len(parts(new,'segment')),vias=len(parts(new,'via')),
          sha256={n:sha256((PCB/n).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for n in [board,sch,'BOM.csv']})
     (OUT/'checks.json').write_text(json.dumps(status,indent=2)+'\n')

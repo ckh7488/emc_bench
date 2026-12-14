@@ -1,5 +1,7 @@
 # EMC 벤치 현재 상태
 
+- 01 LISN의 별도 [M2.2a 검토안](../sim/lisn_m22/FINAL_REVIEW.md)은 [가공·조립과 과도전압](../doc/LISN_M22.html)을 재검토했다. U1의 SHDN 연결을 수정했다. 사용자 명세와 EMC_Map의 기준은 M2.1로 유지한다. 발주·통전은 보류한다.
+
 **2026-12-14 · v2.2**　[사용자 요구사항](../spec/spec.md) · [제품별 문서](../spec/boards/) · [작업 상태](TASKS.md)
 
 - 발주·제작·통전 보류. 이번 검토의 01은 [M2.1 수동형 LISN](../spec/boards/01_LISN.md), 02는 [M9 수동형 ISN](../spec/boards/02_ISN.md)이다. 구판의 공통 USB 제어기와 16핀 제어 리본은 현행 연결에 넣지 않는다.

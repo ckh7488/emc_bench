@@ -1,4 +1,4 @@
-"""LISN M2.2 paired-line AC screen. No I/O to hardware. All shunt pads are DNP by default."""
+"""LISN M2.2a paired-line AC screen. No I/O to hardware. All shunt pads are DNP by default."""
 from pathlib import Path
 import csv,itertools as it,json,sys,subprocess
 from tempfile import TemporaryDirectory
@@ -131,7 +131,7 @@ def envelope(d,nets):
             if k=='individual':
                 f=np.unique(np.r_[norm[:86],norm[85::10],norm[-1]])
             key='base' if k in ('nominal','tolerance') else k
-            rows.extend(score(a,ports,f,u,names,key,side,j,'M2.2',d if exact else None))
+            rows.extend(score(a,ports,f,u,names,key,side,j,'M2.2a',d if exact else None))
         print('checked',u,side,j,len(rows),flush=True)
     save('envelope.csv',rows)
     save('summary.csv',group(rows))

@@ -6,7 +6,9 @@
   "parity": 0,
   "rules_unchanged": true,
   "footprints": 118,
-  "old_node_assignments_unchanged": true,
+  "existing_pin_changes": {
+    "U1.5": "/FUSED"
+  },
   "trim": [
     "C6",
     "C12",
@@ -22,11 +24,11 @@
   ],
   "switch_valid": 8,
   "switch_mismatch": 8,
-  "tracks": 469,
+  "tracks": 473,
   "vias": 110,
   "sha256": {
-    "lisn_main.kicad_pcb": "1ca803863c802b6c97a5b698abd5d0932b584a612627c0fdfb4014b21c9b37d2",
-    "lisn_main.kicad_sch": "3b78ac23aba81ff5625e9883f196378b9a0ee0f18a6240c060d046ec5c72fc7b",
+    "lisn_main.kicad_pcb": "04ca699befb042b07564791dede3185e404531b2f0c3c28a1da0ab133f6c0c75",
+    "lisn_main.kicad_sch": "f3655c24a43be953594091f75fd1eb2ea29f3e8ab62a7d6c06d4d2fbcc19d393",
     "BOM.csv": "81b384e41e00fd9c39c5cb2e6cf971cdbf8426dbaa0d6a30bed230221d8ab94e"
   }
 }

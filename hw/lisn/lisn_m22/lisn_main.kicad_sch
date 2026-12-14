@@ -6,7 +6,7 @@
 (paper "User" 590 635)
 (title_block
  (title "LISN  /  5 & 50 uH   /   60 V DC   2.5 A")
- (rev "M2.2")
+ (rev "M2.2a")
  (date "2026-12-14")
  (comment 1 "MANUAL  /  engineering prototype  /  verify before powering"))
 (lib_symbols
@@ -218,12 +218,26 @@
  (at 175.26 104.14)
  (uuid "ba165475-7e16-52ef-9176-4d026b366283"))
 (wire
- (pts (xy 170.18 96.52) (xy 162.56 96.52))
+ (pts (xy 166.37 96.52) (xy 162.56 96.52))
+ (stroke (width 0.1524) (type default))
+ (uuid "90bf4fe4-d4c8-5954-ad49-682fcfc2bc5e"))
+(wire
+ (pts (xy 170.18 96.52) (xy 166.37 96.52))
  (stroke (width 0.1524) (type default))
  (uuid "4391c3d6-498d-5d6d-ac66-6d6d5506da48"))
-(no_connect
- (at 170.18 99.06)
- (uuid "e42cf97f-e979-5f0a-87d5-8b6591872808"))
+(wire
+ (pts (xy 170.18 99.06) (xy 166.37 99.06))
+ (stroke (width 0.1524) (type default))
+ (uuid "a78e8dc4-4732-5e7f-9a00-bbbc2c4764e4"))
+(wire
+ (pts (xy 166.37 99.06) (xy 166.37 96.52))
+ (stroke (width 0.1524) (type default))
+ (uuid "47e37627-8f0c-51c1-8f8e-1d8ac3ee232a"))
+(junction
+ (at 166.37 96.52)
+ (diameter 0)
+ (color 0 0 0 0)
+ (uuid "2d961967-6614-531c-8be9-d5f0acab6402"))
 (wire
  (pts (xy 177.8 106.68) (xy 177.8 111.76))
  (stroke (width 0.1524) (type default))

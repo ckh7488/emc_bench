@@ -68,14 +68,14 @@ def getlisn():
    tx(x,y+1,k,3)
   else:
    rect(x,y,3.4,2,'#dbcda3');rect(x,y,2.1,2,'#b2d7bd' if k.startswith('C') else '#293038')
- tx(26,177,'01 LISN  /  M2.2',5)
+ tx(26,177,'01 LISN  /  M2.2a',5)
  a.append('</svg>')
  return ports,''.join(a)
 
 def build():
     ports,svg=getlisn()
     text=(HERE/'guide.html.in').read_text()
-    data=dict(loc=ports,gradients=json.loads((OUT/'gradients.json').read_text()),
+    data=dict(loc=ports,falls=json.loads((OUT/"load_chart.json").read_text()),gradients=json.loads((OUT/'gradients.json').read_text()),
               ref={('%g'%k):v for k,v in {**REF,**EXTRA}.items()},
               demo=json.loads((OUT/'synthetic.json').read_text()))
     text=text.replace('%%DATA%%',json.dumps(data,separators=(',',':'))).replace('%%SVG%%',svg)

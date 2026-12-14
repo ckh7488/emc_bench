@@ -10,7 +10,7 @@ def recover(d):
             a,ports=pair(nets,u,side,j,**opts)
             pads(a,bulk_add=c)
             crosscheck=c in (0,1.8) and u==50 and side=='+'
-            out.extend(score(a,ports,FREQ,u,names,'C6_'+str(c),side,j,'M2.2',d if crosscheck else None))
+            out.extend(score(a,ports,FREQ,u,names,'C6_'+str(c),side,j,'M2.2a',d if crosscheck else None))
     assert sum(r['iso_ok']==0 for r in out if r['group']=='C6_0')==2
     save('recovery.csv',out)
     save('recovery_summary.csv',group(out))

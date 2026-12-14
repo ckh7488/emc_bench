@@ -13,7 +13,17 @@ def test(p):
     q=p.locator
     for w in (390,1330):
         p.set_viewport_size(dict(width=w,height=900))
-        for i in (0,1,2):
+        for i in (3,0,1,2):
+            if i==3:
+                p.evaluate('tab(3)')
+                for v in ('24','60'):
+                    for cap in ('0.1','1','100','10'):
+                        q('#powerCase').select_option(v)
+                        q('#capacity').select_option(cap)
+                        assert q('#fallChart polyline').count()==2
+                        assert 'NaN' not in q('#fallChart').inner_html()
+                        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert q('#peak50').inner_text()=='67.07 V'
             p.evaluate('k=>tab(k)',i)
             for k in range(6 if i==0 else 1):
                 if i==0:p.evaluate('k=>show(k)',k)
