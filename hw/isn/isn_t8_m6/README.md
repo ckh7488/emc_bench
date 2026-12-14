@@ -1,6 +1,6 @@
 # 02 이더넷 ISN · M6
 
-[대화형 검토 화면](../../sim/isn_m6/review.html) · [설계 판단과 검증 근거](../../sim/isn_m6/README.md) · [부품표](../../sim/isn_m6/results/parts.csv)
+[대화형 검토 화면](../../../sim/isn_m6/review.html) · [설계 판단과 검증 근거](../../../sim/isn_m6/README.md) · [부품표](../../../sim/isn_m6/results/parts.csv)
 
 KiCad 10의 isn_t8.kicad_pro로 연다. 145 × 111 mm, 1.6 mm급 4층, 양면 실장 후보이며 생산 데이터가 아니다. 로컬 심벌과 풋프린트는 프로젝트와 함께 둔다.
 
