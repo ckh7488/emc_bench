@@ -164,7 +164,7 @@ def evidence(doc, config, data, page, handoff):
         check(token not in isn, ("design history in user spec", token))
     check("기성품" in isn and "기성품" in handoff and "off-the-shelf" in config["status_current"], "ISN stock hardware")
     check("보호용 고정 감쇠기" in isn and "05B" in isn and "SMA 외피" in isn, "ISN receiver protection")
-    check("R1.1" in isn and "R1.1" in config["status_current"] and "격벽" not in isn, "ISN R1.1")
+    check("R1.2" in isn and "R1.2" in config["status_current"] and "격벽" not in isn, "ISN R1.2")
     for freq, limit in config["CM_decoupling_AE_to_EUT_min_dB"].items():
         check(f"{freq} MHz에서 {limit} dB 이상" in matrix(doc), ("AE isolation",freq))
     # Historical samples belong in the engineering notes and the Map comparison tool.
@@ -210,7 +210,7 @@ def check_receiver(doc, page, data):
             check(token not in part,(key,token))
     for token in ['감쇠기 1단','저항망 직류','RX M3','M3 전용','LED 점검','38.28 dB','06 → 05','저장한 경로를 복원','J8 두 핀','SW1~4','판넬 2 D판']:
         check(token not in live,token)
-    for token in ['RX M4','M2.2a','02 ISN R1.1','J4.2와 J8.2','M4.1 단독','프리앰프 R5.3','고정 감쇠기 없이','20.15 dB','05 보호·감도','0.011~0.060','R5','RF 과입력 제한','아직 연결하지 않습니다']:
+    for token in ['RX M4','M2.4','02 ISN R1.2','J4.2와 J8.2','M4.2 단독','프리앰프 R5.4','고정 감쇠기 없이','20.15 dB','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
         check(token in live,token)
     check("if(v==='reamp'){m.amp=false;" in live,'restart')
     check('m.profile=!m.profile;m.amp=false' in live,'invalid conditions')
@@ -218,7 +218,7 @@ def check_receiver(doc, page, data):
         img=snap['imgs'][key].split(',',1)[1]
         ET.fromstring(base64.b64decode(img,validate=True))
     check(snap['A']['limiter']=={'w':38,'h':38,'ports':{'J1':[19,0],'J2':[19,38]}},'M4 outline/ports')
-    check(snap['B']['16']['code']=='Preamp_GALI74 · R5.3','current preamp assembly')
+    check(snap['B']['16']['code']=='Preamp_GALI74 · R5.4','current preamp assembly')
     check(snap['A']['amp']['w']==snap['A']['amp']['h']==110,'R5 outline')
     check(len([k for k in snap['B'] if k.startswith('05')])==2,'two copies')
     for k in ['05A','05B']:
@@ -301,7 +301,7 @@ def check_catalog(doc, page, config):
     ])
     for text, name in [(clean(landing), "index"), (clean(overview), "overview"),
                        (page.split("const field=(()=>{", 1)[1], "map")]:
-        for board in ("M2.2a", "R1.1", "M4.1", "R5.3"):
+        for board in ("M2.4", "R1.2", "M4.2", "R5.4"):
             check(board in text, (name, board))
     for file in [ROOT / "README.md", bench / "README.md", bench / "quote/README.md",
                  ROOT / "ai/STATE.md", ROOT / "ai/TASKS.md", ROOT / "test/documents.md"]:

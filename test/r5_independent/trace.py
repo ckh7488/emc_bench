@@ -121,8 +121,8 @@ for s in (5, 50):
         assert not conn(w, "J20.1", "R25.1")
         assert not conn(w, "J20.1", "JP1.1")
         print("01", s, mode, "LED", lamps)
-zin = 24.9 + par(49.9, 221, 23.7 + par(221, 50))
-print("01 matched direct RF link ohms", zin, "tap load", 30 + par(39, zin), "other", 30 + par(39, 49.9))
+zin = .025 + .025 + par(68.1, 154 + par(68.1, 50))
+print("01 matched direct RF link ohms", zin, "tap load", 4.7 + par(620, zin), "other", 4.7 + par(620, 49.9))
 print("01 ideal CM or DM arm", 71.5 + par(71.5, zin))
 for code, pattern in [("02_ISN2", "ISN_2P"), ("02_ISN4", "ISN_4P")]:
     select(code)

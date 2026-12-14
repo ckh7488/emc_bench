@@ -31,12 +31,12 @@ def check_catalog(p,w):
     fit(p,w)
     save(p,w,'catalog')
     cards.locator('h2').filter(has_text='한눈에 보기').click()
-    assert p.locator('.metric strong').all_text_contents()==['12종','13장','253곳']
-    assert 'R5.3' in p.locator('body').text_content()
+    assert p.locator('.metric strong').all_text_contents()==['12종','13장','269곳']
+    assert 'R5.4' in p.locator('body').text_content()
     p.locator('#level').fill('-70')
-    assert p.locator('#amp').text_content()=='−49.86'
-    assert p.locator('#bypass').text_content()=='−70.13'
-    for i,token in enumerate(('20.14 dB','M2.2a','R1.1')):
+    assert p.locator('#amp').text_content()=='−65.94'
+    assert p.locator('#bypass').text_content()=='−86.20'
+    for i,token in enumerate(('4.06 dB','M2.4','R1.2')):
         p.locator(f'button[data-k="{i}"]').click()
         assert p.locator('article:visible').count()==1
         assert token in p.locator('article:visible').inner_text()
@@ -156,7 +156,7 @@ def test(browser,w):
         assert p.locator('article:visible').count()==1
         if k=='lisn':
             panel=p.locator('#lisn').text_content()
-            assert all(token in panel for token in ('가견적 기준','M2.2a','M2.3 기본안 · 견적 제외','5.6 pF','21.47%'))
+            assert all(token in panel for token in ('제작 기준','M2.4','3,328행','5.6 pF','21.46%'))
         if k=='probe':
             panel=p.locator('#probe')
             assert '50 Ω 기준 약 20 dB' in panel.inner_text()
@@ -167,7 +167,7 @@ def test(browser,w):
             assert panel.locator('.checks div').all_text_contents()==['0.15 MHz35 dB 이상','1.5 MHz55 dB 이상','30 MHz55 dB 이상']
             assert panel.locator('details.gear summary b').all_text_contents()==['02','07','08','05B']
             side=panel.locator('.designside')
-            assert 'R1.1' in side.inner_text() and '고정 감쇠기' in side.inner_text()
+            assert 'R1.2' in side.inner_text() and '고정 감쇠기' in side.inner_text()
             assert '05B' in side.text_content() and '50 Ω' in side.text_content()
             assert '격벽' not in panel.inner_text()
             save(p,w,'isn-spec')
@@ -195,8 +195,8 @@ def test(browser,w):
     assert data['A']['coil']['ports']['J2']==[75,16.5]
     assert all('R2' in data['B'][k]['code'] for k in ('07','08','09'))
     assert all(data['B'][k]['code'].endswith('R3') for k in ('12','13','14','15'))
-    assert all('M4.1' in data['B'][k]['code'] and data['B'][k]['state']=='시제품 견적 후보' for k in ('05A','05B'))
-    assert data['B']['16']['code'].endswith('R5.3')
+    assert all('M4.2' in data['B'][k]['code'] and data['B'][k]['state']=='시제품 견적 후보' for k in ('05A','05B'))
+    assert data['B']['16']['code'].endswith('R5.4')
     assert '42 mm' not in js and '30 mm' not in js and 'D1 명령 표시' not in js
     for k in KEYS:
         if k=='comb':
@@ -215,7 +215,7 @@ def test(browser,w):
             assert '40.00 dBµV' not in answer.text_content()
             form.locator('[name=cal]').select_option('1')
             assert '40.00 dBµV · 여유 2.00 dB' in answer.text_content()
-            assert '판정을 보류' in answer.text_content()
+            assert '다시 측정' in answer.text_content()
             assert use.locator('dialog[open]').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
             save(p,w,k+'level')
             form.locator('[name=mhz]').fill('30.01')
@@ -234,10 +234,10 @@ def test(browser,w):
                 assert pop.locator('dialog').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
                 if j==0:
                     assert '시험 부하' in pop.locator('main').text_content()
-                    assert 'M4.1' in pop.locator('#rxhdr').inner_text()
+                    assert 'M4.2' in pop.locator('#rxhdr').inner_text()
                 if j==1:
                     text=pop.locator('main').text_content()
-                    assert all(s in text for s in ['수신기가 손상되지 않아야','시제품 견적 후보','VNA 연결은 보류','M4.1 단독'])
+                    assert all(s in text for s in ['수신기가 손상되지 않아야','시제품 견적 후보','먼저 50 Ω 시험 부하','M4.2 단독'])
                     if k=='probe':save(p,w,'rxlimits')
                 if j<2: assert ('05B' if k=='isn' else '05A') in pop.locator('#rxhdr').inner_text()
             pop.locator('#close6').click()
@@ -306,7 +306,7 @@ def test(browser,w):
             seen.append(name)
             if k=='lisn' and t==11:
                 hint=use.locator('#hint').text_content()
-                assert '고정 감쇠가 없는 구성' in hint and '견적용 M2.2a' in hint
+                assert '고정 감쇠가 없는 구성' in hint and 'M2.4는 J5에서' in hint
             if k=='isn':
                 assert '전류 프로브' not in name and 'M9' not in name
                 if '통신 상대 쪽 잡음' in name:

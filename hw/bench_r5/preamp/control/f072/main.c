@@ -143,9 +143,10 @@ int main(void) {
         a.stop=cmd=='S';
         a.clear=cmd=='C';
         a.emergency=cmd=='R' || cmd=='X' || !a.adc_fresh;
+        enum AmpStage prior=state.stage;
         uint32_t pins=amp_step(&state,a,now);
         GPIOB->BSRR=amp_bsrr(pins);
-        if (state.stage==TRIP || (state.stage==BYPASS && (a.stop || a.clear || a.request))) disarm();
+        if (state.stage==TRIP || (state.stage==BYPASS && (prior!=BYPASS || a.stop || a.clear || a.request))) disarm();
         if (cmd && cmd!='K') report(a);
         IWDG->KR=0xaaaa;
     }

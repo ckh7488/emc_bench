@@ -59,7 +59,7 @@ class Walkthrough(unittest.TestCase):
         self.assertIn("1,2", CAD["get"](board("01")["NT1"], "net_tie_pad_groups"))
         self.nets("01", "F1.1 F1.2 Q1.3 Q1.2 C7.1 C7.3 C8.1 C8.3",
                   "SUP_POS FUSED FUSED PROT_POS PROT_POS FIL_POS SUP_NEG FIL_NEG")
-        parts = {r["ref"]: r["method"] for r in read("lisn/LISN_M22a/assembly.csv")}
+        parts = {r["ref"]: r["method"] for r in read("lisn/M24/assembly.csv")}
         hand = {ref for ref in board("01") if "dnp" in flags("01", ref) and parts[ref] == "HAND"}
         self.assertEqual(hand, {"L7", "L8", "L9", "L10"})
         for rail, first, last, link in (("POS", 1, 7, 1), ("NEG", 4, 9, 2)):
@@ -147,7 +147,10 @@ class Walkthrough(unittest.TestCase):
         for ref in ("C1","C3"):
             self.nets(code, ref+".1 "+ref+".2", "IN_SMA RF_CLAMP")
         for ref in ("C2","C4"):
-            self.nets(code, ref+".1 "+ref+".2", "RF_CLAMP RF_OUT")
+            self.nets(code, ref+".1 "+ref+".2", "RF_CLAMP PAD_IN")
+        self.nets(code, "R3.1 R3.2 R4.1 R4.2 R5.1 R5.2", "PAD_IN GND PAD_IN RF_OUT RF_OUT GND")
+        self.nets("16","J4.1 J4.2 J4.3 J4.4", "V33 SWDIO SWCLK GND")
+        self.nets("16","U1.10 U1.11 U1.12 U1.13", "ADC_9V ADC_POST ADC_BOOST ADC_VBUS")
         for ref in ("D1","D2"):
             self.nets(code, ref+".1 "+ref+".2 "+ref+".3", "GND GND RF_CLAMP")
         self.nets("16", "J2.1 K1.6 K1.20 K2.20 K2.6 J3.1",

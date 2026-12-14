@@ -1,23 +1,25 @@
 # 조립과 검증 순서
 
-## R5.3 초도 실장
+## R5.4 초도 실장
 
 R36~R39 고정 감쇠망과 D3·D4의 자리 및 분기 배선을 제거했다. 구판 PCB와 실장표를 섞지 않는다.
 
-| 참조 | R5.2 | R5.3 부품 | 실장 |
+| 참조 | R5.2 | R5.4 부품 | 실장 |
 |---|---|---|---|
-| L7 | 33 nH | [1206CS-270XGRC](https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-%283216%29/1206cs/1206cs-270/) 27 nH ±2% | 1206 직접 |
+| L7 | 33 nH | [1206CS-270XGRC](https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/1206-%283216%29/1206cs/1206cs-270/) 27 nH ±2% | 1206 위탁 |
 | L8 | 2.2 nH | [744760033A](https://www.we-online.com/components/products/datasheet/744760033A.pdf) 3.3 nH ±0.2 nH | 0805 위탁 |
 | R35 | 15 Ω | [ERJP06F27R0V](https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJP06F27R0V) 27 Ω ±1%, 0.5 W | 0805 위탁 |
 | C32 | 10 pF | [C0805C479C5GACTU](https://search.kemet.com/download/specsheet/C0805C479C5GACTU#page=1) 4.7 pF C0G ±0.25 pF | 0805 위탁 |
 
-D1은 [LTST-C150KRKT](https://www.digikey.kr/en/products/detail/lite-on-inc/LTST-C150KRKT/386761) 적색 상면발광 한 개다. R5.1과 동일하게 L9에 [744760027A](https://www.we-online.com/components/products/datasheet/744760027A.pdf) 2.7 nH ±0.2 nH를 위탁 실장하고, R34에 [ERJP08F1300V](https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJP08F1300V) 130 Ω 1% 0.66 W를 직접 실장한다. 두 부품의 패드는 0805와 1206 그대로다. 필요시 기존 3.3 nH와 150 Ω도 같은 패드에서 비교할 수 있다.
+D1은 [LTST-C150KRKT](https://www.digikey.kr/en/products/detail/lite-on-inc/LTST-C150KRKT/386761) 적색 상면발광 한 개다. R5.1과 동일하게 L9에 [744760027A](https://www.we-online.com/components/products/datasheet/744760027A.pdf) 2.7 nH ±0.2 nH를 위탁 실장하고, R34에 [ERJP08F1300V](https://industrial.panasonic.com/ww/products/pt/small-and-high-power-chip-resistors/models/ERJP08F1300V) 130 Ω 1% 0.66 W를 위탁 실장한다. 두 부품의 패드는 0805와 1206 그대로다. 필요시 기존 3.3 nH와 150 Ω도 같은 패드에서 비교할 수 있다.
 
 [좌표표](verify/positions.csv)에서 R35와 C32를 대조한다. 두 부품은 병렬이며 출력 RF_EQ는 K2.14로 이어진다.
 
 K1·K2 무전원 접점은 6–20, 증폭은 6–14다. J1 USB-C, J2 프로브, J3 출력, 110 × 110 mm 외곽과 4층 구조를 유지했다.
 
 ## 실물에서 확인할 사항
+
+[펌웨어 빌드·기록·시험 명령](control/f072/README.md)을 함께 사용한다. J1의 전원·접지 네 쌍은 패드를 공유해 리플로 개구가 12곳이다. 별도 상면 납땜 4곳을 검사한다.
 
 1. 전원을 빼고 수신기와 프로브도 분리한다. K2.14와 R35·C32의 2번 패드 사이의 연속성, GND 연속성, C29와 전원 단락 여부를 검사한다. D1 캐소드 표식을 오른쪽 1번 패드에 맞춘다. 전원과 RF 기준 접지는 공유한다. 충전기나 USB가 접지 절연을 제공한다고 가정하지 않는다.
 2. J2와 J3에 각각 정격 50 Ω 종단을 둔다. 무전원 우회, 초기화, USB 재연결 때 접점을 직접 확인한다. 정전기와 고전압에 취약한 J2에는 활성 전원선이나 노출 도체를 접촉시키지 않는다. 05A는 J2·U8을 보호하지 못한다.
@@ -28,7 +30,7 @@ K1·K2 무전원 접점은 6–20, 증폭은 6–14다. J1 USB-C, J2 프로브, 
 
 ## 제어 코어 적용 조건
 
-U1은 STM32F072CBT6다. 초기화 때 PB0·1·2·10·11 출력 래치를 0으로 만든 후 출력으로 구성한다. 코드의 amp_reset은 소프트웨어 상태를 초기화한다. amp_step 반환값을 amp_bsrr로 바꿔 GPIOB의 BSRR에 쓴다. 예비 기준은 1 ms 주기이며 실제 시간, ADC, 전원 허가 판정, 하드웨어 워치독과 USB 드라이버는 통합 전이다.
+U1은 STM32F072CBT6다. 초기화 때 PB0·1·2·10·11 출력 래치를 0으로 만든 후 출력으로 구성한다. 코드의 amp_reset은 소프트웨어 상태를 초기화한다. amp_step 반환값을 amp_bsrr로 바꿔 GPIOB의 BSRR에 쓴다. [STM32F072 구현](control/f072/README.md)은 1 ms 주기로 ADC·GPIO·USB와 워치독을 실행한다. 실제 부하에서 검증한다.
 
 - 유효한 전력 허가, 최신 ADC, 시험 부하 및 입력 조건 확인 후 요청을 새로 받아 PB1 → PB10 → PB11 → PB0 순으로 켠다. 안정 판정은 호출부가 연속 표본으로 제공한다. VSW는 ADC가 없다. PB0를 두 릴레이가 공유한다.
 - 정상 종료는 측정이 끝난 뒤 역순으로 진행한다. 전원·ADC 이상이나 긴급 중단은 구동을 즉시 해제한다. 전력 복구, 고장 해제, 증폭 재요청은 서로 다른 단계다. 부팅 시 누르고 있던 요청이나 저장된 설정은 무시한다.

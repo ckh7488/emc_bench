@@ -60,7 +60,7 @@ def line_sections(count):
     return "\n".join(net)
 
 
-def event(job, clamp="J5", cable=0, trim_pf=0):
+def event(job, clamp="J5", cable=0, trim_pf=0, deck_only=False):
     v, start, u, mode, cap, edge, kind, step = job
     cp, cn, c6 = (1450, 2200, 6) if v==24 else (550, 2200, 3)
     # Mirror the M2.2a reduced two-line model. C6 is on the + input only.
@@ -125,6 +125,8 @@ quit
 .endc
 .end
 """
+    if deck_only:
+        return deck
     t,e,j,b,d1,d2,d13,src,rp,rn,port = old.spice(deck)
     assert t[-1]>= (end-.01)*1e-6 and abs(j[0])<.001
     if kind=="fall":

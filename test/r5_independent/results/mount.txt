@@ -1,6 +1,6 @@
-01_LISN refs 71 25 paste 171 via [] overhang {}
+01_LISN refs 69 27 paste 167 via [] overhang {}
 02_ISN2 refs 32 8 paste 68 via [] overhang {}
 02_ISN4 refs 50 8 paste 108 via [] overhang {}
-05_RX refs 9 2 paste 24 via [] overhang {}
-16_AMP refs 82 15 paste 300 via [('J1', 6.78, -82.18, 0.50007), ('J1', 2.6, -82.18, 0.48115), ('J1', 6.78, -90.82, 0.50007), ('J1', 2.6, -90.82, 0.48115)] overhang {}
-total 253 104 695 SMA 25
+05_RX refs 12 2 paste 30 via [] overhang {}
+16_AMP refs 94 3 paste 320 via [] overhang {}
+total 269 94 723 openings 719 SMA 25

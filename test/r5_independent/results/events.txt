@@ -14,27 +14,27 @@
 
 # 1
  132   RELAY_OFF 1110 led=0 stop=1 measure=0 boost=10000 v9=8632 post=4890
- 133   RELAY_OFF 1110 led=0 stop=0 measure=0 boost=11000 v9=8632 post=4890
- 162    BIAS_OFF 1100 led=0 stop=0 measure=0 boost=11000 v9=8632 post=4890
- 182   BOOST_OFF 1000 led=0 stop=0 measure=0 boost=11000 v9=8632 post=4890
- 202      BYPASS 0000 led=0 stop=0 measure=0 boost=11000 v9=8632 post=4890
+ 133        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
+ 162        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
+ 182        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
+ 202        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
 
 # 2
  132   RELAY_OFF 1110 led=0 stop=1 measure=0 boost=10000 v9=8632 post=4890
- 133   RELAY_OFF 1110 led=0 stop=0 measure=0 boost=10000 v9=8632 post=2500
- 162    BIAS_OFF 1100 led=0 stop=0 measure=0 boost=10000 v9=8632 post=2500
- 182   BOOST_OFF 1000 led=0 stop=0 measure=0 boost=10000 v9=8632 post=2500
- 202      BYPASS 0000 led=0 stop=0 measure=0 boost=10000 v9=8632 post=2500
+ 133        TRIP 0000 led=1 stop=0 measure=0 boost=10000 v9=8632 post=2500
+ 162        TRIP 0000 led=1 stop=0 measure=0 boost=10000 v9=8632 post=2500
+ 182        TRIP 0000 led=1 stop=0 measure=0 boost=10000 v9=8632 post=2500
+ 202        TRIP 0000 led=1 stop=0 measure=0 boost=10000 v9=8632 post=2500
 
 # 3
  132         AMP 1111 led=0 stop=1 measure=1 boost=10000 v9=8632 post=4890
  133         AMP 1111 led=0 stop=0 measure=1 boost=10000 v9=8632 post=4890
- 256         AMP 1111 led=0 stop=0 measure=0 boost=10000 v9=8632 post=4890
+ 256   RELAY_OFF 1110 led=0 stop=0 measure=0 boost=10000 v9=8632 post=4890
 
 # 4
  132        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
- 133      BYPASS 0000 led=0 stop=0 measure=0 boost=11000 v9=8632 post=4890
- 134 SWITCH_WAIT 1000 led=0 stop=0 measure=0 boost=11000 v9=8632 post=4890
+ 133        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
+ 134        TRIP 0000 led=1 stop=0 measure=0 boost=11000 v9=8632 post=4890
 
 # 5
  132        TRIP 0000 led=1 stop=0 measure=0 boost=10000 v9=8632 post=4890

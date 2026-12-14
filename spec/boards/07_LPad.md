@@ -2,7 +2,7 @@
 
 [사용자 요구사항](../spec.md) · [화면용 명세](../../doc/EMC_Spec.html#isn) · [사용 절차](../../doc/EMC_Map.html#guide/lpad)
 
-2026-12-14 · R2 · [가견적과 조립 조건](../../hw/bench_r5/auxiliary/README.md) · 제작 및 통전 보류
+2026-12-14 · R2 · [가견적과 조립 조건](../../hw/bench_r5/auxiliary/README.md) · 시제품 가견적 포함 · 조립 후 실측 전
 
 ## 구현 조건
 

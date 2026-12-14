@@ -6,8 +6,8 @@
 01 50 - LED [82, 84]
 01 50 CM LED [82, 85]
 01 50 DM LED [82, 86]
-01 matched direct RF link ohms 49.85328944897923 tap load 51.88189430653123 other 51.89088863892013
-01 ideal CM or DM arm 100.87300020285522
+01 matched direct RF link ohms 49.668422264746994 tap load 50.68458099606921 other 50.88301238990894
+01 ideal CM or DM arm 100.80872685764623
 02_ISN2 RJ DATA 4 independent lines
 02_ISN2 RJ SHIELD 4 independent lines
 02_ISN2 TB DATA 4 independent lines
@@ -16,7 +16,7 @@
 02_ISN4 RJ SHIELD 8 independent lines
 02_ISN4 TB DATA 8 independent lines
 02_ISN4 TB SHIELD 8 independent lines
-05 DC blocked, two 200 nF banks, shunt diodes, shells bonded
+05 DC blocked, two 200 nF banks, shunt diodes, output PI pad, shells bonded
 07 150/50 150.39156626506025 49.92985971943887 9.975288369643494
 08 all 8 short; 50/150 simultaneous 37.44372186093047 star input 51.1
 09 thru independent and two 100 ohm in parallel

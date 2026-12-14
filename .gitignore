@@ -1,2 +1,4 @@
 temp/
 ai/ref/
+# KiCad editor session state
+hw/bench_r5/**/*.kicad_prl

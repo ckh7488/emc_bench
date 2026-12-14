@@ -32,11 +32,11 @@ class Review(unittest.TestCase):
         results = rows(R / "CAD_checks.csv")
         self.assertEqual(len(results), 12)
         quoted = {x["PCB"] for x in results}
-        self.assertIn("lisn/LISN_M22a/lisn_main.kicad_pcb", quoted)
+        self.assertIn("lisn/M24/lisn_main.kicad_pcb", quoted)
         # The trial board is documented separately. No other unlisted board is expected.
         trial = "lisn/M23/lisn_main.kicad_pcb"
         self.assertNotIn(trial, quoted)
-        self.assertEqual(quoted | {trial}, {p.relative_to(R).as_posix() for p in R.rglob("*.kicad_pcb")})
+        self.assertEqual(quoted | {trial, "lisn/LISN_M22a/lisn_main.kicad_pcb", "limiter/RX_M4/RX_M4.kicad_pcb"}, {p.relative_to(R).as_posix() for p in R.rglob("*.kicad_pcb")})
         for x in results:
             board = R / x["PCB"]
             with self.subTest(board=x["ID"]):
@@ -52,9 +52,9 @@ class Review(unittest.TestCase):
         self.assertNotIn(digest(trial / "lisn_main.kicad_pcb"), {x["PCB_SHA256"] for x in rows(Q / "scope.csv")})
         quoted = {x["Ref"]: x["Method"] for x in rows(Q / "01_LISN/assembly.csv")}
         candidate = {x["ref"]: x["method"] for x in rows(trial / "assembly.csv")}
-        self.assertEqual((quoted["C6"], candidate["C6"]), ("DNP", "SMT"))
+        self.assertEqual((quoted["C6"], candidate["C6"]), ("SMT", "SMT"))
         for ref in ("C14", "C15"):
-            self.assertEqual((quoted[ref], candidate[ref]), ("DNP", "DNP"))
+            self.assertEqual((quoted[ref], candidate[ref]), ("HAND", "DNP"))
         self.assertCountEqual([(x["ref"], x["trial_method"], float(x["nominal_pF"]))
                                for x in rows(trial / "trial_56.csv")],
                               [("C14", "HAND", 5.6), ("C15", "HAND", 5.6)])
@@ -68,18 +68,107 @@ class Review(unittest.TestCase):
 
         stress = rows(trial / "results/joint_stress.csv")
         worst = max(float(x["max_Z5_pct"]) for x in stress if x["design"] == "local56")
-        ac = [x for x in rows(R / "lisn/ac.csv") if x["mode"] in ("+", "-") and
-              x["end"] == "RX_M4" and x["uH"] == "50" and float(x["C15_pF"]) == 0]
-        power = [x for x in rows(R / "lisn/power.csv") if x["case"] == "filter_stress" and
-                 x["end"] == "RX_M4" and float(x["added_C6_uF"]) == 0]
-        values = [f"{float(summary[key]['Z5_pct']):.2f}%" for key in ("M23", "local56")]
-        values += [f"{worst:.2f}%", f"{min(float(x['iso_min_dB']) for x in ac):.2f} dB",
-                   f"{min(float(x['iso_dB']) for x in power):.2f} dB"]
-        for path in (ROOT / "spec/boards/01_LISN.md", ROOT / "spec/spec.md", ROOT / "ai/STATE.md",
-                     ROOT / "design/design.md", R / "README.md"):
-            text = path.read_text(encoding="utf-8").split("<details>\n<summary>2026-12-12")[0]
-            for value in values:
-                self.assertIn(value, text, (path, value))
+        self.assertAlmostEqual(worst, 21.4706579)
+        self.assertEqual([round(float(summary[k]["Z5_pct"]),2) for k in ("M23","local56")],[26.13,15.60])
+
+    def test_m24_m42_chain(self):
+        cad = {x["ID"]:x["PCB"] for x in rows(R/"CAD_checks.csv")}
+        self.assertEqual(cad["05A+05B"],"limiter/RX_M42/RX_M4.kicad_pcb")
+        a = {r["Ref"]:r for r in rows(Q / "01_LISN/assembly.csv")}
+        self.assertEqual(a["U1"]["MPN"],"LTC4359CS8#PBF")
+        for ref in ("C14","C15"):
+            self.assertEqual(a[ref]["Value"],"5p6")
+        for ref in ("R26","R27","R29"):
+            self.assertEqual(a[ref]["Method"],"DNP")
+        pre = rows(Q/"16_AMP/assembly.csv")
+        self.assertEqual({x["Ref"] for x in pre if x["Method"]=="HAND"},{"J2","J3","J4"})
+        rx = {x["Ref"]:x["Value"] for x in rows(Q/"05_RX/assembly.csv")}
+        self.assertEqual([rx[r] for r in ("R3","R4","R5")],["68R1","154R","68R1"])
+        rr=R/"lisn/M24/results"
+        data=rows(rr/"joint_local56.csv")
+        self.assertEqual(len(data),3328)
+        self.assertTrue(all(x["overall_ok"]=="1" and float(x["Z"])<=20 and float(x["J5max_dB"])<=1 for x in data))
+        z=[max(float(x["Z"]) for x in data if x["uH"]==k) for k in ("5","50")]
+        self.assertTrue(all(float(x["iso"])>=40 and float(x["phase"])<=11.5 for x in data if x["uH"]=="50"))
+        self.assertTrue(all(float(x["J5high_dB"])<=2 for x in data if x["uH"]=="5"))
+        stress=rows(rr/"joint_stress.csv")
+        worst=max(float(x["max_Z5_pct"]) for x in stress if x["design"]=="local56")
+        self.assertGreater(worst,20)
+        self.assertEqual({x["series_pct"] for x in stress if x["design"] in ("trim33","trim82") and x["failures"]=="0"},{"-15","15"})
+        for path in (ROOT/"spec/boards/01_LISN.md", ROOT/"spec/spec.md",R/"README.md",R/"lisn/README.md"):
+            for n in (*z,worst):
+                self.assertIn(f"{n:.2f}%",path.read_text(encoding="utf8"))
+        rx42=R/"limiter/RX_M42"
+        loss=[-20*math.log10(math.hypot(float(x["S21_re"]),float(x["S21_im"]))) for x in rows(rx42/"S.csv")]
+        self.assertEqual((len(loss),round(min(loss),3),round(max(loss),3)), (10786,16.087,16.136))
+        self.assertEqual(len(rows(rx42/"CW_50.csv")),238)
+        self.assertEqual(digest(rx42/"S.csv"),rows(R/"isn/M42/inputs.csv")[0]["sha256"])
+        for pair in ("2","4"):
+            for key in ("M4_0.00m","M4_0.46m"):
+                row, = [x for x in rows(R/"isn/M42/stress.csv") if x["pairs"]==pair and x["load"]==key]
+                self.assertEqual([int(row[k]) for k in ("n_cases","main_ok","both_ok")], [1920]*3)
+        checks=rows(rr/"pad_pulses.csv")
+        self.assertEqual(len(checks),8)
+        for l in ("5","50"):
+            cases={int(x["pad_dB"]):x for x in checks if x["uH"]==l}
+            self.assertLess(float(cases[16]["out_Vpk"]),float(cases[12]["out_Vpk"]))
+            self.assertAlmostEqual(float(cases[16]["DUT_max_V"]),float(cases[12]["DUT_max_V"]),places=3)
+
+    def test_selected_assembly_and_dynamic_envelope(self):
+        results = R / "lisn/M24/results"
+        events = rows(results / "edges.csv")
+        self.assertEqual(len(events), 72)
+        # Compare the operating release separately from the source ramp.
+        for event, field, first, last in (("fall", "DUT_max_V", 71.90, 24.50),
+                                         ("on", "DUT_max_V", 36.54, 24.28),
+                                         ("off", "DUT_min_V", -12.60, -.35)):
+            group = sorted((r for r in events if r["event"] == event and r["line"] == "+"
+                            and r["uH"] == "50" and r["DUT_uF"] == ("0.1" if event == "fall" else "10")
+                            and r["A"] == ("2.5" if event == "fall" else "0.32")),
+                           key=lambda r: int(r["edge_us"]))
+            self.assertEqual(len(group), 3)
+            self.assertAlmostEqual(float(group[0][field]), first, places=2)
+            self.assertAlmostEqual(float(group[-1][field]), last, places=2)
+        # Check both independent readings on the matched 16 + 05A path.
+        stages = rows(R / "preamp/analysis/r54.csv")
+        self.assertEqual([int(r["MHz"]) for r in stages], [30, 50, 100, 108])
+        self.assertEqual(stages[0]["AMP_M42_dB"], "")
+        for key, expected in [("AMP_M42_dB", 4.0649), ("BYP_M42_dB", -16.2038)]:
+            self.assertAlmostEqual(float(stages[2][key]), expected, places=4)
+        stress = rows(R / "isn/M42/shield.csv")
+        for key in ("M4_0.00m_Rs", "M4_0.46m_Rs"):
+            r, = [line for line in stress if line["load"] == key]
+            self.assertEqual((r["n"], r["pass_Z"]), ("972", "972"))
+            self.assertGreaterEqual(float(r["Zmin_ohm"]), 130)
+
+    def test_windows_spice_console(self):
+        import importlib.util
+        import os
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location("spice_batch", R / "spice_batch.py")
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            for name, subsystem in (("ngspice.exe", 2), ("ngspice_con.exe", 3)):
+                # Synthetic PE headers only. The test launches no executable.
+                data = bytearray(256)
+                data[0:2] = b"MZ"
+                data[60] = 80
+                data[80:82] = b"PE"
+                data[80 + 24 + 68] = subsystem
+                (folder / name).write_bytes(data)
+                self.assertEqual(runner._console_exe(folder / name), subsystem == 3)
+            if os.name == "nt":
+                with patch.dict(os.environ, {"NGSPICE": str(folder / "ngspice.exe")}), \
+                        patch.object(subprocess, "run") as spawn:
+                    runner.run_spice("-b", "deck.cir", cwd=folder)
+                    self.assertEqual(Path(spawn.call_args.args[0][0]), folder / "ngspice_con.exe")
+                    self.assertTrue(spawn.call_args.kwargs["creationflags"] & subprocess.CREATE_NO_WINDOW)
+                    (folder / "ngspice_con.exe").unlink()
+                    with self.assertRaises(FileNotFoundError):
+                        runner.run_spice("-b", "deck.cir", cwd=folder)
+                    spawn.assert_called_once()
 
     def test_evidence_index(self):
         results = rows(ROOT / "test/results_r5.csv")
@@ -244,7 +333,7 @@ class Review(unittest.TestCase):
                 placements += n * qty
                 flashes += paste.count("D03*") * qty
             self.assertCountEqual(outer.namelist(), sorted(allowed))
-        self.assertEqual((boards, placements, flashes), (13, 253, 695))
+        self.assertEqual((boards, placements, flashes), (13, 269, 723))
 
     def test_control_host(self):
         with tempfile.TemporaryDirectory() as d:

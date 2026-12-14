@@ -1,6 +1,9 @@
 """Re-run with Python 3 + numpy and ngspice in PATH. Inputs: exported KiCad XML and frozen geometry extract. No hardware communication."""
 import re,json,math,os,hashlib,csv,itertools,tempfile,subprocess,concurrent.futures as futures
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from spice_batch import run_spice
 import xml.etree.ElementTree as et
 import numpy as np
 from collections import defaultdict
@@ -115,7 +118,7 @@ def model(corner='typ',rfscale=1,fault='',split=False):
 def spice(deck):
     with tempfile.TemporaryDirectory()as t:
         p=Path(t);(p/'run.cir').write_text(deck)
-        r=subprocess.run(['ngspice','-b','run.cir'],cwd=t,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        r=run_spice('-b','run.cir',cwd=t,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
         if r.returncode or 'aborted' in r.stdout or not (p/'output.dat').is_file():raise RuntimeError(r.stdout[-1200:])
         return np.loadtxt(p/'output.dat',ndmin=2)
 def ac(m,rev=False,sw='lin 10786 150k 108Meg'):

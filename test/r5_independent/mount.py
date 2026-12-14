@@ -12,7 +12,7 @@ z = zipfile.ZipFile("hw/bench_r5/quote/EMC_RFQ_13.zip")
 
 q = Path("hw/bench_r5/quote")
 
-sms = hand = op = 0
+sms = hand = op = unique_openings = 0
 purchases = Counter()
 raw = json.loads((d / "raw.json").read_text(encoding="utf-8"))
 index = {
@@ -33,8 +33,7 @@ for code, parts in raw.items():
     )
     for ref, row in rows.items():
         assert parts[ref]["fp"] == row["Footprint"]
-        if parts[ref]["v"] != row["Value"]:
-            print(code, ref, "value mismatch", row["Value"], parts[ref]["v"])
+        assert parts[ref]["v"] == row["Value"], (code, ref, row["Value"], parts[ref]["v"])
     if not smt:
         continue
 
@@ -62,6 +61,12 @@ for code, parts in raw.items():
     paste = gb.GerberFile.from_string(data(code + "_SMT_F_Paste.gbr"))
     assert {o.attrs[".C"][0] for o in paste.objects} == set(pos)
     op += len(paste.objects) * qty
+    flashes = Counter((o.attrs[".C"][0], o.x, o.y) for o in paste.objects)
+    duplicates = [(ref, n) for (ref, _, _), n in flashes.items() if n > 1]
+    assert duplicates == ([("J1", 2)] * 4 if code == "16_AMP" else []), (code, duplicates)
+    if code == "16_AMP":
+        assert sum(ref == "J1" for ref, _, _ in flashes) == 12
+    unique_openings += len(flashes) * qty
     fm = copper(next(dr.glob("*F_Mask.gbr")))
     fc = copper(next(dr.glob("*F_Cu.gbr")))
     holes = [
@@ -100,4 +105,5 @@ for code, parts in raw.items():
         missed,
         flush=True,
     )
-print("total", sms, hand, op, "SMA", purchases["142-0701-851"])
+assert unique_openings == 719
+print("total", sms, hand, op, "openings", unique_openings, "SMA", purchases["142-0701-851"])

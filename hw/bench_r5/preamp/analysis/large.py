@@ -1,6 +1,9 @@
 """25 C fixed 50-ohm available sine level into added branch. No MMIC compression, relay or fault transients."""
-import csv, itertools, math, os, re, subprocess, tempfile, hashlib, concurrent.futures
+import csv, itertools, math, os, re, tempfile, hashlib, concurrent.futures
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from spice_batch import run_spice
 R=Path(__file__).resolve().parent
 pads={'R4':(124.,47.5),'R5':(124.,47.4),'BYPASS':(None,None)}
 # VF at 1 & 10 mA, forward slope inferred from 10/50 mA, C0, total inductance incl. RF arm and board, ohmic sense
@@ -96,7 +99,7 @@ Rload rx 0 50
     deck+='.end\n'
     with tempfile.TemporaryDirectory()as tmp:
         Path(tmp,'d.cir').write_text(deck)
-        r=subprocess.run(['ngspice','-n','-b','d.cir'],cwd=tmp,capture_output=True,text=True)
+        r=run_spice('-n','-b','d.cir',cwd=tmp,capture_output=True,text=True)
         if r.returncode:raise ValueError(j,r.stderr[-500:])
         pattern=r'^('+'|'.join(meter)+r')\s*=\s*([0-9.\-e+]+)'
         m={key:float(val)for key,val in re.findall(pattern,r.stdout,re.M)}

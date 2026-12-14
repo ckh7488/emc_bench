@@ -1,5 +1,8 @@
 """Offline LISN M2.2a + RX M4 in a 50-ohm test load. No instrument I/O."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from spice_batch import run_spice
 from concurrent.futures import ThreadPoolExecutor
 from tempfile import TemporaryDirectory
 from itertools import combinations,product
@@ -25,7 +28,7 @@ def spice(deck,temp=25):
     deck=deck.replace(".control",f".temp {temp}\n.control",1)
     with TemporaryDirectory() as d:
         (Path(d)/'test.cir').write_text(deck)
-        s=subprocess.run([os.getenv('NGSPICE','ngspice'),'-b','test.cir'],cwd=d,
+        s=run_spice('-b','test.cir',cwd=d,
                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
         if s.returncode or 'aborted' in s.stdout or 'Error:' in s.stdout.split('Circuit:')[-1]:raise ValueError(s.stdout[-1200:])
         x=np.loadtxt(Path(d)/'data.dat')

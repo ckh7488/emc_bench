@@ -1,10 +1,10 @@
-01_LISN nets 75 pads 253 drills 188 176 bad [] opens [] bridged [['/GND', '/SUP_NEG']] missing-ring 0 zones delta {'B': [0.058987, np.float64(0.01175)], 'F': [0.068605, np.float64(0.01569)]}
-02_ISN2 nets 63 pads 152 drills 190 166 bad [] opens [] bridged [] missing-ring 0 zones delta {'In1': [0.345811, np.float64(0.01309)], 'In2': [0.345811, np.float64(0.01309)]}
-02_ISN4 nets 91 pads 232 drills 252 228 bad [] opens [] bridged [] missing-ring 0 zones delta {'In1': [0.361585, np.float64(0.01309)], 'In2': [0.361585, np.float64(0.01309)]}
-05_RX nets 8 pads 70 drills 100 100 bad [] opens [] bridged [] missing-ring 0 zones delta {}
+01_LISN nets 75 pads 253 drills 188 176 bad [] opens [] bridged [['/GND', '/SUP_NEG']] missing-ring 0 zones delta {}
+02_ISN2 nets 63 pads 152 drills 190 166 bad [] opens [] bridged [] missing-ring 0 zones delta {}
+02_ISN4 nets 91 pads 232 drills 252 228 bad [] opens [] bridged [] missing-ring 0 zones delta {}
+05_RX nets 9 pads 76 drills 102 102 bad [] opens [] bridged [] missing-ring 0 zones delta {}
 07_PAD nets 5 pads 96 drills 94 94 bad [] opens [] bridged [] missing-ring 0 zones delta {}
-08_OSL nets 12 pads 146 drills 161 159 bad [] opens [] bridged [] missing-ring 0 zones delta {'B': [1.1e-05, np.float64(0.0008)], 'F': [2.2e-05, np.float64(0.0008)]}
-09_COIL nets 6 pads 69 drills 90 90 bad [] opens [] bridged [] missing-ring 0 zones delta {'B': [0.002355, np.float64(0.00994)], 'F': [0.010343, np.float64(0.00994)]}
+08_OSL nets 12 pads 146 drills 161 159 bad [] opens [] bridged [] missing-ring 0 zones delta {}
+09_COIL nets 6 pads 69 drills 90 90 bad [] opens [] bridged [] missing-ring 0 zones delta {}
 12_H20 nets 2 pads 7 drills 151 151 bad [] opens [] bridged [['/PICKUP', 'GND']] missing-ring 0 zones delta {}
 13_H10 nets 2 pads 7 drills 151 151 bad [] opens [] bridged [['/PICKUP', 'GND']] missing-ring 0 zones delta {}
 14_H05 nets 2 pads 7 drills 153 153 bad [] opens [] bridged [['/PICKUP', 'GND']] missing-ring 0 zones delta {}
