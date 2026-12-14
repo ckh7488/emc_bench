@@ -2,7 +2,9 @@
 
 **2026-12-14**　[한눈에 보기](EMC_13_R5.html) · [사용자 요구사항](../../doc/EMC_Spec.html) · [R5 사용 절차서](../../doc/EMC_Map.html) · [A4 인쇄본](../../output/pdf/EMC_R5_Procedure.pdf) · [전체 테스트](../../test/README.md) · [조립 범위](quote/README.md) · [업체 가견적 요청 초안](quote/RFQ.md)
 
-**R5 시제품 가견적 기준이다. 제작·통전·장비 연결은 승인 전이다.** 아래 한 세트는 [기판·회로도 검사표](CAD_checks.csv), [견적 수량표](quote/scope.csv)와 [가견적 ZIP](quote/EMC_RFQ_13.zip)이 일치하는 구성이다. 성능 목표는 [명세 v2.6](../../spec/spec.md)을 따른다. 업체의 가공·부품 수급 확인과 실물 검증이 남았다.
+**현행 12종 13장 모두 시제품 제작을 권한다.** [업체 확인 사항과 시제품 판단 근거](quote/README.md) · [자체 조립 구매표](quote/hand_order.csv) · [수작업 94곳 체크시트](../../test/r5_independent/assembly_check.csv)
+
+아래 한 세트는 [기판·회로도 검사표](CAD_checks.csv), [견적 수량표](quote/scope.csv)와 [가견적 ZIP](quote/EMC_RFQ_13.zip)이 일치하는 구성이다. 성능 목표는 [명세 v2.6](../../spec/spec.md)을 따른다. 업체의 가공·부품 수급 확인과 실물 검증이 남았다. 발주·제작·통전·장비 연결은 승인 전이다.
 
 ## 한 세트 구성
 
@@ -10,10 +12,10 @@
 |---|---|---:|---|---|
 | 01 | [LISN M2.4](lisn/M24/lisn_main.kicad_pro) | 1 | C14·15 각 5.6 pF, J5에 D13 유지 | [연동과 전원 과도](lisn/README.md) |
 | 02 | [ISN 2쌍](isn/ISN_2P/ISN_2P.kicad_pro), [4쌍](isn/ISN_4P/ISN_4P.kicad_pro) | 2 | R1.2 기판, R1 신호 회로 유지, 접지 동박과 기성 SW1 보호캡 적용 | [공차·통신·부하](isn/README.md) |
-| 05 | [RX M4.2](limiter/RX_M42/RX_M4.kicad_pro) | 2 | DC 차단·클램프·16 dB 출력 패드 | [소신호·강신호·고장](limiter/README.md) |
+| 05 | [RX M4.2](limiter/RX_M42/RX_M4.kicad_pro) | 2 | DC 차단·클램프·16 dB 출력 패드(정합 시 전압 약 0.158배) | [소신호·강신호·고장](limiter/README.md) |
 | 07~09 | 기준면 변환, 개방·단락·부하, 코일 검사 | 3 | R2 기구·코일 홀 보완, 저항 패드 밖으로 접지 비아 이동 | [회로 및 검사](auxiliary/README.md) |
 | 12~15 | H20, H10, H05, E | 4 | R3 수동 프로브, 급전선 접지 비아 보강 | [도통과 교정](probes/README.md) |
-| 16 | [프리앰프 R5.4](preamp/kicad/Preamp_GALI74.kicad_pro) | 1 | 약 20 dB 목표, 고정 감쇠기 없음, 적색 경보 | [이득과 보호](preamp/README.md) |
+| 16 | [프리앰프 R5.4](preamp/kicad/Preamp_GALI74.kicad_pro) | 1 | J2→J3 약 20 dB 목표(전압 10배), 고정 감쇠기 없음, 적색 경보 | [이득과 보호](preamp/README.md) |
 
 05A는 01 J5와 16 J3 중 한 곳만 연결한다. 05B에는 선택한 ISN J10을 연결한다. 모두 M4.2 J1이 입력, J2가 출력이다. 검증 시 출력은 독립 정격 50 Ω 시험 부하로 종단한다. 06·10·11·17·18·19, 공통 제어기와 별도 LED 지그는 이번 수량에서 제외했다. 지도의 구판 비교나 기존 장비 예시는 구매 수량에 합치지 않는다. 보드별 외형을 유지하고 작업판은 견적 단계에서 정한다.
 

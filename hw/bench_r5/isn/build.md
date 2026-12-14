@@ -19,13 +19,15 @@
 ## 2. 부품과 작업 구분
 
 - 조립업체에는 각 판의 [2쌍](ISN_2P/assembly.csv) 또는 [4쌍](ISN_4P/assembly.csv)에서 **SMT만** 지정한다. 부품면 실장으로 각각 32·50개, 페이스트 패드는 68·108개다. C55 두 패드는 스텐실에서 뺀다. J10은 전후면 모두 수납땜이다. [실수량과 품번 근거](part_sources.csv)의 TRIM_ONLY는 출고 수량 0개다.
-- [기존 스위치](https://www.digikey.com/en/products/detail/nkk-switches/M2032SS1G03/27521289)의 제조사 권장 대체품 [MN32SS1G03](https://www.digikey.com/en/products/detail/nkk-switches/MN32SS1G03/20838957)을 도면과 구매표에 반영했다. 2쌍 C51은 43 pF ±1% C0G다. 품번 자료는 확인했으나 공급사가 실제 조달하지 못하면 임의 용량으로 바꾸지 말고 그 자리만 미실장으로 두어 별도 실장한다. 그 경우 업체의 페이스트·실장 지시도 함께 수정한다.
+- [기존 스위치](https://www.digikey.com/en/products/detail/nkk-switches/M2032SS1G03/27521289)의 제조사 권장 대체품 [MN32SS1G03](https://www.digikey.com/en/products/detail/nkk-switches/MN32SS1G03/20838957)을 도면과 구매표에 반영했다.
+- **C51은 2쌍 43 pF, 4쌍 39 pF다.** 2쌍은 C1206C430F5GACTU 1개(1206, C0G, ±1%, 50 V)를 먼저 요청한다. 공급이 어려우면 [KYOCERA AVX 12061A430FAT2A](https://co.mouser.com/en/ProductDetail/KYOCERA-AVX/12061A430FAT2A?qs=qZldoFu4T4%2FZhyrv09xE3A%3D%3D)도 같은 용량·공차·유전체·크기의 100 V 견적 후보다. 특별 주문 품목이며 재고와 고주파 등가성은 미확인이다. 대체를 확정하지 않았다. 직접 조달할 때는 해당 판의 위탁 BOM·좌표·페이스트에서 C51만 함께 빼고 자체 실장한 뒤 분배와 임피던스를 확인한다.
 - D80~83은 부품면에서 왼쪽 흰 막대가 1번 음극이다. D80은 IND5, D81~83은 IND0에 연결된다. L1~L4는 [WE-SL5 744272222](https://www.we-online.com/components/products/datasheet/744272222_valid_from_2026-02-06.pdf) 실장 수만큼 적용한다. 2.7 mm 정사각 랜드, 센터 간격은 6.20 × 7.60 mm로 제조사 그림의 6.22 × 7.62 mm와 축마다 0.02 mm 차이다. 1·4번이 EUT 쪽이다.
 - **SW1 보호캡**　한 판에 [pgb 009021N00006000185](https://www.pgb-europe.com/en-gb/248966/washer-din-9021-m-6-pa6-64-18-16) PA 평와셔 1개와 [Caplugs VC-687-16](https://caplugs.au/product/vinyl-caps/) 1개를 쓴다. [소포장 예시](https://www.grainger.com/product/CAPLUGS-Round-Vinyl-Caps-Vinyl-819M92)는 10개 단위다. 공급·실물 끼움은 발주 전에 확인한다.
 - [NKK S1 부싱](https://www.nkkswitches.com/pdf/M_TogglesSections_DP.pdf#page=6)에 동봉 너트로 평와셔를 고정한다. M6는 평와셔 호칭이고 너트 나사는 1/4-40이다. 내경 6.4 mm가 부싱 외경 6.35 mm를 자유롭게 통과하는지 먼저 확인한다. 걸리면 억지로 넣거나 구멍을 넓히지 않는다. 와셔 두께는 1.6 mm다.
 - 무전원·방전 상태에서 설정한다. 보호캡의 입구를 와셔 바깥에 씌운다. 캡 내경 17.45 mm와 와셔 외경 18 mm는 공칭 0.55 mm 차이다. [기구 모델](fit.scad)과 A4의 Ø22 mm 점선은 간섭 확인용이다. 캡의 변형과 유지력은 실물로 확인한다. 두 위치 모두 레버에 닿거나 설정이 바뀌지 않고 캡이 빠지지 않아야 한다. LED와 실크가 보이고 주접점과 일치해야 한다. 확인 전에는 사용하지 않는다.
 - **권선 재료**　시판 VAC 코어에 직접 감는다. 예를 들어 [Panduit UTP28SP3MBU](https://www.digikey.com/en/products/detail/panduit-corp/UTP28SP3MBU/7983426)의 28 AWG 비실드 꼬임선을 사용할 수 있다. 외피를 벗겨 쌍별 꼬임과 개별 절연을 유지하고 별도 절연선으로 감지선을 감는다. 고정은 비전도 끈을 쓴다. Ø2.3 mm 고정 홀에는 [폭 1.4 mm 폴리에스터 끈](https://www.digikey.com/en/products/detail/techflex/LT2-S5-FB-NT1500/5801342)과 같은 재료를 사용한다. 4쌍의 통과 여유와 잭 간섭은 1절의 실물 대조로 확인한다.
 - 자체 조립하는 권선은 [2쌍](ISN_2P/winding.csv)과 [4쌍](ISN_4P/winding.csv)의 해당 표로 잇는다. T1의 Jn에서 Pn까지 7회, T2의 In에서 On까지 10회, T3의 Pn에서 Jn까지 10회다. 한 번 중심 구멍을 통과하면 1턴이다. RJ 조립은 Bn 열을 비운다. 실드 J1 셸은 ES, J5 셸은 GND다. J4·J8은 비운다.
+- **T1 감지선 한 가닥은 위 데이터선 표에 따로 나오지 않는다.** 두 코어를 함께 포개고 [데이터선과 같은 방향으로](method.md) S1에서 시작해 7회 통과시킨 뒤 S2로 끝낸다. 두 판 모두 J1을 위로 놓고 부품면에서 보면 T1 오른쪽 두 홀 중 아래가 S1(SENSE, R51·C51의 1번), 위가 S2(GND)다. 납땜 전에 감지선의 양 끝이 이어지고 각 데이터선과는 절연됐는지 확인한다. 감지선이 빠지면 통신이 돼도 J10에서 DATA를 측정할 수 없다.
 - 단자대 전용 조립에서는 J1 자리가 위인 부품면을 본다. 센서 실드는 J4 오른쪽 1 SH에 연결한다. 상대편 실드가 따로 나올 때만 J8 왼쪽 1 GND를 쓴다. 2 NC는 양쪽 모두 비운다. RJ45와 단자대는 동시에 실장하지 않는다.
 
 ## 3. 조립 후 실측과 조건부 재작업
