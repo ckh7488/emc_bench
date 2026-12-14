@@ -1,0 +1,18 @@
+{
+ "part": "744272222",
+ "model": "1087_744272222_2.2m",
+ "vendor_revision": "rev22a",
+ "bytes_sha256": "baec06aac8491ef4086f2fb80642a7389de7ddf10fcd048a428ae4c346c42913",
+ "lf_sha256": "989985c4e648ac89679830d6ec55ef62e2f495515b4a14bb11f5c81f90396d14",
+ "points": 1998,
+ "lowest_Hz": 150000.0,
+ "highest_Hz": 100000000.0,
+ "port_to_lib_pin": [
+  1,
+  2,
+  4,
+  3
+ ],
+ "reciprocity": 1.8440005676080807e-13,
+ "max_singular_value": 1.0000000000000249
+}

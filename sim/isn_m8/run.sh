@@ -39,6 +39,9 @@ python3 alts.py "$sample"
 if [[ -n "$vendor" ]]; then
   python3 second.py "$vendor"
   python3 matrix.py "$sample" alt
+  python3 model_check.py "$sample" "$vendor"
+  python3 paired_paths.py "$sample" "$vendor"
+  python3 model_lab.py work/ISN_M8_Models.html
 else
   echo "WE-SL5 secondary model not supplied. Only the 4-port file was checked."
 fi

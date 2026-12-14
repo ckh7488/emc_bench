@@ -1,0 +1,66 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ISN M8 · 두 초크 모델의 교차 검증</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1110px;padding:20px 26px 32px;font:16px/1.55 "Pretendard","Malgun Gothic",sans-serif;color:#18323e;background:#f2f5f5;font-variant-numeric:tabular-nums}header,nav,.row,.buttons,.foot,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.row,.foot{justify-content:space-between}header{color:#086961;font-weight:700;border-bottom:1px solid #cedddc;padding-bottom:12px;font-size:14px}header span{color:#8b4d1d;background:#ffefd6;padding:4px 9px;border-radius:6px;font-size:13px}nav{margin:16px 0 20px}button{border:1px solid #c9dadb;border-radius:7px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#284856;background:white;padding:8px 14px}button[aria-pressed=true],#next{background:#09695f;color:white;border-color:#09695f}button:hover{border-color:#117b6d}button:disabled{opacity:.4;cursor:auto}button:focus-visible,input:focus-visible{outline:3px solid #df893f}h1{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:0 0 7px;letter-spacing:-.04em}h2{font-size:18px;line-height:1.4;margin:6px 0}p{margin:5px 0 12px}.panel,.stat{border:1px solid #d4e0df;border-radius:13px;background:#fff;padding:16px 18px}.panel{margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.stat{padding:11px 15px;min-width:0}.stat b{display:block;font-size:clamp(18px,2.4vw,27px);line-height:1.45;letter-spacing:-.02em}.stat small{display:block}.teal{color:#02746a}.blue{color:#385fad}.warn{color:#9c4317}.key{font-size:14px;font-weight:bold;gap:18px}.key i{display:inline-block;width:19px;height:4px;margin:0 6px 4px 0}.key i.blue{background:#385fad}.key i.teal{background:#02746a}small,footer,.fine{font-size:13px;color:#4e6772}footer{margin-top:20px}.hint{background:#fff2de;padding:12px 16px;border-left:4px solid #d78538;color:#673810;margin:14px 0;font-size:15px}.hint.good{background:#e0f3ee;color:#185d54;border-color:#11907d}#heading{margin-bottom:12px}.foot{margin-top:18px}.foot b{font-size:13px}svg{display:block;width:100%;overflow:visible}svg text{font-family:inherit;font-size:13px;fill:#48616e}label{font-weight:bold}input{width:100%;accent-color:#097267;margin:6px 0}.line{margin:13px 0 5px}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;border-bottom:1px solid #dce6e5;padding:9px}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#526973}.strip{display:grid;grid-template-columns:160px 1fr 83px;align-items:center;gap:14px;margin:16px 0;font-size:14px}.strip div{height:24px;border-left:1px solid #90aca7;background:#eef2f5;display:flex;justify-content:end}.strip i{height:100%;background:#007568}.strip b{text-align:right}.strip:nth-child(2) i{background:#8397a2}.strip:nth-child(3) i{background:#385fad}.details{margin:8px 0}summary{cursor:pointer;font-weight:bold;font-size:14px}.bg{background:#e0f2e8;padding:2px 6px;font-size:12px}.mono{font-variant-numeric:tabular-nums}#body{min-height:440px}@media(max-width:660px){body{padding:12px}nav{display:grid;grid-template-columns:1fr 1fr}button{font-size:13px;padding:7px 10px}.panel{padding:12px 10px}.grid{gap:5px}.stat{padding:7px}.stat b{font-size:17px}.stat small{font-size:11px}.buttons,.key{gap:5px}.key{font-size:12px}.line{gap:3px}th,td{padding:7px;font-size:12px}.strip{grid-template-columns:105px 1fr 62px;gap:8px;font-size:12px}p,.hint{font-size:14px}header{font-size:12px}h2{font-size:16px}.foot{margin-top:12px}#body{min-height:0}}
+</style><header>ATLAS　/　02 이더넷 ISN　·　M8<span>모델 교차 검증 · 제작 보류</span></header><nav id="nav"></nav><main id="body"></main><div class="foot"><button id="prev">← 이전</button><b id="count"></b><button id="next">다음 →</button></div>
+<footer>2026.12.14　·　고정 설계 67dbef1　·　RF 측정단 50 Ω　·　센서 측 공통모드 입력 임피던스<br>Würth 744272222　·　S4P 파일명 rev20b, 내부 표기 rev19a　·　LTspice rev22a 라이브러리를 ngspice에서 계산</footer>
+<script>
+const D=<!--SERIES-->,el=x=>document.getElementById(x),G='#02746a',B='#385fad',names=['01　30 MHz','02　차이가 나는 이유','03　상대편 종단','04　30~80 MHz'],modes=['D4','D2','S4','S2'],labels=['4쌍','2쌍','실드 · 4쌍','실드 · 2쌍'],units=['',' Ω','°',' dB']
+let step=0,mode=0,metric=2,ae=1,hf=1,pos=[597,0,0,633]
+function buttons(lst,cur,action){return lst.map((s,k)=>`<button aria-pressed="${cur===k}" onclick="${action}(${k})">${s}</button>`).join('')}
+function stat(tag,value,sub,cls=''){return `<div class="stat"><small>${tag}</small><b class="${cls}">${value}</b><small>${sub}</small></div>`}
+function jump(k){step=k;show()}function bymode(k){mode=k;show()}function bymetric(k){metric=k+1;show()}function byload(k){ae=k;show()}function bypeak(k){hf=k;pos[3]=k?633:235;show()}
+function card(opts){
+ return `<section class="panel">${opts}<div class="row line"><div class="key"><span class="teal"><i class="teal"></i>제조사 4포트</span><span class="blue"><i class="blue"></i>LTspice 등가회로</span></div><label for="freq" id="readout"></label></div><div id="plot"></div><input id="freq" aria-label="주파수" type="range" min="0"><div id="vals" class="grid"></div></section>`}
+function draw(){
+ const low=step===2, high=step===3,k=low?'D4'+['baseline','rc','rc_damped'][ae]:high?modes[hf]:modes[mode]
+ const chop=z=>low?z:high?z.slice(597):z.slice(0,598),a=chop(D[k+'a']),b=chop(D[k+'b']),i=pos[step],j=step==0?metric:1
+ const u=units[j],sym=low?' kHz':' MHz',f=a[i][0],val1=a[i][j],val2=b[i][j],A=el('freq')
+ A.max=a.length-1;A.value=i;el('readout').textContent=f.toFixed(low?0:2)+sym
+ const [mn,mx,dy]=low?[90,150,10]:high?[50,400,50]:[[0,0,0],[120,180,10],[-25,25,5],[8,11,0.5]][j]
+ const rng=step===0?[[0,0],[130,170],[-20,20],[8.5,10.5]][j]:[130,170],lo=a[0][0],hi=a.at(-1)[0]
+ const w=Math.max(295,el('plot').clientWidth),h=w>550?232:192,L=42,R=w-19,H=h-27,T=13
+ const x=m=>L+(m-lo)/(hi-lo)*(R-L),y=v=>T+(mx-v)/(mx-mn)*(H-T)
+ let s=`<svg role="img" aria-label="주파수별 두 모델 비교" viewBox="0 0 ${w} ${h}"><rect x="${L}" y="${T}" width="${R-L}" height="${H-T}" fill="${high?'#fff7ec':'#f5f8fa'}"/>`
+ if(!high)s+=`<rect x="${L}" y="${y(Math.min(mx,rng[1]))}" width="${R-L}" height="${y(rng[0])-y(Math.min(mx,rng[1]))}" fill="#dbf1e8"/>`
+ for(let v=mn;v<=mx;v+=dy){s+=`<path d="M${L} ${y(v)}H${R}" stroke="#cfdddf"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ let ticks=low?[150,200,250,300,350,400,450,500]:high?[30,40,50,60,70,80]:[.15,5,10,15,20,25,30]
+ if(w<470&&low)ticks=[150,250,350,450,500]
+ for(let q of ticks)s+=`<text x="${x(q)}" y="${h-5}" text-anchor="middle">${q}</text>`
+ for(let [data,c] of [[a,G],[b,B]])s+=`<polyline stroke="${c}" stroke-width="3.1" fill="none" stroke-linejoin="round" points="${data.map(t=>x(t[0]).toFixed(2)+','+y(t[j]).toFixed(2)).join(' ')}"/>`
+ s+=`<path d="M${x(f)} ${T}V${H}" stroke="#415862" stroke-dasharray="4 3"/>`
+ for(let [data,c]of [[a,G],[b,B]])s+=`<circle cx="${x(f)}" cy="${y(data[i][j])}" r="4.8" fill="${c}" stroke="white" stroke-width="1.4"/>`
+ el('plot').innerHTML=s+'</svg>'
+ const text=e=>j===1?e[2].toFixed(2)+'°':e[1].toFixed(2)+' Ω'
+ el('vals').innerHTML=stat('제조사 4포트',val1.toFixed(2)+u,text(a[i]),'teal')+stat('등가회로',val2.toFixed(2)+u,text(b[i]),'blue')+stat('예측 차이',Math.abs(val2-val1).toFixed(2)+u,high?'참고 구간':'절댓값')
+}
+function show(){
+ el('nav').innerHTML=buttons(names,step,'jump');el('prev').disabled=step===0;el('next').textContent=step===3?'처음으로 ↺':'다음 →';el('count').textContent=(step+1)+' / 4'
+ let t=''
+ if(step===0){
+ t=`<h1>${['4쌍 위상은 두 모델 모두 개선됐어','2쌍 위상은 두 모델의 부호가 달라','실드 측정 · 4쌍 선택','실드 측정 · 2쌍 선택'][mode]}</h1><p>기판과 부품값은 고정하고 초크 8개의 모델만 바꿨어. 연두색이 150 kHz~30 MHz의 비교 범위야.</p>`+
+ card(`<div class="row"><div class="buttons">${buttons(labels,mode,'bymode')}</div><div class="buttons">${buttons(['크기 Ω','위상 °','손실 dB'],metric-1,'bymetric')}</div></div>`)+
+ `<div class="hint">${mode===0?'30 MHz에서 M7.1 → M8로 바꾸자 4포트는 −25.95° → −16.70°, 등가회로는 −12.64° → −2.25°가 됐어. 둘 다 ±20° 안이야. 다만 핀당 1 pF와 열린 접점당 0.7 pF를 가정하고 공차와 설치 영향을 더하면 4포트 위상 절댓값은 23.10°로 한계를 넘어.':mode===1?'기본 30 MHz에서 두 모델 모두 2쌍 손실은 10.5 dB 이내야. 주파수를 더 높이면 4단계의 큰 피크가 나타나.':'실드 선택에서는 두 모델의 30 MHz 차이가 작아. 비실드의 비교 범위를 참고로 표시했어.'}</div>
+ <p class="fine">기본 RJ45 핀당 0.50 pF, 열린 접점당 0.30 pF, 통신 상대 25 Ω. 실물 위상은 아직 몰라. 주파수 슬라이더로 같은 지점끼리 비교해 봐.</p>`}
+ if(step===1){
+ t=`<h1>초크의 네 단자에 같은 전압을 걸면</h1><p>네 단자 사이의 전압차는 0이야. 이때 네 단자로 들어가는 전류를 합치면 기준 접지로 빠져나가는 성분을 볼 수 있어.</p>
+ <div class="grid">${stat('4포트 · 초크 한 개','2.30 pF','30 MHz 전류의 허수 성분을 환산','teal')+stat('등가회로 · 초크 한 개','약 0 pF','네 핀 사이 부품만 모델링','blue')+stat('실제 기판','미확인','장착과 측정 기준면에 의존')}</div>
+ <section class="panel"><h2>4쌍 30 MHz에서 접지 영향을 분리해 본 결과</h2><div>
+ ${[['제조사 4포트',16.70386],['접지 성분 제거 시험',5.72017],['LTspice 등가회로',2.25136]].map(([n,v])=>`<div class="strip"><span>${n}</span><div><i style="width:${v*5}%"></i></div><b>−${v.toFixed(2)}°</b></div>`).join('')}</div><small>왼쪽 끝 −20°　·　오른쪽 끝 0°</small>
+ <p>4포트에서 네 단자의 공통 전압과 합산 전류 성분을 수학적으로 제거하면 위상이 약 11° 이동해. 나머지 약 3.47°는 이 한 가지로 설명되지 않아.</p></section>
+ <div class="hint">2.30 pF는 이 측정 데이터의 등가값이야. 실제 PCB에 더할 커패시터 값으로 쓰면 안 돼. 가운데 시험 결과는 원인을 살펴보는 데만 사용했어.</div>
+ <details class="panel"><summary>핀과 계산을 어떻게 확인했나</summary><p>ZIP의 심벌에 적힌 모델 인수 순서는 실물 핀 1·4·3·2야. 4포트 데이터는 1·4·2·3 순서라 뒤 두 포트를 맞춰 줬어. 등가회로 8개를 직접 넣은 계산과 4포트로 변환한 계산을 4모드 11개 주파수에서 비교했어. 최대 위상 차이는 0.000002° 미만이야.</p></details>`}
+ if(step===2){
+ t=`<h1>상대편이 바뀌면 저주파 하한을 벗어나</h1><p>4쌍에서 상대편의 공통모드 부하를 바꿔 봐. 그래프 단위는 kHz와 Ω이야. 연두색의 아래 경계가 130 Ω이야.</p>`+
+ card(`<div class="buttons">${buttons(['기준 25 Ω','상대편 RC','상대편 RC + 가상 감쇠'],ae,'byload')}</div>`)+
+ `<div class="hint ${ae===1?'':'good'}">${['기본 25 Ω에서는 두 모델 모두 하한을 지켜. 등가회로의 150 kHz 여유는 0.67 Ω이야.','상대편 RC 조건에서는 4포트가 150~230 kHz, 등가회로가 150~271 kHz에서 130 Ω 아래야.','가상 감쇠를 넣으면 150 kHz에서 134.87 Ω과 131.32 Ω으로 회복해. 실제 기판에는 넣지 않았고, 추가 배선과 절연·균형 검토가 남아 있어.'][ae]}</div>
+ <p class="fine">상대편 RC는 75 Ω 네 개의 병렬값과 1 nF를 직렬로 연결한 가정이야. 가상 감쇠는 상대편 8가닥에 각각 1.8 kΩ과 10 nF의 직렬 경로를 기준 접지로 더했어. 실제 PC나 센서의 종단은 실측이 필요해.</p>`}
+ if(step===3){
+ t=`<h1>${hf?'2쌍 피크는 두 모델 모두 보여':'4쌍도 30 MHz를 넘으면 예측이 벌어져'}</h1><p>30 MHz 초과 구간은 참고용이야. 가로축은 MHz, 세로축은 Ω이야.</p>`+
+ card(`<div class="row"><div class="buttons">${buttons(['4쌍','2쌍'],hf,'bypeak')}</div><div class="buttons"><button onclick="pos[3]=hf?633:235;draw()">4포트 피크</button><button onclick="pos[3]=hf?742:357;draw()">등가회로 피크</button></div></div>`)+
+ `<p><b>${hf?'61.65 MHz에서 248.27 Ω　/　67.10 MHz에서 362.35 Ω':'41.75 MHz에서 171.37 Ω　/　47.85 MHz에서 244.34 Ω'}</b></p><div class="hint">피크 위치와 크기가 달라. 실물 확인 전에는 이 구간의 모델값으로 측정치를 정량 보정하기 어려워.</div>`}
+ el('body').innerHTML=t;if(step!==1){el("freq").oninput=e=>{pos[step]=+e.target.value;draw()};draw()}
+}
+el('next').onclick=()=>jump((step+1)%4);el('prev').onclick=()=>jump(Math.max(step-1,0))
+onresize=()=>{if(step!==1)draw()};onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))jump((step+(e.key==='ArrowLeft'?3:1))%4)}
+show()
+</script></html>

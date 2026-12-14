@@ -2,7 +2,7 @@
 
 2026년 12월 14일　·　**조건부 개선, 제작 보류**
 
-[KiCad 변경과 실장](../../hw/isn/isn_t8_m8/README.md)　[기본 결과](out/summary.csv)　[조건별 한계](out/bounds.csv)　[전체 부품표](results/bom.csv)
+[KiCad 변경과 실장](../../hw/isn/isn_t8_m8/README.md)　[두 제조사 모델 교차 검증](MODELS.md)　[기본 결과](out/summary.csv)　[조건별 한계](out/bounds.csv)　[전체 부품표](results/bom.csv)
 
 목표는 4쌍 30 MHz에서 센서가 보는 공통모드 입력 임피던스 위상을 ±20° 이내로 줄이는 것이다. 분배 손실은 20 log₁₀(|센서 전압| / |수신 전압|)이다. 비교한 [Teseq ISN T8-Cat6 공개 사양](https://www.ametek-cts.com/-/media/ametekcts/importdata/documents/datasheets/teseq/isn_t8-cat6_datasheet_e05.pdf?la=en&revision=d91754f6-c603-46d0-af7d-0bf27478181d)은 150 kHz~30 MHz 비실드에서 150 ±20 Ω, 0 ±20°, 9.5 ±1 dB다. 특정 상용기 실측과의 일치, 실드 규격 또는 인증 적합성은 판정하지 않았다. 프로젝트의 사용자 명세는 그대로 유지했다.
 
@@ -44,9 +44,9 @@
 
 - [회로와 기판 식별](out/sources.json) 및 [배선 점검](results/validate.log)에서 회로와 PCB 대조, 전기 규칙, 배선 규칙, 미연결 0건을 확인했다. 스위치 128조합 중 연동이 의도된 조합은 4개다. [기구 외형](results/intersections.json)은 81개 위치에서 단순화한 외곽의 간섭 여부를 확인했다. 스위치 체결력이나 공차 보증은 별도다.
 - 새 동박의 정전장 행렬을 576, 720, 864 격자로 다시 계산했다. 30 MHz 기본 4쌍 위상은 순서대로 −16.30°, −16.80°, −16.70°다. 동박의 분포 용량과 배선 R·L, 두 단계 8개 초크의 동일한 제조사 4포트 데이터를 절점 회로로 풀었다. 패키지, 비아 배럴, 솔더마스크까지 포함한 전파 해석은 아니다. 설치 두께와 금속판 영향은 `environment.json`의 이전 설계 등가값을 재사용한 민감도 확인이다. 인접 코일과 앞뒷면 코일의 결합도 [가정별 비교표](out/assumptions.csv)에서 별도로 확인했다.
-- [주 모델](https://www.we-online.com/en/components/products/WE-SL5)은 744272222 rev20b의 복소 S4P다. 핀 순서는 1, 4, 2, 3이다. [보상 코일](https://www.coilcraft.com/getmedia/8b8dc5bb-0e94-4194-b919-ac2586274005/spice_1008cs.pdf)은 각 값의 주파수별 손실과 기생성분을 반영했다. 공통 코일과 추가 코일의 손실 계수를 별도로 적용했다. 입력 위상은 S11 위상과 구분한다.
+- [주 모델](https://www.we-online.com/en/components/products/WE-SL5)은 744272222의 복소 S4P다. 파일명은 rev20b, 내부 표기는 rev19a다. 핀 순서는 1, 4, 2, 3이다. [보상 코일](https://www.coilcraft.com/getmedia/8b8dc5bb-0e94-4194-b919-ac2586274005/spice_1008cs.pdf)은 각 값의 주파수별 손실과 기생성분을 반영했다. 공통 코일과 추가 코일의 손실 계수를 별도로 적용했다. 입력 위상은 S11 위상과 구분한다.
 - [검토 입력](out/inputs.json)은 부품 묶음 양끝 32개와 코일 및 커패시터 네 묶음을 독립적으로 바꾼 16개, 개별 편차 32개, 공칭 1개다. 보상 코일 ±2%, C0G 보상 ±1%, 데이터 저항 ±0.1%, 차단 커패시터 ±5% 등이다. 초크 편차, PCB 제조 전체 분포나 수율 추정은 포함하지 않았다. 모드 4개 × 연결 조건 5개 × 81개씩 [1,620건](out/stress.csv)을 각각 83점에서 확인했다. 최악값 후보 [37개](out/retest.csv)를 세밀하게 다시 계산했다. 공칭은 제조사 측정 주파수와 50 kHz 간격 등을 포함해 100 MHz까지 2,447점이다.
-- [수치 교차 확인](out/verification.csv)은 같은 부품 모델을 절점, 파동, ngspice의 독립적인 주파수별 회로로 비교했다. `old`는 내부 근사식이다. 이전 M7.1의 제조사 등가회로와 4포트 응답 차이는 탐색 중 민감도 예측에만 사용했다. **Würth LTspice rev22a 원본으로 M8을 다시 계산하는 작업은 남아 있다.** 이 파일 없이 등가회로의 통과 여부를 판정하지 않았다.
+- [수치 교차 확인](out/verification.csv)은 같은 부품 모델을 절점, 파동, ngspice의 독립적인 주파수별 회로로 비교했다. `old`는 내부 근사식이다. 이전 M7.1의 제조사 등가회로와 4포트 응답 차이는 탐색 중 민감도 예측에만 사용했다. [Würth LTspice rev22a 원본으로 다시 계산](MODELS.md)한 4쌍 공칭 위상은 −2.25°다. 두 모델 모두 이전 설계보다 개선되지만 예측이 14.45° 벌어진다. 위 표는 4포트 기준이다.
 - [차동 전달](out/differential.csv)에서 100 MHz까지 데이터 4쌍과 2쌍의 모델상 최소 전달은 각각 −2.13, −2.57 dB다. 케이블을 포함한 반사, LCL, 실제 통신의 오류율, 보호 정격 및 방전 경로는 보증하지 않는다.
 
 ## 재현 및 실물 비교
@@ -55,10 +55,9 @@ KiCad CLI 10.0.8, ngspice 39, Python 3.12와 `requirements.txt`가 필요하다.
 
 ```sh
 cd sim/isn_m8
-./run.sh "/path/S-Parameter_744272222 (rev20b).s4p"
-python3 second.py "/path/LTSpice_WE-SL5 (rev22a).zip"
-python3 matrix.py "/path/S-Parameter_744272222 (rev20b).s4p" alt
+./run.sh "/path/S-Parameter_744272222 (rev20b).s4p" "/path/LTSpice_WE-SL5 (rev22a).zip"
+# 실측한 파일이 있을 때만 실행
 python3 compare_s1p.py D4 measured.s1p comparison.csv
 ```
 
-second.py와 matrix.py의 alt 검토는 제조사 등가회로를 확보한 경우에만 실행한다. 실물은 먼저 측정 기준면과 종단을 맞추고, 센서 측 공통모드 지그의 잔류 용량과 재접속 편차를 기록한다. 150~250 kHz와 25~30 MHz를 우선 비교한다. `compare_s1p.py`는 보정된 50 Ω Touchstone 1 입력을 받아 크기와 위상 여유를 각각 기록한다. 데이터 4쌍은 D4, 2쌍은 D2, 실드의 두 위치는 S4와 S2다. 50 Ω 보호 경로와 수신기 정격 확인 전까지 실사용 PC 및 계측기 연결은 보류다.
+두 번째 인수를 생략하면 4포트만 실행한다. 두 파일을 모두 입력하면 등가회로 비교와 주파수별 화면 생성까지 수행한다. 실물은 먼저 측정 기준면과 종단을 맞추고, 센서 측 공통모드 지그의 잔류 용량과 재접속 편차를 기록한다. 150~300 kHz와 25~30 MHz를 우선 비교한다. `compare_s1p.py`는 보정된 50 Ω Touchstone 1 입력을 받아 크기와 위상 여유를 각각 기록한다. 데이터 4쌍은 D4, 2쌍은 D2, 실드의 두 위치는 S4와 S2다. 50 Ω 보호 경로와 수신기 정격 확인 전까지 실사용 PC 및 계측기 연결은 보류다.

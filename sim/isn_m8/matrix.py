@@ -26,7 +26,7 @@ def perform(file,workers=4,second=False):
  fine=grid(f0,True)
  coarse=np.unique(np.r_[f0[(f0>150000)&(f0<175000)],150000,200000,250000,500000:30000001:500000,35000000:80000001:5000000])
  sets=[(f,interp(f0,s0,f))for f in [coarse,fine[fine<=80e6]]]
- pop=list(modes) if not second else ['D4','D2']
+ pop=list(modes)
  (out/(prefix+'inputs.json')).write_text(json.dumps(dict(trials=cases,fixtures={k:dict(presets(k))for k in pop}),indent=1)+'\n')
  base=[(k,t,c,0)for k in pop for t,_ in presets(k) for c in ['nominal',*cases]]
  with Pool(workers) as pool:
