@@ -20,13 +20,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "doc/EMC_Spec.html"
 MAP = ROOT / "doc/EMC_Map.html"
 RESULTS = ROOT / "sim/isn_80/out"
-GROUPS = {"lisn":"LISN", "isn":"ISN", "probe":"프로브", "comb":"Comb", "coil":"코일 검사"}
+GROUPS = {"lisn":"LISN", "isn":"ISN", "probe":"프로브", "coil":"코일 검사"}
 REFERENCE_FREQ = (.15, 1.5, 30, 37.15, 62.5, 80)
 BOARD_PAGES = {
     "lisn":["01_LISN", "05_Limiter", "09_CoilJig"],
     "isn":["02_ISN", "07_LPad", "08_OSL", "05_Limiter"],
     "probe":["12_H20", "13_H10", "14_H05", "15_EProbe", "16_Preamp", "05_Limiter"],
-    "comb":["05_Limiter"],
     "coil":["09_CoilJig","01_LISN"]
 }
 
@@ -123,8 +122,7 @@ def body(doc, config):
     for key, group in GROUPS.items():
         part = doc.get_element_by_id(key)
         heading = clean(part.xpath('.//h1')[0])
-        guide = ("[별도 장비 예시](../doc/EMC_Map.html#use/comb/1)" if key == "comb"
-                 else f"[사용 절차](../doc/EMC_Map.html#guide/{key}) · [그림 예시](../doc/EMC_Map.html#use/{key}/1)")
+        guide = f"[사용 절차](../doc/EMC_Map.html#guide/{key}) · [그림 예시](../doc/EMC_Map.html#use/{key}/1)"
         lines += ["## "+(heading if heading.startswith(group+" · ") else group+" · "+heading), "",
                   f"[명세 화면](../doc/EMC_Spec.html#{key}) · {guide}", ""]
         if key == "isn":
@@ -135,7 +133,7 @@ def body(doc, config):
         lines += ["| 항목 | 사용자 요구사항 |", "|---|---|"]
         for item in part.xpath('.//div[@class="req"]'):
             lines.append("| "+clean(item.find("dt"))+" | "+clean(item.find("dd"))+" |")
-        lines += ["", ("별도 18과 함께 쓰는 수신 기판　" if key=="comb" else "관련 기판　")+" · ".join(f"[{board_title(s)}](boards/{s}.md)" for s in BOARD_PAGES[key]), ""]
+        lines += ["", "관련 기판　"+" · ".join(f"[{board_title(s)}](boards/{s}.md)" for s in BOARD_PAGES[key])]
         lines += notes(part)
     lines += ["---", "", "원본은 [화면용 명세](../doc/EMC_Spec.html)다. 변경 후 `python tools/sync_bench_docs.py`로 이 문서와 사용 절차의 공통 기준을 갱신한다."]
     return "\n".join(lines).strip()+"\n"
@@ -155,7 +153,7 @@ def evidence(doc, config, data, page, handoff):
         for v in (f"{z[0]}~{z[1]} Ω",f"{loss[0]}~{loss[1]} dB"):
             check(v in matrix(doc) and v in handoff and v in page,v)
     product = (ROOT / "spec/boards/02_ISN.md").read_text(encoding="utf-8")
-    for token in ("130~170 Ω", "105~210 Ω", "±20°", "8.5~10.5 dB","7.5~11.5 dB", "35 dB", "55 dB", "19.01 dB", "23.73 dB","29.47 dB"):
+    for token in ("130~170 Ω", "105~210 Ω", "±20°", "8.5~10.5 dB","7.5~11.5 dB", "35 dB", "55 dB"):
         check(token in product and token in handoff, ("ISN product spec",token))
     isn = clean(doc.get_element_by_id("isn"))
     for token in ["T8-Cat6","J20","실드","필수","참고","보호캡","55 dB","0.15","위상","80 MHz"]:
@@ -167,7 +165,7 @@ def evidence(doc, config, data, page, handoff):
     check("R1.2" in isn and "R1.2" in config["status_current"] and "격벽" not in isn, "ISN R1.2")
     for freq, limit in config["CM_decoupling_AE_to_EUT_min_dB"].items():
         check(f"{freq} MHz에서 {limit} dB 이상" in matrix(doc), ("AE isolation",freq))
-    # Historical samples belong in the engineering notes and the Map comparison tool.
+    # Retain the independent historical checks in the engineering handoff.
     m9 = data["M9-S4P-4"]
     check(round(m9["30"][3],2)==19.01, "M9 30 MHz AE isolation")
     for freq in ("30","37.15","80"):
@@ -178,11 +176,28 @@ def evidence(doc, config, data, page, handoff):
         # Git can check out these KiCad text files with CRLF on Windows.
         check(sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()==source['board' if token.endswith('pcb') else 'schematic'], token)
 
-def check_receiver(doc, page, data):
+def current_samples():
+    source = ROOT / "hw/bench_r5/isn/M42/nominal.csv"
+    fields = ("Zmin_ohm", "Zmax_ohm", "absphase_deg", "lossmin_dB", "lossmax_dB",
+              "iso015_dB", "iso15_dB", "iso30_dB")
+    samples = {}
+    with source.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["model"] == "WE4" and row["load"] in ("M4_0.00m", "M4_0.46m"):
+                key = row["pairs"] + "-" + row["load"][3:-1]
+                check(key not in samples, key)
+                samples[key] = {field: float(row[field]) for field in fields}
+    check(set(samples) == {"2-0.00","2-0.46","4-0.00","4-0.46"}, "ISN R1.2 samples")
+    return samples
+
+def check_receiver(doc, page):
     snap=json.JSONDecoder().raw_decode(page.split("const SNAP=",1)[1])[0]
     live=page.split("const field=(()=>{",1)[1]
-    check(len(data)==8 and all(len(rows)==6 for rows in data.values()),'legacy M1/M9 comparison')
-    check(all(set(map(float,rows))==set(REFERENCE_FREQ) for rows in data.values()),'ISN frequencies')
+    current = {"01","02-2P","02-4P","05A","05B","07","08","09","12","13","14","15","16"}
+    check(set(snap["B"]) == current, "R5 board list")
+    check({p.stem for p in (ROOT / "spec/boards").glob("*.md")} ==
+          {name for names in BOARD_PAGES.values() for name in names}, "board pages")
+    check(set(json.JSONDecoder().raw_decode(live.split("cases=",1)[1])[0]) == set(GROUPS), "walkthroughs")
     check('12종 13장' in page and '12종 13장' in clean(doc),'scope')
     check('05A에는' in page and '05B는' in page,'RX selection')
     probe = clean(doc.get_element_by_id('probe'))
@@ -210,7 +225,7 @@ def check_receiver(doc, page, data):
             check(token not in part,(key,token))
     for token in ['감쇠기 1단','저항망 직류','RX M3','M3 전용','LED 점검','38.28 dB','06 → 05','저장한 경로를 복원','J8 두 핀','SW1~4','판넬 2 D판']:
         check(token not in live,token)
-    for token in ['RX M4','M2.4','02 ISN R1.2','J4.2와 J8.2','M4.2 단독','프리앰프 R5.4','고정 감쇠기 없이','20.15 dB','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
+    for token in ['RX M4','M2.4','02 ISN R1.2','실드형 RJ45','M4.2 단독','프리앰프 R5.4','고정 감쇠기 없이','20.15 dB','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
         check(token in live,token)
     check("if(v==='reamp'){m.amp=false;" in live,'restart')
     check('m.profile=!m.profile;m.amp=false' in live,'invalid conditions')
@@ -223,10 +238,8 @@ def check_receiver(doc, page, data):
     check(len([k for k in snap['B'] if k.startswith('05')])==2,'two copies')
     for k in ['05A','05B']:
         check('RX M4' in snap['B'][k]['code'],k)
-    for k in ['W7','W9','G1','N2']:
-        check('리미터' in str(snap['W'][k]),k)
     check('05A J1' in snap['P']['amp'][2]['desc'],'J3 output')
-    for k in ['lisn','isn','probe','comb','coil']:
+    for k in GROUPS:
         check(doc.get_element_by_id(k).xpath('.//h1'),k)
     for link in doc.xpath('//a/@href'):
         if link.startswith('http'):continue
@@ -269,7 +282,7 @@ def check_catalog(doc, page, config):
     catalog = json.loads((directory / "reports.json").read_text(encoding="utf8"))
     landing = html.fromstring((directory / "index.html").read_text(encoding="utf8"))
     cards = landing.xpath('//a[@class="card"]')
-    check(len(catalog) == len(cards), "catalog size")
+    check(len(catalog) == len(cards) == 3, "R5 document catalog")
     for record, card in zip(catalog, cards):
         path = record.get("path", f"reports/{record['slug']}/index.html")
         check(path == card.get("href") and (directory / path).is_file(), path)
@@ -357,10 +370,10 @@ def main():
     b=page.index('<div id="panel21">',a)
     page=page[:a]+goals+page[b:]
     a=page.index('const comparison=')+len('const comparison=')
-    b=page.index(';\nconst fDemo=',a)
-    page=page[:a]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+page[b:]
+    b=page.index(';\nfunction compare21(',a)
+    page=page[:a]+json.dumps(current_samples(),ensure_ascii=False,separators=(',',':'))+page[b:]
     evidence(doc,config,data,page,text)
-    check_receiver(doc,page,data)
+    check_receiver(doc,page)
     check_catalog(doc,page,config)
     files = {MAP:page,ROOT/'spec/spec.md': body(doc, config)}
     for p, val in files.items():
@@ -378,6 +391,6 @@ def main():
                 out.write(RESULTS/f,'data/'+f)
             out.write(RESULTS.parent/'ISN_80_Study.html','ISN_80_Study.html')
             out.writestr('README.txt','두 HTML을 같은 폴더에 풀고 EMC_Spec.html부터 연다. ISN_Handoff.md는 독립 검토 요청문이다.\nISN_80_Study.html은 기존 계산의 근거다. 현행 조건은 EMC_Spec.html과 ISN_Target.json을 따른다.\ncurves.csv에서 prototype M1 및 M9가 기판별 계산이다. isolation.csv는 상대편 차단량이다.\nproposals.csv의 tap과 sense는 가정한 A와 B다. extra.csv의 feed_0p15는 직접 결합 0.15 pF 가정이다.\nsummary_tests.csv의 건수는 선정한 매개변수 사례 수다. 실측이나 생산 수율을 뜻하지 않는다.\n전체 회로 및 계산 자료는 https://github.com/ckh7488/emc_bench 의 hw, sim/isn_m9, sim/isn_80에 있다.\n')
-    print(config['document'], "verified: catalog, R5 quote totals, 17 SVG drawings, local links, 15 operating sheets, 12 rules, 5 reference products, 5 walkthroughs and 48 historical comparison points.")
+    print(config['document'], "verified: catalog, R5 quote totals, 17 SVG drawings, local links, 15 operating sheets, 12 rules, 5 reference products, 4 walkthroughs and 4 ISN R1.2 cases.")
 if __name__=='__main__':
     main()

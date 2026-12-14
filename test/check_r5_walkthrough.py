@@ -126,12 +126,22 @@ class Walkthrough(unittest.TestCase):
                                     (r["CMC out"],"T3.P"+n)):
                     self.assertEqual(pin(code, left), pin(code, right))
                 self.assertEqual(r["CMC in"].split(".")[0], r["CMC out"].split(".")[0])
+            pairs = ["·".join(r["line"] for r in rows if int(r["pair"]) == i) or "미연결"
+                     for i in range(1, 5)]
+            self.assertIn(f"'{count}P|" + "|".join(pairs) + "'", GUIDE)
+            active = {int(r["line"]) for r in rows}
+            for jack, prefix in (("J1", "E"), ("J5", "A")):
+                for n in range(1, 9):
+                    net = pin(code, f"{jack}.{n}")
+                    if n in active:
+                        self.assertEqual(net, prefix+str(n))
+                    else:
+                        self.assertTrue(net.startswith("unconnected-"))
             for j, prefix, numbers in [(2, "EB", "6321"), (6, "AB", "6321"),
                                        (3, "EB", "8754"), (7, "AB", "8754")]:
                 if count == 2 and j in (3, 7):
                     self.assertNotIn(f"J{j}", board(code))
                     continue
-                self.assertIn("|"+"|".join(numbers), GUIDE)
                 self.assertEqual([pin(code, f"J{j}.{i}") for i in range(1,5)], [prefix+n for n in numbers])
             self.nets(code, "J1.SH J4.1 J5.SH J8.1 J10.1 J10.2", "ES ES GND GND RF GND")
             self.nets(code, "J20.1 J20.2 R52.1 R52.2", "IND_IN IND0 DUMMY GND")

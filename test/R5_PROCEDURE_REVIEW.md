@@ -1,6 +1,6 @@
 # R5 시제품 검토와 첫 시험 순서
 
-**2026-12-14 · COMB 제외 12종 13장**　[화면 절차서](../doc/EMC_Map.html#guide/start) · [인쇄본 15쪽](../output/pdf/EMC_R5_Procedure.pdf) · [업체 요청문](../hw/bench_r5/quote/RFQ.md) · [가견적 ZIP](../hw/bench_r5/quote/EMC_RFQ_13.zip)
+**2026-12-14 · 12종 13장**　[화면 절차서](../doc/EMC_Map.html#guide/start) · [인쇄본 15쪽](../output/pdf/EMC_R5_Procedure.pdf) · [업체 요청문](../hw/bench_r5/quote/RFQ.md) · [가견적 ZIP](../hw/bench_r5/quote/EMC_RFQ_13.zip)
 
 최종 제작 데이터에서 예상 밖의 단선·단락과 회로도 불일치를 찾지 못했다. 01 간격, 02 스위치 홀, 05 출력 감쇠, 16 조립 및 제어를 수정했다. 시제품 견적에는 이 ZIP을 사용한다. [상용기 공개 회로와 대조](../hw/bench_r5/lisn/comparison/README.md)한 결과, 01 M2.4를 유지한다. 극단적인 부하 급감 가정은 발주 결함이나 실제 센서의 위험 순위에 넣지 않는다.
 
@@ -64,7 +64,7 @@
 
 ## 06~07쪽 · 02 ISN R1.2
 
-- [2쌍 4선](../hw/bench_r5/isn/ISN_2P/winding.csv)과 [4쌍 8선](../hw/bench_r5/isn/ISN_4P/winding.csv)에서 양쪽 잭, 단자대 대안, T1~T3 및 공통모드 초크 양 끝을 대조했다. J2·J6의 핀 순서는 6·3·2·1, 추가 J3·J7은 8·7·5·4다. 직접 배선은 권선 연결을 B열로 바꾼 조립에서만 가능하다.
+- [2쌍 4선](../hw/bench_r5/isn/ISN_2P/winding.csv)과 [4쌍 8선](../hw/bench_r5/isn/ISN_4P/winding.csv)에서 J1과 J5, T1~T3 권선과 공통모드 초크 양 끝을 대조했다. 2쌍은 1·2·3·6번 핀, 4쌍은 1~8번 핀을 쓴다.
 - SW1의 DATA 접점은 2–3, 5–6, 8–9이고 SHIELD는 2–1, 5–4, 8–7이다. 선택 신호는 J10, 반대 신호는 R52, 표시는 D82 또는 D83으로 이어진다. 실제 레버 방향은 조립 후 도통으로 확인한다.
 - [M4.2를 붙인 계산](../hw/bench_r5/isn/README.md)에서 4쌍 DATA 최저 130.46 Ω, SHIELD 종단 편차 포함 최저 130.148 Ω이다. 하한 130 Ω과 가까우므로 실제 05B와 케이블까지 붙여 복소 입력과 분배를 잰다. SHIELD 입력 크기와 DATA 위상 기준을 구분한다.
 - 비PoE에서 0.15·1.5·30 MHz 차단 35·55·55 dB 이상과 각 쌍의 LCL을 잰다. 100 Mbps와 1 Gbps는 해당 판에서 같은 케이블·트래픽 직결 대비 속도 유지, 추가 CRC 오류·패킷 손실·재협상 각 0회를 확인한다. 누설과 평형도를 계산값으로 확정하지 않는다.

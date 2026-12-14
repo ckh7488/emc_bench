@@ -1,12 +1,12 @@
 # EMC 벤치
 
-**R5 · 2026-12-14 · 명세 v2.6 · COMB 제외 12종 13장 모두 시제품 제작 권고**
+**R5 · 2026-12-14 · 명세 v2.6 · 12종 13장 모두 시제품 제작 권고**
 
 [제작 판단·업체 확인 사항](hw/bench_r5/quote/README.md) · [업체용 가견적 ZIP · 위탁 실장 269곳](hw/bench_r5/quote/EMC_RFQ_13.zip) · [자체 조립 구매표](hw/bench_r5/quote/hand_order.csv) · [수작업 94곳 체크시트](test/r5_independent/assembly_check.csv)
 
 [절차별 최종 검토](test/R5_PROCEDURE_REVIEW.md) · [R5 사용 절차서](doc/EMC_Map.html) · [인쇄본 PDF](output/pdf/EMC_R5_Procedure.pdf) · [문서 목록](doc/index.html) · [한눈에 보기](hw/bench_r5/EMC_13_R5.html) · [보드별 설계와 수량](hw/bench_r5/README.md) · [검증 현황](test/README.md)
 
-전원선과 비PoE 이더넷의 잡음을 비교하고 근접장 프로브로 발생 위치를 찾는 사내 사전시험 벤치다. **발주·제작은 진행하지 않았다. 보호 검증 전까지 실제 VNA와 PC를 연결하지 않는다.** 이전 판넬의 제작 승인은 R5에 적용되지 않는다.
+전원선과 비PoE 이더넷의 잡음을 비교하고 근접장 프로브로 발생 위치를 찾는 사내 사전시험 벤치다. **발주·제작은 진행하지 않았다. 보호 검증 전까지 실제 VNA와 PC를 연결하지 않는다.**
 
 | 대상 | 가견적 기준 수신 경로 | 확인할 점 |
 |---|---|---|
@@ -25,7 +25,7 @@
 | 작업 | 쪽 | 바로 열기 |
 |---|---|---|
 | 01 전원선 | 04~05 | [전원과 센서](doc/EMC_Map.html#guide/lisn) · [링크와 RF 점퍼표](doc/EMC_Map.html#guide/switch) |
-| 02 비PoE 이더넷 | 06~07 | [2쌍·4쌍과 SW1](doc/EMC_Map.html#guide/isn) · [단자대와 실드 핀](doc/EMC_Map.html#guide/cable) |
+| 02 비PoE 이더넷 | 06~07 | [2쌍·4쌍과 SW1](doc/EMC_Map.html#guide/isn) · [RJ45 핀과 실드](doc/EMC_Map.html#guide/cable) |
 | 12~16 근접장 | 08~09 | [프로브 위치 재현](doc/EMC_Map.html#guide/probe) · [우회와 증폭](doc/EMC_Map.html#guide/amp) |
 | 07~09 무전원 지그 | 10~12 | [08 기준 부하](doc/EMC_Map.html#guide/osl) · [07 변환 방향](doc/EMC_Map.html#guide/lpad) · [09 코일](doc/EMC_Map.html#guide/coil) |
 
@@ -41,7 +41,5 @@
 
 [현재 상태](ai/STATE.md) · [작업 기준](ai/TASKS.md) · [설계와 검증](design/design.md) · [문서 검증 방법](test/documents.md)
 
-- 화면용 명세가 요구사항 원본이다. 합의한 변경은 원본에 반영하고 `python tools/sync_bench_docs.py`로 텍스트 명세와 결선도의 공통 기준·ISN 목표 표를 맞춘다. `--check`는 변경 없이 확인한다.
-- R5 실물 후보는 [hw/bench_r5](hw/bench_r5/)에 모았다. 과거 보드, 공통 제어기, 판넬과 승인 기록은 이력 확인용이다. [ISN M1·M9 비교](sim/isn_80/README.md)와 [비교 조건](design/ISN_Target.json)을 R1.2의 실측값으로 사용하지 않는다.
-- `python tools/sync_bench_docs.py --zip temp/EMC_ISN_Handoff.zip`은 기존 ISN 비교 자료와 사용자 문서를 묶는다. R5 전체 설계는 이 저장소의 현재 버전을 사용한다.
-- 임시 작업은 `temp/`에서 한다. `ai/ref/`는 비공개로 유지한다. 원본 제조사 모델을 확보하는 방법은 [기존 모델 안내](sim/isn_m9/README.md)에 있다.
+- 화면용 명세가 요구사항 원본이다. 합의한 변경은 원본에 반영하고 `python tools/sync_bench_docs.py`로 텍스트 명세와 절차서의 공통 기준·ISN 목표와 R1.2 계산표를 맞춘다. `--check`는 변경 없이 확인한다.
+- [R5 설계와 조립 자료](hw/bench_r5/)에는 12종 13장의 기판과 구매표가 있다. 임시 작업은 `temp/`에서 한다. `ai/ref/`는 비공개로 유지한다.

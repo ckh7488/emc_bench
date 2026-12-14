@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 D=Path(__file__).resolve().parents[1]/'doc'
 BIN=os.environ.get('CHROMIUM')
 IMAGES=os.environ.get('QA_IMAGES')
-KEYS=['lisn','isn','probe','comb','coil']
+KEYS=['lisn','isn','probe','coil']
 
 def fit(page,w):
     assert page.evaluate('document.documentElement.scrollWidth')<=w,(page.url,w)
@@ -111,7 +111,7 @@ def check_guide(p,w):
         if key in ('switch','isn','probe','osl','record'):
             save(p,w,'guide-'+key)
     assert p.locator('#sheet-cable .dfig td').all_text_contents()==[
-        'J2 / J6','6','3','2','1','4쌍만 추가J3 / J7','8','7','5','4']
+        '2P','1·2','3·6','미연결','미연결','4P','1·2','3·6','4·5','7·8']
     fixture = p.locator('#sheet-osl').inner_text()
     assert all(x in fixture for x in ('8핀은 모두 J6 중심과 직결','J8·9·10을 모두 뺀다','J1.1에 센서 +','지그와 VNA를 분리'))
     power = p.locator('#sheet-lisn').inner_text()
@@ -133,10 +133,9 @@ def check_guide(p,w):
     assert p.locator('#desk article:visible').count()==len(ids)
     assert p.locator('.dside').is_hidden()
     p.emulate_media(media='screen')
-    p.locator('details.darchive summary').click()
-    p.locator('details.darchive a').click()
-    p.locator('#uc [data-k=comb]').wait_for(state='visible')
-    assert 'R5 범위 밖' in p.locator('#uc p.scope').inner_text()
+    assert p.locator('nav [data-tab]').count()==3
+    p.locator('#tab2').click()
+    p.locator('#uc .scope').wait_for(state='visible')
     p.emulate_media(media='print')
     assert p.locator('#desk').is_hidden()
     p.emulate_media(media='screen')
@@ -182,7 +181,7 @@ def test(browser,w):
     check_guide(p,w)
     p.goto((D/'EMC_Map.html').as_uri()+'#use/lisn/1')
     use=p.locator('#uc')
-    assert '시제품 견적 후보 12종 13장' in use.locator('summary').first.text_content()
+    assert '이번 제작 구성 12종 13장' in use.locator('summary').first.text_content()
     use.locator('.scope > summary').click()
     use.locator('.rules > summary').click()
     assert use.locator('.rules li').count()==12 and use.locator('.rules a').count()==5
@@ -198,13 +197,10 @@ def test(browser,w):
     assert data['A']['coil']['ports']['J2']==[75,16.5]
     assert all('R2' in data['B'][k]['code'] for k in ('07','08','09'))
     assert all(data['B'][k]['code'].endswith('R3') for k in ('12','13','14','15'))
-    assert all('M4.2' in data['B'][k]['code'] and data['B'][k]['state']=='시제품 견적 후보' for k in ('05A','05B'))
+    assert all('M4.2' in data['B'][k]['code'] for k in ('05A','05B'))
     assert data['B']['16']['code'].endswith('R5.4')
     assert '42 mm' not in js and '30 mm' not in js and 'D1 명령 표시' not in js
     for k in KEYS:
-        if k=='comb':
-            p.locator('details.darchive summary').click()
-            p.locator('details.darchive a').click()
         use.locator('[data-k='+k+']').first.click()
         fit(p,w)
         if k in ('lisn','isn'):
@@ -228,9 +224,9 @@ def test(browser,w):
                 assert not form.locator('.absolute').is_visible()
             use.locator('#done').click()
         if k!='coil':
-            use.locator('#e06').click()
-            pop=p.locator('#map06')
-            for j in [0,1,2]:
+            use.locator('#rxHelp').click()
+            pop=p.locator('#rxPanel')
+            for j in [0,1]:
                 pop.locator('[data-page="'+str(j)+'"]').click()
                 assert pop.locator('dialog').is_visible()
                 assert pop.locator('img').evaluate('e=>e.naturalWidth>0')
@@ -240,25 +236,22 @@ def test(browser,w):
                     assert 'M4.2' in pop.locator('#rxhdr').inner_text()
                 if j==1:
                     text=pop.locator('main').text_content()
-                    assert all(s in text for s in ['수신기가 손상되지 않아야','시제품 견적 후보','먼저 50 Ω 시험 부하','M4.2 단독'])
+                    assert all(s in text for s in ['수신기가 손상되지 않아야','무전원 M4.2 두 장','먼저 50 Ω 시험 부하','M4.2 단독'])
                     if k=='probe':save(p,w,'rxlimits')
                 if j<2: assert ('05B' if k=='isn' else '05A') in pop.locator('#rxhdr').inner_text()
             pop.locator('#close6').click()
         if k=='isn':
             use.locator('[data-setting=n][data-val="2"]').click()
-            use.locator('[data-setting=cable][data-val="2"]').click()
+            use.locator('[data-setting=cable][data-val="1"]').click()
             use.locator('[data-setting=sh][data-val="1"]').click()
             save(p,w,'isn2p')
             use.locator('[data-flow=target]').click()
-            for rev in ('M1','M9'):
-                press(use.locator('[data-test=rev][data-code="'+rev+'"]'))
-                for model in ('rev22a','S4P'):
-                    press(use.locator('[data-test=model][data-code="'+model+'"]'))
-                    for n in (2,4):
-                        press(use.locator('[data-test=n][data-code="'+str(n)+'"]'))
-                        for f in ('0.15','1.5','30','37.15','62.5','80'):
-                            press(use.locator('[data-test=freq][data-code="'+f+'"]'))
-                            assert f'{rev} · {n}쌍 · {f} MHz' in use.locator('#panel21 h3').text_content()
+            for n in (2,4):
+                press(use.locator(f'[data-test=n][data-code="{n}"]'))
+                for cable in ('0.00','0.46'):
+                    press(use.locator(f'[data-test=cable][data-code="{cable}"]'))
+                    assert f'R1.2 · {n}쌍 · {cable} m' in use.locator('#panel21 h3').first.text_content()
+                    assert 'NaN' not in use.locator('#panel21').text_content()
             use.locator('#close21').click()
         if k=='probe':
             use.locator('#e16').click()
@@ -296,7 +289,7 @@ def test(browser,w):
                 assert 'J3.1' in use.locator('#pinFigure').text_content()
                 assert '32.56 mm' in use.locator('#pinFigure').text_content()
                 save(p,w,'jig'+str(j))
-            if k=='isn' and j in (2,6,8):save(p,w,'port'+str(j))
+            if k=='isn' and j in (1,3,4):save(p,w,'port'+str(j))
         use.locator('#pinClose').click()
         if k=='isn':
             use.locator('[data-setting=n][data-val="4"]').click()
@@ -328,19 +321,22 @@ def test(browser,w):
             press(nxt)
         if k=='isn':
             assert any('통신 상대 쪽 잡음' in name for name in seen)
-        assert len(seen)==dict(lisn=12,isn=14,probe=16,comb=13,coil=10)[k],(k,len(seen))
+        assert len(seen)==dict(lisn=12,isn=14,probe=16,coil=10)[k],(k,len(seen))
         assert not errors,errors
         print(w,k,len(seen),'steps,',count,'connector views',flush=True)
-    for path in ('b/05A/J1','b/05B/J2','b/06/J5','w/dc/W7/14/1','w/eth/W9/14/1','w/both/W9/14/1','w/comb/G1/14/1'):
+    for path in ('b/06/J5','w/dc/W7/14/1','print','use/comb/1'):
         p.evaluate("k=>location.hash='#'+k",path)
         p.wait_for_timeout(60)
         assert not errors,errors
-    for path in ('b/07/J1','b/08/J1','b/08/J4','b/09/J3','b/12/J1','b/13/J1','b/14/J1','b/15/J1','b/16/J2','b/16/D1'):
+        assert p.url.endswith('#guide/start'),p.url
+    assert p.locator('#chooser option').count()==13
+    for path in ('b/01/JP3','b/02-2P/J1','b/02-4P/J5','b/05A/J1','b/05B/J2','b/07/J1','b/08/J1','b/08/J4','b/09/J3','b/12/J1','b/13/J1','b/14/J1','b/15/J1','b/16/J2','b/16/D1'):
         p.evaluate("k=>location.hash='#'+k",path)
         p.wait_for_timeout(70)
         assert not errors,errors
         assert p.locator('#pcb svg').count() and 'NaN' not in p.locator('#pcb').inner_html()
         assert p.locator('#ports .porthead b').text_content().startswith(path.split('/')[-1]),path
+        fit(p,w)
         if path=='b/09/J3':
             assert p.locator('#ports tbody tr').count()==2
             assert '32.56 mm' in p.locator('#ports').text_content()
@@ -379,4 +375,4 @@ if __name__=='__main__':
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(run_viewport,[384,1150,320]))
-    print('OK · three viewports · 15 sheets · 65 diagram steps · export, restart, R5 faults, RX limits, tables and pin maps')
+    print('OK · three viewports · 15 sheets · 52 diagram steps · export, restart, R5 faults, RX limits, tables and pin maps')
