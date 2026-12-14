@@ -1,0 +1,46 @@
+{
+ "board": "44c9be13eaf9b6288ffc1ecfa1f86d071b7dfe1fd635a631a2b9e81219bcfb91",
+ "schematic": "6024e5d2b66cf62735f14fc0f607e8f2ec6625a7eccecb4a30a240c4287e30c9",
+ "footprints": 139,
+ "segments": 561,
+ "vias": 65,
+ "nets": 118,
+ "labels": 139,
+ "rear": [
+  "C12",
+  "C14",
+  "L12",
+  "L13",
+  "L14",
+  "L15",
+  "R60",
+  "R61"
+ ],
+ "input_s4p_sha256": "0954baad8214feb1e73359b3c173c8fd66c611c87faf5b794a002dc428d9d507",
+ "part": "744272222",
+ "port_to_pin": [
+  1,
+  4,
+  2,
+  3
+ ],
+ "reference_ohm": 50,
+ "points": 801,
+ "first_Hz": 10000.0,
+ "last_Hz": 1000000000.0,
+ "geo": {
+  "raster": "5678cb7ddea34f427d551be2d82099a08eb55b5ebdd8acd3c2599f1e5b3c174c",
+  "pitch_mm": 0.3125,
+  "residual": 9.95510708889924e-05
+ },
+ "med": {
+  "raster": "483a478cf707a8735c7f46e5e0643992b5dde6121a6b32a8f0c5bf5eb53e753c",
+  "pitch_mm": 0.25,
+  "residual": 9.969710663426667e-05
+ },
+ "fin": {
+  "raster": "0094fd12e54d475643d4cf068040e03b68635e00dc3745edca905ca07cd69b14",
+  "pitch_mm": 0.20833333333333334,
+  "residual": 9.973040869226679e-05
+ }
+}

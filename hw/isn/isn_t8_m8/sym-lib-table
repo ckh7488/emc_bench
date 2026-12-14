@@ -1,0 +1,14 @@
+(sym_lib_table
+(version 7)
+(lib
+ (name "isn_t8_local")
+ (type "KiCad")
+ (uri "${KIPRJMOD}/isn_t8_local.kicad_sym")
+ (options "")
+ (descr "ISN_T8 hardware"))
+(lib
+ (name "Manual02")
+ (type "KiCad")
+ (uri "${KIPRJMOD}/Manual02.kicad_sym")
+ (options "")
+ (descr "EMC manual selectors")))
