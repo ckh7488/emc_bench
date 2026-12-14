@@ -1,6 +1,25 @@
-# Task board (for the orchestrator)
+# EMC 벤치 작업과 인계
 
-An orchestrator AI hands these tasks to GPT and Gemini, in parallel where `needs` allow. The `suggest` column is a hint; the orchestrator may reassign. Claude only reviews, at gates R1–R4, when the owner calls it.
+**2026-12-14 · v2.1**　[사용자 요구사항](../spec/spec.md) · [현재 상태](STATE.md) · [설계 검증](../design/design.md)
+
+| 작업 | 상태 | 참조 |
+|---|---|---|
+| 사용자 명세와 그림 사용법 | 정합성 확인 | [검사 코드](../tools/sync_bench_docs.py) |
+| 01 LISN | M2 기구·정격·보호 확인 전 | [링크와 점퍼](../spec/boards/01_LISN.md) |
+| 02 ISN | M9은 잠정 목표 미달, 새 코어 후보 미검증 | [독립 검토 요청](../design/ISN_Handoff.md) |
+| 05·06 및 07~19 | 역할과 검증 범위 정리, 실물 검증 전 | [보드별 조건](../spec/boards/) |
+
+## 작업 원칙
+
+- 사용자가 정하는 요구사항과 보드 구현을 구분한다. 새 목표를 합의 없이 확정하거나 낮추지 않는다. 다른 작업자의 변경은 보존하고 작업 경로를 분리한다.
+- `spec/spec.md`와 `ai/STATE.md`를 먼저 읽는다. 현행 작업에는 v2.1을 적용한다. 아래의 과거 일정, 대상 보드, 도면과 승인 상태는 이전 세대에 한정한다.
+- 전기·기구 설계가 바뀌면 회로도·기판 연결, ERC·DRC, 실장과 기생성분, 부품 정격 및 검증 방법을 함께 확인한다. 자동 검사 결과와 실측 여부를 따로 기록한다.
+- 임시 작업은 `temp/`, 기존 업무 인계는 `ai/work/`에 둔다. `ai/ref/`는 비공개로 유지한다. 과거 비교 자료와 기존 검증 스크립트를 삭제하지 않는다.
+
+---
+
+<details>
+<summary>2026-12-12까지의 기록 펼치기 · 구형 제어기와 당시 판넬에 한정</summary>
 
 ## Conflict rules
 
@@ -148,3 +167,5 @@ For every candidate give: MPN, package, key rating with the datasheet page, Digi
 | R2 | H1 done (ERC=0, DRC=0, V-check pass) | LISN `ai/work/H1_vcheck.md` flagged items vs spec/EMC — **PASSED (conditional) 2026-12-11; pre-R3 EUT tap + DFM complete** |
 | R3 | 12/17 시제품 발주용 C판 | Claude 판넬 검토 통과. 개별 제작 기판 검사와 V-check 통과. [제작용 최종 ZIP 기록](work/R3.md) |
 | R4 | any time | `doc/` against `doc/STYLE.md` and whether the owner can follow the flow |
+
+</details>

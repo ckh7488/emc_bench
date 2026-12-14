@@ -1,13 +1,17 @@
-# emc_bench: AI working state
+# EMC 벤치 현재 상태
 
-Last updated: 2026-12-12. Read this file plus `spec/spec.md` before doing anything.
+**2026-12-14 · v2.1**　[사용자 요구사항](../spec/spec.md) · [제품별 문서](../spec/boards/) · [작업 상태](TASKS.md)
 
-- Authority: `spec/spec.md` (Korean, owner-approved) > `design/` (owner-approved numbers, empty for now) > this file.
-- This file replaces the 7 earlier AI documents. Originals: `git show f989cea:<path>` (commit "초기 구조").
-- Owner-facing pages live in `doc/` (ATLAS style, see `doc/STYLE.md`); the flow page mirrors this file.
-- If this file contradicts the spec, the spec wins. Report the contradiction; do not silently "fix" the spec.
+- 발주·제작·통전 보류. 이번 검토의 01은 [M2 수동형 LISN](../spec/boards/01_LISN.md), 02는 [M9 수동형 ISN](../spec/boards/02_ISN.md)이다. 구판의 공통 USB 제어기와 16핀 제어 리본은 현행 연결에 넣지 않는다.
+- 사용자 화면은 [명세](../doc/EMC_Spec.html)와 [단계별 사용법](../doc/EMC_Map.html)이다. 두 기판의 표시부 J20은 독립 5 V다. 본체의 기계적 설정, 선택기 덮개, 모드 LED와 실크를 유지한다. 표시 접점은 도통·방전을 증명하지 않는다.
+- [상용기 비교](../sim/isn_80/README.md)의 조건은 잠정 가정이다. 30 MHz와 80 MHz에서 2쌍·4쌍을 모두 검토한다. M9을 실측 완료로 표시하지 않는다. 완성된 A·B 보드는 없다.
+- 16과 18은 웹 제어와 전원 단독 기동을 지원하는 요구사항이다. 09는 코일의 경계값을 구분하는 지그다. 실제 PCB·펌웨어와 보호의 검증 상태는 요구사항과 분리한다.
+- 이전 일정·판넬·단가·기판 장수·승인 표시는 당시 기록이다. 새 발주 목록은 확정되지 않았다. 기초 자료와 외부 모델을 구분하고 실험 조건은 [ISN 인계문](../design/ISN_Handoff.md)에서 확인한다.
 
 ---
+
+<details>
+<summary>2026-12-12까지의 기록 펼치기 · 구형 제어기와 당시 판넬에 한정</summary>
 
 ## 2026-12-12 판넬 2 D판 재검토 대기
 
@@ -458,3 +462,5 @@ Excluded from Rev 1: enclosure, active injection chain (AM, PA, couplers), 24 V 
   - **`D5-pinmap` (`tools/gen_pinmap.py`, `tools/vcheck.py` Item 7, `doc/reports/emc-bench-pinmap/`)**: Built auto-extractor covering all **9 boards / 54 connectors / 204 pins**, integrated **V-check Item 7** (hard fail on any inter-board `J_CTRL 16/16` mismatch, schematic–PCB connector mismatch, or external pin sanity failure; verified with 6/6 negative injection tests), and published offline ATLAS 2-view SVG pinmap page (**110 SVGs** showing both board-top & mating-cable-facing views, Chrome 6 widths 0 errors). Registered in `doc/index.html` and `doc/reports.json`.
   - **`R3-panel2` (`tools/build_panel2.py`, `hw/panel2/`, `ai/work/R3.md`)**: Built deterministic Panel 2 (`304.000 × 295.000 mm`, 11 units / 9 unique models, 2L 1 oz 1.6 mm FR-4, 8 mm L/R & 5 mm T/B rails, 4× Ø3.2 mm tooling holes, 3× global fiducials, **V-cut 금지 · 밀링 + 43 breakout tabs / 296 Ø0.5 mm mousebites**, **min mousebite-to-SMA = `7.45 mm ≥ 5.0 mm`**, **0 `F.Paste` apertures in right bare zone `x > 195.5 mm`**). Exported complete vendor ZIP **`hw/panel2/out/emc_bench_panel2_r3_gerber.zip`** (`1,247.2 KB`, 154 files: panel Gerbers/Drills, left-only CPL **260 placements**, left-only BOM **71 lines / 261 parts 1:1 vs `ai/bom_v2.csv`**, CAM SVG, Korean `README_CAM.txt`, plus 9 standalone board packages). Visually inspected top/bottom/paste/fab PNGs.
   - **`P2-L5`, `P4-L5`, `D3-L5`, `D4` GLBs**: Updated `ai/bom_v2.csv` (`BOM-97` `AISC-1206-R12J-T`, `BOM-65 −1` → **93 rows · 557 pcs · `$815.94 USD`**, vendor `261 / $403.31` [232 SMT / 61 types, 29 THT/edge-SMA / 179 pins], loose `296 / $412.63`; Option A `588 / $864.51`; public 70만 / 9-panel 1 oz VAT-incl: Baseline SMT+THT `3,074,344 / 3,544,400 / 4,051,215원`, SMT-only `3,763,675원`; max Option A SMT-only whole-sheet `3,994,268원 < 4.0M`), synced `design/design.md` (rev10, 28/28 spec IDs), `doc/reports/emc-bench-bom/` (Chrome 6 widths 0 errors), and 5 refreshed GLBs (`isn-t8`, `limiter`, `iec100`, `osl`, `coil-jig`; Chrome 10/10 + 7/7 0 errors; `board-status.js` all Panel 2 boards promoted to `Claude 검토 통과`). **Ready for Monday 12/14 RFQ & Thursday 12/17 Panel 2 Gerber dispatch!**
+
+</details>

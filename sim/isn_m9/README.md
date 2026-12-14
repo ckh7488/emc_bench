@@ -1,5 +1,7 @@
 # 02 이더넷 ISN M9 · 위상과 손납땜 검증
 
+> 2026-12-14 갱신 · [추가한 차단량과 80 MHz 검토](../isn_80/README.md)를 함께 본다. 아래의 기존 선정 조건은 [현행 잠정 목표](../../spec/boards/02_ISN.md)보다 범위가 좁다. M9은 비교 기준으로 유지한다.
+
 2026년 12월 14일　·　**검토용 시제품 설계**　·　실측 전
 
 [기판과 조립](../../hw/isn/isn_t8_m9/README.md)　[초도 실장표](out/hand/RJ45_factory_review.csv)　[부품별 위치](results/bom.csv)　[공칭 계산](out/performance.csv)　[주파수별 결과](out/curves.csv)　[5 mm·10 mm 재검사](out/selected.csv)

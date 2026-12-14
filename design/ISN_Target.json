@@ -1,0 +1,95 @@
+{
+  "document": "EMC Spec v2.1",
+  "date": "2026-12-14",
+  "status": "provisional_engineering_target",
+  "scope": "ISN, unshielded data pairs in common mode, evaluate both configurations independently",
+  "pairs": [
+    2,
+    4
+  ],
+  "interface": "RJ45, non-PoE. Terminal variant requires separate confirmation.",
+  "reference": "Teseq ISN T8-Cat6",
+  "reference_url": "https://www.ametek-cts.com/-/media/ametekcts/importdata/documents/datasheets/teseq/isn_t8-cat6_series_datasheet_2024-12-13_en.pdf?la=en&revision=a4f46ea7-2fdc-40d4-8caf-d4fdf8f188bb",
+  "comparison": [
+    {
+      "min_MHz": 0.15,
+      "max_MHz": 30,
+      "min_inclusive": true,
+      "max_inclusive": true,
+      "Z_magnitude_ohm": [
+        130,
+        170
+      ],
+      "Z_phase_deg": [
+        -20,
+        20
+      ],
+      "VDF_dB": [
+        8.5,
+        10.5
+      ]
+    },
+    {
+      "min_MHz": 30,
+      "max_MHz": 80,
+      "min_inclusive": false,
+      "max_inclusive": true,
+      "Z_magnitude_ohm": [
+        105,
+        210
+      ],
+      "Z_phase_deg": [
+        -20,
+        20
+      ],
+      "VDF_dB": [
+        7.5,
+        11.5
+      ]
+    }
+  ],
+  "CM_decoupling_AE_to_EUT_min_dB": {
+    "0.15": 35,
+    "1.5": 55,
+    "30": 55
+  },
+  "model": {
+    "main": "Würth WE-SL5 744272222 S4P",
+    "filename": "S-Parameter_744272222 (rev20b).s4p",
+    "header": "rev19a",
+    "sha256": "0954baad8214feb1e73359b3c173c8fd66c611c87faf5b794a002dc428d9d507",
+    "reference_ohm": 50,
+    "port_to_pad": [
+      1,
+      4,
+      2,
+      3
+    ],
+    "source": "https://www.we-online.com/en/components/products/WE-SL5",
+    "secondary": "LTSpice_WE-SL5 rev22a, cross-check separately"
+  },
+  "internal_screen": {
+    "CM_stimulus": "all active conductors driven coherently at EUT",
+    "AE_ohm": 25,
+    "RF_ohm": 50,
+    "VDF_dB": "20 log10(abs(V_EUT/V_RF)), receive direction, confirm reference fixture vs manufacturer RF to EUT definition",
+    "decoupling_dB": "20 log10(abs(V_AE/V_EUT)), EUT load 150 ohm and RF load 50 ohm, AE terminal voltage fixed",
+    "jack_pF_per_pin": 0.5,
+    "open_contact_pF": 0.3,
+    "M9": "RJ45, R71 and R72 open, no added plate capacitance",
+    "scope": "Simulation screen only. This is not a calibration, release, proof of compliance or permission to connect a PC or receiver."
+  },
+  "shield": {
+    "separate": true,
+    "base_MHz": [
+      0.15,
+      30
+    ],
+    "Z_magnitude_ohm": [
+      130,
+      170
+    ],
+    "above_30_through_80": "validated trend only"
+  },
+  "status_current": "M9 fails full objective. A and B require measured core and assembly data. No production release."
+}

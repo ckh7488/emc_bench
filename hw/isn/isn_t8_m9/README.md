@@ -1,5 +1,7 @@
 # 02 이더넷 ISN M9 · 초도 조립 검토
 
+> 2026-12-14 갱신 · [현행 설계 가정](../../../spec/boards/02_ISN.md)의 30 MHz 상대편 차단과 고주파 목표에 미달한다. 아래 조립표는 비교용이다. 제작과 통전을 보류한다.
+
 2026년 12월 14일　·　4층 145 × 111 mm　·　비PoE 전용　·　**제작 검토 중**
 
 [KiCad 10 프로젝트](isn_t8.kicad_pro)　[회로도](isn_t8.kicad_sch)　[기판](isn_t8.kicad_pcb)　[계산 결과](../../../sim/isn_m9/README.md)　[RJ45 초도 조립표](../../../sim/isn_m9/out/hand/RJ45_factory_review.csv)
