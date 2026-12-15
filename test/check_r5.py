@@ -307,20 +307,21 @@ class Review(unittest.TestCase):
 
     def test_purchase_bom(self):
         subprocess.run([sys.executable, "-B", ROOT / "tools/package_r5.py", "--check"], check=True)
+        subprocess.run([sys.executable, "-B", ROOT / "tools/order_r5.py", "--check"], check=True)
 
     def test_quote_contents(self):
         scope = rows(Q / "scope.csv")
-        self.assertEqual(len(scope), 12)
-        self.assertEqual({x["PCB_SHA256"] for x in scope},
+        self.assertEqual(len(scope), 7)
+        self.assertLessEqual({x["PCB_SHA256"] for x in scope},
                          {x["PCB_SHA256"] for x in rows(R / "CAD_checks.csv")})
         report = ROOT / "ai/work/R5_PCB_USAGE_REVIEW.md"
-        self.assertIn(digest(Q / "EMC_RFQ_13.zip"), report.read_text(encoding="utf-8").split("## 이전 대조 기록")[0])
+        self.assertIn(digest(Q / "EMC_RFQ_8.zip"), report.read_text(encoding="utf-8").split("## 이전 대조 기록")[0])
         audit = {x["board"]: x for x in rows(ROOT / "ai/work/R5_PCB_USAGE_CHECKS.csv")}
-        self.assertCountEqual(audit, [x["code"] for x in scope])
+        self.assertTrue({x["code"] for x in scope} <= set(audit))
         boards = placements = flashes = 0
-        with ZipFile(Q / "EMC_RFQ_13.zip") as outer:
+        with ZipFile(Q / "EMC_RFQ_8.zip") as outer:
             self.assertIsNone(outer.testzip())
-            base = "EMC_RFQ_13/"
+            base = "EMC_RFQ_8/"
             allowed = {base + "00_RFQ.md", base + "index.csv"}
             self.assertEqual(outer.read(base + "00_RFQ.md"), (Q / "RFQ.md").read_bytes())
             index = list(csv.DictReader(io.StringIO(outer.read(base + "index.csv").decode("utf-8-sig"))))
@@ -368,7 +369,7 @@ class Review(unittest.TestCase):
                 placements += n * qty
                 flashes += paste.count("D03*") * qty
             self.assertCountEqual(outer.namelist(), sorted(allowed))
-        self.assertEqual((boards, placements, flashes), (13, 269, 723))
+        self.assertEqual((boards, placements, flashes), (8, 175, 403))
 
     def test_control_host(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,0 +1,59 @@
+{
+  "source": {
+    "isn/ISN_2P/ISN_2P.kicad_pcb": "8e0996ac0ced5fdb080d6dc4069a5a982f3cf9dd0a43ae817d2cc08db56f670b",
+    "isn/ISN_2P/ISN_2P.kicad_pro": "22afcbe1ee35684914f3df802103409a47398f7436dd780e7264cdebcc20991d",
+    "quote/02_ISN2/SMT_BOM.csv": "3cabb213f754deb55cb1354f99519a09db34ec8c31ff40590c456a6083d87c5d",
+    "quote/02_ISN2/SMT_POS.csv": "332aea7471f9a065597af53fb4f072c32189558b29e79db282187f88db2dc5b1",
+    "quote/02_ISN2/assembly.csv": "d4a75e188a613852fa2932711b68a63a65acda066686aaf9b23643cabb81c439",
+    "isn/ISN_4P/ISN_4P.kicad_pcb": "32594decdc190d491ac4f04f9725d6f3847197450ff9378195600596661f29f1",
+    "isn/ISN_4P/ISN_4P.kicad_pro": "0fafb0588e1a0d016e49a053dcf605817a7564f57cf81ef67168a53629a037b7",
+    "quote/02_ISN4/SMT_BOM.csv": "35a53535f9adbbeb8a65838ef75497a0bc9edea16c34b2229012dc2723c17e6f",
+    "quote/02_ISN4/SMT_POS.csv": "3bd7069e89c85b72769441988cb4bb2b2b3cc536554bd7b5008e6b144f8a7aa4",
+    "quote/02_ISN4/assembly.csv": "34e26f87a05d14a3d08b6ad1b7bfea79654861b5f70eb4aa8d46a0103d16fa3e"
+  },
+  "files": {
+    "02_ISN_PCB.zip": "4bd38e3ddbfd4d79e7d72245c6a11f949f567b61b3e1316c018ab34ba781ca3c",
+    "02_ISN_SMT_F_Paste.gbr": "7cd935f28ea72f820f330043b87c4afecd1af0c91aecab67476a1ff1163f1294",
+    "SMT_BOM.csv": "4220c0cc84e7dadaa1ef48d73d34883292dba136235282ab7bade8c8f3a750af",
+    "SMT_POS.csv": "19125a2629f7026fbe6aba2daa74bd4d2c19b4df53870b956bcb9ffd30498234",
+    "02_ISN_top.png": "dc0416580da34ed6dfc951851844e31b142db14e4c724ad57ee2158c64749efe"
+  },
+  "panel_mm": [
+    236,
+    213
+  ],
+  "left_2P_mm": [
+    108,
+    213
+  ],
+  "right_4P_mm": [
+    126,
+    213
+  ],
+  "slot_mm": 2,
+  "tabs_y_down_mm": [
+    20,
+    60,
+    106.5,
+    153,
+    193
+  ],
+  "left_rotation_deg": 180,
+  "right_rotation_deg": 0,
+  "DRC_violations": 0,
+  "unconnected_items": 0,
+  "SMT": 82,
+  "features": {
+    "F_Cu.gbr": 936,
+    "In1_Cu.gbr": 13807,
+    "In2_Cu.gbr": 13807,
+    "B_Cu.gbr": 464,
+    "F_Mask.gbr": 428,
+    "B_Mask.gbr": 246,
+    "F_Silkscreen.gbr": 8766,
+    "B_Silkscreen.gbr": 246,
+    "PTH.drl": 394,
+    "NPTH.drl": 48,
+    "paste": 176
+  }
+}

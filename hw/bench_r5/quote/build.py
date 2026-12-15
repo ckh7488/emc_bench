@@ -1,4 +1,4 @@
-"""Regenerate the 13-board RFQ after check_projects.py (KiCad 10, sexpdata)."""
+"""Regenerate the 8-board RFQ after check_projects.py (KiCad 10, sexpdata)."""
 import hashlib
 from pathlib import Path
 import re
@@ -28,10 +28,11 @@ def plot(src, dest, layers):
 
 def build(d):
     summary, parts_db = bom.collect(), bom.catalog()
-    outer = d / "EMC_RFQ_13"
+    outer = d / "EMC_RFQ_8"
     outer.mkdir()
     scope, reports = rows(Q / "scope.csv"), rows(H / "CAD_checks.csv")
-    assert len(scope) == len(reports) == 12
+    reports = [next(r for r in reports if r["PCB_SHA256"] == s["PCB_SHA256"]) for s in scope]
+    assert len(scope) == len(reports) == 7
     shutil.copy2(Q / "RFQ.md", outer / "00_RFQ.md")
     for rec, report in zip(scope, reports):
         code = rec["code"]
@@ -101,7 +102,7 @@ def build(d):
         rec.update(SMT_per_board=len(smt), nMPN_per_board=len(groups), paste_pads=count, flashes=count)
         print(code, len(smt), len(groups), count, flush=True)
     write(outer / "index.csv", [dict(list(r.items())[:9]) for r in scope])
-    pack = d / "EMC_RFQ_13.zip"
+    pack = d / "EMC_RFQ_8.zip"
     with ZipFile(pack, "w", ZIP_DEFLATED) as archive:
         for p in sorted(outer.rglob("*")):
             if p.is_file():

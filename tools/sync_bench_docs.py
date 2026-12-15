@@ -20,12 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "doc/EMC_Spec.html"
 MAP = ROOT / "doc/EMC_Map.html"
 RESULTS = ROOT / "sim/isn_80/out"
-GROUPS = {"lisn":"LISN", "isn":"ISN", "probe":"프로브", "coil":"코일 검사"}
+GROUPS = {"lisn":"LISN", "isn":"ISN", "coil":"코일 검사"}
 REFERENCE_FREQ = (.15, 1.5, 30, 37.15, 62.5, 80)
 BOARD_PAGES = {
     "lisn":["01_LISN", "05_Limiter", "09_CoilJig"],
     "isn":["02_ISN", "07_LPad", "08_OSL", "05_Limiter"],
-    "probe":["12_H20", "13_H10", "14_H05", "15_EProbe", "16_Preamp", "05_Limiter"],
     "coil":["09_CoilJig","01_LISN"]
 }
 
@@ -99,7 +98,7 @@ def references(doc):
                clean(required).removeprefix("R5 판정 "), clean(reference).removeprefix("참고 "))
 
 def map_scope(doc):
-    # The walk-through also needs to work offline on its own.
+    # Keep the map's copy in sync for the offline assembly package.
     rows = [f"<li><b>{escape(title)}</b> {escape(value)}</li>" for title, value in rules(doc)]
     refs = [f'<p><b>{escape(key)} · <a href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(name)}</a></b>'
             f'<br><b>R5 판정</b> {escape(required)}<br><b>참고</b> {escape(reference)}</p>'
@@ -193,28 +192,24 @@ def current_samples():
 def check_receiver(doc, page):
     snap=json.JSONDecoder().raw_decode(page.split("const SNAP=",1)[1])[0]
     live=page.split("const field=(()=>{",1)[1]
-    current = {"01","02-2P","02-4P","05A","05B","07","08","09","12","13","14","15","16"}
+    current = {"01","02-2P","02-4P","05A","05B","07","08","09"}
     check(set(snap["B"]) == current, "R5 board list")
-    check({p.stem for p in (ROOT / "spec/boards").glob("*.md")} ==
+    check({p.stem for p in (ROOT / "spec/boards").glob("*.md")} >=
           {name for names in BOARD_PAGES.values() for name in names}, "board pages")
     check(set(json.JSONDecoder().raw_decode(live.split("cases=",1)[1])[0]) == set(GROUPS), "walkthroughs")
-    check('12종 13장' in page and '12종 13장' in clean(doc),'scope')
+    check('7종 8장' in page and '7종 8장' in clean(doc),'scope')
     check('05A에는' in page and '05B는' in page,'RX selection')
-    probe = clean(doc.get_element_by_id('probe'))
-    check('증폭·우회·무전원 모두 05A' in probe and '출력 제한은 선택 사항' in probe, '05A protects both paths')
-    check('전원·바이어스 이상 시 증폭을 끄는 기능' in probe, 'amplifier shutdown')
     # Board comparisons and installed-path safety have different reference planes.
     models = list(references(doc))
     for key, _, _, required, _ in models[:2]:
         check('수신기 보호용 고정 감쇠를 뺀 구성' in required and 'J5 전달 손실' in required, key)
     check('J10(50 Ω)' in models[2][3] and '8.5~10.5 dB' in models[2][3], 'ISN division')
-    check('J2에서 J3까지' in models[4][3] and '05A' in models[4][3] and '20.2 dB' in models[4][4], 'amplifier gain and sensitivity')
     common = clean(doc.get_element_by_id('common'))
-    check(len(rules(doc))==12 and len(list(references(doc)))==5, 'R5 rules and comparison products')
-    for token in ['별도 전원선 없이','큰 과입력에서는 VNA가 손상되지','제한하거나 끊는 방식 모두 허용','필요한 고정 감쇠는 경로별로 허용','05가 VNA의 최종 RF 보호','01 J5, 02 J10, 16 J2→J3','손실을 계산으로 빼서 합격 처리하지','독립 정격 50 Ω 시험 부하','최소 기준 신호','J2의 직류','단선','절대 전압','반복 편차','0603은 제거만','0805 이상은 탈부착','정전기']:
+    check(len(rules(doc))==12 and len(list(references(doc)))==3, 'R5 rules and comparison products')
+    for token in ['별도 전원선 없이','큰 과입력에서는 VNA가 손상되지','제한하거나 끊는 방식 모두 허용','필요한 고정 감쇠는 경로별로 허용','05가 VNA의 최종 RF 보호','01 J5, 02 J10','손실을 계산으로 빼서 합격 처리하지','독립 정격 50 Ω 시험 부하','최소 기준 신호','J2의 직류','단선','절대 전압','반복 편차','0603은 제거만','0805 이상은 탈부착','정전기']:
         check(token in common,('common',token))
     for token in ('고정 감쇠 패드 없이', '증폭부 자체의 과출력을 먼저 제한'):
-        check(token not in common + probe, ('obsolete placement rule', token))
+        check(token not in common, ('obsolete placement rule', token))
     for key in GROUPS:
         part=clean(doc.get_element_by_id(key))
         if key=='coil':
@@ -225,7 +220,7 @@ def check_receiver(doc, page):
             check(token not in part,(key,token))
     for token in ['감쇠기 1단','저항망 직류','RX M3','M3 전용','LED 점검','38.28 dB','06 → 05','저장한 경로를 복원','J8 두 핀','SW1~4','판넬 2 D판']:
         check(token not in live,token)
-    for token in ['RX M4','M2.4','02 ISN R1.2','실드형 RJ45','M4.2 단독','프리앰프 R5.4','고정 감쇠기 없이','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
+    for token in ['RX M4','M2.4','02 ISN R1.2','실드형 RJ45','M4.2 단독','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
         check(token in live,token)
     check("if(v==='reamp'){m.amp=false;" in live,'restart')
     check('m.profile=!m.profile;m.amp=false' in live,'invalid conditions')
@@ -233,7 +228,6 @@ def check_receiver(doc, page):
         img=snap['imgs'][key].split(',',1)[1]
         ET.fromstring(base64.b64decode(img,validate=True))
     check(snap['A']['limiter']=={'w':38,'h':38,'ports':{'J1':[19,0],'J2':[19,38]}},'M4 outline/ports')
-    check(snap['B']['16']['code']=='Preamp_GALI74 · R5.4','current preamp assembly')
     check(snap['A']['amp']['w']==snap['A']['amp']['h']==110,'R5 outline')
     check(len([k for k in snap['B'] if k.startswith('05')])==2,'two copies')
     for k in ['05A','05B']:
@@ -307,31 +301,21 @@ def check_catalog(doc, page, config):
     counts = [f"{len(quote)}종", f"{qty}장", f"{smt}곳"]
     check(overview.xpath('//div[@class="metric"]/strong/text()') == counts, "overview vs quote")
     with (bench / "quote/BOM.csv").open(encoding="utf-8-sig", newline="") as stream:
-        parts = list(csv.DictReader(stream))
-    for n in (len(parts), *(sum(int(r[k]) > 0 for r in parts) for k in ("직접 구매", "위탁 실장"))):
+        rows = list(csv.DictReader(stream))
+    parts = [r for r in rows if r["단위"] != "m"]
+    wire, = [r for r in rows if r["단위"] == "m"]
+    check(wire["사양"] + " " + wire["업체 조달 합계"] + " m" in clean(landing), "catalog vs wire order")
+    for n in (len(parts), *(sum(int(r[k]) > 0 for r in parts) for k in ("별도 납품", "위탁 실장"))):
         check(f"{n}품번" in clean(landing), ("catalog vs BOM", n))
-    with (bench / "quote/model_results.csv").open(encoding="utf-8-sig", newline="") as stream:
-        gains = {r["Parameter"]:float(r["Value"]) for r in csv.DictReader(stream)
-                 if r["Board"] == "16_AMP" and r["Case"] == "100MHz" and r["Unit"] == "dB"}
-    for key, node in [("AMP_with_05", "ampGain"), ("BYP_with_05", "bypassGain")]:
-        cell = overview.get_element_by_id(node)
-        check(float(cell.get("data-db")) == gains[key], ("overview slider", key))
-        check(f"{abs(gains[key]):.2f} dB" in clean(cell), ("overview gain", key))
-    for key in ("AMP_KEMET", "AMP_with_05"):
-        gain = f"{gains[key]:.2f} dB"
-        for text in [clean(overview), page.split("const desk=(()=>{", 1)[1],
-                     (bench / "preamp/README.md").read_text(encoding="utf8"),
-                     (ROOT / "test/R5_PROCEDURE_REVIEW.md").read_text(encoding="utf8")]:
-            check(gain in text, ("purchase model at 100 MHz", key, gain))
     check(version in clean(overview.find(".//header")), "overview version")
     check_board_drawings(bench, [
-        ("spec", doc.xpath("//img/@src"), 2),
+        ("spec", doc.xpath("//img/@src"), 0),
         ("map", re.findall(r'data:image/svg\+xml;base64,[A-Za-z0-9+/=]+', page), 9),
-        ("overview", overview.xpath("//img/@src"), 6),
+        ("overview", overview.xpath("//img/@src"), 1),
     ])
     for text, name in [(clean(landing), "index"), (clean(overview), "overview"),
                        (page.split("const field=(()=>{", 1)[1], "map")]:
-        for board in ("M2.4", "R1.2", "M4.2", "R5.4"):
+        for board in ("M2.4", "R1.2", "M4.2"):
             check(board in text, (name, board))
     for file in [ROOT / "README.md", bench / "README.md", bench / "quote/README.md",
                  ROOT / "ai/STATE.md", ROOT / "ai/TASKS.md", ROOT / "test/documents.md"]:
@@ -340,7 +324,7 @@ def check_catalog(doc, page, config):
 
     # A misspelled fragment in the standalone Map silently falls back to page 1.
     sheets = re.findall(r"^\s*doc\('([a-z]+)',", page.split("const desk=(()=>{", 1)[1], re.M)
-    check(len(set(sheets)) == len(sheets) == 15, "R5 operating sheets")
+    check(len(set(sheets)) == len(sheets) == 13, "R5 operating sheets")
 
     def check_local(file, link):
         if link.startswith(("http", "#", "data:")):
@@ -404,10 +388,14 @@ def main():
         with ZipFile(args.zip,'w',compression=ZIP_DEFLATED,compresslevel=9) as out:
             for p in (SPEC,MAP,ROOT/'design/ISN_Target.json',ROOT/'design/ISN_Handoff.md'):
                 out.write(p,p.name)
+            for asset in ('r5-assembly.js','r5-map.js','r5-steps.js','r5-verify.js','r5-map.css'):
+                out.write(ROOT/'doc/assets'/asset,'assets/'+asset)
+            for image in sorted((ROOT/'doc/assets').glob('r5-*.webp')):
+                out.write(image,'assets/'+image.name)
             for f in ('curves.csv','isolation.csv','extra.csv','summary_tests.csv','proposals.csv'):
                 out.write(RESULTS/f,'data/'+f)
             out.write(RESULTS.parent/'ISN_80_Study.html','ISN_80_Study.html')
             out.writestr('README.txt','두 HTML을 같은 폴더에 풀고 EMC_Spec.html부터 연다. ISN_Handoff.md는 독립 검토 요청문이다.\nISN_80_Study.html은 기존 계산의 근거다. 현행 조건은 EMC_Spec.html과 ISN_Target.json을 따른다.\ncurves.csv에서 prototype M1 및 M9가 기판별 계산이다. isolation.csv는 상대편 차단량이다.\nproposals.csv의 tap과 sense는 가정한 A와 B다. extra.csv의 feed_0p15는 직접 결합 0.15 pF 가정이다.\nsummary_tests.csv의 건수는 선정한 매개변수 사례 수다. 실측이나 생산 수율을 뜻하지 않는다.\n전체 회로 및 계산 자료는 https://github.com/ckh7488/emc_bench 의 hw, sim/isn_m9, sim/isn_80에 있다.\n')
-    print(config['document'], "verified: catalog, R5 quote totals, 17 SVG drawings, local links, 15 operating sheets, 12 rules, 5 reference products, 4 walkthroughs and 4 ISN R1.2 cases.")
+    print(config['document'], "verified: catalog, R5 quote totals, current SVG drawings, local links, 13 operating sheets, 12 rules, 3 reference products, 3 walkthroughs and 4 ISN R1.2 cases.")
 if __name__=='__main__':
     main()

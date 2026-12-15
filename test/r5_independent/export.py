@@ -10,7 +10,7 @@ import pcbnew as k
 
 d = Path(os.environ["R5_RUN"])
 h = Path("hw/bench_r5").resolve()
-z = zipfile.ZipFile(h / "quote/EMC_RFQ_13.zip")
+z = zipfile.ZipFile(h / "quote/archive/EMC_RFQ_13.zip")
 a = {}
 raw = {}
 for entry in z.namelist():

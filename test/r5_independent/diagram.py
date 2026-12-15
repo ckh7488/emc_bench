@@ -1,6 +1,6 @@
 from metal import Path, box, d, gb, item, json, sh
 from zipfile import ZipFile
-z = ZipFile(Path(__file__).resolve().parents[2] / "hw/bench_r5/quote/EMC_RFQ_13.zip")
+z = ZipFile(Path(__file__).resolve().parents[2] / "hw/bench_r5/quote/archive/EMC_RFQ_13.zip")
 from html import escape
 raw=json.loads((d/'raw.json').read_text(encoding='utf8'))
 out=d/'board_detail.svg'

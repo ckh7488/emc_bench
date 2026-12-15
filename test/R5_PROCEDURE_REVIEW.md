@@ -1,8 +1,10 @@
 # R5 시제품 검토와 첫 시험 순서
 
-**2026-12-15 · 12종 13장**　[화면 절차서](../doc/EMC_Map.html#guide/start) · [인쇄본 15쪽](../output/pdf/EMC_R5_Procedure.pdf) · [업체 요청문](../hw/bench_r5/quote/RFQ.md) · [가견적 ZIP](../hw/bench_r5/quote/EMC_RFQ_13.zip)
+> 2026-12-15: 이 문서는 12종 13장 전체 설계의 검사 이력이다. 현재 제작·구매 범위는 [7종 8장](../hw/bench_r5/quote/README.md)이며 원래 검증 수치와 설계 기록은 보존한다.
 
-최종 제작 데이터에서 예상 밖의 단선·단락과 회로도 불일치를 찾지 못했다. 01 간격, 02 스위치 홀, 05 출력 감쇠, 16 조립 및 제어를 수정했다. 시제품 견적에는 이 ZIP을 사용한다. [상용기 공개 회로와 대조](../hw/bench_r5/lisn/comparison/README.md)한 결과, 01 M2.4를 유지한다. 극단적인 부하 급감 가정은 발주 결함이나 실제 센서의 위험 순위에 넣지 않는다.
+**2026-12-15 · 12종 13장**　[현행 화면 절차서](../doc/EMC_Map.html#guide/start) · [현행 인쇄본과 부록](../output/pdf/EMC_R5_Procedure.pdf) · [검사 당시의 13장 ZIP](../hw/bench_r5/quote/archive/EMC_RFQ_13.zip)
+
+당시 제작 데이터에서 예상 밖의 단선·단락과 회로도 불일치를 찾지 못했다. 01 간격, 02 스위치 홀, 05 출력 감쇠, 16 조립 및 제어를 수정했다. [상용기 공개 회로와 대조](../hw/bench_r5/lisn/comparison/README.md)한 결과, 01 M2.4를 유지한다. 극단적인 부하 급감 가정은 발주 결함이나 실제 센서의 위험 순위에 넣지 않는다.
 
 작업 범위는 PCB·Gerber·드릴 대조, 선택 조작 재생, 모의 회로 계산, 펌웨어 빌드와 오프라인 화면 검증이다. 주문·가공·조립·통전·실물 계측은 하지 않았다. [독립 검증과 재현](r5_independent/README.md) · [위탁 269곳 대조](../ai/work/R5_PCB_USAGE_REVIEW.md) · [수작업 94곳 체크시트](r5_independent/assembly_check.csv)
 

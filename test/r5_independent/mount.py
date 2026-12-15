@@ -7,7 +7,7 @@ from pathlib import Path
 
 from metal import Point, copper, d, gb, item, sh
 
-z = zipfile.ZipFile("hw/bench_r5/quote/EMC_RFQ_13.zip")
+z = zipfile.ZipFile("hw/bench_r5/quote/archive/EMC_RFQ_13.zip")
 
 
 q = Path("hw/bench_r5/quote")

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LISN·ISN 알려진 신호 검증 | R5 절차 부록 A</title>
+<style>
+:root{font-family:"Malgun Gothic","Noto Sans CJK KR",sans-serif;color:#183230;background:#e8eeec;line-height:1.62}*{box-sizing:border-box}body{margin:0}nav{max-width:920px;margin:20px auto;padding:0 20px;display:flex;gap:20px;flex-wrap:wrap}a{color:#176b62;text-underline-offset:3px}button{font:inherit;padding:5px 16px}.sheet{background:#fff;max-width:920px;margin:20px auto;padding:36px 44px;box-shadow:0 3px 18px #153a3312}.meta{color:#53736e;display:flex;justify-content:space-between;gap:20px;font-size:12px;letter-spacing:.03em}h1{font-size:28px;line-height:1.35;margin:18px 0}h2{font-size:18px;margin:21px 0 8px}p{margin:8px 0 12px}.lead{font-size:17px;font-weight:650}.note,.stop{padding:12px 16px;background:#eaf4ef;border-left:4px solid #278372;margin:16px 0}.stop{background:#fff4df;border-color:#bb761e}table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th,td{border-bottom:1px solid #cbd9d4;text-align:left;padding:9px 10px;vertical-align:top}thead th{background:#eaf1ee}th{font-weight:650}small,.muted{color:#55716b;font-size:12px}.wire{white-space:pre-wrap;overflow-wrap:anywhere;background:#163d38;color:#f5fcf8;padding:18px;font:13px/1.8 Consolas,"Malgun Gothic",monospace;border-radius:4px}ol{padding-left:24px}li{margin:7px 0}.equation{padding:10px 14px;background:#f0f4f3;font-family:Consolas,"Malgun Gothic",monospace;font-size:13px;overflow-wrap:anywhere}.check{border:1px solid #cbd9d4;padding:10px 14px;margin:12px 0}footer{margin-top:20px;color:#53736e;font-size:11px;border-top:1px solid #cbd9d4;padding-top:8px}.refs{font-size:12px}.nowrap{white-space:nowrap}@media(max-width:650px){.sheet{margin:12px 0;padding:24px 16px}h1{font-size:24px}th,td{padding:7px 5px;font-size:12px}.meta{font-size:11px}.wire{font-size:11px}}@page{size:A4;margin:12mm}@media print{html,body{background:#fff;font-size:10pt;line-height:1.5}nav{display:none}.sheet{width:186mm;max-width:none;margin:0;padding:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}h1{font-size:21pt;margin:12px 0}h2{font-size:13pt;margin-top:14px}.lead{font-size:12pt}table{font-size:9pt}th,td{padding:6px 8px}.wire,.equation{font-size:9pt}.meta,small,.muted,.refs{font-size:8pt}.note,.stop{padding:9px 12px;margin:12px 0}a{color:inherit;text-decoration:none}tr,.note,.stop,.wire,.check{break-inside:avoid}footer{font-size:8pt}}
+</style>
+<nav><a href="EMC_Map.html#guide/receive">← R5 수신·보정 절차</a><a href="../output/pdf/EMC_Known_Signal_Check.pdf">부록 PDF</a><a href="data/known-signal-expected.csv">예상값 41행 CSV</a><button onclick="window.print()">인쇄</button></nav>
+
+<section class="sheet" id="parts">
+<div class="meta"><b>EMC BENCH / R5 · 알려진 신호 검증</b><span>2026-12-15 · 부록 A1 / A6</span></div>
+<h1>추가 PCB 없이 측정 경로를 확인한다</h1>
+<p class="lead">신호원을 가짜 DUT로 연결한다. 주파수와 크기를 정한 작은 신호가 LISN·ISN, 보호판과 케이블을 거쳐 예상한 값으로 측정되는지 비교한다.</p>
+<div class="note"><b>새 PCB 발주 0장.</b> 기존 01·02·05와 LibreVNA를 사용한다. 아래 지그는 동축·잘라낸 랜선·저항의 짧은 배선으로 만든다. 07·08·09의 추가 제작은 이 신호 시험의 전제 조건이 아니다. 교정 표준과 기준 장비는 필요하며 보유·대여 여부는 미확인이다.</div>
+<table><thead><tr><th>준비품</th><th>수량·규격</th><th>용도</th></tr></thead><tbody>
+<tr><th>LibreVNA와 기존 보호판</th><td>각 1대 / 05A·05B 중 해당 경로</td><td>1번 송신, 2번 수신. LISN과 ISN은 순차 시험</td></tr>
+<tr><th>50 Ω SMA 동축</th><td>측정용 3개, 길이·번호 기록</td><td>P1→지그, 보드→05, 05→P2. 중간은 직결 어댑터로 대체 가능</td></tr>
+<tr><th>SMA 오픈·쇼트·50 Ω 부하·관통 표준</th><td>독립된 교정 키트 1세트</td><td>기준면 교정. 시험 지그 자체를 유일한 표준으로 사용하지 않음</td></tr>
+<tr><th>SMA 연결 피그테일</th><td>2개, 50 Ω 동축 + 노출 끝</td><td>LISN용 한 개, ISN용 한 개. 접지·신호 노출 길이 목표 각 10 mm 이하</td></tr>
+<tr><th>시험용 UTP 패치 케이블</th><td>1개를 잘라 RJ45 플러그 달린 조각 2개</td><td>센서 쪽 공통모드 입력과 상대편 종단. 남는 선은 각각 절연</td></tr>
+<tr><th>100 Ω ±0.1% 저항</th><td>5개, 기존 구매 품번 예: RG3216P-1000-B-T1, 1206</td><td>직렬 1개 + 상대편 종단 4개 병렬 = 25 Ω. 기판 실장분을 빼서 쓰지 않음</td></tr>
+<tr><th>고정·절연·접지 자재</th><td>열수축관, 단자/페룰, 접지선, 금속 기준판, 임시 단락 링크 1개와 표찰</td><td>움직이지 않게 고정. 1206은 동축·단자에 직접 납땜. 링크는 LISN 무전원 시험 때만 사용</td></tr>
+<tr><th>멀티미터·50 Ω 수신 종단</th><td>각 1개</td><td>방전·저항·핀맵 확인. P2 사용 시 내장 50 Ω 외에 병렬 종단을 추가하지 않음</td></tr>
+<tr><th>선택 자재</th><td>검증된 10 dB SMA 패드 1개 / 실드 노출형 RJ45 플러그 1개</td><td>패드는 정합 시 전압 0.316배·전력 0.1배. 플러그는 SHIELD에 직접 접근이 어려울 때 사용</td></tr>
+<tr><th>절대값 단계의 기준 장비</th><td>교정된 외부 CW 발생기 또는 입력 레벨을 확인할 기준 계측기</td><td>새로 구매하기 전에 보유·대여 확인. 파형 발생기의 1 MHz 정확도·출력 임피던스도 확인</td></tr>
+</tbody></table>
+<p class="muted">위 저항은 현행 BOM의 품번을 재사용하는 추가 시험 자재다. 가격·재고·보유 여부와 구매 승인은 별개이며, 제작 BOM·명세를 변경하지 않는다. 노출 길이 목표는 조립 지침이고 30/108 MHz 정확도 보증이 아니다.</p>
+<footer>검증 범위: 작은 신호의 전달·보정·선형성. 통전 보호, 전류 정격, 통신 유지, LCL과 CM/DM 분리도는 각각 기존 시험을 유지한다.</footer>
+</section>
+
+<section class="sheet" id="fixture">
+<div class="meta"><b>EMC BENCH / R5 · 지그와 기준면</b><span>부록 A2 / A6</span></div>
+<h1>연결 지그도 측정의 일부다</h1>
+<div class="stop"><b>무전원·분리 시험 전용.</b> DUT, DC 전원 공급기, 통신 PC, PoE와 표시 전원을 모두 분리하고 잔류 전압을 확인한다. 실제 VNA 연결은 기존 보호·접지 조건을 확인한 뒤에만 한다. 미확인 시 독립 정격 시험 부하와 검증된 계측 경로를 쓴다. RF를 끈 상태에서 배선을 바꾼다. 이 작은 신호 시험으로 과입력 보호를 승인하지 않는다.</div>
+<h2>1. 짧게 만들고 도통으로 핀을 확인한다</h2>
+<ol>
+<li>SMA 피그테일의 중심과 외피를 구분한다. 신호선과 귀환을 나란히 짧게 고정한다. 긴 악어클립·브레드보드는 사용하지 않는다.</li>
+<li>ISN의 RJ45 플러그는 실제 핀 1~8을 멀티미터로 확인하고 라벨을 붙인다. 색만 믿지 않는다. 2P와 4P의 묶음은 A4에 따른다.</li>
+<li>직렬 저항 한 개의 실측값 R<sub>s</sub>와 4개 병렬 저항의 실측값 R<sub>AE</sub>를 기록한다. 공칭값은 100 Ω와 25 Ω이다. 납땜 뒤 다시 잰다.</li>
+<li>기준판, 동축 외피, 01 J5 또는 02 J10 외피를 공통 기준으로 둔다. 보호접지를 끊지 않는다. DUT 쪽 음극이나 RJ45 신호 핀을 접지선으로 대체하지 않는다.</li>
+</ol>
+<h2>2. 기준면을 정하고 지그를 확인한다</h2>
+<p>첫 비교는 <b>1 MHz</b>에서 시작한다. 50 Ω 교정 키트로 두 측정 케이블 끝까지 2포트 교정한다. 그 뒤에 남는 피그테일·RJ45 어댑터·중간 케이블은 측정 경로에 포함한다. <b>케이블 끝의 교정만으로 노출 배선의 오차까지 제거되지는 않는다.</b></p>
+<p>지그 끝에 독립적으로 확인한 50 Ω 부하를 달아 반사·관통을 확인하고, 개방·단락 및 다른 저항 시료로 대조한다. ISN 입력 지그의 100 Ω 직렬 저항은 남겨 둔다. 이때 끝에 50 Ω을 달면 지그 입구의 이상값은 150 Ω, 반사계수 Γ=+0.5다. 실제 기생성분과 교정 잔여 오차는 기록한다.</p>
+<div class="note"><b>실제 DUT 단자까지 교정·지그 보정을 확인한 대역만 정량 판정한다.</b> 불가능한 대역은 주파수·상대 변화 확인으로 기록한다. 특히 5 µH의 30 MHz 초과~108 MHz는 이 짧은 배선만으로 정확도를 보장하지 않는다. 기존 지그나 기성 동축 어댑터로 확인하며 PCB 추가를 자동 요구하지 않는다.</div>
+<h2>3. 다른 부하를 같은 신호로 착각하지 않는다</h2>
+<p>신호원의 −40 dBm 표시는 <b>50 Ω 정합 부하에서의 가용 전력</b>이다. 그때의 전압은 2.236 mV RMS지만, 실제 LISN 입력과 100 Ω 직렬 저항이 있는 ISN 단자의 전압은 다르다. A5의 두 종류 표를 구분한다.</p>
+<div class="check">기록: 지그 ID ____　RF 핀 확인 ____　R<sub>s</sub> ____ Ω　R<sub>AE</sub> ____ Ω<br>교정 파일 ____　기준면 사진 ____　확인한 대역 ____　재장착 편차 ____</div>
+<footer>본 시험의 출력은 최대 −20 dBm 가용 전력으로 제한해 시작한다. 이는 시험 설정이며 VNA의 최대 정격이나 보호 합격선이 아니다.</footer>
+</section>
+
+<section class="sheet" id="lisn">
+<div class="meta"><b>EMC BENCH / R5 · LISN 배선</b><span>부록 A3 / A6</span></div>
+<h1>전원선 단자에서 넣고 J5로 받는다</h1>
+<p class="lead">01 M2.4의 +선과 −선을 각각 확인한다. 5 µH / 50 µH와 두 선의 조합은 총 네 가지다. CM·DM 모드는 이번 기본 전달 시험에서 제외한다.</p>
+<div class="wire">LibreVNA P1 중심 ── 짧은 피그테일 ── J4의 선택한 선
+LibreVNA P1 외피 ── 기준판 / J5 외피 / 전원 입력 J2.2
+
+01 J5 ── 05A J1 → 05A J2 ── LibreVNA P2 (내장 50 Ω)
+
+전원 공급기와 DUT: 완전히 분리
+J2.1 ↔ J2.2: 무전원 시험용 임시 단락 링크
+J4의 선택하지 않은 선: 외부 연결 없음</div>
+<div class="stop"><b>J2의 임시 단락 링크가 있는 동안 전원을 연결하지 않는다.</b> 링크에 “무전원 RF 시험용, 통전 전 제거” 표찰을 붙인다. −선 측정 시에도 P1 외피는 J4.2가 아니라 기준판/J5 외피에 연결한다. J4.2를 접지하면 측정할 −선을 우회한다.</div>
+<table><thead><tr><th>선택</th><th>P1 중심 연결</th><th>RF 선택기</th><th>그 외</th></tr></thead><tbody>
+<tr><th>+선</th><td>J4.1, 위쪽 +</td><td>JP5 2–3, 4–5 / JP14 / JP16 2–3</td><td>회색 JP3 보관. J4.2 외부 개방</td></tr>
+<tr><th>−선</th><td>J4.2, 아래쪽 −</td><td>JP5 1–2, 3–4 / JP14 / JP16 1–2</td><td>회색 JP3 보관. J4.1 외부 개방</td></tr>
+<tr><th>5 µH</th><td colspan="3">JP1·JP2 모두 위 접점에 삽입. 표시 연결 JP10·JP12. 주링크는 실물로 확인</td></tr>
+<tr><th>50 µH</th><td colspan="3">JP1·JP2 모두 절연 보관 구멍으로 이동. 표시 연결 JP11·JP13</td></tr>
+</tbody></table>
+<ol>
+<li>무전원·방전을 확인하고 임시 링크를 설치한다. 미사용 바나나 J1·J3와 나사 단자를 가린다. 실제 주접점과 반대쪽 내부 RF 종단을 확인한다.</li>
+<li>05A를 포함한 경로를 완성하고 A6의 VNA 전달 시험을 한다. 1 MHz, −40 dBm 설정부터 시작한다. 모델 비교는 A5의 해당 모드 행을 쓴다.</li>
+<li>05를 제외한 J5 단독 성능은 <b>검증된 무전원 소신호 계측 구성</b>에서 별도로 잰다. 실제 운전 경로에서 05를 빼 감도를 높이는 방법으로 사용하지 않는다.</li>
+<li>RF를 끄고 네 가지 조합을 차례로 반복한다. 종료 후 J2 임시 링크를 제거하고, 다음 통전 전에 단락 제거를 멀티미터로 확인한다.</li>
+</ol>
+<p class="muted">기존 무바이어스 모델의 전원 쪽 RF 경계조건을 맞추려고 J2를 단락한다. 모델은 C10=C11=2.2 µF, C6=10 µF, C14=C15=5.6 pF다. 이전 전원 경로와 Q1 근사를 유지하므로 실제 Q1 무전원 동작까지 검증한 모델은 아니다. 표는 명목 전달의 참고값이며 통전 때의 바이어스·보호 동작을 보증하지 않는다.</p>
+<footer><a href="EMC_Map.html#guide/switch">기존 01 점퍼표</a> · <a href="../spec/boards/01_LISN.md">01 판정 기준</a></footer>
+</section>
+
+<section class="sheet" id="isn">
+<div class="meta"><b>EMC BENCH / R5 · ISN 배선</b><span>부록 A4 / A6</span></div>
+<h1>데이터선에 같은 위상의 신호를 넣는다</h1>
+<p class="lead">평범한 이더넷 데이터 전송 대신 모든 사용 선에 같은 위상의 작은 신호를 넣는다. 이 공통모드가 ISN의 잡음 측정 대상이다.</p>
+<div class="wire">P1 중심 ── 100 Ω 한 개 ── EUT 시험용 랜선의 사용 핀 묶음 ── 02 J1
+P1 외피 ── 기준판 / 02 J10 외피
+
+02 J5 ── AE 시험용 랜선의 같은 사용 핀 묶음
+                         └── 100 Ω 네 개 병렬 (25 Ω) ── 기준판
+
+02 J10 ── 05B J1 → 05B J2 ── P2 (내장 50 Ω)</div>
+<table><thead><tr><th>기판</th><th>J1 쪽에서 서로 묶는 핀</th><th>J5 쪽에서 서로 묶는 핀</th><th>연결하지 않는 핀</th></tr></thead><tbody>
+<tr><th>2P / 100 Mbps</th><td>1·2·3·6</td><td>1·2·3·6</td><td>4·5·7·8, 각각 절연</td></tr>
+<tr><th>4P / 1 Gbps</th><td>1·2·3·4·5·6·7·8</td><td>1·2·3·4·5·6·7·8</td><td>없음</td></tr>
+</tbody></table>
+<div class="stop"><b>두 케이블은 교정 전용이며 통신용으로 쓰지 않는다.</b> PC·센서·스위치·PoE 장비는 양 끝에서 완전히 분리한다. DATA 시험은 UTP를 쓰고 플러그 실드로 별도 귀환을 만들지 않는다. 묶인 핀을 RJ45 실드/접지에 직접 연결하지 않는다.</div>
+<ol>
+<li>사진과 도통으로 실제 핀을 확인한다. 입력 100 Ω과 AE 25 Ω은 한 세트를 두 기판에 차례로 재사용한다. 2P/4P 변경 때 RF를 끄고 묶음을 다시 확인한다.</li>
+<li>SW1을 DATA로 맞춘다. J4·J8과 표시 전원 J20은 비운다. 위 그림처럼 AE 종단을 연결한다. 이는 데이터쌍마다 100 Ω을 다는 통신 종단과 다른 <b>공통모드 25 Ω 종단</b>이다.</li>
+<li>1 MHz, −40 dBm 설정부터 A6을 실행한다. 02의 J10 단독 전달과 05B 이후 전체 전달을 구분한다. 07의 L-pad를 이 100 Ω 대신 쓰면 손실·기준면이 달라지므로 A5의 소스 기준 표를 그대로 쓰지 않는다.</li>
+</ol>
+<h2>SHIELD를 사용하는 경우의 별도 시험</h2>
+<p>RF를 끄고 DATA용 두 케이블을 제거한다. SW1=SHIELD, P1 중심 → 같은 100 Ω → <b>J1 금속 실드</b>, P1 외피 → J10 외피/기준판으로 연결한다. RJ45 데이터 핀과 J5는 외부 개방한다. 실드에 접근하기 어렵다면 금속 실드를 꺼낼 수 있는 짧은 실드 플러그 한 개를 추가하며, 다른 선과 외피는 각각 절연한다. 실드를 기준판에 직결하면 시험 경로가 우회된다.</p>
+<p class="muted">A5의 SHIELD 행은 기존 R54=100 Ω, C54=100 nF와 배선 근사 모델이다. DATA의 분배 손실 합격 기준을 SHIELD에 적용하지 않는다. 실드 입력 임피던스와 보정은 별도 측정한다.</p>
+<footer><a href="../hw/bench_r5/isn/ISN_2P/winding.csv">2P 핀 원본</a> · <a href="../hw/bench_r5/isn/ISN_4P/winding.csv">4P 핀 원본</a> · <a href="../spec/boards/02_ISN.md">02 판정 기준</a></footer>
+</section>
+
+<section class="sheet" id="signals">
+<div class="meta"><b>EMC BENCH / R5 · 넣을 신호와 예상값</b><span>부록 A5 / A6</span></div>
+<h1>신호 크기와 기준점을 함께 기록한다</h1>
+<table><thead><tr><th>항목</th><th>첫 설정과 확장</th></tr></thead><tbody>
+<tr><th>신호·레벨</th><td>연속 정현파(CW). 소스 설정 −40 → −30 → −20 dBm, 한 번에 한 단계. 50 Ω 가용 전력으로 0.1 → 1 → 10 µW, 전압으로 매 단계 ×3.162 (+10 dB)</td></tr>
+<tr><th>기본 주파수</th><td>먼저 1 MHz. 이후 0.15 / 1 / 1.5 / 10 / 30 MHz. 5 µH만 50 / 80 / 108 MHz 추가, 지그가 검증된 경우에 한함</td></tr>
+<tr><th>VNA / SA 시작 설정</th><td>VNA IF BW 1 kHz, 평균 4회. SA는 RBW 9 kHz에 가장 가까운 실제 설정, +Peak, Signal ID 켬, TG offset=0. 실제 적용값 저장</td></tr>
+<tr><th>확인할 변화</th><td>같은 주파수에서 실제 입력 +10 dB이면 출력도 +10 dB (전압 ×3.162). RF 끔의 배경, 다시 켬, 재연결 3회 기록. 수치는 시험 절차이며 새 성능 합격선이 아님</td></tr>
+</tbody></table>
+<h2>현행 모델의 예상 수신값, 실측 결과 아님</h2>
+<p><b>가운데 두 열:</b> DUT 기준면에 실제로 <b>1.000 mV RMS</b>를 넣었을 때 05 뒤의 50 Ω 수신값. <b>마지막 열:</b> 지그 입구에서 교정된 50 Ω 소스의 가용 전력이 <b>−40 dBm</b>일 때 1 MHz 예상값. 두 조건은 다르다.</p>
+<table><thead><tr><th>경로</th><th>1 MHz<br>DUT 1 mV RMS</th><th>10 MHz<br>DUT 1 mV RMS</th><th>1 MHz<br>소스 −40 dBm</th></tr></thead><tbody>
+<!-- expected:start -->
+<tr><th>5 µH +</th><td>142.3 µV<br><small>-63.93 dBm</small></td><td>142.4 µV<br><small>-63.92 dBm</small></td><td>-58.91 dBm</td></tr>
+<tr><th>5 µH -</th><td>142.0 µV<br><small>-63.94 dBm</small></td><td>142.2 µV<br><small>-63.93 dBm</small></td><td>-58.91 dBm</td></tr>
+<tr><th>50 µH +</th><td>142.4 µV<br><small>-63.92 dBm</small></td><td>142.6 µV<br><small>-63.91 dBm</small></td><td>-57.20 dBm</td></tr>
+<tr><th>50 µH -</th><td>142.4 µV<br><small>-63.92 dBm</small></td><td>142.5 µV<br><small>-63.91 dBm</small></td><td>-57.20 dBm</td></tr>
+<tr><th>2P DATA</th><td>50.7 µV<br><small>-72.89 dBm</small></td><td>50.9 µV<br><small>-72.85 dBm</small></td><td>-65.90 dBm</td></tr>
+<tr><th>4P DATA</th><td>50.7 µV<br><small>-72.88 dBm</small></td><td>51.0 µV<br><small>-72.84 dBm</small></td><td>-65.91 dBm</td></tr>
+<tr><th>SHIELD reference</th><td>52.2 µV<br><small>-72.64 dBm</small></td><td>52.2 µV<br><small>-72.64 dBm</small></td><td>-65.66 dBm</td></tr>
+<!-- expected:end -->
+</tbody></table>
+<p>예: 1 MHz에서 LISN 5 µH +선의 DUT 전압이 실제 10 mV RMS라면 표의 수신 전압 ×10, 수신 전력 표시 +20 dB다. 소스 다이얼을 10 mV로 둔 것만으로 이 조건이 성립하지 않는다.</p>
+<div class="note"><b>표에 외부 지그·동축 손실은 포함하지 않았다.</b> 보드 출력에 05 M4.2를 직결한 공칭값이다. 실제 조립의 케이블·반사·지그 보정과 불확도를 적용한다. 단독 J5/J10 값, 전체 대역의 41개 예상점과 조건은 <a href="data/known-signal-expected.csv">CSV</a>와 <a href="data/known-signal-models.json">모델 기록</a>에 있다. 표와의 차이를 새 합격 허용치로 정하지 않는다.</div>
+<p class="muted">ISN은 현행 WE4 모델, AE 25 Ω. LISN은 기존 무바이어스 근사와 입력 J2 단락 조건. 공차·권선·실물 지그·비선형·실제 DC 운전을 대표하지 않는다. 작은 신호가 모델과 맞아도 05의 과입력 보호 성능을 입증하지 않는다.</p>
+<footer>단위: 모든 표의 전압은 RMS. dBµV = 20 log₁₀(V / 1 µV), 50 Ω에서 dBm = dBµV − 106.9897. 피크 전압과 혼용하지 않는다.</footer>
+</section>
+
+<section class="sheet" id="run">
+<div class="meta"><b>EMC BENCH / R5 · 실행과 판정</b><span>부록 A6 / A6</span></div>
+<h1>전달 확인과 독립 기준 검증을 나눈다</h1>
+<h2>A. LibreVNA 한 대로 전달·변화량 확인</h2>
+<ol>
+<li>A2의 교정·접지·방전과 A3/A4의 결선을 완료한다. P1 송신, P2 수신. −40 dBm, 1 MHz에서 시작해 복소 S11·S21을 저장한다. 출력에 더해지는 50 Ω 병렬 부하는 없어야 한다.</li>
+<li>지그의 기생성분을 보정한 기준면에서 아래 식으로 DUT 단자 대비 전달비를 구해 A5와 비교한다. S값은 dB가 아닌 복소 선형값이다. 보정되지 않은 피그테일이 남으면 이 식만으로 제거되지 않는다.</li>
+<li>주파수와 레벨을 바꾸고 같은 경로를 반복한다. SA에서는 TG=P1, 수신=P2로 교차 확인한다. <b>TG는 수신 주파수와 함께 움직이므로 전달 곡선을 그린다. 고정된 잡음 피크가 이동하는 시험이 아니다.</b> 신호발생기 전용 모드에서는 수신이 중지된다.</li>
+</ol>
+<div class="equation">Γ = S11, Z입구 = 50 × (1+Γ)/(1−Γ)<br>
+LISN: H = S21/(1+Γ)<br>
+ISN: Z<sub>DUT</sub> = Z입구−R<sub>s</sub>, H = S21/(1+Γ) × Z입구/Z<sub>DUT</sub><br>
+전압 전달 손실 = −20 log₁₀|H|. ISN의 R<sub>s</sub>는 지그의 실측 직렬 저항값.</div>
+<h2>B. 절대 크기·스펙트럼 피크의 독립 검증</h2>
+<ol>
+<li>RF를 끄고 P1을 분리한다. 교정된 외부 CW 발생기 또는 별도 기준 계측기로 확인한 신호를 <b>같은 지그 입력</b>에 연결한다. LibreVNA는 SA 전용, TG 끔으로 둔다.</li>
+<li>1 MHz 고정 CW의 피크 위치를 확인한다. 이어서 2 MHz로 바꿔 피크 이동을 확인한다. 2 MHz 절대 전달은 별도 실측 보정량을 쓰며 1 MHz 표를 재사용하지 않는다. 발생기 고조파·SA 이미지와 실제 신호를 구분한다.</li>
+<li>같은 주파수에서 입력을 실제로 +10 dB 바꾸고 출력 변화·보정 후 DUT 전압을 비교한다. 보정표를 만드는 데 쓴 데이터와 별도의 레벨·재연결 기록으로 검증한다. 맞도록 보정표를 다시 맞춘 결과를 독립 검증이라고 하지 않는다.</li>
+</ol>
+<p><b>발생기 레벨은 부하를 포함해 환산한다.</b> 50 Ω 소스의 교정된 가용 전력 P<sub>av</sub>(W)에 대해 V<sub>s</sub>=2√(50P<sub>av</sub>), V<sub>DUT</sub>=|V<sub>s</sub>Z<sub>DUT</sub>/(50+R<sub>s</sub>+Z<sub>DUT</sub>)|이다. LISN은 R<sub>s</sub>=0, ISN은 약 100 Ω. 알려진 케이블·패드 손실과 복소 반사는 함께 반영한다.</p>
+<div class="check"><b>기록·판정:</b> 예상값, 실측값, 오차 E(dB), 기준 신호 정확도·지그 잔여 오차·반복 편차를 기록한다. 독립 기준 전압과 보정으로 복원한 DUT 전압의 차이가 평가한 측정 불확도를 넘으면 재검증한다. 독립 레벨이 없으면 “상대 전달 확인, 절대 레벨 미검증”으로 남긴다. 모델과의 일치는 참고이며, 보드 합격은 기존 임피던스·손실·차단 기준으로 판단한다. 별도의 ±1 dB 같은 합격선을 추가하지 않는다.</div>
+<p class="refs"><b>근거:</b> <a href="https://github.com/jankae/LibreVNA/blob/master/Documentation/UserManual/manual.tex#L770-L819">LibreVNA 신호원·SA·TG</a>, <a href="https://github.com/jankae/LibreVNA/blob/master/Documentation/UserManual/manual.tex#L1322-L1328">독립 레벨 교정</a>, <a href="https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Com-Power_ISN-T8_Instruction_Manual.pdf#page=6">ISN 제조사 교정 장비 구성</a>. 원본 회로 모델·해시는 <a href="data/known-signal-models.json">모델 기록</a>. 상용 교정 키트와 동일한 정확도를 자작 배선에 보증한 것은 아니다.</p>
+<footer>원본 기록 양식: <a href="data/known-signal-record.csv">known-signal-record.csv</a> · 결과와 원본 Touchstone/SA CSV·사진을 같은 시험 번호로 보관한다.</footer>
+</section>
+</html>

@@ -20,7 +20,7 @@ if __name__ == "__main__":
     os.environ["PYTHONUTF8"] = "1"
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     k = Path(os.environ.get("KICAD_BIN", "C:/Program Files/KiCad/10.0/bin"))
-    package = root / "hw/bench_r5/quote/EMC_RFQ_13.zip"
+    package = root / "hw/bench_r5/quote/archive/EMC_RFQ_13.zip"
     digest = hashlib.sha256(package.read_bytes()).hexdigest()
     print("ZIP SHA256", digest)
 

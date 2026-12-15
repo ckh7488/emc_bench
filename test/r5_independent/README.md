@@ -1,6 +1,7 @@
 # R5 제작 데이터 독립 대조
 
-**12종 13장, 2026-12-14**　[최종 검토와 시험 순서](../R5_PROCEDURE_REVIEW.md) · [검사한 ZIP](../../hw/bench_r5/quote/EMC_RFQ_13.zip) · [설계별 수량과 해시](results/boards.csv) · [수작업 94곳 체크시트](assembly_check.csv)
+> 2026-12-15: 이 검사는 [보관한 13장 ZIP](../../hw/bench_r5/quote/archive/EMC_RFQ_13.zip)을 재현한다. 현행 제작 범위는 [7종 8장](../../hw/bench_r5/quote/README.md)이다.
+**12종 13장, 2026-12-14**　[최종 검토와 시험 순서](../R5_PROCEDURE_REVIEW.md) · [검사한 ZIP](../../hw/bench_r5/quote/archive/EMC_RFQ_13.zip) · [설계별 수량과 해시](results/boards.csv) · [수작업 94곳 체크시트](assembly_check.csv)
 
 기존 보고서의 판정을 입력으로 쓰지 않았다. PCB의 부품과 패드를 다시 읽고 견적 ZIP의 제조층에서 실제 전도 경로를 복원했다. 수량은 같은 05가 두 장인 한 세트 기준이다. 전기 연결과 가공 파일은 중복된 05를 한 번만 센 12개 설계 기준이다.
 

@@ -1,133 +1,87 @@
-﻿제조사 품번,제조사,사양,직접 구매,위탁 실장,1세트 합계,단위,자체 주 부품,부속 및 자재,직접 구매 용도,위탁 위치,출처
-261,Adafruit Industries,JST PH 2극 암 케이블 100 mm,3,0,3,세트,0,3,01·02 2쌍·02 4쌍 J20 각 1 (3세트),,https://www.adafruit.com/product/261
-RJE591885401,Amphenol,비PoE 실드 RJ45 8P8C,4,0,4,개,4,0,02_ISN2 J1 J5 / 02_ISN4 J1 J5 (4개),,https://www.digikey.com/en/products/detail/amphenol-icc-commercial-products/RJE591885401/6189327
-RJHSE5380,Amphenol,교정용 RJ45,1,0,1,개,1,0,08_OSL J4 (1개),,https://www.digikey.hk/en/products/detail/amphenol-cs-commercial-products/RJHSE5380/1242692
-VC-687-16,Caplugs,VC 보호캡 내경 17.45 mm 길이 25.4 mm,2,0,2,개,0,2,02 2쌍·4쌍 SW1 각 1 (2개),,https://www.caplugs.ca/vc-series-vc-687/
-142-0701-851,Cinch Connectivity Solutions,Johnson 에지 SMA 50 Ω,25,0,25,개,25,0,01_LISN J5 / 02_ISN2 J10 / 02_ISN4 J10 / 05A J1 J2 / 05B J1 J2 / 07_PAD J1 J2 J3 J4 / 08_OSL J2 J6 J7 J11 J12 J13 / 09_COIL J1 J2 / 12_H20 J1 / 13_H10 J1 / 14_H05 J1 / 15_E J1 / 16_AMP J2 J3 (25개),,https://www.digikey.com/en/products/detail/cinch-connectivity-solutions-johnson/142-0701-851/273369
-D3086-98,Harwin,절연 링크,2,0,2,개,0,2,01 JP1 JP2 (2개),,https://www.digikey.com.br/en/products/detail/harwin-inc/D3086-98/3727831
-H3185-05,Harwin,납땜 소켓,4,0,4,개,4,0,01_LISN JP1×2 JP2×2 (4개),,https://www.mouser.com/en/ProductDetail/Harwin/H3185-05?qs=vF78I%252BjhbY%2FQwkUKSZODIg%3D%3D
-M20-9990245,Harwin,2핀 수직 헤더 2.54 mm,8,0,8,개,8,0,01_LISN JP3×2 JP10 JP11 JP12 JP13 JP14 JP15 (8개),,https://www.digikey.com/en/products/detail/harwin-inc/M20-9990245/3728225
-M20-9990345,Harwin,3핀 수직 헤더 2.54 mm,3,0,3,개,3,0,01_LISN JP4 JP16 JP17 (3개),,https://www.digikey.com/en/products/detail/harwin-inc/M20-9990345/3728227
-M20-9990545,Harwin,5핀 수직 헤더 2.54 mm,2,0,2,개,2,0,01_LISN JP5 JP6 (2개),,https://www.digikey.com/en/products/detail/harwin-inc/M20-9990545/3728231
-M7565-05,Harwin,회색 쇼트 캡 2.54 mm,7,0,7,개,0,7,01 JP3 JP4 JP5 JP10 JP11 JP12 JP13 JP14 JP15 (5개) / 08 J5용 1 / J8·J9·J10 공용 1 (2개),,https://www.digikey.no/en/products/detail/harwin-inc/M7565-05/3728165
-M7566-05,Harwin,빨강 쇼트 캡 2.54 mm,3,0,3,개,0,3,01 JP5 JP6 JP16 JP17 (3개),,https://www.digikey.co.nz/en/products/detail/harwin-inc/M7566-05/3728166
-B2B-PH-K-S(LF)(SN),JST,PH 2핀 수직 헤더 2 mm,3,0,3,개,3,0,01_LISN J20 / 02_ISN2 J20 / 02_ISN4 J20 (3개),,https://www.mouser.com/en/ProductDetail/JST-Commercial/B2B-PH-K-SLFSN?qs=cdbOS8ANM9AlozzPlOt72g%3D%3D
-12061A5R6JAT2A,KYOCERA AVX,5.6 pF ±5% 100 V C0G 1206,2,0,2,개,2,0,01_LISN C15 C14 (2개),,https://www.digikey.com/en/products/detail/kyocera-avx/12061A5R6JAT2A/1603757
-01110501Z,Littelfuse,5 × 20 mm 퓨즈용 클립 단품,2,0,2,개,0,2,01 F1 (2개),,https://www.digikey.com/en/products/detail/littelfuse-inc/01110501Z/2518598
-0477005.MXP,Littelfuse,5 A 지연형 퓨즈 5 × 20 mm,1,0,1,개,1,0,01_LISN F1 (1개),,https://www.mouser.mx/es/ProductDetail/Littelfuse/0477005.MXP?qs=sGAEpiMZZMsIz3CjQ1xegS1zvpjqoKw6Z3sCQDml3PU%3D
-MN32SS1G03,NKK Switches,3PDT ON-ON 수직 PCB 스위치,2,0,2,개,2,0,02_ISN2 SW1 / 02_ISN4 SW1 (2개),,https://www.digikey.com/en/products/detail/nkk-switches/MN32SS1G03/20838957
-1729128,Phoenix Contact,2극 터미널 블록 5.08 mm,2,0,2,개,2,0,01_LISN J2 J4 (2개),,https://www.digikey.com/en/products/detail/phoenix-contact/1729128/260615
-1581-02,Pomona Electronics,바나나 잭 적·흑 한 쌍,3,0,3,세트,3,0,01_LISN J1 J3 / 08_OSL J1 (3세트),,https://www.digikey.com/en/products/detail/pomona-electronics/1581-02/736207
-RG3216P-1000-B-T1,Susumu,100 Ω ±0.1% 1206,2,0,2,개,2,0,09_COIL R1 R2 (2개),,https://www.digikey.de/de/products/detail/susumu/RG3216P-1000-B-T1/1272534
-CRGP2512F150R,TE Connectivity,150 Ω ±1% 2 W 2512,6,2,8,개,6,0,07_PAD R1 R5 / 08_OSL R1 R2 R3 R4 (6개),16_AMP R31 R32,https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP2512F150R/8577313
-CRGP2512F680R,TE Connectivity,680 Ω ±1% 2 W 2512,2,0,2,개,2,0,07_PAD R2 R6 (2개),,https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP2512F680R/8577321
-T60004-L2030-W676,Vacuumschmelze,나노결정 토로이드 코어 단품,8,0,8,개,8,0,02_ISN2 T1×2 T3 T2 / 02_ISN4 T1×2 T3 T2 (8개),,https://www.mouser.com/en/ProductDetail/Vacuumschmelze/T60004-L2030-W676?qs=ePbE9GiMmvVSN8LyQpxoog%3D%3D
-CRCW120675R0FKEAHP,Vishay,75 Ω ±1% 0.75 W 1206,2,0,2,개,2,0,07_PAD R3 R7 (2개),,https://www.digikey.pt/en/products/detail/vishay-dale/CRCW120675R0FKEAHP/2222929
-61300211121,Würth Elektronik,2핀 헤더 2.54 mm,5,0,5,개,5,0,08_OSL J3 J5 J8 J9 J10 (5개),,https://www.digikey.com/en/products/detail/61300211121/732-5315-ND/4846823
-61300411121,Würth Elektronik,SWD 4핀 헤더 2.54 mm,1,0,1,개,1,0,16_AMP J4 (1개),,https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/61300411121?qs=PhR8RmCirEYQcLLqXD8rAA%3D%3D
-RC1206FR-07330RL,YAGEO,330 Ω ±1% 1206,2,0,2,개,2,0,07_PAD R4 R8 (2개),,https://yageogroup.com/download/specsheet/RC1206FR-07330RL
-RC1206FR-0734R8L,YAGEO,34.8 Ω ±1% 1206,6,0,6,개,6,0,08_OSL R6 R7 R8 R9 R10 R11 (6개),,https://yageogroup.com/download/specsheet/RC1206FR-0734R8L
-RC1206FR-0749R9L,YAGEO,49.9 Ω ±1% 1206,1,4,5,개,1,0,08_OSL R5 (1개),01_LISN R21 R24 R30 R31,https://yageogroup.com/download/specsheet/RC1206FR-0749R9L
-009021N00006000185,pgb-Europe,PA 평와셔 6.4 × 18 × 1.6 mm,2,0,2,개,0,2,02 2쌍·4쌍 SW1 각 1 (2개),,https://www.pgb-europe.com/en-gb/248966/washer-din-9021-m-6-pa6-64-18-16
-LTC4359CS8#PBF,Analog Devices,이상 다이오드 컨트롤러 SOIC-8,0,1,1,개,0,0,,01_LISN U1,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4359CS8-PBF/9607282
-MAX40200AUK+T,Analog Devices,MAX40200 역급전 차단,0,1,1,개,0,0,,16_AMP U9,https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX40200AUK-T/7599792
-CRM2512-FX-1R00ELF,Bourns,1 Ω ±1% 2 W 2512,0,2,2,개,0,0,,01_LISN R4 R5,https://www.digikey.com/en/products/detail/bourns-inc/CRM2512-FX-1R00ELF/2563906
-CRM2512-FX-4701ELF,Bourns,4.7 kΩ ±1% 2 W 2512,0,1,1,개,0,0,,01_LISN R1,https://www.digikey.co.uk/en/products/detail/bourns-inc/CRM2512-FX-4701ELF/13419192
-SRN4018-100M,Bourns,10 µH ±20% SRN4018,0,2,2,개,0,0,,16_AMP L2 L3,https://www.digikey.com/en/products/detail/bourns-inc/SRN4018-100M/3821522
-PTS645SM43SMTR92 LFS,C&K,택트 스위치,0,1,1,개,0,0,,16_AMP SW1,https://www.digikey.com/en/products/detail/littelfuse-c-k/PTS645SM43SMTR92-LFS/1146840
-1206CS-101XGRC,Coilcraft,100 nH ±2% 1206CS,0,1,1,개,0,0,,02_ISN2 L51,https://www.mouser.ph/en/ProductDetail/Coilcraft/1206CS-101XGRC?qs=rQFj71Wb1eXiWifW5bD2Ww%3D%3D
-1206CS-121XGRC,Coilcraft,120 nH ±2% 1206CS,0,1,1,개,0,0,,02_ISN4 L51,https://www.mouser.co.uk/en/ProductDetail/Coilcraft/1206CS-121XGRC?qs=rQFj71Wb1eVURtsDtLwyXA%3D%3D
-1206CS-270XGRC,Coilcraft,27 nH ±2% 1206CS,0,1,1,개,0,0,,16_AMP L7,https://www.mouser.hn/en/ProductDetail/Coilcraft/1206CS-270XGRC?qs=rQFj71Wb1eWSgRGIsC9fFg%3D%3D
-1206CS-471XGRC,Coilcraft,470 nH ±2% 1206CS,0,1,1,개,0,0,,16_AMP L6,https://www.mouser.com/ProductDetail/Coilcraft/1206CS-471XGRC?mgh=1&qs=rQFj71Wb1eX%252BYMxu%2F772Fg%3D%3D
-SER2918H-153KL,Coilcraft,15 µH ±10% SER2918H,0,6,6,개,0,0,,01_LISN L1 L2 L3 L4 L5 L6,https://www.digikey.com/en/products/detail/coilcraft/SER2918H-153KL/15794217
-AP2112K-3.3TRG1,Diodes Incorporated,3.3 V LDO,0,1,1,개,0,0,,16_AMP U4,https://www.digikey.com/en/products/detail/diodes-incorporated/AP2112K-3-3TRG1/4470746
-B140-13-F,Diodes Incorporated,B140 쇼트키 SMA,0,1,1,개,0,0,,16_AMP D2,https://www.digikey.com/en/products/detail/diodes-incorporated/B140-13-F/814934
-BAT54WS-7-F,Diodes Incorporated,BAT54WS 쇼트키 SOD-323,0,1,1,개,0,0,,01_LISN D80,https://www.digikey.com/en/products/detail/diodes-incorporated/BAT54WS-7-F/804865
-DDZ9699S-7,Diodes Incorporated,12 V 제너 SOD-323,0,1,1,개,0,0,,01_LISN D4,https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/DDZ9699S-7?qs=FITO%2F%2FQgYDnzuccrNK9IiA%3D%3D
-MMSZ5231B-7-F,Diodes Incorporated,5.1 V 제너 SOD-123,0,1,1,개,0,0,,01_LISN D2,https://www.digikey.com/en/products/detail/diodes-incorporated/MMSZ5231B-7-F/755506
-S1B-13-F,Diodes Incorporated,SMA 정류 다이오드,0,1,1,개,0,0,,01_LISN D5,https://www.digikey.com/en/products/detail/diodes-incorporated/S1B-13-F/725064
-SMAT70A-13-F,Diodes Incorporated,70 V 단방향 TVS SMA,0,1,1,개,0,0,,01_LISN D7,https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/SMAT70A-13-F?qs=gaDBXWSqsDAzZwchZhUtfQ%3D%3D
-USB4105-GF-A,GCT,USB-C 16핀 및 실드 다리 4곳,0,1,1,개,0,0,,16_AMP J1,https://www.digikey.com/en/products/detail/gct/USB4105-GF-A/11198441
-BAT1504WH6327XTSA1,Infineon,BAT15-04W 직렬 듀얼 쇼트키 SOT-323,0,4,4,개,0,0,,05A+05B D1 D2,https://www.digikey.com/en/products/detail/infineon-technologies/BAT1504WH6327XTSA1/2410147
-IRFR4615TRLPBF,Infineon,N채널 MOSFET DPAK,0,1,1,개,0,0,,01_LISN Q1,https://www.digikey.com/en/products/detail/infineon-technologies/IRFR4615TRLPBF/2021296
-C0805C104K5RACTU,KEMET,100 nF ±10% 50 V X7R 0805,0,2,2,개,0,0,,16_AMP C28 C29,https://yageogroup.com/download/specsheet/C0805C104K5RACTU
-C0805C479C5GACTU,KEMET,4.7 pF ±0.25 pF 50 V C0G 0805,0,1,1,개,0,0,,16_AMP C32,https://yageogroup.com/download/specsheet/C0805C479C5GACTU
-C1206C103J1GACTU,KEMET,10 nF ±5% 100 V C0G 1206,0,12,12,개,0,0,,02_ISN2 C31 C32 C33 C36 / 02_ISN4 C31 C32 C33 C36 C34 C35 C37 C38,https://yageogroup.com/download/specsheet/C1206C103J1GACTU
-C1206C104K5RACTU,KEMET,100 nF ±10% 50 V X7R 1206,0,11,11,개,0,0,,16_AMP C1 C4 C5 C6 C7 C8 C10 C11 C16 C20 C30,https://yageogroup.com/download/specsheet/C1206C104K5RACTU
-C1206C105K3RACTU,KEMET,1 µF ±10% 25 V X7R 1206,0,5,5,개,0,0,,16_AMP C2 C3 C9 C12 C31,https://yageogroup.com/download/specsheet/C1206C105K3RACTU
-C1206C220F5GACTU,KEMET,22 pF ±1% 50 V C0G 1206,0,1,1,개,0,0,,02_ISN2 C52,https://yageogroup.com/download/specsheet/C1206C220F5GACTU
-C1206C223J1GACTU,KEMET,22 nF ±5% 100 V C0G 1206,0,12,12,개,0,0,,02_ISN2 C11 C12 C13 C16 / 02_ISN4 C11 C12 C13 C16 C14 C15 C17 C18,https://yageogroup.com/download/specsheet/C1206C223J1GACTU
-C1206C270F5GACTU,KEMET,27 pF ±1% 50 V C0G 1206,0,1,1,개,0,0,,02_ISN4 C52,https://yageogroup.com/download/specsheet/C1206C270F5GACTU
-C1206C390F5GACTU,KEMET,39 pF ±1% 50 V C0G 1206,0,1,1,개,0,0,,02_ISN4 C51,https://yageogroup.com/download/specsheet/C1206C390F5GACTU
-C1206C430F5GACTU,KEMET,43 pF ±1% 50 V C0G 1206,0,1,1,개,0,0,,02_ISN2 C51,https://yageogroup.com/download/specsheet/C1206C430F5GACTU
-C1206C473K2RACTU,KEMET,47 nF ±10% 200 V X7R 1206,0,1,1,개,0,0,,01_LISN C1,https://yageogroup.com/download/specsheet/C1206C473K2RACTU
-C1206C475K5RACAUTO,KEMET,4.7 µF ±10% 50 V X7R 1206,0,1,1,개,0,0,,16_AMP C19,https://yageogroup.com/download/specsheet/C1206C475K5RACAUTO
-LTST-C150KGKT,Lite-On,녹색 LED 1206,0,6,6,개,0,0,,02_ISN2 D81 D82 D83 / 02_ISN4 D81 D82 D83,https://www.digikey.com/en/products/detail/liteon/LTST-C150KGKT/365085
-LTST-C150KRKT,Lite-On,적색 LED 1206,0,1,1,개,0,0,,16_AMP D1,https://www.digikey.com/en/products/detail/liteon/LTST-C150KRKT/386760
-LTST-C170KGKT,Lite-On,녹색 LED 0805,0,6,6,개,0,0,,01_LISN D81 D82 D83 D84 D85 D86,https://www.mouser.com/datasheet/2/239/Lite-On-LTST-C170KGKT-1175299.pdf?srsltid=AfmBOopZP9FhhCeM5flCKLpyjMWJnL75zO7v6E0aXa9hSt4dnHfKMEgD
-SMCJ60CA,Littelfuse,60 V 양방향 TVS SMC,0,1,1,개,0,0,,01_LISN D1,https://www.digikey.com/en/products/detail/littelfuse-inc/SMCJ60CA/762419
-SMCJ85A,Littelfuse,85 V 단방향 TVS SMC,0,1,1,개,0,0,,01_LISN D6,https://www.digikey.com/en/products/detail/littelfuse-inc/SMCJ85A/762640
-MCP1661T-E/OT,Microchip,MCP1661 승압 컨버터,0,1,1,개,0,0,,16_AMP U6,https://www.digikey.com/en/products/detail/microchip-technology/MCP1661T-E-OT/4972817
-MIC5209YM,Microchip,MIC5209 가변 LDO,0,1,1,개,0,0,,16_AMP U7,https://www.lcsc.com/product-detail/C148026.html
-GALI-74+,Mini-Circuits,GALI-74+ 광대역 증폭기 SOT-89,0,1,1,개,0,0,,16_AMP U8,https://www.minicircuits.com/WebStore/dashboard.html?model=Gali-74%2B
-TT1-6-KK81+,Mini-Circuits,TT1-6-KK81+ RF 변압기,0,2,2,개,0,0,,01_LISN T1 T2,https://www.minicircuits.com/pdfs/TT1-6-KK81.pdf
-DLW31SN900SQ2L,Murata,USB 공통모드 초크 90 Ω,0,1,1,개,0,0,,16_AMP L1,https://www.digikey.com/en/products/detail/murata-electronics/DLW31SN900SQ2L/584276
-GRM3195C2A103JA01D,Murata,10 nF ±5% 100 V C0G 1206,0,3,3,개,0,0,,16_AMP C13 C26 C27,https://www.mouser.com/en/ProductDetail/Murata-Electronics/GRM3195C2A103JA01D?qs=7AZ2jLtHLQXxoVf0Be21uw%3D%3D
-GRM31C5C2A104JA01L,Murata,100 nF ±5% 100 V C0G 1206,0,10,10,개,0,0,,02_ISN2 C54 / 02_ISN4 C54 / 05A+05B C1 C2 C3 C4,https://www.mouser.com/en/ProductDetail/Murata-Electronics/GRM31C5C2A104JA01L?qs=8cKuZ6Ok2lZMf6s81dBV4Q%3D%3D
-BAV99-QR,Nexperia,BAV99-Q 직렬 듀얼 SOT-23,0,1,1,개,0,0,,01_LISN D13,https://www.digikey.com/en/products/detail/nexperia-usa-inc/BAV99-QR/15196157
-"BSS84,215",Nexperia,BSS84 P채널 MOSFET SOT-23,0,1,1,개,0,0,,16_AMP Q1,https://www.digikey.com/en/products/detail/nexperia-usa-inc/BSS84-215/763264
-ERJP06F27R0V,Panasonic,27 Ω ±1% 0.5 W 0805,0,1,1,개,0,0,,16_AMP R35,https://industrial.panasonic.com/cdbs/www-cgi/auto-publishing.cgi?cd=ERJP06F27R0V&layer=5&region=KR&type=RODU
-ERJP08F1300V,Panasonic,130 Ω ±1% 0.66 W 1206,0,1,1,개,0,0,,16_AMP R34,https://industrial.panasonic.com/cdbs/www-cgi/auto-publishing.cgi?cd=ERJP08F1300V&layer=5&region=WW&type=RODU
-STM32F072CBT6,STMicroelectronics,STM32F072CBT6 LQFP-48,0,1,1,개,0,0,,16_AMP U1,https://www.digikey.com/en/products/detail/stmicroelectronics/STM32F072CBT6/497-14645-ND/4815292
-USBLC6-2SC6,STMicroelectronics,USB ESD 보호 SOT-23-6,0,1,1,개,0,0,,16_AMP U3,https://www.st.com/en/protections-and-emi-filters/usblc6-2.html
-CL31B106KBHNNNE,Samsung Electro-Mechanics,10 µF ±10% 50 V X7R 1206,0,6,6,개,0,0,,16_AMP C14 C15 C17 C18 C22 C23,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31B106KBHNNNE/5961251
-B82422A1103K100,TDK,10 µH ±10% SIMID 1210,0,1,1,개,0,0,,16_AMP L5,https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B82422A1103K100/697370
-C3216X7S2A225K160AB,TDK,2.2 µF ±10% 100 V X7S 1206,0,2,2,개,0,0,,01_LISN C10 C11,https://www.digikey.com/en/products/detail/tdk/C3216X7S2A225K160AB/2116323
-C5750X7R2A475K230KA,TDK,4.7 µF ±10% 100 V X7R 2220,0,4,4,개,0,0,,01_LISN C2 C3 C4 C5,https://www.digikey.com/en/products/detail/tdk/C5750X7R2A475K230KA/2042197
-C5750X7S2A106K230KB,TDK,10 µF ±10% 100 V X7S 2220,0,1,1,개,0,0,,01_LISN C6,https://www.digikey.com/en/products/detail/tdk/C5750X7S2A106K230KB/3950644
-YFF31AH2A105MT0Y0N,TDK,1 µF ±20% 100 V 3단자 필터 YFF31AH,0,2,2,개,0,0,,01_LISN C7 C8,https://product.tdk.com/de/search/emc/emc/3tf/info?part_no=YFF31AH2A105MT0Y0N
-1462051-2,TE Connectivity,HF3 RF 릴레이,0,2,2,개,0,0,,16_AMP K1 K2,https://www.digikey.com/en/products/detail/te-connectivity-potter-brumfield-relays/1462051-2/5427798
-35212K0FT,TE Connectivity,2 kΩ ±1% 2 W 2512,0,1,1,개,0,0,,01_LISN R2,https://www.te.com/en/product-5-2176070-6.html
-CRGP2512F1M0,TE Connectivity,1 MΩ ±1% 2 W 2512,0,4,4,개,0,0,,05A+05B R1 R2,https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP2512F1M0/8577359
-CRGP2512F47R,TE Connectivity,47 Ω ±1% 2 W 2512,0,1,1,개,0,0,,16_AMP R30,https://www.te.com/en/product-2176331-9.html
-FBMH3216HM221NT,Taiyo Yuden,페라이트 비드 220 Ω @ 100 MHz,0,2,2,개,0,0,,16_AMP FB1 FB2,https://www.mouser.com/en/ProductDetail/TAIYO-YUDEN/FBMH3216HM221NT?qs=qEEMd6hQM8XdbVk1TxAONg%3D%3D
-TPS22918DBVR,Texas Instruments,부하 스위치 SOT-23-6,0,1,1,개,0,0,,16_AMP U5,https://www.digikey.com/en/products/detail/texas-instruments/TPS22918DBVR/5994601
-TSD36CDYFR,Texas Instruments,36 V 양방향 TVS DYF,0,2,2,개,0,0,,01_LISN D17 D18,https://www.digikey.com/en/products/detail/texas-instruments/TSD36CDYFR/24773390
-"TBD62003AFWG,EL",Toshiba,7채널 드라이버 SOP-16,0,1,1,개,0,0,,16_AMP U2,https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/TBD62003AFWG-EL/5514096
-BZG03C75-M3_A-08,Vishay,75 V 제너 SMA,0,1,1,개,0,0,,01_LISN D3,https://www.mouser.com.tr/en/ProductDetail/Vishay-Semiconductors/BZG03C75-M3_A-08?qs=sGAEpiMZZMtbRapU8LlZD8Cag08PXAoBxhtarYU0fOkx50DE67aKww%3D%3D
-CRCW12064R70FKEAHP,Vishay,4.7 Ω ±1% 0.75 W 1206,0,2,2,개,0,0,,01_LISN R35 R37,https://www.digikey.com/en/products/detail/vishay-dale/CRCW12064R70FKEAHP/2826132
-SS14-E3/61T,Vishay,SS14 쇼트키 SMA,0,2,2,개,0,0,,02_ISN2 D80 / 02_ISN4 D80,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SS14-E3-61T/1091668
-744272222,Würth Elektronik,2.2 mH ±40% WE-SL5 공통모드 초크,0,6,6,개,0,0,,02_ISN2 L1 L2 / 02_ISN4 L1 L2 L3 L4,https://www.we-online.com/components/products/datasheet/744272222.pdf
-744760027A,Würth Elektronik,2.7 nH ±0.2 nH WE-KI 0805,0,1,1,개,0,0,,16_AMP L9,https://www.mouser.it/it/ProductDetail/Wurth-Elektronik/744760027A?qs=sGAEpiMZZMukHu%252BjC5l7YVdAN6aQeDnuyvoCt4ShdgA%3D
-744760033A,Würth Elektronik,3.3 nH ±0.2 nH WE-KI 0805,0,1,1,개,0,0,,16_AMP L8,https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/744760033A?qs=wnTfsH77Xs7vqMNOZoNkwQ%3D%3D
-744777924,Würth Elektronik,470 µH ±20% WE-PD 7345,0,1,1,개,0,0,,16_AMP L4,https://www.we-online.com/components/products/datasheet/744777924.pdf
-CC1206JRNPO0BN102,YAGEO,1000 pF ±5% 100 V C0G 1206,0,2,2,개,0,0,,16_AMP C24 C25,https://yageogroup.com/download/specsheet/CC1206JRNPO0BN102
-CC1206JRNPO9BN471,YAGEO,470 pF ±5% 50 V C0G 1206,0,1,1,개,0,0,,16_AMP C21,https://yageogroup.com/download/specsheet/CC1206JRNPO9BN471
-RC0805FR-071K5L,YAGEO,1.5 kΩ ±1% 0805,0,6,6,개,0,0,,01_LISN R81 R82 R83 R84 R85 R86,https://yageogroup.com/download/specsheet/RC0805FR-071K5L
-RC1206FR-070RL,YAGEO,0 Ω 점퍼 1206,0,1,1,개,0,0,,16_AMP R3,https://yageogroup.com/download/specsheet/RC1206FR-070RL
-RC1206FR-0710KL,YAGEO,10 kΩ ±1% 1206,0,9,9,개,0,0,,16_AMP R4 R5 R8 R9 R10 R11 R13 R14 R33,https://yageogroup.com/download/specsheet/RC1206FR-0710KL
-RC1206FR-07154RL,YAGEO,154 Ω ±1% 1206,0,2,2,개,0,0,,05A+05B R4,https://yageogroup.com/download/specsheet/RC1206FR-07154RL
-RC1206FR-07180RL,YAGEO,180 Ω ±1% 1206,0,6,6,개,0,0,,01_LISN R13 R14 R15 R16 R17 R18,https://yageogroup.com/download/specsheet/RC1206FR-07180RL
-RC1206FR-071KL,YAGEO,1 kΩ ±1% 1206,0,5,5,개,0,0,,01_LISN R32 R33 / 16_AMP R6 R7 R12,https://yageogroup.com/download/specsheet/RC1206FR-071KL
-RC1206FR-071RL,YAGEO,1 Ω ±1% 1206,0,2,2,개,0,0,,16_AMP R17 R21,https://yageogroup.com/download/specsheet/RC1206FR-071RL
-RC1206FR-075K1L,YAGEO,5.1 kΩ ±1% 1206,0,2,2,개,0,0,,16_AMP R1 R2,https://yageogroup.com/download/specsheet/RC1206FR-075K1L
-RC1206FR-07620RL,YAGEO,620 Ω ±1% 1206,0,2,2,개,0,0,,01_LISN R36 R38,https://yageogroup.com/download/specsheet/RC1206FR-07620RL
-RC1206FR-0768R1L,YAGEO,68.1 Ω ±1% 1206,0,4,4,개,0,0,,05A+05B R3 R5,https://yageogroup.com/download/specsheet/RC1206FR-0768R1L
-RC1206FR-0771R5L,YAGEO,71.5 Ω ±1% 1206,0,4,4,개,0,0,,01_LISN R19 R20 R22 R23,https://yageogroup.com/download/specsheet/RC1206FR-0771R5L
-RC1206JR-070RL,YAGEO,0 Ω 점퍼 1206,0,2,2,개,0,0,,01_LISN R25 R28,https://yageogroup.com/download/specsheet/RC1206JR-070RL
-RT1206BRD07100KL,YAGEO,100 kΩ ±0.1% 1206,0,4,4,개,0,0,,16_AMP R22 R24 R26 R28,https://yageogroup.com/download/specsheet/RT1206BRD07100KL
-RT1206BRD07100RL,YAGEO,100 Ω ±0.1% 1206,0,2,2,개,0,0,,02_ISN2 R54 / 02_ISN4 R54,https://yageogroup.com/download/specsheet/RT1206BRD07100RL
-RT1206BRD0710KL,YAGEO,10 kΩ ±0.1% 1206,0,2,2,개,0,0,,16_AMP R16 R18,https://yageogroup.com/download/specsheet/RT1206BRD0710KL
-RT1206BRD071KL,YAGEO,1 kΩ ±0.1% 1206,0,6,6,개,0,0,,02_ISN2 R81 R82 R83 / 02_ISN4 R81 R82 R83,https://yageogroup.com/download/specsheet/RT1206BRD071KL
-RT1206BRD07220RL,YAGEO,220 Ω ±0.1% 1206,0,4,4,개,0,0,,02_ISN2 R11 R12 R13 R16,https://yageogroup.com/download/specsheet/RT1206BRD07220RL
-RT1206BRD07240RL,YAGEO,240 Ω ±0.1% 1206,0,4,4,개,0,0,,02_ISN2 R31 R32 R33 R36,https://yageogroup.com/download/specsheet/RT1206BRD07240RL
-RT1206BRD0733KL,YAGEO,33 kΩ ±0.1% 1206,0,4,4,개,0,0,,16_AMP R23 R25 R27 R29,https://yageogroup.com/download/specsheet/RT1206BRD0733KL
-RT1206BRD07390RL,YAGEO,390 Ω ±0.1% 1206,0,8,8,개,0,0,,02_ISN4 R11 R12 R13 R16 R14 R15 R17 R18,https://yageogroup.com/download/specsheet/RT1206BRD07390RL
-RT1206BRD07430RL,YAGEO,430 Ω ±0.1% 1206,0,8,8,개,0,0,,02_ISN4 R31 R32 R33 R36 R34 R35 R37 R38,https://yageogroup.com/download/specsheet/RT1206BRD07430RL
-RT1206BRD0747R5L,YAGEO,47.5 Ω ±0.1% 1206,0,1,1,개,0,0,,02_ISN2 R51,https://yageogroup.com/download/specsheet/RT1206BRD0747R5L
-RT1206BRD07499RL,YAGEO,499 Ω ±0.1% 1206,0,1,1,개,0,0,,16_AMP R20,https://yageogroup.com/download/specsheet/RT1206BRD07499RL
-RT1206BRD0749R9L,YAGEO,49.9 Ω ±0.1% 1206,0,2,2,개,0,0,,02_ISN2 R52 / 02_ISN4 R52,https://yageogroup.com/download/specsheet/RT1206BRD0749R9L
-RT1206BRD0753R6L,YAGEO,53.6 Ω ±0.1% 1206,0,1,1,개,0,0,,02_ISN4 R51,https://yageogroup.com/download/specsheet/RT1206BRD0753R6L
-RT1206BRD0759KL,YAGEO,59 kΩ ±0.1% 1206,0,1,1,개,0,0,,16_AMP R19,https://yageogroup.com/download/specsheet/RT1206BRD0759KL
-RT1206BRD0771K5L,YAGEO,71.5 kΩ ±0.1% 1206,0,1,1,개,0,0,,16_AMP R15,https://yageogroup.com/download/specsheet/RT1206BRD0771K5L
-NUP2114UCMR6T1G,onsemi,NUP2114 ESD 보호 TSOP-6,0,2,2,개,0,0,,05A+05B D3,https://www.digikey.com/en/products/detail/onsemi/NUP2114UCMR6T1G/3487653
+﻿제조사 품번,제조사,사양,업체 조달 합계,단위,위탁 실장,별도 납품,수작업 주 부품,부속 및 자재,검증용,별도 납품 용도,위탁 위치,출처
+261,Adafruit Industries,JST PH 2극 암 케이블 100 mm,3,세트,0,3,0,3,0,01·02 2쌍·02 4쌍 J20 각 1 (3세트),,https://www.adafruit.com/product/261
+RJE591885401,Amphenol,비PoE 실드 RJ45 8P8C,4,개,0,4,4,0,0,02_ISN2 J1 J5 / 02_ISN4 J1 J5 (4개),,https://www.digikey.com/en/products/detail/amphenol-icc-commercial-products/RJE591885401/6189327
+RJHSE5380,Amphenol,교정용 RJ45,1,개,0,1,1,0,0,08_OSL J4 (1개),,https://www.digikey.hk/en/products/detail/amphenol-cs-commercial-products/RJHSE5380/1242692
+VC-687-16,Caplugs,VC 보호캡 내경 17.45 mm 길이 25.4 mm,2,개,0,2,0,2,0,02 2쌍·4쌍 SW1 각 1 (2개),,https://www.caplugs.ca/vc-series-vc-687/
+142-0701-851,Cinch Connectivity Solutions,Johnson 에지 SMA 50 Ω,19,개,0,19,19,0,0,01_LISN J5 / 02_ISN2 J10 / 02_ISN4 J10 / 05A J1 J2 / 05B J1 J2 / 07_PAD J1 J2 J3 J4 / 08_OSL J2 J6 J7 J11 J12 J13 / 09_COIL J1 J2 (19개),,https://www.digikey.com/en/products/detail/cinch-connectivity-solutions-johnson/142-0701-851/273369
+D3086-98,Harwin,절연 링크,2,개,0,2,0,2,0,01 JP1 JP2 (2개),,https://www.digikey.com.br/en/products/detail/harwin-inc/D3086-98/3727831
+H3185-05,Harwin,납땜 소켓,4,개,0,4,4,0,0,01_LISN JP1×2 JP2×2 (4개),,https://www.mouser.com/en/ProductDetail/Harwin/H3185-05?qs=vF78I%252BjhbY%2FQwkUKSZODIg%3D%3D
+M20-9990245,Harwin,2핀 수직 헤더 2.54 mm,8,개,0,8,8,0,0,01_LISN JP3×2 JP10 JP11 JP12 JP13 JP14 JP15 (8개),,https://www.digikey.com/en/products/detail/harwin-inc/M20-9990245/3728225
+M20-9990345,Harwin,3핀 수직 헤더 2.54 mm,3,개,0,3,3,0,0,01_LISN JP4 JP16 JP17 (3개),,https://www.digikey.com/en/products/detail/harwin-inc/M20-9990345/3728227
+M20-9990545,Harwin,5핀 수직 헤더 2.54 mm,2,개,0,2,2,0,0,01_LISN JP5 JP6 (2개),,https://www.digikey.com/en/products/detail/harwin-inc/M20-9990545/3728231
+M7565-05,Harwin,회색 쇼트 캡 2.54 mm,7,개,0,7,0,7,0,01 JP3 JP4 JP5 JP10 JP11 JP12 JP13 JP14 JP15 (5개) / 08 J5용 1 / J8·J9·J10 공용 1 (2개),,https://www.digikey.no/en/products/detail/harwin-inc/M7565-05/3728165
+M7566-05,Harwin,빨강 쇼트 캡 2.54 mm,3,개,0,3,0,3,0,01 JP5 JP6 JP16 JP17 (3개),,https://www.digikey.co.nz/en/products/detail/harwin-inc/M7566-05/3728166
+B2B-PH-K-S(LF)(SN),JST,PH 2핀 수직 헤더 2 mm,3,개,0,3,3,0,0,01_LISN J20 / 02_ISN2 J20 / 02_ISN4 J20 (3개),,https://www.mouser.com/en/ProductDetail/JST-Commercial/B2B-PH-K-SLFSN?qs=cdbOS8ANM9AlozzPlOt72g%3D%3D
+12061A5R6JAT2A,KYOCERA AVX,5.6 pF ±5% 100 V C0G 1206,2,개,0,2,2,0,0,01_LISN C15 C14 (2개),,https://www.digikey.com/en/products/detail/kyocera-avx/12061A5R6JAT2A/1603757
+01110501Z,Littelfuse,5 × 20 mm 퓨즈용 클립 단품,2,개,0,2,0,2,0,01 F1 (2개),,https://www.digikey.com/en/products/detail/littelfuse-inc/01110501Z/2518598
+0477005.MXP,Littelfuse,5 A 지연형 퓨즈 5 × 20 mm,1,개,0,1,1,0,0,01_LISN F1 (1개),,https://www.mouser.mx/es/ProductDetail/Littelfuse/0477005.MXP?qs=sGAEpiMZZMsIz3CjQ1xegS1zvpjqoKw6Z3sCQDml3PU%3D
+MN32SS1G03,NKK Switches,3PDT ON-ON 수직 PCB 스위치,2,개,0,2,2,0,0,02_ISN2 SW1 / 02_ISN4 SW1 (2개),,https://www.digikey.com/en/products/detail/nkk-switches/MN32SS1G03/20838957
+1729128,Phoenix Contact,2극 터미널 블록 5.08 mm,2,개,0,2,2,0,0,01_LISN J2 J4 (2개),,https://www.digikey.com/en/products/detail/phoenix-contact/1729128/260615
+1581-02,Pomona Electronics,바나나 잭 적·흑 한 쌍,3,세트,0,3,3,0,0,01_LISN J1 J3 / 08_OSL J1 (3세트),,https://www.digikey.com/en/products/detail/pomona-electronics/1581-02/736207
+RG3216P-1000-B-T1,Susumu,100 Ω ±0.1% 1206,7,개,0,7,2,0,5,09_COIL R1 R2 (2개) / 검증용 시험선 직렬 1개 + 병렬 4개 (2P·4P 공용),,https://www.digikey.de/de/products/detail/susumu/RG3216P-1000-B-T1/1272534
+CRGP2512F150R,TE Connectivity,150 Ω ±1% 2 W 2512,6,개,0,6,6,0,0,07_PAD R1 R5 / 08_OSL R1 R2 R3 R4 (6개),,https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP2512F150R/8577313
+CRGP2512F680R,TE Connectivity,680 Ω ±1% 2 W 2512,2,개,0,2,2,0,0,07_PAD R2 R6 (2개),,https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP2512F680R/8577321
+T60004-L2030-W676,Vacuumschmelze,나노결정 토로이드 코어 단품,8,개,0,8,8,0,0,02_ISN2 T1×2 T3 T2 / 02_ISN4 T1×2 T3 T2 (8개),,https://www.mouser.com/en/ProductDetail/Vacuumschmelze/T60004-L2030-W676?qs=ePbE9GiMmvVSN8LyQpxoog%3D%3D
+CRCW120675R0FKEAHP,Vishay,75 Ω ±1% 0.75 W 1206,2,개,0,2,2,0,0,07_PAD R3 R7 (2개),,https://www.digikey.pt/en/products/detail/vishay-dale/CRCW120675R0FKEAHP/2222929
+61300211121,Würth Elektronik,2핀 헤더 2.54 mm,5,개,0,5,5,0,0,08_OSL J3 J5 J8 J9 J10 (5개),,https://www.digikey.com/en/products/detail/61300211121/732-5315-ND/4846823
+RC1206FR-07330RL,YAGEO,330 Ω ±1% 1206,2,개,0,2,2,0,0,07_PAD R4 R8 (2개),,https://yageogroup.com/download/specsheet/RC1206FR-07330RL
+RC1206FR-0734R8L,YAGEO,34.8 Ω ±1% 1206,6,개,0,6,6,0,0,08_OSL R6 R7 R8 R9 R10 R11 (6개),,https://yageogroup.com/download/specsheet/RC1206FR-0734R8L
+RC1206FR-0749R9L,YAGEO,49.9 Ω ±1% 1206,5,개,4,1,1,0,0,08_OSL R5 (1개),01_LISN R21 R24 R30 R31,https://yageogroup.com/download/specsheet/RC1206FR-0749R9L
+009021N00006000185,pgb-Europe,PA 평와셔 6.4 × 18 × 1.6 mm,2,개,0,2,0,2,0,02 2쌍·4쌍 SW1 각 1 (2개),,https://www.pgb-europe.com/en-gb/248966/washer-din-9021-m-6-pa6-64-18-16
+LTC4359CS8#PBF,Analog Devices,이상 다이오드 컨트롤러 SOIC-8,1,개,1,0,0,0,0,,01_LISN U1,https://www.digikey.com/en/products/detail/analog-devices-inc/LTC4359CS8-PBF/9607282
+CRM2512-FX-1R00ELF,Bourns,1 Ω ±1% 2 W 2512,2,개,2,0,0,0,0,,01_LISN R4 R5,https://www.digikey.com/en/products/detail/bourns-inc/CRM2512-FX-1R00ELF/2563906
+CRM2512-FX-4701ELF,Bourns,4.7 kΩ ±1% 2 W 2512,1,개,1,0,0,0,0,,01_LISN R1,https://www.digikey.co.uk/en/products/detail/bourns-inc/CRM2512-FX-4701ELF/13419192
+1206CS-101XGRC,Coilcraft,100 nH ±2% 1206CS,1,개,1,0,0,0,0,,02_ISN2 L51,https://www.mouser.ph/en/ProductDetail/Coilcraft/1206CS-101XGRC?qs=rQFj71Wb1eXiWifW5bD2Ww%3D%3D
+1206CS-121XGRC,Coilcraft,120 nH ±2% 1206CS,1,개,1,0,0,0,0,,02_ISN4 L51,https://www.mouser.co.uk/en/ProductDetail/Coilcraft/1206CS-121XGRC?qs=rQFj71Wb1eVURtsDtLwyXA%3D%3D
+SER2918H-153KL,Coilcraft,15 µH ±10% SER2918H,6,개,6,0,0,0,0,,01_LISN L1 L2 L3 L4 L5 L6,https://www.digikey.com/en/products/detail/coilcraft/SER2918H-153KL/15794217
+BAT54WS-7-F,Diodes Incorporated,BAT54WS 쇼트키 SOD-323,1,개,1,0,0,0,0,,01_LISN D80,https://www.digikey.com/en/products/detail/diodes-incorporated/BAT54WS-7-F/804865
+DDZ9699S-7,Diodes Incorporated,12 V 제너 SOD-323,1,개,1,0,0,0,0,,01_LISN D4,https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/DDZ9699S-7?qs=FITO%2F%2FQgYDnzuccrNK9IiA%3D%3D
+MMSZ5231B-7-F,Diodes Incorporated,5.1 V 제너 SOD-123,1,개,1,0,0,0,0,,01_LISN D2,https://www.digikey.com/en/products/detail/diodes-incorporated/MMSZ5231B-7-F/755506
+S1B-13-F,Diodes Incorporated,SMA 정류 다이오드,1,개,1,0,0,0,0,,01_LISN D5,https://www.digikey.com/en/products/detail/diodes-incorporated/S1B-13-F/725064
+SMAT70A-13-F,Diodes Incorporated,70 V 단방향 TVS SMA,1,개,1,0,0,0,0,,01_LISN D7,https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/SMAT70A-13-F?qs=gaDBXWSqsDAzZwchZhUtfQ%3D%3D
+BAT1504WH6327XTSA1,Infineon,BAT15-04W 직렬 듀얼 쇼트키 SOT-323,4,개,4,0,0,0,0,,05A+05B D1 D2,https://www.digikey.com/en/products/detail/infineon-technologies/BAT1504WH6327XTSA1/2410147
+IRFR4615TRLPBF,Infineon,N채널 MOSFET DPAK,1,개,1,0,0,0,0,,01_LISN Q1,https://www.digikey.com/en/products/detail/infineon-technologies/IRFR4615TRLPBF/2021296
+C1206C103J1GACTU,KEMET,10 nF ±5% 100 V C0G 1206,12,개,12,0,0,0,0,,02_ISN2 C31 C32 C33 C36 / 02_ISN4 C31 C32 C33 C36 C34 C35 C37 C38,https://yageogroup.com/download/specsheet/C1206C103J1GACTU
+C1206C220F5GACTU,KEMET,22 pF ±1% 50 V C0G 1206,1,개,1,0,0,0,0,,02_ISN2 C52,https://yageogroup.com/download/specsheet/C1206C220F5GACTU
+C1206C223J1GACTU,KEMET,22 nF ±5% 100 V C0G 1206,12,개,12,0,0,0,0,,02_ISN2 C11 C12 C13 C16 / 02_ISN4 C11 C12 C13 C16 C14 C15 C17 C18,https://yageogroup.com/download/specsheet/C1206C223J1GACTU
+C1206C270F5GACTU,KEMET,27 pF ±1% 50 V C0G 1206,1,개,1,0,0,0,0,,02_ISN4 C52,https://yageogroup.com/download/specsheet/C1206C270F5GACTU
+C1206C390F5GACTU,KEMET,39 pF ±1% 50 V C0G 1206,1,개,1,0,0,0,0,,02_ISN4 C51,https://yageogroup.com/download/specsheet/C1206C390F5GACTU
+C1206C430F5GACTU,KEMET,43 pF ±1% 50 V C0G 1206,1,개,1,0,0,0,0,,02_ISN2 C51,https://yageogroup.com/download/specsheet/C1206C430F5GACTU
+C1206C473K2RACTU,KEMET,47 nF ±10% 200 V X7R 1206,1,개,1,0,0,0,0,,01_LISN C1,https://yageogroup.com/download/specsheet/C1206C473K2RACTU
+LTST-C150KGKT,Lite-On,녹색 LED 1206,6,개,6,0,0,0,0,,02_ISN2 D81 D82 D83 / 02_ISN4 D81 D82 D83,https://www.digikey.com/en/products/detail/liteon/LTST-C150KGKT/365085
+LTST-C170KGKT,Lite-On,녹색 LED 0805,6,개,6,0,0,0,0,,01_LISN D81 D82 D83 D84 D85 D86,https://www.mouser.com/datasheet/2/239/Lite-On-LTST-C170KGKT-1175299.pdf?srsltid=AfmBOopZP9FhhCeM5flCKLpyjMWJnL75zO7v6E0aXa9hSt4dnHfKMEgD
+SMCJ60CA,Littelfuse,60 V 양방향 TVS SMC,1,개,1,0,0,0,0,,01_LISN D1,https://www.digikey.com/en/products/detail/littelfuse-inc/SMCJ60CA/762419
+SMCJ85A,Littelfuse,85 V 단방향 TVS SMC,1,개,1,0,0,0,0,,01_LISN D6,https://www.digikey.com/en/products/detail/littelfuse-inc/SMCJ85A/762640
+TT1-6-KK81+,Mini-Circuits,TT1-6-KK81+ RF 변압기,2,개,2,0,0,0,0,,01_LISN T1 T2,https://www.minicircuits.com/pdfs/TT1-6-KK81.pdf
+GRM31C5C2A104JA01L,Murata,100 nF ±5% 100 V C0G 1206,10,개,10,0,0,0,0,,02_ISN2 C54 / 02_ISN4 C54 / 05A+05B C1 C2 C3 C4,https://www.mouser.com/en/ProductDetail/Murata-Electronics/GRM31C5C2A104JA01L?qs=8cKuZ6Ok2lZMf6s81dBV4Q%3D%3D
+BAV99-QR,Nexperia,BAV99-Q 직렬 듀얼 SOT-23,1,개,1,0,0,0,0,,01_LISN D13,https://www.digikey.com/en/products/detail/nexperia-usa-inc/BAV99-QR/15196157
+C3216X7S2A225K160AB,TDK,2.2 µF ±10% 100 V X7S 1206,2,개,2,0,0,0,0,,01_LISN C10 C11,https://www.digikey.com/en/products/detail/tdk/C3216X7S2A225K160AB/2116323
+C5750X7R2A475K230KA,TDK,4.7 µF ±10% 100 V X7R 2220,4,개,4,0,0,0,0,,01_LISN C2 C3 C4 C5,https://www.digikey.com/en/products/detail/tdk/C5750X7R2A475K230KA/2042197
+C5750X7S2A106K230KB,TDK,10 µF ±10% 100 V X7S 2220,1,개,1,0,0,0,0,,01_LISN C6,https://www.digikey.com/en/products/detail/tdk/C5750X7S2A106K230KB/3950644
+YFF31AH2A105MT0Y0N,TDK,1 µF ±20% 100 V 3단자 필터 YFF31AH,2,개,2,0,0,0,0,,01_LISN C7 C8,https://product.tdk.com/de/search/emc/emc/3tf/info?part_no=YFF31AH2A105MT0Y0N
+35212K0FT,TE Connectivity,2 kΩ ±1% 2 W 2512,1,개,1,0,0,0,0,,01_LISN R2,https://www.te.com/en/product-5-2176070-6.html
+CRGP2512F1M0,TE Connectivity,1 MΩ ±1% 2 W 2512,4,개,4,0,0,0,0,,05A+05B R1 R2,https://www.digikey.com/en/products/detail/te-connectivity-passive-product/CRGP2512F1M0/8577359
+TSD36CDYFR,Texas Instruments,36 V 양방향 TVS DYF,2,개,2,0,0,0,0,,01_LISN D17 D18,https://www.digikey.com/en/products/detail/texas-instruments/TSD36CDYFR/24773390
+BZG03C75-M3_A-08,Vishay,75 V 제너 SMA,1,개,1,0,0,0,0,,01_LISN D3,https://www.mouser.com.tr/en/ProductDetail/Vishay-Semiconductors/BZG03C75-M3_A-08?qs=sGAEpiMZZMtbRapU8LlZD8Cag08PXAoBxhtarYU0fOkx50DE67aKww%3D%3D
+CRCW12064R70FKEAHP,Vishay,4.7 Ω ±1% 0.75 W 1206,2,개,2,0,0,0,0,,01_LISN R35 R37,https://www.digikey.com/en/products/detail/vishay-dale/CRCW12064R70FKEAHP/2826132
+SS14-E3/61T,Vishay,SS14 쇼트키 SMA,2,개,2,0,0,0,0,,02_ISN2 D80 / 02_ISN4 D80,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SS14-E3-61T/1091668
+744272222,Würth Elektronik,2.2 mH ±40% WE-SL5 공통모드 초크,6,개,6,0,0,0,0,,02_ISN2 L1 L2 / 02_ISN4 L1 L2 L3 L4,https://www.we-online.com/components/products/datasheet/744272222.pdf
+RC0805FR-071K5L,YAGEO,1.5 kΩ ±1% 0805,6,개,6,0,0,0,0,,01_LISN R81 R82 R83 R84 R85 R86,https://yageogroup.com/download/specsheet/RC0805FR-071K5L
+RC1206FR-07154RL,YAGEO,154 Ω ±1% 1206,2,개,2,0,0,0,0,,05A+05B R4,https://yageogroup.com/download/specsheet/RC1206FR-07154RL
+RC1206FR-07180RL,YAGEO,180 Ω ±1% 1206,6,개,6,0,0,0,0,,01_LISN R13 R14 R15 R16 R17 R18,https://yageogroup.com/download/specsheet/RC1206FR-07180RL
+RC1206FR-071KL,YAGEO,1 kΩ ±1% 1206,2,개,2,0,0,0,0,,01_LISN R32 R33,https://yageogroup.com/download/specsheet/RC1206FR-071KL
+RC1206FR-07620RL,YAGEO,620 Ω ±1% 1206,2,개,2,0,0,0,0,,01_LISN R36 R38,https://yageogroup.com/download/specsheet/RC1206FR-07620RL
+RC1206FR-0768R1L,YAGEO,68.1 Ω ±1% 1206,4,개,4,0,0,0,0,,05A+05B R3 R5,https://yageogroup.com/download/specsheet/RC1206FR-0768R1L
+RC1206FR-0771R5L,YAGEO,71.5 Ω ±1% 1206,4,개,4,0,0,0,0,,01_LISN R19 R20 R22 R23,https://yageogroup.com/download/specsheet/RC1206FR-0771R5L
+RC1206JR-070RL,YAGEO,0 Ω 점퍼 1206,2,개,2,0,0,0,0,,01_LISN R25 R28,https://yageogroup.com/download/specsheet/RC1206JR-070RL
+RT1206BRD07100RL,YAGEO,100 Ω ±0.1% 1206,2,개,2,0,0,0,0,,02_ISN2 R54 / 02_ISN4 R54,https://yageogroup.com/download/specsheet/RT1206BRD07100RL
+RT1206BRD071KL,YAGEO,1 kΩ ±0.1% 1206,6,개,6,0,0,0,0,,02_ISN2 R81 R82 R83 / 02_ISN4 R81 R82 R83,https://yageogroup.com/download/specsheet/RT1206BRD071KL
+RT1206BRD07220RL,YAGEO,220 Ω ±0.1% 1206,4,개,4,0,0,0,0,,02_ISN2 R11 R12 R13 R16,https://yageogroup.com/download/specsheet/RT1206BRD07220RL
+RT1206BRD07240RL,YAGEO,240 Ω ±0.1% 1206,4,개,4,0,0,0,0,,02_ISN2 R31 R32 R33 R36,https://yageogroup.com/download/specsheet/RT1206BRD07240RL
+RT1206BRD07390RL,YAGEO,390 Ω ±0.1% 1206,8,개,8,0,0,0,0,,02_ISN4 R11 R12 R13 R16 R14 R15 R17 R18,https://yageogroup.com/download/specsheet/RT1206BRD07390RL
+RT1206BRD07430RL,YAGEO,430 Ω ±0.1% 1206,8,개,8,0,0,0,0,,02_ISN4 R31 R32 R33 R36 R34 R35 R37 R38,https://yageogroup.com/download/specsheet/RT1206BRD07430RL
+RT1206BRD0747R5L,YAGEO,47.5 Ω ±0.1% 1206,1,개,1,0,0,0,0,,02_ISN2 R51,https://yageogroup.com/download/specsheet/RT1206BRD0747R5L
+RT1206BRD0749R9L,YAGEO,49.9 Ω ±0.1% 1206,2,개,2,0,0,0,0,,02_ISN2 R52 / 02_ISN4 R52,https://yageogroup.com/download/specsheet/RT1206BRD0749R9L
+RT1206BRD0753R6L,YAGEO,53.6 Ω ±0.1% 1206,1,개,1,0,0,0,0,,02_ISN4 R51,https://yageogroup.com/download/specsheet/RT1206BRD0753R6L
+NUP2114UCMR6T1G,onsemi,NUP2114 ESD 보호 TSOP-6,2,개,2,0,0,0,0,,05A+05B D3,https://www.digikey.com/en/products/detail/onsemi/NUP2114UCMR6T1G/3487653
+에나멜선 (규격 구매),지정 없음,도체 Ø0.90 mm 에나멜 동선,4,m,0,4,0,4,0,01 L7~L10 공심 코일 4개용 선재,,hw/bench_r5/lisn/ORDER.md

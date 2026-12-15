@@ -1,0 +1,19 @@
+{
+  "kind": "model_prediction_not_measurement",
+  "input": "1 mV RMS at DUT terminal, not source dial",
+  "output": "50 ohm receiver after directly attached M4.2; external cable/fixture loss excluded",
+  "lisn": "M2.4 zero-bias C10=C11=2.2uF, C6=10uF, C14=C15=5.6pF; J4, individual lines; supply ports AC-grounded. Inherited power-path/Q1 approximation is not an unpowered hardware measurement.",
+  "isn": "R1.2 WE4, all active conductors driven in common mode, AE=25ohm, M4.2; shield uses existing R1 lumped approximation",
+  "limitations": "Nominal comparison only; not a pass tolerance, not production calibration, no fixture parasitics or DC bias/load/traffic validation",
+  "sources": {
+    "hw/bench_r5/lisn/input.json": "d90b7a964283a27e18e2db83906ec25d73768b0084231a1dd62db47beb30c6b1",
+    "hw/bench_r5/lisn/M23/model.py": "329475e9c0097091e73e454323692adccbcf2b9da2c5bff6c47bf40d17bd1144",
+    "hw/bench_r5/lisn/replay.py": "bf0d2ac768a0f27b54339ac2cfe6f9c6a3ce6a2439a88e7ef1d2a20700f913a1",
+    "hw/bench_r5/isn/r1.py": "3d41ce39897558c5e69977edb20d96a227b78e2e125481324199dd1e0ab5391a",
+    "hw/bench_r5/isn/r1_input.npz": "9b18fd28a49ab54deb944e55d68e3b91cabf835be54e59c4df8eb49fda3c979e",
+    "hw/bench_r5/limiter/RX_M42/S.csv": "e83b6cd4a74759b497051ee9b680456197b1aa02fcc57e405d32d048b56c7635",
+    "hw/bench_r5/lisn/M24/assembly.csv": "6fefebae25d64dd61abb82ecf485777b96d106a0744cd5e23246d17889c31797",
+    "hw/bench_r5/isn/ISN_2P/assembly.csv": "88d81120f551a8bd3a9ec51b14e21522b41f6112f0141936ef81ef6ebe81141c",
+    "hw/bench_r5/isn/ISN_4P/assembly.csv": "b14e98e7c4351fca3d2b6d46dbe7bef88beb935f293ba3e87e4d6d07da4a3017"
+  }
+}

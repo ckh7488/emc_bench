@@ -1,0 +1,29 @@
+{
+  "source": {
+    "RX_M4.kicad_pcb": "b50d60a13ac29e2ebc750f2567b33c11602d6a33c4c0c469c7621221a859f892",
+    "RX_M4.kicad_pro": "6b77ff87f7c72af8e432d9236594d84dbf2bbd9e9eed0d66e6c9814593b280ae",
+    "SMT_BOM.csv": "e9d2edcaa155bd8b8ba7935d083f5a9bcb0c5051c059656df00051b0ade5a64c",
+    "SMT_POS.csv": "298cf15c2478895e0630b6035cb2a34ed2ff03be36f95fdfb10d6ca1acae86f3"
+  },
+  "files": {
+    "05_RX_PCB.zip": "3a82f6335ded9dcc12131c4684ff68a2c0ba1b25533af24350378383e630cf34",
+    "05_RX_SMT_F_Paste.gbr": "93ebb99b809bcf9d79c48435169f5e5b7bcc188c907976149f61654d3df27c38",
+    "SMT_BOM.csv": "3986b872707b0f43ce5f11a8bd5973c9daf8a695a8985d9293205efdd042f2a4",
+    "SMT_POS.csv": "72812cae53d5e44654c9aacf28c44cdf8f38a36e328846b1929fe7410d80d1d3",
+    "05_RX_top.png": "3309110ccd403260a6cec5303c0fe9b49133293b687419f47aa8c906a11b2af9"
+  },
+  "panel_mm": [
+    78,
+    38
+  ],
+  "piece_mm": [
+    38,
+    38
+  ],
+  "pitch_mm": 40,
+  "drill_hits": 204,
+  "DRC_violations": 0,
+  "unconnected_items": 0,
+  "SMT": 24,
+  "paste_pads": 60
+}

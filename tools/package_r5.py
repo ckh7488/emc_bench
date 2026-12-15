@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "hw/bench_r5"
 QUOTE = BENCH / "quote"
 OUTPUT = ROOT / "output/r5"
-BOOK = OUTPUT / "EMC_R5_BOM.xlsx"
-KIT = OUTPUT / "EMC_R5_Assembly_13.zip"
+DETAIL = QUOTE / "assembly_detail.xlsx"
+KIT = OUTPUT / "EMC_R5_Assembly_8.zip"
 sys.path.insert(0, str(QUOTE))
 import bom
 
@@ -22,7 +22,7 @@ import bom
 def check_workbook():
     # Read cached Excel values so an unrecalculated workbook cannot replace the checked BOM.
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
-    with ZipFile(BOOK) as z:
+    with ZipFile(DETAIL) as z:
         strings = []
         if "xl/sharedStrings.xml" in z.namelist():
             strings = ["".join(s.itertext()) for s in ET.fromstring(z.read("xl/sharedStrings.xml"))]
@@ -32,14 +32,14 @@ def check_workbook():
             value = cell.findtext(ns+"v")
             if value is not None:
                 cells[cell.get("r")] = strings[int(value)] if cell.get("t") == "s" else value
-    keys = ["제조사 품번", "제조사", "직접 구매", "위탁 실장", "1세트 합계", "단위",
-            "자체 주 부품", "부속 및 자재", "사양"]
+    keys = ["제조사 품번", "제조사", "업체 조달 합계", "단위", "위탁 실장", "별도 납품",
+            "수작업 주 부품", "부속 및 자재", "검증용", "사양"]
     records = bom.rows(QUOTE / "BOM.csv")
     expected = {r[keys[0]]: [r[k] for k in keys] for r in records}
     actual = {}
     for address in cells:
         if re.fullmatch("B[0-9]+", address) and int(address[1:]) >= 7:
-            row = [cells[c+address[1:]] for c in "BCDEFGHIJ"]
+            row = [cells[c+address[1:]] for c in "BCDEFGHIJK"]
             bom.require(row[0] not in actual, "duplicate workbook row", address)
             actual[row[0]] = row
     bom.require(actual == expected, "check Excel rows against BOM.csv",
@@ -68,13 +68,26 @@ def instructions(source, stop=None):
 
 def contents():
     yield "00_먼저_읽기.txt", instructions(QUOTE / "ASSEMBLY.md")
-    yield "00_통합구매표.xlsx", BOOK.read_bytes()
-    yield "00_통합구매표.csv", (QUOTE / "BOM.csv").read_bytes()
-    yield "00_자체조립_구매표.csv", (QUOTE / "hand_order.csv").read_bytes()
-    yield "00_수작업_94곳_체크시트.csv", csv_bytes(bom.rows(bom.HAND))
-    yield "00_사용절차서_15쪽.pdf", (ROOT / "output/pdf/EMC_R5_Procedure.pdf").read_bytes()
-    for file in ("doc/EMC_Map.html", "doc/EMC_Spec.html"):
+    yield "00_업체조달_납품대조.xlsx", DETAIL.read_bytes()
+    yield "00_업체조달_품번대조.csv", (QUOTE / "BOM.csv").read_bytes()
+    yield "00_수작업_배분메모.csv", (QUOTE / "hand_order.csv").read_bytes()
+    yield "00_수작업_87곳_체크시트.csv", (QUOTE / "assembly_check.csv").read_bytes()
+    yield "00_사용절차서_부록포함.pdf", (ROOT / "output/pdf/EMC_R5_Procedure.pdf").read_bytes()
+    yield "output/pdf/EMC_R5_Procedure.pdf", (ROOT / "output/pdf/EMC_R5_Procedure.pdf").read_bytes()
+    yield "00_알려진신호_검증부록.pdf", (ROOT / "output/pdf/EMC_Known_Signal_Check.pdf").read_bytes()
+    yield "output/pdf/EMC_Known_Signal_Check.pdf", (ROOT / "output/pdf/EMC_Known_Signal_Check.pdf").read_bytes()
+    # Keep the offline kit reproducible when Git checks text out with CRLF.
+    for file in ("doc/known-signal-check.html", "doc/data/known-signal-expected.csv",
+                 "doc/data/known-signal-models.json", "doc/data/known-signal-record.csv",
+                 "spec/boards/01_LISN.md", "spec/boards/02_ISN.md",
+                 "doc/EMC_Map.html", "doc/EMC_Spec.html", "doc/assets/r5-assembly.js",
+                 "doc/assets/r5-map.js", "doc/assets/r5-steps.js", "doc/assets/r5-verify.js",
+                 "doc/assets/r5-map.css"):
         yield file, (ROOT / file).read_text(encoding="utf-8").encode()
+    for file in ("hw/bench_r5/isn/ISN_2P/winding.csv", "hw/bench_r5/isn/ISN_4P/winding.csv"):
+        yield file, (ROOT / file).read_bytes()
+    for image in sorted((ROOT / "doc/assets").glob("r5-*.webp")):
+        yield image.relative_to(ROOT).as_posix(), image.read_bytes()
     for row in bom.rows(QUOTE / "scope.csv"):
         code = row["code"]
         parts = bom.rows(QUOTE / code / "assembly.csv")
@@ -92,25 +105,15 @@ def contents():
                         and r["T1 start RJ"] == r["T3 finish RJ"] == "J"+wire, pairs, wire)
         yield f"02_ISN{pairs}/winding.csv", csv_bytes(pins)
     yield "02_ISN_T1_A4.pdf", (BENCH / "isn/ISN_T1_A4.pdf").read_bytes()
-    for board, file in [("01_LISN", "lisn/M24/LISN_M24.pdf"), ("05_RX", "limiter/RX_M42/RX_M42.pdf"),
-                        ("16_AMP", "preamp/Preamp_R5.pdf")]:
+    for board, file in [("01_LISN", "lisn/M24/LISN_M24.pdf"), ("05_RX", "limiter/RX_M42/RX_M42.pdf")]:
         yield board+"/"+Path(file).name, (BENCH / file).read_bytes()
     for source, name, stop in [
         ("lisn/ORDER.md", "01_LISN/조립과_첫_권선.txt", None),
         ("isn/build.md", "02_두_기판_공통_권선과_조립.txt", "### 구판"),
         ("limiter/README.md", "05_RX/두_장_연결과_보호.txt", "## 모델 재현"),
         ("auxiliary/README.md", "07_08_09_조립과_교정.txt", "## 재현"),
-        ("probes/README.md", "12_13_14_15_연결과_보호.txt", "## 파일 열기"),
-        ("preamp/HARDWARE.md", "16_AMP/조립.txt", None),
-        ("preamp/TEST.md", "16_AMP/실장과_검사.txt", None),
-        ("preamp/coordination.md", "16_AMP/우회와_증폭.txt", None),
-        ("preamp/control/f072/README.md", "16_AMP/control/f072/시운전.txt", None),
     ]:
         yield name, instructions(BENCH / source, stop)
-    control = BENCH / "preamp/control"
-    for pattern in ("*.c", "*.h", "f072/*.py", "f072/*.c", "f072/*.h", "f072/*.ld"):
-        for path in sorted(control.glob(pattern)):
-            yield "16_AMP/control/"+path.relative_to(control).as_posix(), path.read_text(encoding="utf-8").encode()
 
 
 def verify(path, files):
@@ -127,7 +130,7 @@ def main():
     bom.check()
     check_workbook()
     files = dict(contents())
-    bom.require(sum(n.endswith("/assembly.csv") for n in files) == 12 and
+    bom.require(sum(n.endswith("/assembly.csv") for n in files) == 7 and
                 sum(n.endswith(".step") for n in files) == 5, "kit drawings")
     if not args.check:
         # Verify before replacing the last usable archive. Fixed timestamps avoid unrelated Git diffs.

@@ -1,6 +1,6 @@
 # 16 프리앰프 R5.4
 
-[사용자 요구사항](../spec.md) · [화면용 명세](../../doc/EMC_Spec.html#probe) · [사용 절차](../../doc/EMC_Map.html#guide/amp)
+**보관 자료 · 2026-12-15 사용자 요청으로 현행 제작·구매 범위에서 제외.** 기존 설계 기록은 보존한다. [현재 범위](../../hw/bench_r5/quote/README.md)
 
 2026-12-14 · R5.4 · [제어 펌웨어](../../hw/bench_r5/preamp/control/f072/README.md) 빌드 완료 · 실기 시험 전
 
