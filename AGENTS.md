@@ -30,3 +30,14 @@
 기술적 근거로 결정 가능한 사항은 직접 처리한다. 근거 없는 허용 수치나 타사 제품의 내부 정보를 사용자에게 요구하지 않는다. 실측 방법은 결정에 꼭 필요할 때만 제시한다. 사용자만 결정할 수 있는 사용 목적·비용·기능 간 절충은 이유와 권고안을 함께 제시한다.
 
 목표를 충족하면 설계를 종료한다. 제작 후 검증과 사용 조건을 제작 전 요구로 바꾸지 않는다. 기존 판단을 뒤집을 수 있는 새로운 근거가 있을 때만 해당 쟁점을 다시 검토한다.
+
+## KiCad Python 자동화
+
+임시 검사 코드와 `python -c`에도 적용한다. `board.GetTracks()`에는 트랙과 비아가 함께 들어 있다. KiCad 10에서 비아에 인자 없이 `GetWidth()`를 호출하면 `PCB_VIA::GetWidth called without a layer argument` 경고창이 뜨고 자동 검사가 멈출 수 있다.
+
+- 폭을 읽기 전에 `isinstance(item, pcbnew.PCB_VIA)`로 분기한다. 비아는 반드시 `item.GetWidth(layer)`로 읽고, 일반 트랙만 `item.GetWidth()`를 사용한다. 단순 목록에서는 `item.GetLayer()`를 사용할 수 있으며, 특정 층의 간격·동박 검사에서는 검사 대상 층을 명시한다. 비아의 층별 직경이 다를 수 있으므로 한 층의 값을 모든 층에 적용하지 않는다.
+- 실행 전 `GetTracks()` 순회와 인자 없는 `GetWidth()` 호출을 확인한다. 기존 임시 코드를 복사할 때도 확인한다. `try/except` 후 인자 없는 비아 호출로 돌아가거나, 경고 억제·자동 클릭을 해결책으로 사용하지 않는다.
+
+```python
+width = item.GetWidth(layer) if isinstance(item, pcbnew.PCB_VIA) else item.GetWidth()
+```

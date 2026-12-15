@@ -1,10 +1,21 @@
 temp/
+/tmp/
 ai/ref/
 # Local KiCad views and editor locks
 *.kicad_prl
 ~*.lck
 __pycache__/
+.pytest_cache/
 
 # Working exports. The shared R5 copies live in output/r5/.
 /outputs/*/EMC_R5_Assembly_13.zip
 /outputs/*/EMC_R5_BOM.xlsx
+
+# Correspondence, supplier sessions and local review exports.
+/output/r5/*.eml
+/output/r5/jlc_070809_quote_*/
+/Claude outputs/
+
+# These individual copies already travel inside the sent BMS archive.
+/output/pdf/BMS_테스트_보드_제작사양.pdf
+/output/r5/BMS_테스트_보드_BOM.xlsx
