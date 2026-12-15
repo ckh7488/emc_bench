@@ -23,6 +23,30 @@ def export(destination):
         sheets = page.locator("#desk .dsheet:visible")
         if sheets.count() != 13 or errors:
             raise RuntimeError((sheets.count(), errors))
+        # Chromium drops the interactive #verify fragments when it prints hidden tabs.
+        page.locator('#desk .dtip:has(a[href^="#verify/"])').evaluate_all("""tips => {
+            for (const tip of tips) {
+                const heading = tip.querySelector("b");
+                heading.textContent = "부록 A · 알려진 신호 검증";
+                const first = tip.querySelector("a");
+                for (const [key, label] of [["parts", "A1 준비물"], ["fixture", "A2 무전원 점검"]]) {
+                    const link = document.createElement("a");
+                    link.href = "known-signal-check.html#" + key;
+                    link.textContent = label;
+                    first.before(link, " · ");
+                }
+                for (const link of tip.querySelectorAll('a[href^="#verify/"]')) {
+                    const key = link.hash.split("/")[1];
+                    link.href = "known-signal-check.html#" + key;
+                    link.prepend(key === "lisn" ? "A3 " : "A4 ");
+                }
+                const selfLink = tip.querySelector('a[href$="EMC_R5_Procedure.pdf"]');
+                if (selfLink) {
+                    selfLink.nextSibling.remove();
+                    selfLink.remove();
+                }
+            }
+        }""")
         pdf = page.pdf(format="A4", prefer_css_page_size=True, print_background=True,
                        outline=True, tagged=True)
         browser.close()

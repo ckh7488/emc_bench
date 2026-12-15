@@ -2,7 +2,7 @@
 import os,sys,hashlib,shutil,json,csv,tempfile,subprocess,concurrent.futures
 from pathlib import Path
 root=Path(__file__).resolve().parent
-ids={'lisn_main':'01','ISN_2P':'02-2P','ISN_4P':'02-4P','RX_M4':'05A+05B','lpad_150_50':'07','osl_starjig':'08','coil_jig':'09','H20-1':'12','H10-1':'13','H05-1':'14','E-1':'15','Preamp_GALI74':'16'}
+ids={'lisn_main':'01','ISN_2P':'02-2P','ISN_4P':'02-4P','RX_M4':'05A+05B','lpad_150_50':'07','osl_starjig':'08','coil_jig':'09'}
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def check(board0):
     rel=board0.relative_to(root)
@@ -36,7 +36,7 @@ def check(board0):
         return row
 def quote_boards():
     history = {'lisn/M23', 'lisn/LISN_M22a', 'limiter/RX_M4'}
-    pcbs = [p for p in root.rglob('*.kicad_pcb') if p.parent.relative_to(root).as_posix() not in history]
+    pcbs = [p for p in root.rglob('*.kicad_pcb') if p.stem in ids and p.parent.relative_to(root).as_posix() not in history]
     if (root / 'lisn/M24/lisn_main.kicad_pcb' not in pcbs or
             root / 'limiter/RX_M42/RX_M4.kicad_pcb' not in pcbs or
             len(pcbs) != len(ids) or {p.stem for p in pcbs} != set(ids)):
@@ -47,7 +47,7 @@ def quote_boards():
 if __name__=='__main__':
     pcbs=quote_boards()
     with concurrent.futures.ThreadPoolExecutor(3) as pool:rows=sorted(pool.map(check,pcbs))
-    assert sum(row[1]for row in rows)==13
+    assert sum(row[1]for row in rows)==8
     with (root/'CAD_checks.csv').open('w',encoding='utf-8-sig',newline='')as f:
         w=csv.writer(f);w.writerow('ID Qty PCB KiCad ERC DRC Unconnected Schematic_parity PCB_SHA256 Schematic_SHA256'.split());w.writerows(rows)
     if any(any(row[4:8]) for row in rows):sys.exit('One or more reports need review.')

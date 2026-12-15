@@ -51,6 +51,23 @@ def check_brief(raw, index):
     ]), "fabrication brief")
 
 
+def jig_r2(raw):
+    """Label the JLC copy. Keep the original comparison pack and all geometry intact."""
+    result = io.BytesIO()
+    with ZipFile(io.BytesIO(raw)) as src, ZipFile(result, "w") as dst:
+        for name in src.namelist():
+            data = src.read(name)
+            if name.endswith(".gbr"):
+                data, count = re.subn(rb"(?m)^(%TF\.ProjectId,[^,\r\n]+,[^,\r\n]+,)(?:rev\?|R2)\*%",
+                                      rb"\1R2*%", data)
+                require(count == 1, name, "unexpected Gerber project revision")
+            elif name.endswith(".gbrjob"):
+                data, count = re.subn(rb'("Revision":\s*)"(?:rev\?|R2)"', rb'\1"R2"', data)
+                require(count == 1, name, "unexpected job revision")
+            dst.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+    return result.getvalue()
+
+
 def r5_files():
     scope = bom.rows(QUOTE / "scope.csv")
     require(tuple(r["code"] for r in scope) == SMT + BARE, "board set")
@@ -68,7 +85,7 @@ def r5_files():
     brief = (QUOTE/"RFQ_supplier.pdf").read_bytes()
     check_brief(brief,index)
     oem = {BRIEF:brief, "index.csv": csv_bytes(index)}
-    jlc = {"00_먼저_읽기.txt": """R5   |   07 · 08 · 09   |   JLC 기판만 제작
+    jlc = {"00_먼저_읽기.txt": """R5   |   07 · 08 · 09 모두 R2   |   JLC 기판만 제작
 바깥 압축을 풀고 각 PCB.zip을 한 종류씩 업로드합니다. 세 종류 모두 부품 실장 없이 주문합니다.
 1세트에 각 1장을 사용합니다. 주문 최소 수량에 따른 여분은 조립 수량에서 제외했습니다.
 공통 사양은 2층 FR-4, 공칭 1.6 mm입니다. 각 파일에 Gerber X2, 외곽과 Excellon 드릴이 있습니다.
@@ -86,7 +103,7 @@ def r5_files():
             name = c+"_PCB.zip"
             prefix = "EMC_RFQ_8/"+c+"/"
             if c in BARE:
-                jlc[name] = src.read(prefix+name)
+                jlc[name] = jig_r2(src.read(prefix+name))
             elif c=="02_ISN":
                 oem.update({c+"/"+part:raw for part,raw in panel_02.delivery().items()})
             elif c=="05_RX":
@@ -207,7 +224,7 @@ def reconcile(files):
             for board,refs in destinations:
                 pack.setdefault((board,m,"부속"),[]).append((refs,count//len(destinations)))
     require(main+extras==order and len(order)==30 and set(smt)&set(order)=={SHARED}, "hand quantities")
-    require(order[bom.WIRE]==4 and order["RJE591885401"]==4 and order["RJHSE5380"]==1, "wire and RJ45 quantities")
+    require(order[bom.WIRE]==bom.WIRE_METRES and order["RJE591885401"]==4 and order["RJHSE5380"]==1, "wire and RJ45 quantities")
     require({k for k,v in supplier.items() if v[1]==SHARED}=={("01_LISN",r) for r in ("R21","R24","R30","R31")}
             and manual["08_OSL","R5"][1]==SHARED and order[SHARED]==1 and order[TEST]==2, "shared part")
     catalogue = bom.rows(QUOTE/"BOM.csv")
@@ -295,7 +312,7 @@ def verify(folder, expected):
     data = reconcile(actual)
     check_excel(folder/BOOK,data)
     check_detail(data)
-    print("Verified 7 types / 8 PCBs, 175 SMT + 87 hand, 0 missing / repeated / misassigned; 85 vendor MPNs, 57 SMT / 29 packed (1 shared), verification +5, wire 4 m.")
+    print(f"Verified 7 types / 8 PCBs, 175 SMT + 87 hand, 0 missing / repeated / misassigned; 85 vendor MPNs, 57 SMT / 29 packed (1 shared), verification +5, wire {bom.WIRE_METRES} m.")
 
 
 def main():

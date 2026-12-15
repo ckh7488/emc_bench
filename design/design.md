@@ -2,9 +2,9 @@
 
 [현행 8장 조립 자료](../output/r5/EMC_R5_Assembly_8.zip) · [구매 품번과 측정 모델](../hw/bench_r5/quote/models.md) · [업체 전체 조달과 납품 수량](../output/r5/EMC_R5_BOM.xlsx)
 
-**2026-12-14 · v2.6**　[사용자 요구사항](../spec/spec.md) · [보드별 설계 조건](../spec/boards/) · [사용 절차](../doc/EMC_Map.html)
+**2026-12-15 · v2.6**　[사용자 요구사항](../spec/spec.md) · [보드별 설계 조건](../spec/boards/) · [사용 절차](../doc/EMC_Map.html)
 
-요구사항은 [EMC Spec v2.6](../doc/EMC_Spec.html)이 원본이다. [EMC Map](../doc/EMC_Map.html)의 사용 절차는 현행 가견적 구성을 기준으로 한다. 제품별 구현과 계산은 [R5 설계](../hw/bench_r5/README.md)와 [검증 현황](../test/README.md)에서 확인한다. 예전 승인과 판넬 조건은 해당 리비전에 한정한다.
+요구사항은 [EMC Spec v2.6](../doc/EMC_Spec.html)이 원본이다. [EMC Map](../doc/EMC_Map.html)의 사용 절차는 현행 7종 8장을 기준으로 한다. 05A J1에는 01 J5만, 05B J1에는 선택한 02 J10만 연결한다. 제품별 구현과 계산은 [R5 설계](../hw/bench_r5/README.md)와 [검증 현황](../test/README.md)에서 확인한다. 예전 승인과 판넬 조건은 해당 리비전에 한정한다.
 
 | 대상 | 현재 검토 조건 | 남은 확인 |
 |---|---|---|
@@ -24,13 +24,13 @@
 
 05가 최종 RF 보호를 맡는다. 위 표는 현재 기판의 구현이다. 05에 16 dB 패드를 실장한다. LISN과 ISN은 각 경로에서 보호와 감도가 동시에 성립하는지 확인한다. 실제 사용 범위는 정격 시험 부하에서 확인한다.
 
-사전시험의 절대 전압은 경로별 보정과 알려진 신호 레벨로 검증한다. 프로브는 같은 조건에서 상대 비교한다. 일반 공정으로 한 번 제작하고 준비된 패드에서 성능을 조정한다. 사용자 작업은 인치 두 단자 칩 기준 0603은 제거만, 0805 이상은 탈부착하며 조정용은 1206을 권장한다.
+[무전원 신호 주입](../doc/EMC_Map.html#verify/lisn/1)으로 경로별 전달 특성과 변화량을 확인한다. 절대 전압 정확도를 검증할 때는 경로별 보정과 독립 기준 신호가 필요하다. 일반 공정으로 한 번 제작하고 준비된 패드에서 성능을 조정한다. 사용자 작업은 인치 두 단자 칩 기준 0603은 제거만, 0805 이상은 탈부착하며 조정용은 1206을 권장한다.
 
 01과 02는 모든 전원 차단·무부하·방전 후에 사람이 설정한다. 선택기 덮개, 모드 LED와 상태 실크가 필요하다. 표시 회로와 신호 경로를 분리한다. 별도 방전 표시등은 두지 않는다. 케이스 없이 사용하고 지지·절연·간격을 검증한다.
 
 [ISN 수치와 모델](ISN_Target.json) · [설계자 전달문](ISN_Handoff.md) · [비교 실험](../sim/isn_80/README.md)
 
-보관한 12종 13장 전체 설계의 근거는 [회로와 실장 검산](../test/R5_PROCEDURE_REVIEW.md)을 따른다.
+[현행 CAD 검사표](../hw/bench_r5/CAD_checks.csv)와 [시험 조건](../test/README.md)을 따른다. 범위 변경 전의 [회로와 실장 검산](../test/R5_PROCEDURE_REVIEW.md)은 이력으로 보관한다.
 
 ---
 
@@ -63,7 +63,7 @@
 ## 2026-12-12 통합 이더넷 측정기 설계와 C판 제작 승인
 
 - **판넬 2 최종 확정(Claude 판넬 검토 통과).** 민서는 C판을 **12/17 시제품 발주용**으로 확정했다. 4쌍 100 MHz에서 최대 추가 차동 손실 계산값은 1.47 dB(전압비 약 0.84)이며, 통신 오류 수는 1월에 실측한다. [판넬 검토](../ai/work/R3.md) · [최종 제작 ZIP](../hw/panel2/out/emc_bench_panel2_final_gerber.zip)
-- 판정 대역은 **0.15–30 MHz**다. 2쌍·4쌍·실드의 공통모드 임피던스 기준은 **130–170 Ω**, 전압 분배 기준은 **약 9.5 dB**다. 30 MHz 초과에서 통신선을 판단할 때는 교정된 전류 프로브를 쓴다. 공통모드 전압 한계를 전류 한계로 환산할 때는 150 Ω 기준으로 **43.52 dB**(`20 log10(150)`, 약 44 dB)를 뺀다. [명세 I4·I7](../spec/spec.md#2-isn-통신선-노이즈-측정기) · [유선 포트 시험 구간](https://www.itu.int/epublications/publication/itu-t-k-123-2022-08-electromagnetic-compatibility-requirements-for-electrical-equipment-in-telecommunication-facilities)
+- 판정 대역은 **0.15–30 MHz**다. 2쌍·4쌍·실드의 공통모드 임피던스 기준은 **130–170 Ω**, 전압 분배 기준은 **약 9.5 dB**다. 30 MHz 초과에서 통신선을 판단할 때는 교정된 전류 프로브를 쓴다. 공통모드 전압 한계를 전류 한계로 환산할 때는 150 Ω 기준으로 **43.52 dB**(`20 log10(150)`, 약 44 dB)를 뺀다. [현행 ISN 기준](../doc/EMC_Spec.html#isn) · [유선 포트 시험 구간](https://www.itu.int/epublications/publication/itu-t-k-123-2022-08-electromagnetic-compatibility-requirements-for-electrical-equipment-in-telecommunication-facilities)
 - 쌍당 `744272222` 두 개를 같은 권선 방향 **1→2(+선), 4→3(−선)**으로 직렬 연결한다. `L1–L4` 뒤에 `L7–L10`을 추가해 총 8개다. `K3`의 평상시 닫힌 접점은 무전원 2쌍에서 `L6`을 우회한다. 4쌍은 `L5`와 `L6`을 직렬 사용한다. `L5=120 nH`, `L6=100 nH`, 탭 저항은 `402 Ω`다. 기판은 **145×111 mm**이고 판넬에서 수동 지그를 재배치했다. [회로·배치 검증](../ai/work/R3.md) · [시뮬레이션](../ai/work/V2.md)
 - 초크는 Würth rev 007.000의 공통모드 전형값 `7.5 kΩ @ 2.5 MHz`, `4 kΩ @ 10 MHz`, `400 Ω @ 100 MHz`에 맞춘다. 직렬 두 RL 완화 경로와 공통모드 등가 용량 `3.979 pF`를 사용하고 인덕턴스 `2.2 mH ±40%`(`1.32–3.08 mH`)를 대입한다. 차동 모델의 누설 성분과 위상은 실측 확인 항목이다. [744272222 데이터시트](https://www.we-online.com/components/products/datasheet/744272222.pdf)
 

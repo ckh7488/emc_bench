@@ -31,14 +31,21 @@ def digest(path):
 class Review(unittest.TestCase):
     def test_cad_reports_match_boards(self):
         results = rows(R / "CAD_checks.csv")
-        self.assertEqual(len(results), 12)
-        quoted = {x["PCB"] for x in results}
+        self.assertEqual({x["ID"] for x in results}, {"01","02-2P","02-4P","05A+05B","07","08","09"})
+        self.assertEqual(len(results), 7)
+        self.assertEqual(sum(int(x["Qty"]) for x in results), 8)
+        history = rows(Q / "archive/CAD_checks_13.csv")
+        self.assertEqual(len(history), 12)
+        retired = [x for x in history if x["ID"] in {"12","13","14","15","16"}]
+        self.assertEqual(len(retired), 5)
+        checked = results + retired
+        quoted = {x["PCB"] for x in checked}
         self.assertIn("lisn/M24/lisn_main.kicad_pcb", quoted)
         # The trial board is documented separately. No other unlisted board is expected.
         trial = "lisn/M23/lisn_main.kicad_pcb"
         self.assertNotIn(trial, quoted)
         self.assertEqual(quoted | {trial, "lisn/LISN_M22a/lisn_main.kicad_pcb", "limiter/RX_M4/RX_M4.kicad_pcb"}, {p.relative_to(R).as_posix() for p in R.rglob("*.kicad_pcb")})
-        for x in results:
+        for x in checked:
             board = R / x["PCB"]
             with self.subTest(board=x["ID"]):
                 self.assertEqual(digest(board), x["PCB_SHA256"])
@@ -46,7 +53,6 @@ class Review(unittest.TestCase):
                 for key in ("ERC", "DRC", "Unconnected", "Schematic_parity"):
                     self.assertEqual(int(x[key]), 0, key)
                 self.assertEqual(int(x["Qty"]), 2 if x["ID"] == "05A+05B" else 1)
-        self.assertEqual(sum(int(x["Qty"]) for x in results), 13)
 
     def test_lisn_trial_is_separate(self):
         trial = R / "lisn/M23"
@@ -309,11 +315,29 @@ class Review(unittest.TestCase):
         subprocess.run([sys.executable, "-B", ROOT / "tools/package_r5.py", "--check"], check=True)
         subprocess.run([sys.executable, "-B", ROOT / "tools/order_r5.py", "--check"], check=True)
 
+    def test_jlc_revision_only(self):
+        with ZipFile(Q / "EMC_RFQ_8.zip") as source, ZipFile(ROOT / "output/r5/JLC_PCB_070809.zip") as out:
+            for code in ("07_PAD", "08_OSL", "09_COIL"):
+                name = code + "_PCB.zip"
+                original = source.read(f"EMC_RFQ_8/{code}/{name}")
+                with ZipFile(io.BytesIO(original)) as old, ZipFile(io.BytesIO(out.read(name))) as new:
+                    self.assertCountEqual(old.namelist(), new.namelist())
+                    for item in old.namelist():
+                        expected = old.read(item)
+                        if item.endswith(".gbr"):
+                            expected = expected.replace(b",rev?*%", b",R2*%")
+                            self.assertIn(b",R2*%", new.read(item))
+                        elif item.endswith(".gbrjob"):
+                            expected = expected.replace(b'"Revision": "rev?"', b'"Revision": "R2"')
+                            self.assertIn(b'"Revision": "R2"', new.read(item))
+                        self.assertEqual(new.read(item), expected, item)
+
     def test_quote_contents(self):
         scope = rows(Q / "scope.csv")
         self.assertEqual(len(scope), 7)
-        self.assertLessEqual({x["PCB_SHA256"] for x in scope},
-                         {x["PCB_SHA256"] for x in rows(R / "CAD_checks.csv")})
+        self.assertCountEqual([(x["PCB_SHA256"], x["qty"]) for x in scope],
+                              [(x["PCB_SHA256"], x["Qty"]) for x in rows(R / "CAD_checks.csv")])
+        self.assertEqual({x["Board"] for x in rows(Q / "model_results.csv")}, {x["code"] for x in scope})
         report = ROOT / "ai/work/R5_PCB_USAGE_REVIEW.md"
         self.assertIn(digest(Q / "EMC_RFQ_8.zip"), report.read_text(encoding="utf-8").split("## 이전 대조 기록")[0])
         audit = {x["board"]: x for x in rows(ROOT / "ai/work/R5_PCB_USAGE_CHECKS.csv")}

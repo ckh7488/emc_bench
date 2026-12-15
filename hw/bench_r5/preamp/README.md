@@ -1,4 +1,6 @@
-# 16 근접장 프리앰프 R5.4
+# 16 근접장 프리앰프 R5.4 · 이전 설계
+
+> 이 기록의 12~16은 [현행 제작·구매·시험](../README.md)에서 제외했다. 현재 05A는 01 J5 전용이다.
 
 프로브 12~15 중 한 장을 J2에 연결한다. J3는 05A J1로 보낸다. 기동·복전 때는 우회한다. **05A는 16의 입력을 보호하지 않는다.** 실제 VNA와 PC를 분리한 상태에서 시험 부하와 검증된 계측 경로로 보호·감도·USB 접지를 확인한다.
 
@@ -28,4 +30,4 @@
 
 - [회로도](Preamp_R5.pdf) 07·09번 블록, [윗면 배선](Preamp_R5.svg), [KiCad 프로젝트](kicad/Preamp_GALI74.kicad_pro), [부품표](BOM.csv)
 - [조립·시험](TEST.md), [실물 핀과 조립성 검토](HARDWARE.md), [측정 기록표](measurements.csv), [제어 코드](control/amp.c)
-- [현재 이득과 경로 계산](../quote/model_results.csv), [단일 공차 계산](analysis/tolerance_r53.csv), [계산 방법과 구판 데이터](analysis/METHOD.md), [보호 확인 범위](coordination.md)
+- [현재 이득과 경로 계산](../quote/archive/model_results_13.csv), [단일 공차 계산](analysis/tolerance_r53.csv), [계산 방법과 구판 데이터](analysis/METHOD.md), [보호 확인 범위](coordination.md)

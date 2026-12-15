@@ -84,4 +84,4 @@ RT1206BRD0747R5L,YAGEO,47.5 Ω ±0.1% 1206,1,개,1,0,0,0,0,,02_ISN2 R51,https://
 RT1206BRD0749R9L,YAGEO,49.9 Ω ±0.1% 1206,2,개,2,0,0,0,0,,02_ISN2 R52 / 02_ISN4 R52,https://yageogroup.com/download/specsheet/RT1206BRD0749R9L
 RT1206BRD0753R6L,YAGEO,53.6 Ω ±0.1% 1206,1,개,1,0,0,0,0,,02_ISN4 R51,https://yageogroup.com/download/specsheet/RT1206BRD0753R6L
 NUP2114UCMR6T1G,onsemi,NUP2114 ESD 보호 TSOP-6,2,개,2,0,0,0,0,,05A+05B D3,https://www.digikey.com/en/products/detail/onsemi/NUP2114UCMR6T1G/3487653
-에나멜선 (규격 구매),지정 없음,도체 Ø0.90 mm 에나멜 동선,4,m,0,4,0,4,0,01 L7~L10 공심 코일 4개용 선재,,hw/bench_r5/lisn/ORDER.md
+에나멜선 (규격 구매),지정 없음,도체 Ø0.90 mm 에나멜 동선,10,m,0,10,0,10,0,01 L7~L10 공심 코일 4개용 선재,,hw/bench_r5/lisn/ORDER.md

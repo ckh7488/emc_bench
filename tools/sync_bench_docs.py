@@ -222,17 +222,17 @@ def check_receiver(doc, page):
         check(token not in live,token)
     for token in ['RX M4','M2.4','02 ISN R1.2','실드형 RJ45','M4.2 단독','05 보호·감도','16.087~16.136','R5','RF 과입력 제한','아직 연결하지 않습니다']:
         check(token in live,token)
-    check("if(v==='reamp'){m.amp=false;" in live,'restart')
-    check('m.profile=!m.profile;m.amp=false' in live,'invalid conditions')
-    for key in ['limiter','amp','h20','h10','h05','e']:
+    parts = {'limiter','lpad','osl','coil'}
+    check(set(snap['P']) == parts | {'lisn','isn2','isn4'}, 'R5 connector data')
+    check(set(snap['A']) == set(snap['imgs']) == parts, 'R5 fixture drawings')
+    check('프리앰프' not in live and 'probeResult' not in live, 'obsolete walkthrough')
+    for key in parts:
         img=snap['imgs'][key].split(',',1)[1]
         ET.fromstring(base64.b64decode(img,validate=True))
     check(snap['A']['limiter']=={'w':38,'h':38,'ports':{'J1':[19,0],'J2':[19,38]}},'M4 outline/ports')
-    check(snap['A']['amp']['w']==snap['A']['amp']['h']==110,'R5 outline')
     check(len([k for k in snap['B'] if k.startswith('05')])==2,'two copies')
     for k in ['05A','05B']:
         check('RX M4' in snap['B'][k]['code'],k)
-    check('05A J1' in snap['P']['amp'][2]['desc'],'J3 output')
     for k in GROUPS:
         check(doc.get_element_by_id(k).xpath('.//h1'),k)
     for link in doc.xpath('//a/@href'):
@@ -310,7 +310,7 @@ def check_catalog(doc, page, config):
     check(version in clean(overview.find(".//header")), "overview version")
     check_board_drawings(bench, [
         ("spec", doc.xpath("//img/@src"), 0),
-        ("map", re.findall(r'data:image/svg\+xml;base64,[A-Za-z0-9+/=]+', page), 9),
+        ("map", re.findall(r'data:image/svg\+xml;base64,[A-Za-z0-9+/=]+', page), 4),
         ("overview", overview.xpath("//img/@src"), 1),
     ])
     for text, name in [(clean(landing), "index"), (clean(overview), "overview"),
@@ -323,8 +323,14 @@ def check_catalog(doc, page, config):
         check(all(count in text for count in counts), (file, counts))
 
     # A misspelled fragment in the standalone Map silently falls back to page 1.
-    sheets = re.findall(r"^\s*doc\('([a-z]+)',", page.split("const desk=(()=>{", 1)[1], re.M)
+    sections = re.split(r"^\s*doc\('([a-z]+)',", page.split("const desk=(()=>{", 1)[1], flags=re.M)
+    sheets = sections[1::2]
     check(len(set(sheets)) == len(sheets) == 13, "R5 operating sheets")
+    # Out-of-range steps also silently open a different instruction.
+    step_counts = {}
+    for name, section in zip(sheets, sections[2::2]):
+        items = section.partition("steps(")[2].partition("])")[0]
+        step_counts[name] = len(re.findall(r"\['[^']+',", items))
 
     def check_local(file, link):
         if link.startswith(("http", "#", "data:")):
@@ -332,7 +338,10 @@ def check_catalog(doc, page, config):
         path, _, fragment = link.partition("#")
         check((file.parent / path).exists(), (file, link))
         if path.endswith(MAP.name) and fragment.startswith("guide/"):
-            check(fragment[6:] in sheets, (file, link))
+            name, sep, index = fragment[6:].partition("/")
+            check(name in sheets, (file, link))
+            if sep:
+                check(index.isdecimal() and 1 <= int(index) <= step_counts[name], (file, link))
 
     for file, tree in [(SPEC, doc), (directory / "index.html", landing),
                        (bench / "EMC_13_R5.html", overview)]:

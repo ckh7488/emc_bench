@@ -23,7 +23,8 @@ def read(file):
 
 @lru_cache(None)
 def board(code):
-    row, = [r for r in read("CAD_checks.csv") if r["ID"] == code]
+    ledger = "quote/archive/CAD_checks_13.csv" if code in {"12","13","14","15","16"} else "CAD_checks.csv"
+    row, = [r for r in read(ledger) if r["ID"] == code]
     tree = CAD["sexp"]((HW / row["PCB"]).read_text(encoding="utf8"))
     return {CAD["props"](f)["Reference"]: f for f in CAD["allof"](tree, "footprint")}
 
@@ -151,7 +152,9 @@ class Walkthrough(unittest.TestCase):
             self.nets(code, "SW1.3 SW1.6 SW1.9 R82.1 D82.2 R82.2", "DAT SH DLED DLED AN1 AN1")
             self.nets(code, "SW1.1 SW1.4 SW1.7 R83.1 D83.2 R83.2", "SH DAT SLED SLED AN2 AN2")
 
-    def test_05_and_16(self):
+    def test_05_lisn_isn(self):
+        self.assertIn("01 J5 → 05A J1, 05A J2 → 정격 50 Ω 시험 부하", GUIDE)
+        self.assertIn("J10 → 05B J1, 05B J2 → 독립 정격 50 Ω 시험 부하", GUIDE)
         code = "05A+05B"
         self.nets(code, "J1.1 J1.2 J2.1 J2.2", "IN_SMA GND RF_OUT GND")
         for ref in ("C1","C3"):
@@ -159,10 +162,12 @@ class Walkthrough(unittest.TestCase):
         for ref in ("C2","C4"):
             self.nets(code, ref+".1 "+ref+".2", "RF_CLAMP PAD_IN")
         self.nets(code, "R3.1 R3.2 R4.1 R4.2 R5.1 R5.2", "PAD_IN GND PAD_IN RF_OUT RF_OUT GND")
-        self.nets("16","J4.1 J4.2 J4.3 J4.4", "V33 SWDIO SWCLK GND")
-        self.nets("16","U1.10 U1.11 U1.12 U1.13", "ADC_9V ADC_POST ADC_BOOST ADC_VBUS")
         for ref in ("D1","D2"):
             self.nets(code, ref+".1 "+ref+".2 "+ref+".3", "GND GND RF_CLAMP")
+
+    def test_archived_16(self):
+        self.nets("16","J4.1 J4.2 J4.3 J4.4", "V33 SWDIO SWCLK GND")
+        self.nets("16","U1.10 U1.11 U1.12 U1.13", "ADC_9V ADC_POST ADC_BOOST ADC_VBUS")
         self.nets("16", "J2.1 K1.6 K1.20 K2.20 K2.6 J3.1",
                   "PROBE PROBE BYPASS BYPASS RECEIVER RECEIVER")
         self.nets("16", "K1.14 L9.1 K2.14 R35.2 C32.2", "AMP_IN AMP_IN RF_EQ RF_EQ RF_EQ")
@@ -187,7 +192,7 @@ class Walkthrough(unittest.TestCase):
         self.nets("09", "J1.1 J3.1 J2.1 J3.2 TP8.1 TP9.1",
                   "DUT_P1 DUT_P1 DUT_P2 DUT_P2 CAL_THRU CAL_THRU")
 
-    def test_probes(self):
+    def test_archived_probes(self):
         for code in ("12", "13", "14"):
             self.nets(code, "J1.1 NT1.1 NT1.2 J1.2", "PICKUP PICKUP GND GND")
             self.assertEqual(CAD["get"](board(code)["NT1"], "net_tie_pad_groups")[1].replace(" ", ""), "1,2")

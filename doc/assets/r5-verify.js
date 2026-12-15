@@ -12,7 +12,7 @@ const verification=(()=>{
  const link=(href,name,active=false)=>`<a href="${href}" aria-current="${active}">${name}</a>`;
  const boardEnd=(id,ref)=>wiring.end({id,ref});
  const external=(name,detail,type)=>`<div class="wire-end"><h3>${name}</h3><div class="vplug">${plug(type,100)}</div><p>${detail}</p></div>`;
- const vna=port=>external('LibreVNA · '+port,port==='P1'?'SMA 송신 · 지그 입력':'SMA 수신 · 내장 50 Ω','SMA');
+ const vna=port=>external('LibreVNA · '+port,port==='P1'?'SMA 송신 · 지그 입력':'SMA · VNA 양방향 / SA 수신','SMA');
  function details(n){
   const [name,a,b,rows,note]=lines[n];
   by('wire-detail').innerHTML=`<h2>V${n+1} · ${name}</h2><div class="wire-ends">${a}${b}</div>
@@ -49,7 +49,7 @@ const verification=(()=>{
     '05 방향을 확인하고 중간 동축의 손실을 기록합니다.'],
    ['수신',boardEnd(rx,'J2'),vna('P2'),
     [['SMA 중심',rx+' J2.1','P2 중심'],['외피',rx+' J2.2','P2 외피']],
-    '보호·감도·접지를 확인한 뒤에만 연결합니다. 미확인 시 수신기를 분리하고 정격 시험 부하를 사용하세요. P2 사용 중에는 추가 병렬 종단을 달지 않습니다.']
+    '부록 A의 분리·방전된 VNA 시험에서만 P1·P2 교대 송신을 씁니다. 포트별 최대 −20 dBm입니다. 외부 기준 신호를 받을 때는 SA 전용·TG 끔입니다. 병렬 종단 금지.']
   ];
   function trace(i,d,color,caption,cx,cy,width,px,py){
    const attrs=`class="vtrace" role="button" aria-label="V${i+1} ${lines[i][0]}" tabindex="0" data-vline="${i}"`;
@@ -123,20 +123,20 @@ const verification=(()=>{
    ['전원을 분리하고 준비합니다',
     'DUT 대신 크기와 주파수를 정한 작은 신호를 넣어 <b>05 뒤에서 어떻게 보이는지</b> 확인합니다.',
     '<b>RF 끔.</b> DUT·DC 공급기·통신 PC·PoE·표시 전원을 분리하고 멀티미터로 잔류 전압을 확인합니다. 보호접지는 유지합니다.',
-    '50 Ω 동축 3개, 피그테일 2개, 기준판, 독립 교정 키트와 멀티미터를 준비합니다. 피그테일은 여분의 50 Ω SMA 케이블을 가공해 씁니다. 주입 끝에 50 Ω 저항을 추가하지 않습니다.',
+    '50 Ω 동축 3개, 피그테일 2개, 기준판, 독립 교정 키트, 멀티미터와 50 Ω 종단을 준비합니다. 피그테일은 여분의 50 Ω SMA 케이블을 가공해 씁니다. 주입 끝에 50 Ω 저항을 추가하지 않습니다.',
     lisn?'임시 링크 1개와 “무전원 RF 시험용, 통전 전 제거” 표찰을 준비합니다.':'시험용 UTP 한 개를 잘라 양쪽 플러그를 씁니다. 100 Ω ±0.1% 저항 5개는 두 기판에 한 세트를 돌려 씁니다.'],
    ['케이블 끝을 기준으로 교정합니다',
-    '독립된 50 Ω 오픈·쇼트·부하·관통 키트로 두 측정 케이블 끝까지 2포트 교정합니다. 먼저 <b>1 MHz</b>에서 확인합니다.',
-    '독립 확인한 부하로 반사·관통을 대조합니다. 노출된 피그테일, 어댑터, 중간 케이블 오차는 남으므로 따로 기록합니다.',
+    '05를 빼고 두 측정 케이블 끝에서 50 Ω 개방·단락·부하·관통(SOLT) 교정을 합니다. 처음에는 <b>1 MHz, −40 dBm</b>으로 둡니다.',
+    '독립 부하로 반사를 대조하고 부하를 뺀 뒤 관통을 확인합니다. 노출된 피그테일, 어댑터, 중간 케이블 오차는 남으므로 따로 기록합니다.',
     lisn?'신호와 귀환을 나란히 짧게 고정합니다. 동축 중심과 외피의 도통 및 절연 상태를 확인합니다.':
     '색 대신 도통으로 핀 번호를 확인합니다. 직렬 100 Ω과 병렬 25 Ω의 실측값을 적습니다. 직렬 저항을 둔 지그 끝에 50 Ω 부하를 달면 이상적인 입구는 150 Ω입니다.'],
    ['RF를 끄고 결선합니다',
     lisn?'<b>무전원·방전 확인 후에만</b> J2.1과 J2.2를 임시 단락하고 표찰을 붙입니다. J1·J3와 미사용 단자는 가립니다.':'두 통신 장비를 분리한 상태에서만 시험선을 연결합니다.',
     selection,settings,`${rf} → ${rx} J1, ${rx} J2 → P2. 내장 50 Ω 외에 병렬 종단을 추가하지 마세요.`],
    ['1 MHz에서 작은 신호를 넣습니다',
-    '<b>LibreVNA 한 대</b>의 P1으로 송신하고 P2로 수신합니다. VNA 모드에서 IF BW 1 kHz, 평균 4회로 시작합니다.',
+    '<b>LibreVNA 한 대</b>로 P1·P2를 번갈아 구동합니다. P1 송신 때의 S11·S21로 전달을 계산합니다. VNA 모드에서 IF BW 1 kHz, 평균 4회로 시작합니다.',
     '기준 배경을 RF 끔 상태에서 기록합니다. 1 MHz에서 <b>−40 → −30 → −20 dBm</b> 순으로 한 단계씩 올립니다. 50 Ω 가용 전력은 0.1 → 1 → 10 µW입니다.',
-    '같은 주파수에서 실제 입력을 10 dB 올리면 전압은 3.162배입니다. 출력도 같은 비율로 변하는지 확인합니다. 각 단계의 복소 S11·S21을 저장합니다.',
+    '같은 주파수에서 실제 입력을 10 dB 올리면 전압은 3.162배입니다. 출력도 같은 비율로 변하는지 확인합니다. 각 단계의 복소 S11·S21·S12·S22를 저장합니다. 역방향이 누락되면 2포트 보정값을 쓰지 마세요.',
     '배선을 바꾸기 전 RF를 끕니다. 검증한 대역에서만 주파수를 늘립니다.'],
    ['두 입력 조건을 구분합니다',
     `<label class="v-frequency">주파수 <select id="vmhz">${points.map(([f])=>`<option value="${f}" ${mhz===f?'selected':''}>${f} MHz</option>`).join('')}</select></label>`,
@@ -146,7 +146,7 @@ const verification=(()=>{
    ['재연결한 뒤 결과를 기록합니다',
     'RF 끔·켬과 재연결 3회의 편차, 케이블·지그, 모드, 보정값과 실측값을 남깁니다. 원본 파일과 사진은 같은 시험 번호로 보관합니다.',
     'LibreVNA 한 대로는 전달과 변화량을 확인합니다. 독립 기준이 없으면 <b>절대 레벨 미검증</b>으로 기록합니다.',
-    '절대값은 RF를 끄고 P1을 분리한 뒤 독립 교정 신호원을 연결합니다. SA 전용·TG 끔으로 1 → 2 MHz 피크 이동을 확인합니다. 2 MHz에는 별도 보정이 필요합니다.',
+    '독립 기준이 있을 때만 절대 레벨을 확인합니다. RF를 끄고 두 포트를 분리합니다. SA 수신 전용·TG 끔을 확인한 뒤 P2와 독립 기준 신호를 연결합니다. 1 → 2 MHz 피크 이동을 확인합니다. 2 MHz에는 별도 보정이 필요합니다.',
     lisn?'<b>RF를 끄고 J2 링크를 제거합니다.</b> 통전 전에 멀티미터로 단락 해제를 확인합니다.':'RF를 끄고 시험선을 분리해 통신선과 구별하여 보관합니다.']
   ][step-1];
   const anchor=['parts','fixture',mode,'signals','signals','run'][step-1];
@@ -155,26 +155,26 @@ const verification=(()=>{
   const illustration=benchSteps.injection(step,lisn,rx,uv,dbm);
   const captions=['준비물과 전원 분리','50 Ω 기준면 교정','시험선 결선','송신 레벨 · 가용 전력',mhz+' MHz · '+rx+' 뒤 예상값','기록과 분리'];
   const brief=[
-   '<b>RF 끔.</b> DUT·DC·PC·PoE·표시 전원을 분리합니다. 보호접지는 유지하고 잔류 전압을 확인하세요.',
-   '두 측정 케이블 끝을 교정하고 독립 부하로 확인합니다. 어댑터와 중간 케이블의 남은 오차도 기록하세요.',
-   (lisn?'<b>방전 확인 후에만 J2.1과 J2.2를 임시 단락</b>하고 표찰을 붙입니다. J1·J3는 가리세요.': '<b>통신 장비는 모두 분리합니다.</b>')+' '+selection,
-   '<b>1 MHz · IF BW 1 kHz · 평균 4회</b><br>RF를 끈 배경부터 기록합니다. P1 송신, P2 수신으로 S11·S21을 저장하세요. 10 dB씩 올릴 때 전압은 3.162배입니다. 변경 전 RF를 끄세요.',
+   '<b>RF 끔.</b> DUT·DC·통신 PC·PoE·표시 전원을 분리합니다. 보호접지는 유지하고 잔류 전압을 확인하세요. 케이블 정전기를 제거하세요.',
+   '05를 뺍니다. LibreVNA v1.6.5에서 <b>Window → Preferences → Acquisition</b>을 엽니다. 오른쪽 Vector Network Analyzer 첫 항목 <b>Always create the stimulus signal at all ports</b>가 선택됐는지 확인하세요. 두 케이블 끝에서 <b>2포트 SOLT 교정</b> 후 독립 기준으로 대조하세요. 무전원 VNA 시험만 P1·P2 교대 송신, 포트별 −40 dBm부터 최대 −20 dBm입니다.',
+   (lisn?'<b>방전 확인 후에만 J2.1과 J2.2를 임시 단락</b>하고 표찰을 붙입니다. J1·J3는 가리세요.': '<b>통신 장비는 모두 분리합니다.</b>')+' '+selection+' <b>교정 후 RF를 끄고 05를 연결하세요. 무전원 VNA 시험만 P1·P2 교대 송신, 포트별 최대 −20 dBm입니다.</b>',
+   '<b>1 MHz · IF BW 1 kHz · 평균 4회</b><br>RF를 끈 배경부터 기록합니다. P1·P2 교대 송신으로 포트별 −40 → −30 → −20 dBm(0.1 → 1 → 10 µW)에서 S11·S21·S12·S22를 모두 저장하세요. 매 단계 전압은 3.162배입니다. 변경 전 RF를 끄세요.',
    '',
    body.at(-1)+' 독립 기준이 없으면 <b>절대 레벨 미검증</b>으로 기록하세요.'
   ][step-1];
   const instructions=step===5?body.slice(1).map(txt=>`<p>${txt}</p>`).join(''):
    `<p>${brief}</p>${step===3?`<p>${settings}</p><p>${body.at(-1)}</p>`:''}
-    ${step===1?'<p>50 Ω 동축 3개 · 피그테일 2개 · 기준판 · 독립 교정 키트 · 멀티미터</p>':''}
+    ${step===1?'<p>50 Ω 동축 3개 · 피그테일 2개 · 기준판 · 독립 교정 키트 · 멀티미터 · 50 Ω 종단</p>':''}
     ${step!==3?`<details><summary>${['준비물 전체','교정과 지그 확인','','레벨별 설정과 기록','','재연결과 절대값 확인'][step-1]}</summary>${body.slice(1).map(txt=>`<p>${txt}</p>`).join('')}</details>`:''}`;
   host.innerHTML=`<div class="vbar"><strong class="case-name">${caseMenu.title('inject-'+mode)}</strong>
    <div class="voptions">${Object.entries(modes).map(([c,n])=>link(url(step,mode,c),n,c===choice)).join('')}</div>
    </div>
    <div class="vnav" role="group" aria-label="단계 선택">${steps.map((s,i)=>link(url(i+1),'<b>'+(i+1)+'</b>'+s,i+1===step)).join('')}</div>
-   <div class="vnotice"><b>무전원 전용</b><span>${warning}</span></div>
+   <div class="vnotice"><b>무전원 전용</b><span>${warning} ${step>=2&&step<=4?'<b>VNA는 P1·P2 교대 송신, 포트별 최대 −20 dBm. 통전 중 송신 금지.</b>':''}</span></div>
    <div class="vgrid"><div class="wire-paper"><div class="wire-heading"><h2>${lead} · ${captions[step-1]}</h2>${step===3?'<small>선을 눌러 양쪽 핀 확인</small>':link(url(3),'결선도 보기 ↗')}</div>
    <div class="network-scroll ${step===3?'':'v-illustration'}">${illustration||network}</div>
    <div class="vlines" ${step===3?'':'hidden'}>${lines.map(([label],i)=>`<button data-vline="${i}"><b>V${i+1}</b> ${label}</button>`).join('')}</div>
-   <div class="wire-footer"><span><b>보호·감도·접지 확인 전에는</b> 수신기와 PC를 분리하고 05 출력을 독립 정격 50 Ω 부하로 끝냅니다.</span><a href="#guide/safe">첫 시험 확인 ↗</a></div></div>
+   <div class="wire-footer"><span><b>무전원 시험 전</b> 잔류 전압, 접지와 포트 정격을 확인하세요. 이 시험으로 통전 보호를 판정하지 않습니다.</span><a href="#guide/safe">첫 시험 확인 ↗</a></div></div>
    <article class="vsteps">
    <div class="vbody"><small>${step} / 6 단계</small><h2>${body[0]}</h2>
    ${instructions}

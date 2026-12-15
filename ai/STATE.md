@@ -4,13 +4,14 @@
 
 - v2.6에서 상용기 비교는 05 앞의 보드 출력, 실제 감도와 보호는 05와 케이블을 포함한 경로로 구분했다. 05A·05B에는 각각 16 dB 고정 패드(50 Ω에서 전압 약 0.158배)를 실장한다. [설계와 검증 원칙](../AGENTS.md)을 따른다.
 - [R5 설계와 수량](../hw/bench_r5/README.md)은 **7종 8장, 위탁 실장 175곳**이다. 2026-12-15 [업체 견적 ZIP](../output/r5/BMS_테스트_보드_견적자료.zip)을 발송했다. 01·02·05는 업체에서 분리 후 5장 납품하고 07·08·09는 [JLC 기판](../output/r5/JLC_PCB_070809.zip)으로 준비한다.
-- [구매표](../output/r5/EMC_R5_BOM.xlsx)의 85품번과 에나멜선 4 m는 업체에서 모두 조달한다. 실장 57품번과 별도 납품 29품번 중 공통 1품번은 수량을 합산한다. [사내 조립 ZIP](../output/r5/EMC_R5_Assembly_8.zip)으로 납품분을 대조한다.
+- [구매표](../output/r5/EMC_R5_BOM.xlsx)의 85품번과 에나멜선 10 m는 업체에서 모두 조달한다. 실장 57품번과 별도 납품 29품번 중 공통 1품번은 수량을 합산한다. [사내 조립 ZIP](../output/r5/EMC_R5_Assembly_8.zip)으로 납품분을 대조한다.
+- R5는 업체가 조달할 수 있는 케이블·선재·체결 부속도 구매할 수 있다. 발송본은 에나멜선 4 m, 현행 요청 수량은 총 10 m다. 업체 반영 여부는 회신에서 확인한다.
 - 01 M2.4는 C14·C15 각 5.6 pF를 달고 고정 감쇠를 05 M4.2로 옮겼다. 05A·B 모두 R3·R5 68.1 Ω, R4 154 Ω이다. 02 R1.2 두 판은 SW1에 Ø1.90 mm 홀을 쓴다.
-- [제작 파일과 회로 검산](../test/R5_PROCEDURE_REVIEW.md) · [초도 사용](../doc/EMC_Map.html#guide/start). 초도는 정격 50 Ω 부하와 검증된 별도 계측 경로를 쓴다. 05는 DUT 전압과 USB·SMA 외피 귀환 전류를 제한하지 못한다.
+- [시험 조건](../test/README.md) · [초도 사용](../doc/EMC_Map.html#guide/start). 초도는 정격 50 Ω 부하와 검증된 별도 계측 경로를 쓴다. 05는 DUT 전압과 USB·SMA 외피 귀환 전류를 제한하지 못한다.
 - 02 R1.2는 비PoE 2쌍·4쌍 전용 기판이다. [05B M4.2 연동 계산](../hw/bench_r5/isn/README.md)과 R1.2의 실측을 구분한다. 비실드 DATA는 0.15~30 MHz 필수, 30 MHz 초과~80 MHz 참고다. 05A·05B는 같은 무전원 M4.2이다. 05A에는 01 J5, 05B에는 02 J10만 연결한다.
 - 07·08·09 R2는 변환기, 기준 부하, 코일 검사 지그다. [조립·교정 조건](../hw/bench_r5/auxiliary/README.md)을 따른다. 09의 양방향 교정은 수신용 05와 별도다.
 - 시제품에서 사용할 실제 신호와 기동·정지를 시험 부하에서 확인한다. 여러 부품의 동시 고장 가정은 비교용이다. 리미터가 타거나 영구 단락되어야 한다는 조건은 없다.
-- [절차별 최종 검토](../test/R5_PROCEDURE_REVIEW.md)에서 12종의 결선과 선택표를 대조했다. 01 U1·C7 재배선 후 KiCad 10.0.0에서 12종 모두 오류 0건이다. 앞면 일곱 간격은 0.660~0.950 mm다. 05는 실제 보호와 감도 검증 전까지 독립 정격 시험 부하만 연결한다.
+- [견적 수량표](../hw/bench_r5/quote/scope.csv)의 7종을 [현행 CAD 검사표](../hw/bench_r5/CAD_checks.csv)와 해시·수량으로 대조했다. KiCad 10.0.0 재검사에서 ERC·DRC·미배선·회로도 차이 모두 0건이다. 01 U1·C7 수정 후 앞면 일곱 간격은 0.660~0.950 mm다.
 - [제작 조건](../hw/bench_r5/quote/README.md)에 따라 02번 4층 적층 가능 여부와 05번 표면처리, 완성 두께 및 수급을 회신받아 확인한다. 견적 요청과 제작 승인은 별도다.
 
 ---
@@ -36,7 +37,7 @@
 ## 1. Hard constraints (fixed by owner)
 
 - Budget: KRW 4.0M **incl. VAT**, all of it spent as "PCB" (turnkey PCBA is allowed). Target ~3.7M; the rest is price buffer.
-- Not purchasable: cables, power supplies, modules, metal enclosures, M12 connectors, anything that is not a PCB. No disguising non-PCB items as PCB.
+- 당시의 PCB 한정 구매 규칙은 R5 외주 조달에 적용하지 않는다.
 - Payment: domestic e-tax invoice (bank transfer) or research-fund card. Normal order-then-pay is fine. Forbidden: depositing money with a vendor for work not yet specified. Delivery and photo evidence within Jan 2027.
 - Evidence: photos of delivered hardware within Jan 2027. Self-soldered is acceptable.
 - Rev 2 fixes are paid privately by the owner (JLCPCB etc.), so Rev 1 may leave footprints/options.

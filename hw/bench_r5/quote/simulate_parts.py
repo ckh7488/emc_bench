@@ -153,6 +153,9 @@ def fixtures():
     b.add("star", "Zin_both_50", a+par(c+50, d+50))
     b = Assembly("09_COIL")
     b.add("TP7", "load", par(b.value("R1"), b.value("R2")))
+
+
+def legacy_probes():
     for code in ("12_H20", "13_H10", "14_H05", "15_E"):
         Assembly(code).expect("J1", "142-0701-851")
 
@@ -241,19 +244,28 @@ def amp(rx, local):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy", action="store_true", help="check the archived 13-board model including the preamp")
     parser.add_argument("--gali", type=Path, help="original Mini-Circuits S2P ZIP for offline use")
     parser.add_argument("--check", action="store_true", help="compare to the checked-in calculation")
     args = parser.parse_args()
+    if args.gali and not args.legacy:
+        parser.error("--gali requires --legacy")
     check()
     rx = receiver()
-    amp(rx, args.gali)
+    if args.legacy:
+        legacy_probes()
+        amp(rx, args.gali)
     for k in (2, 4):
         isn(k)
     fixtures()
     pickup(rx)
     output = Q / "model_results.csv"
-    if args.check:
-        require(rows(output) == RESULT, "review differences in model_results.csv")
+    if args.legacy:
+        output = Q / "archive/model_results_13.csv"
+    else:
+        require({r["Board"] for r in RESULT} == {r["code"] for r in rows(Q / "scope.csv")}, "model scope")
+    if args.check or args.legacy:
+        require(rows(output) == RESULT, "review differences in", output.name)
     else:
         write(output, RESULT)
     print(len(RESULT), "calculated values. No physical measurements.")

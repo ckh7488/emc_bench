@@ -184,7 +184,7 @@ const wiring=(()=>{
    {id:'W10',name:'ISN 표시 5 V',a:endpoint('ledB','5 V'),b:endpoint(isn,'J20'),kind:'led'});
   return out;
  }
- const names={supply:'시험 전원',dut:'시험 대상 / 센서',ae:'통신 상대 장비',loadA:'50 Ω 시험 부하 A',loadB:'50 Ω 시험 부하 B',rxA:'검증된 수신 입력 A',rxB:'검증된 수신 입력 B',ledA:'독립 표시 전원 A',ledB:'독립 표시 전원 B'};
+ const names={supply:'시험 전원',dut:'시험 대상 / 센서',ae:'통신 상대 장비',loadA:'05A용 50 Ω 부하',loadB:'05B용 50 Ω 부하',rxA:'05A용 수신 입력 P1',rxB:'05B용 수신 입력 P2',ledA:'독립 표시 전원 A',ledB:'독립 표시 전원 B'};
  function info(e){const b=SNAP.B[e.id];return b?SNAP.P[b.key].find(p=>p.ref===e.ref):null}
 function vtext(x,y,t,size=15,w=600,fill='var(--ink)',anchor='middle',extra=''){
  return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+w+'" fill="'+fill+'" text-anchor="'+anchor+'" '+extra+'>'+esc(t)+'</text>';
@@ -210,6 +210,10 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
    a=oval(0,31,33,8,'#b6c9cb')+bg(-32,-24,64,54,1,ink)+oval(0,27,32,8,ink)+bg(-32,-15,64,20,1,'#295059')+oval(0,5,32,7,'#295059')+bg(-25,-13,6,18,2,'#5a8085')+bg(5,-13,2,20,1,'#427077')+oval(0,-24,32,8,'#9ab2b5')+oval(0,-26,31,7,'#d9e5e5')+dot(0,-26,3,teal)+bg(-9,18,18,4,2,'#84d5bf');
   }else if(key==='peer'){
    a=face(95,46)+bg(-39,-16,78,11,3,'#cbdadd')+arr(4).map(j=>bg(-40+j*21,1,16,14,2,ink)+bg(-37+j*21,2,10,6,1,'#829da1')+dot(-32+j*21,-10,2,teal)).join('');
+  }else if(key==='P1'||key==='P2'){
+   // Show only the selected input, so a line from the left never suggests P1 for both paths.
+   h=50;
+   a=face(98,h)+bg(-45,-20,90,39,4,ink)+jack(-33,0)+t(9,-5,'LibreVNA',12,720,paper)+t(9,13,key,17,720,'#a6f2df');
   }else if(key==='vna'){
    a=face(98,50)+bg(-45,-20,90,37,4,ink)+t(0,-7,'LibreVNA',12,720,paper)+jack(-33,7)+jack(33,7)+t(-15,11,'1',10,600,metal)+t(15,11,'2',10,600,metal)+dot(0,8,2,'#8cb4aa');
   }else if(key==='load'){
@@ -218,13 +222,13 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
   }
   const head=-h/2-15;
   let b=a+t(0,head,name,16,720,ink);
-  if(caption)b+=t(0,h/2+23,caption,13.5,560,key==='vna'?warn:sub);
+  if(caption)b+=t(0,h/2+23,caption,13.5,560,['vna','P1','P2'].includes(key)?warn:sub);
   return shift(x,y,b);
  }
  function end(e){
   const b=SNAP.B[e.id],p=info(e);
   if(!b){
-   const key={dut:'sensor',ae:'peer',supply:'psu',ledA:'led',ledB:'led',rxA:'vna',rxB:'vna',loadA:'load',loadB:'load'}[e.id];
+   const key={dut:'sensor',ae:'peer',supply:'psu',ledA:'led',ledB:'led',rxA:'P1',rxB:'P2',loadA:'load',loadB:'load'}[e.id];
    return '<div class="wire-end"><h3>'+names[e.id]+'</h3><svg viewBox="-100 -68 200 136">'+equipment(key,0,0,'')+'</svg><b>'+e.ref+'</b><p>외부 장비의 핀 번호와 방향은 장비 표시와 매뉴얼로 확인한다.</p></div>';
   }
   const key=b.key,{w,h}=field.plan(key),s=Math.min(220/(w+20),146/(h+20)),x=153-w*s/2,y=84-h*s/2;
@@ -242,7 +246,7 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
   if(w.kind==='power'||w.kind==='led')mappings=[['+선',info(w.a)?'1 · '+info(w.a).pins['1']:'기기 + 출력',info(w.b)?'1 · '+info(w.b).pins['1']:'센서 + 입력'],['−선 / 귀환',info(w.a)?'2 · '+info(w.a).pins['2']:'기기 − 출력',info(w.b)?'2 · '+info(w.b).pins['2']:'센서 − 입력']];
   if(w.kind==='ethernet')mappings=Array.from({length:8},(_,i)=>{const n=String(i+1),used=String(nPairs)==='4'||['1','2','3','6'].includes(n);return ['핀 '+n,(info(w.a)?.pins[n]||'RJ45 '+n),(info(w.b)?.pins[n]||'RJ45 '+n)+(used?'':' · 2쌍판 미연결')]});
   if(w.kind==='ethernet')mappings.push(['금속 실드',info(w.a)?.pins.SH||'케이블 실드',info(w.b)?.pins.SH||'케이블 실드']);
-  by('wire-detail').innerHTML='<h2>'+w.id+' · '+w.name+'</h2><div class="wire-ends">'+end(w.a)+end(w.b)+'</div><table><thead><tr><th>연결</th><th>'+title(w.a)+'</th><th>'+title(w.b)+'</th></tr></thead><tbody>'+mappings.map(r=>'<tr>'+r.map(c=>'<td>'+html(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="wire-note">'+(w.kind==='ethernet'?'번호는 커넥터 핀 번호다. 양 끝 1:1인 비PoE 케이블을 사용한다. 2쌍판은 1·2·3·6번만 연결된다. 접촉면과 납땜면을 혼동하지 않는다.':w.kind==='rf'?'SMA 중심은 신호, 외피는 접지다. 그림의 1·2는 PCB 패드 번호이며 외부 부하·수신기는 중심·외피로 확인한다.':w.kind==='led'?'5 V 표시 전용이다. DUT 전원 또는 USB에 임의로 합치지 않는다.':'바나나와 단자대는 병렬이다. 선택한 한 곳만 사용하며 미사용 쪽에도 전압이 걸린다.')+'</p>';
+  by('wire-detail').innerHTML='<h2>'+w.id+' · '+w.name+'</h2><div class="wire-ends">'+end(w.a)+end(w.b)+'</div><table><thead><tr><th>연결</th><th>'+title(w.a)+'</th><th>'+title(w.b)+'</th></tr></thead><tbody>'+mappings.map(r=>'<tr>'+r.map(c=>'<td>'+html(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="wire-note">'+(w.kind==='ethernet'?'번호는 커넥터 핀 번호다. 양 끝 1:1인 비PoE 케이블을 사용한다. 2쌍판은 1·2·3·6번만 연결된다. 접촉면과 납땜면을 혼동하지 않는다.':w.b.id.startsWith('rx')?'기동·종료를 포함해 보호·접지·감도를 확인한 조건만 쓴다. 모든 전원과 RF를 끄고 방전한 후 시험 부하를 빼고 J2를 수신기에 연결한다. SA 전용·TG 끔. 기동부터 종료까지 결선을 유지한다. 통전 중 동축을 빼지 않는다.':w.kind==='rf'?'SMA 중심은 신호, 외피는 접지다. 그림의 1·2는 PCB 패드 번호이며 외부 부하·수신기는 중심·외피로 확인한다.':w.kind==='led'?'5 V 표시 전용이다. DUT 전원 또는 USB에 임의로 합치지 않는다.':'바나나와 단자대는 병렬이다. 선택한 한 곳만 사용하며 미사용 쪽에도 전압이 걸린다.')+'</p>';
  }
 
  const modal=by('wire-modal'),narrow=matchMedia('(max-width:760px)');
@@ -272,9 +276,10 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
   function receive(a,point,y,bx,ex){
    const br=board('05'+a,bx,y,both?1.55:2.04,-90,'05'+a+' 보호',y+(both?54:65));
    const to=br('J1'),from=br('J2'),end=ex-(rx?51:32);
-   devices+=equipment(rx?'vna':'load',ex,y,rx?'검증 후 수신':'50 Ω',rx?(a==='A'?'P1':'P2'):'시험 부하 '+a);
+   devices+=equipment(rx?(a==='A'?'P1':'P2'):'load',ex,y,rx?'검증 후 수신':'50 Ω',rx?'SA 전용 · TG 끔':'05'+a+'용 시험 부하');
    cable(a==='A'?3:8,[point,[point[0],y],to],(point[0]+to[0])/2,y,(a==='A'?'J5':'J10')+' → J1');
-   cable(a==='A'?4:9,[from,[end,y]],(from[0]+end)/2,y,'J2');
+   const mid=(from[0]+end)/2;
+   cable(a==='A'?4:9,[from,[end,y]],mid,y,'J2');
   }
   const banana=power==='banana',inlet=banana?'J1':'J2',outlet=banana?'J3':'J4';
   if(narrow.matches){
@@ -289,7 +294,7 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
     cable(2,[outPt,[382,outPt[1]],[382,sensorY],[330,sensorY]],382,269,outlet);
     const a=board('05A',79,309,1.54,0,'05A',312,147);
     cable(3,[sma,[sma[0],230],[79,230],a('J1')],207,230,'J5 → J1');
-    devices+=equipment(rx?'vna':'load',79,447,'',rx?'검증 후 P1':'50 Ω 부하 A');
+    devices+=equipment(rx?'P1':'load',79,447,'',rx?'검증 후 P1':'05A용 50 Ω 부하');
     cable(4,[a('J2'),[79,rx?422:430]],79,386,'J2');
    }
    if(mode!=='lisn'){
@@ -301,7 +306,7 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
     cable(7,[output,[output[0],cy+208]],output[0],cy+164,'J5');
     const b=board('05B',320,sma[1],1.52,0,'05B',sma[1]-52);
     cable(8,[sma,[253,sma[1]],[253,sma[1]-36],[320,sma[1]-36],b('J1')],212,sma[1],'J10');
-    devices+=equipment(rx?'vna':'load',320,cy+79,'',rx?'검증 후 P2':'50 Ω 부하 B');
+    devices+=equipment(rx?'P2':'load',320,cy+79,'',rx?'검증 후 P2':'05B용 50 Ω 부하');
     cable(9,[b('J2'),[320,cy+(rx?54:62)]],320,cy+6,'J2');
     devices+=equipment('led',307,cy+229,'표시 5 V B');
     cable(10,[led,[212,led[1]],[212,cy+229],[259,cy+229]],212,cy+83,'J20');
@@ -345,10 +350,10 @@ const path=(d,color,sw=2,extra='')=>'<path fill="none" d="'+d+'" stroke="'+color
   const labels={lisn:'LISN 단독',isn:'ISN 단독',both:'LISN + ISN'};
   host.innerHTML='<div class="wire-controls">'+Object.entries(labels).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(mode===k)+'">'+v+'</button>').join('')+
    '<a class="verify-link" href="#verify/'+(isn?'isn/1/'+pairs+'d':'lisn/1')+'">신호 주입 검증 ↗</a><div class="wire-settings">'+(isn||both?param('pairs','ISN',{'2':'2쌍','4':'4쌍'}):'')+(!isn?param('power','전원',{banana:'바나나 J1·J3',terminal:'단자대 J2·J4'}):'')+
-   param('receiver','05 출력',{load:'첫 시험 · 50 Ω 부하',receiver:'검증 후 · 수신기'})+'</div></div>'+
+   param('receiver','05 출력',{load:'첫 시험 · 50 Ω 부하',receiver:'검증 후 · 05로 수신'})+'</div></div>'+
    '<div class="wire-paper"><div class="wire-heading"><h2>'+({lisn:'전원선을 통해 전달되는 잡음',isn:'이더넷 케이블의 공통 모드 잡음',both:'센서 전원선과 이더넷 동시 연결'})[mode]+'</h2><small>선이나 W 번호를 눌러 양쪽 단자와 핀을 확인하세요.</small><a href="#use/'+(isn?'isn':'lisn')+'/1">그림 사용법 ↗</a></div>'+
    '<div class="network-scroll">'+diagram(wires)+'</div>'+
-   '<div class="wire-footer"><b>'+(receiver==='load'?'수신기 분리':'검증 후에만 연결')+'</b><span>전원과 RF를 끄고 방전 후 결선합니다. '+(receiver==='load'?'보호·감도 검증 전에는 05 출력을 독립 정격 50 Ω 시험 부하로 끝내고 수신기와 일상용 PC를 분리합니다.':'보호·감도 검증을 마친 입력에만 05 출력을 연결합니다.')+'</span><a href="#guide/safe">첫 연결 검증 ↗</a></div></div>'+
+   '<div class="wire-footer"><b>'+(receiver==='load'?'수신기 분리':'검증 후에만 연결')+'</b><span>전원과 RF를 끄고 방전 후 결선합니다. '+(receiver==='load'?'보호·감도 검증 전에는 05 출력을 독립 정격 50 Ω 시험 부하로 끝내고 수신기와 일상용 PC를 분리합니다.':'기동·종료까지 검증한 조건에서만 시험 부하를 빼고 각 05 J2를 수신기에 잇습니다. SA 전용·TG 끔. 기동부터 종료까지 결선을 유지합니다. 통전 중 동축 탈착 금지.')+'</span>'+(receiver==='load'?'<a href="#guide/safe">첫 연결 검증 ↗</a>':'<a href="#guide/receive/4">05 수신 결선 ↗</a>')+'</div></div>'+
    '<div class="wire-list">'+wires.map(w=>'<button data-wire="'+w.id+'"><b style="color:'+colors[w.kind]+'">'+w.id+'</b> '+w.name+'</button>').join('')+'</div>'+
    '<p class="ground">접지 기준면과 스트랩은 실물 배치에 맞춰 연결하고 DUT 전류가 동축 외피·USB로 우회하지 않는지 확인합니다. '+(mode!=='lisn'?'PoE는 사용하지 않습니다. ':'')+'기판 그림은 부품 식별용 KiCad 렌더입니다.</p>';
   for(const [k,v] of Object.entries({pairs,power,receiver})){

@@ -106,7 +106,7 @@
  #sheet-start .droutes .folio{display:none}
  .droutes img{width:78px;height:69px;object-fit:contain}
 }
-@media print{#case-menu,.droutes img{display:none!important}}
+@media print{#case-menu{display:none!important}}
 @media screen and (max-width:1150px){
  #boards{grid-template-columns:195px minmax(0,1fr);gap:10px}
  .catalog{padding:10px 7px}
@@ -395,4 +395,78 @@
 @media screen and (max-width:350px){
  body.practice header h1{white-space:nowrap;font-size:15px}
  body.practice .status{font-size:10px;padding-inline:5px}
+}
+
+/* The bounds are for screening a verified 50 ohm RF path. */
+.rx-pad{color:var(--sub);font-size:.94em;line-height:1.45;text-align:center}
+#sheet-safe>.dtbl td:first-child,#sheet-safe .g-cap .dtbl td:first-child{width:19%;white-space:nowrap}
+#sheet-safe :is(.g-cap,.dsteps + .dtbl) tr:nth-child(2) td:first-child{color:#9b421e}
+#sheet-safe :is(.g-cap,.dsteps + .dtbl) tr:nth-child(3) td:first-child{color:#086757}
+@media screen{
+ .g-compact .g-art.g-bounds{grid-template-columns:1fr 1fr;gap:14px;padding:12px 18px}
+ .g-bounds svg{max-width:445px}
+ .rx-calc{width:100%;max-width:490px;border-radius:9px;background:white;border:1px solid var(--line);padding:14px;line-height:1.5;font-size:14px}
+ .rx-calc>strong{font-size:16px}
+ .rx-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+ .rx-numbers label{min-width:0;color:var(--sub);font-size:13px}
+ .rx-numbers input{width:100%;border-radius:6px;border:1px solid #95acb1;background:#f9fbfb;padding:6px 7px;font:inherit;font-size:16px;color:var(--ink);margin-top:3px}
+ .rx-calc output{display:block;padding:9px 10px;border-radius:6px;font-weight:650;background:#eef4f7;color:#244e60;word-break:keep-all;overflow-wrap:anywhere}
+ .rx-calc output[data-hold]{background:#fff1e6;color:#8d391b}
+ .rx-save{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+ .rx-save button{font-size:13px;white-space:nowrap;padding:6px 9px;color:var(--green)}
+ .rx-save button:disabled{color:var(--sub);opacity:.72;cursor:default}
+ .rx-calc small{display:block;color:var(--sub);font-size:13px;word-break:keep-all}
+}
+@media screen and (max-width:720px){
+ .g-compact .g-art.g-bounds{grid-template-columns:minmax(0,1fr);padding:4px 8px 8px;gap:5px}
+ .g-compact .g-art.g-bounds svg{max-height:178px}
+ .rx-calc{padding:10px;font-size:13px}
+ .rx-calc>strong{font-size:14px}
+ .rx-numbers{gap:5px;margin:6px 0}
+ .rx-numbers label,.rx-calc small{font-size:12px}
+ .rx-numbers input{padding:5px 4px}
+ #sheet-safe .g-cap .dtbl :is(th,td){padding:6px 4px}
+}
+@media print{
+ #desk #sheet-safe .dsteps label{padding:1.05mm 0}
+ #desk #sheet-safe .dsteps{line-height:1.44}
+ #desk #sheet-safe .dtbl :is(th,td){padding:1mm 1.6mm;line-height:1.38}
+ #desk #sheet-safe .dfig{margin:0 0 1mm}
+ #desk #sheet-safe .dboard svg{width:72mm}
+ #desk #sheet-safe .dtbl{margin:1.3mm 0}
+ #desk #sheet-record .dform label{min-height:15mm}
+}
+
+/* The two successive 05 setups are also shown on paper. */
+.rx-plan svg{display:block;width:100%;max-width:740px;margin:auto}
+#sheet-result>.dsteps+.dtbl td:last-child{font-weight:650}
+@media screen{
+ .g-compact>.rx-plan{display:none}
+ .g-compact .g-cap>span{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+ .g-cap .g-callout{display:block;margin-bottom:7px;color:#144f48;background:#eef7f4;padding:9px 12px;border-radius:6px}
+ .g-cap.g-list{align-items:flex-start;flex-wrap:wrap}
+ .g-cap.g-list>span{flex-basis:100%}
+ .g-cap.g-list .dtbl{margin:8px 0 0}
+ .g-list .dtbl td:first-child{width:22%;min-width:5.5em;word-break:keep-all}
+ .g-list.g-cap button{display:none}
+ #desk .g-more .g-go{padding:4px 10px;border-radius:5px;background:#e2f3ed;text-decoration:none}
+ #sheet-start .g-brief a,#desk .g-callout a{font-weight:700;text-decoration:underline}
+ .g-compact .g-cap>span .dtbl{word-break:normal}
+ #desk .g-head strong{white-space:nowrap}
+}
+@media print{
+ #desk .rx-plan{margin:1.5mm 0 2mm}
+ #sheet-start .dtbl td:first-child{width:23mm}
+ #desk :is(#sheet-start,#sheet-osl,#sheet-receive,#sheet-result,#sheet-lisn,#sheet-lpad) .dsteps label{padding:1.6mm 0}
+ #desk :is(#sheet-result,#sheet-osl) .dtbl :is(th,td){padding:1.1mm 1.8mm}
+ #desk :is(#sheet-result,#sheet-osl) .dtip{margin:1.3mm 0;padding:2mm 3mm}
+ #desk :is(#sheet-result,#sheet-osl) .dsteps label{padding:1.2mm 0}
+ #desk #sheet-result .dsteps{line-height:1.44}
+ #desk #sheet-start .droutes a{grid-template-columns:17mm 50mm 1fr;gap:2mm;padding:.8mm 2mm}
+ #desk #sheet-start .droutes img{width:17mm;height:10mm;object-fit:contain}
+ #sheet-result>.dsteps+.dtbl td:first-child{border-left:1mm solid #217868}
+ #sheet-result>.dsteps+.dtbl tr:nth-child(3) td:first-child{border-left-color:#366f93}
+ #sheet-result>.dsteps+.dtbl tr:last-child td:first-child{border-left-color:#ac592d}
+ #desk #sheet-start .droutes a strong{font-size:10pt}
+ #desk .dfoot{min-height:6mm}
 }

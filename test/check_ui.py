@@ -25,6 +25,47 @@ def save(page,w,key):
 def press(locator):
     locator.evaluate('(e)=>e.click()')
 
+def check_receiver_bound(sheet,w):
+    panel=sheet.locator('.rx-calc')
+    fields=panel.locator('input')
+    output=panel.locator('output')
+    save=panel.locator('button')
+    assert '미판정' in output.inner_text() and save.is_disabled()
+    cases=[
+        (('36','−52','8'),'B = 60 mV · 수치 조건만', True),
+        (('0','-52','8'),'B = 60 mV · 수치 조건만', True),
+        (('52','0','8'),'B = 60 mV · 수치 조건만', True),
+        (('0','-120','5.7'),'B = 125.7 mV · 별도 확인', True),
+        (('120','-40','5.699'),'B = 125.699 mV · 수치 조건만', True),
+        (('120','-40','5.700'),'B = 125.7 mV · 별도 확인', True),
+        (('1','-125.6','0.1'),'B = 125.7 mV · 별도 확인', True),
+        (('10','-161','1'),'B = 162 mV · 별도 확인', True),
+        (('36','-52',''),'누락', False),
+        (('36','-52','0'),'오차 상한', False),
+        (('36','-52','-8'),'오차 상한', False),
+        (('0','0','1'),'0 V 기준', False),
+        (('36','52','8'),'순서', False),
+        (('36','22','8'),'0 V 기준', False),
+        (('36','-52','8mV'),'단위 없이', False),
+        (('36','-52','1.0001'),'단위 없이', False),
+        (('36','-52','1e3'),'단위 없이', False),
+    ]
+    for values,contains,valid in cases:
+        for i,value in enumerate(values):
+            fields.nth(i).fill(value)
+        assert contains in output.inner_text(), (w,values,output.inner_text())
+        assert save.is_enabled()==valid
+        assert sheet.locator('.rx-calc output[data-hold]').count()==int('수치 조건만' not in contains)
+        if values[2]=='5.700' or values[1]=='−52':
+            save.click()
+            assert save.is_disabled()
+    assert '포착 누락' in sheet.locator('.g-cap').inner_text()
+    assert '펄스 모양과 관계없이' in sheet.locator('.g-cap').inner_text()
+    assert '무전원 감도 확인' in sheet.locator('.g-cap').inner_text()
+    assert '펄스 정격으로 쓰지 않는다' in sheet.locator('.g-cap').inner_text()
+    assert sheet.locator('.g-go[href="#guide/record/1"]').count()==1
+
+
 def check_catalog(p,w):
     p.goto((D/'index.html').as_uri())
     assert p.locator('nav.files a').count()==5
@@ -136,9 +177,26 @@ def check_guide(p,w):
                 assert sheet.locator('.g-head h3').inner_text()
                 assert sheet.locator('.g-art svg:visible,.droutes:visible').count()==1,(key,i)
                 assert 'NaN' not in sheet.locator('.g-art').inner_html()
+                if key=='safe' and i==4:
+                    check_receiver_bound(sheet,w)
+                    assert '0 / 5' in p.locator('#dseen').inner_text()
+                    fit(p,w)
+                if key=='result' and i==3:
+                    assert 'Signal ID' in sheet.locator('.g-cap').inner_text()
+                if key=='receive' and i==0:
+                    pic=sheet.locator('.g-art').text_content()
+                    assert '정격 50 Ω 시험 부하' in pic and '수신기와 PC 분리' in pic
+                    assert '기동부터 종료까지 유지' in pic
+                    assert '전원·RF 차단' in pic and '방전 확인 후 부하 분리' in pic
+                    assert sheet.locator('.g-art svg image[href$="limiter-top.webp"]').count()==2
+                if key=='receive' and i==3:
+                    assert sheet.locator('[data-option=rx]').count()==3
                 for choice in sheet.locator('.g-choice button').all():
                     choice.click()
                     assert choice.get_attribute('aria-pressed')=='true'
+                    if choice.get_attribute('data-option')=='rx':
+                        state=['시험 부하','차단·방전','검증 후 수신'][int(choice.get_attribute('data-choice'))]
+                        assert state in sheet.locator('.g-art svg').get_attribute('aria-label')
                 fit(p,w)
                 if w==1150 or key=='safe':
                     for contact in sheet.locator('.g-art [data-contact]').all():
@@ -179,9 +237,22 @@ def check_guide(p,w):
                 count = (2 if i<2 else 4) if key=='switch' else int(i>0)
                 assert sheet.locator('.dstate line').count()==count
                 fit(p,w)
-        if key in ('switch','isn','probe','osl','record'):
+        if key in ('switch','isn','osl','record'):
             save(p,w,'guide-'+key)
-    assert nsteps==50
+    assert nsteps==52
+    assert p.locator('#sheet-result .dsteps + .dtbl tr').evaluate_all(
+        'rows=>rows.map(r=>r.cells.length)')==[3,3,3,3]
+    assert '정격 50 Ω 시험 부하 1개' in p.locator('#sheet-start .dtbl').inner_text()
+    assert '전환기' not in p.locator('#desk').text_content()
+    bounds=p.locator('#sheet-safe > .dtbl').text_content()
+    assert all(v in bounds for v in ('보류 우선','B < 125.7 mV','B ≥ 125.7 mV','부하를 유지'))
+    assert not any(v in bounds for v in ('허용 근거 없는 펄스','정상 운전과 같은','B와 무관하게'))
+    assert '짧거나 평균 전력이 낮아도' in bounds
+    assert '기동·종료 구간은 잡음 판정에서 뺀다' in p.locator('#sheet-receive').text_content()
+    assert 'SA 수신 전용·TG 끔' in p.locator('#sheet-receive').text_content()
+    assert 'DUT를 먼저 종료' in p.locator('#sheet-end').text_content()
+    assert '별도 보호 모듈 없이' in p.locator('#sheet-coil .dstop').inner_text()
+    assert 'J1 끝에서 교정' in p.locator('#sheet-osl .dsteps label').last.inner_text()
     assert p.locator('#sheet-cable .dfig td').all_text_contents()==[
         '2P','1·2','3·6','미연결','미연결','4P','1·2','3·6','4·5','7·8']
     fixture = p.locator('#sheet-osl').inner_text()
@@ -189,7 +260,12 @@ def check_guide(p,w):
     power = p.locator('#sheet-lisn').inner_text()
     assert '71.9 V' not in power and all(x in power for x in ('90→10%', '최대 전류', '직결', '모의 부하'))
     assert 'JP16 1–2' in p.locator('#sheet-switch').inner_text()
-    assert p.locator('#desk .dform textarea').count()==12
+    assert p.locator('#desk .dform textarea').count()==13
+    rx=p.locator('#rx-record').input_value().splitlines()
+    assert len(rx)==2 and 'B 60 mV · 수치만 충족, 판정 전' in rx[0] and 'B 125.7 mV · 부하 유지' in rx[1]
+    record=p.locator('#sheet-record')
+    assert record.is_visible() and '01 또는 02 설정' in record.inner_text()
+    assert all(x not in record.inner_text() for x in ('프로브','프리앰프'))
     first=p.locator('#desk textarea').first
     first.fill('경로 확인 · 05A')
     p.locator('#tab0').click()
@@ -197,10 +273,12 @@ def check_guide(p,w):
     assert first.input_value()=='경로 확인 · 05A'
     with p.expect_download() as item:
         p.locator('[data-export]').click()
-    assert '경로 확인 · 05A' in item.value.path().read_text(encoding='utf-8-sig')
+    saved=item.value.path().read_text(encoding='utf-8-sig')
+    assert all(row in saved for row in rx) and '05 출력 선별' in saved
+    assert '경로 확인 · 05A' in saved and '프로브' not in saved and '프리앰프' not in saved
     p.once('dialog',lambda dialog:dialog.accept())
     p.locator('[data-clear]').click()
-    assert first.input_value()==''
+    assert first.input_value()==p.locator('#rx-record').input_value()==''
     p.emulate_media(media='print')
     assert p.locator('#desk article:visible').count()==len(ids)
     assert p.locator('#case-menu').is_hidden()
@@ -223,6 +301,12 @@ def check_verification(p,w):
     for i in range(6):
         p.locator('.vnav a').nth(i).click()
         p.wait_for_function("n=>document.querySelector('.vbody small').textContent.includes(n+' / 6')",arg=i+1)
+        detail=p.locator('#verify .vbody').inner_text()
+        if i==1:
+            assert all(t in detail for t in ('Window → Preferences → Acquisition','Vector Network Analyzer','Always create the stimulus signal at all ports'))
+            assert '2포트 SOLT' in detail and 'P1·P2 교대 송신' in detail
+        if i==3:
+            assert 'S11·S21·S12·S22' in detail and '−40 → −30 → −20 dBm' in detail
         assert p.locator('#verify .network-scroll svg:visible').count()==1
         assert 'NaN' not in p.locator('#verify .network-scroll').inner_html()
         fit(p,w)
@@ -230,6 +314,8 @@ def check_verification(p,w):
     for path,expected in [('lisn/3/5m','J4.2'),('isn/3/2d','1·2·3·6'),('isn/3/4d','1~8'),('isn/3/2s','금속 실드')]:
         p.goto((D/'EMC_Map.html').as_uri()+'#verify/'+path)
         p.wait_for_function("t=>document.querySelector('.vbody').textContent.includes(t)",arg=expected)
+        assert 'P1·P2 교대 송신' in p.locator('#verify .vbody').inner_text()
+        assert '최대 −20 dBm' in p.locator('#verify .vnotice').inner_text()
         assert 'NaN' not in p.locator('#verify svg').inner_html()
         for i in range(4):
             p.locator(f'#verify svg [data-vline="{i}"] text').click()
@@ -279,11 +365,6 @@ def test(browser,w):
         if k=='lisn':
             panel=p.locator('#lisn').text_content()
             assert all(token in panel for token in ('제작 기준','M2.4','3,328행','5.6 pF','21.46%'))
-        if k=='probe':
-            panel=p.locator('#probe')
-            assert '50 Ω 기준 약 20 dB' in panel.inner_text()
-            assert '30 MHz~1 GHz' in panel.inner_text() and '3 GHz' in panel.inner_text()
-            assert panel.locator('img').evaluate_all('(xs) => xs.length === 2 && xs.every(x => x.naturalWidth > 0)')
         if k=='isn':
             panel=p.locator('#isn')
             assert panel.locator('.checks div').all_text_contents()==['0.15 MHz35 dB 이상','1.5 MHz55 dB 이상','30 MHz55 dB 이상']
@@ -293,10 +374,6 @@ def test(browser,w):
             assert '05B' in side.text_content() and '50 Ω' in side.text_content()
             assert '격벽' not in panel.inner_text()
             save(p,w,'isn-spec')
-        if k=='probe':
-            for v in ('AMP','BYPASS'):
-                p.locator('[data-am='+v+']').click()
-                assert json.loads(p.locator('#acmd').text_content())['mode']==v
         fit(p,w)
     check_guide(p,w)
     check_verification(p,w)
@@ -356,7 +433,6 @@ def test(browser,w):
                 if j==1:
                     text=pop.locator('main').text_content()
                     assert all(s in text for s in ['수신기가 손상되지 않아야','무전원 M4.2 두 장','먼저 50 Ω 시험 부하','M4.2 단독'])
-                    if k=='probe':save(p,w,'rxlimits')
                 if j<2: assert ('05B' if k=='isn' else '05A') in pop.locator('#rxhdr').inner_text()
             pop.locator('#close6').click()
         if k=='isn':
@@ -372,31 +448,16 @@ def test(browser,w):
                     assert f'R1.2 · {n}쌍 · {cable} m' in use.locator('#panel21 h3').first.text_content()
                     assert 'NaN' not in use.locator('#panel21').text_content()
             use.locator('#close21').click()
-        if k=='probe':
-            use.locator('#e16').click()
-            pop=p.locator('#help16')
-            def machine(choice):
-                pop.locator('[data-op='+choice+']').click()
-            machine('a1')
-            assert pop.locator('[data-op=a1]').get_attribute('aria-pressed')=='true'
-            assert '정상 소등' in pop.locator('main').text_content()
-            machine('fault16')
-            assert '고정 적색' in pop.locator('main').text_content()
-            assert pop.locator('[data-op=a1]').is_disabled()
-            assert pop.locator('[data-op=a0]').get_attribute('aria-pressed')=='true'
-            save(p,w,'fault16')
-            machine('fault16')
-            assert '정상 소등' in pop.locator('main').text_content()
-            assert pop.locator('[data-op=a0]').get_attribute('aria-pressed')=='true'
-            machine('a1')
-            machine('reamp')
-            assert pop.locator('[data-op=a0]').get_attribute('aria-pressed')=='true'
-            machine('a1')
-            machine('pamp')
-            assert pop.locator('[data-op=a1]').is_disabled()
-            assert pop.locator('[data-op=a0]').get_attribute('aria-pressed')=='true'
-            machine('pamp')
-            assert pop.locator('[data-op=a0]').get_attribute('aria-pressed')=='true'
+        if k in ('lisn','isn'):
+            use.locator('#manual-demo').click()
+            pop=p.locator('#device-help')
+            assert pop.locator('dialog').is_visible()
+            assert set(pop.locator('[data-device]').all_text_contents())=={'01 LISN','02 ISN'}
+            for device in ('isn','lisn',k):
+                pick=pop.locator('[data-device='+device+']')
+                pick.click()
+                assert pick.get_attribute('aria-pressed')=='true'
+                assert pop.locator('main svg').count() and '프리앰프' not in pop.inner_text()
             pop.locator('#close').click()
         use.locator('#pins').click()
         count=use.locator('[data-pin]').count()
@@ -419,6 +480,12 @@ def test(browser,w):
             name=use.locator('#heading').text_content()
             if name in seen: break
             seen.append(name)
+            if (k,t) in (('lisn',5),('isn',7)):
+                path=use.locator('#art .full-path svg')
+                port='05A J2 → P1' if k=='lisn' else '05B J2 → P2'
+                assert path.locator('image[href$="limiter-top.webp"]').count()==2
+                diagram=path.text_content()
+                assert all(label in diagram for label in ('50 Ω 시험 부하','전원·RF 차단','방전 확인 후 부하 분리',port))
             if k=='lisn' and t==11:
                 hint=use.locator('#hint').text_content()
                 assert '고정 감쇠가 없는 구성' in hint and 'M2.4는 J5에서' in hint
@@ -438,20 +505,17 @@ def test(browser,w):
                     p.keyboard.press('Escape')
                     assert '#use/'+k in p.url
             fit(p,w)
-            if (k,t) in (('lisn',0),('isn',0),('isn',2),('probe',0),('probe',1),('probe',5),('probe',13)):
+            if (k,t) in (('lisn',0),('isn',0),('isn',2)):
                 save(p,w,k+str(t)+'_')
-            if k=='probe' and t==5:
-                use.locator('[data-setting=amp][data-val="1"]').click()
-                assert 'BYPASS' in use.locator('#art').inner_text() or '우회' in use.locator('#art').text_content()
             nxt=use.locator('.next')
             if nxt.is_disabled():break
             nxt.click()
         if k=='isn':
             assert any('통신 상대 쪽 잡음' in name for name in seen)
-        assert len(seen)==dict(lisn=12,isn=14,probe=16,coil=10)[k],(k,len(seen))
+        assert len(seen)==dict(lisn=12,isn=14,coil=10)[k],(k,len(seen))
         assert not errors,errors
         print(w,k,len(seen),'steps,',count,'connector views',flush=True)
-    for path in ('b/06/J5','print','use/comb/1','b/16/J2'):
+    for path in ('b/06/J5','print','use/comb/1','b/16/J2','b/12/J1','use/probe/1','guide/probe','guide/amp'):
         p.evaluate("k=>location.hash='#'+k",path)
         p.wait_for_timeout(60)
         assert not errors,errors
@@ -477,8 +541,6 @@ def test(browser,w):
         if path=='b/09/J3':
             assert p.locator('#ports tbody tr').count()==2
             assert '32.56 mm' in p.locator('#ports').text_content()
-        if path=='b/16/D1':
-            assert '고정 적색' in p.locator('#ports').text_content()
     check_wiring(p,w)
     p.close()
 
@@ -520,7 +582,12 @@ def check_wiring(p,w):
     p.keyboard.press('Escape')
     p.locator('#wiring [data-setting=receiver]').select_option('receiver')
     p.locator('.wire-list [data-wire=W4]').click()
-    assert '검증된 수신 입력 A' in p.locator('#wire-detail').inner_text()
+    assert '05A용 수신 입력 P1' in p.locator('#wire-detail').inner_text()
+    assert '기동부터 종료까지 결선을 유지' in p.locator('#wire-detail').inner_text()
+    assert p.locator('#wiring .wire-footer a').get_attribute('href')=='#guide/receive/4'
+    p.keyboard.press('Escape')
+    p.locator('.wire-list [data-wire=W9]').click()
+    assert '05B용 수신 입력 P2' in p.locator('#wire-detail').inner_text()
     save(p,w,'wiring')
 
 def check_lisn_comparison(browser,w):

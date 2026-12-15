@@ -126,7 +126,7 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
 <li><span aria-hidden="true">12</span><div><h3>사용자 손작업</h3><p>두 단자 칩은 인치 기준으로 0603 미만은 작업하지 않고, 0603은 제거만, 0805 이상은 탈부착한다. 조정용은 가급적 1206을 쓰고 인두와 핀셋이 들어갈 공간을 둔다.</p></div></li>
 </ol></section>
 </div><div class="side">
-<div class="notice"><b>이번 제작 구성 · 7종 8장</b><p>실물 검증 전이다. 보호를 확인하기 전에는 실제 VNA와 PC를 연결하지 않는다. 05A·B는 R3·R5 68.1 Ω, R4 154 Ω이다. 기동·종료와 상태 전환 때는 수신기를 분리한 정격 50 Ω 부하 경로를 쓴다. 통전 중 동축을 뽑지 않는다.</p><a href="EMC_Map.html#guide/start">R5 사용 절차서 ↗</a></div>
+<div class="notice"><b>이번 제작 구성 · 7종 8장</b><p>실물 검증 전이다. 통전 시험은 보호 확인 전 VNA와 PC를 분리한다. 05A·B는 R3·R5 68.1 Ω, R4 154 Ω이다. 초도에는 정격 50 Ω 시험 부하로 기동부터 종료까지 확인한다. 보호·접지·감도를 검증한 조건에서만 05와 수신기를 연결한 채 기동·운전·종료한다. 통전 중 동축을 뽑지 않는다.</p><a href="EMC_Map.html#guide/start">R5 사용 절차서 ↗</a></div>
 <section class="references"><h2>기준 제품과 적용 범위</h2><p class="sub">합격 기준은 ‘R5 판정’에 적었다. 상용기 수치는 같은 조건에서만 비교한다. 제품명을 누르면 제조사 자료가 열린다.</p>
 <div class="model"><h3><span>5 µH LISN</span> <a href="https://www.tekbox.com/product/TBL0510-1_Manual.pdf#page=6" target="_blank" rel="noopener noreferrer">Tekbox TBL0510-1 · 표 1</a></h3>
 <p><b>R5 판정</b> CISPR 25 구성에서 +선과 −선을 각각 판정한다. 150 kHz~108 MHz에서 기준 임피던스 크기 오차는 ±20% 이내다. 수신기 보호용 고정 감쇠를 뺀 구성에서 J5 전달 손실은 150 kHz~30 MHz에서 1 dB 이하, 30 MHz 초과~108 MHz에서 2 dB 이하다.</p>
@@ -145,10 +145,10 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
 <p><strong>제작 범위</strong>R5 제작 구성은 01, 02 두 종류, 05 두 장, 07~09의 7종 8장이다. 계산 결과만으로 발주·통전·연결을 승인하지 않는다.</p>
 <p><strong>보호 배치</strong>01·02에 수신기 보호를 중복해서 요구하지 않는다. 정합·종단·직류 차단과 기판 자체 보호는 유지한다. 성능을 만족하는 보드 내 보호 소자는 남길 수 있다.</p>
 <p><strong>수신 경로</strong>05는 별도 전원선 없이 동작한다. 필요한 고정 감쇠는 경로별로 허용한다. 약한 신호를 구별할 수 있어야 하고, 중간 과입력은 제한 후 복귀한다. 큰 과입력에서는 VNA가 손상되지 않도록 신호를 제한하거나 끊는 방식 모두 허용한다.</p>
-<p><strong>보호 판정</strong>경로별 사용 상한과 부하 조건을 정한다. 실제 VNA와 PC를 분리하고 05 J2에 독립 정격 50 Ω 시험 부하를 연결한다. 검증된 계측 경로로 J2의 직류, 연속 전력과 펄스 피크·폭·반복률을 확인한다. 두 포트 각각의 허용치와 측정 오차를 고려한 여유가 확인된 조건에서만 연결한다.</p>
+<p><strong>보호 판정</strong>경로별 사용 상한과 부하 조건을 정한다. 실제 VNA와 PC를 분리하고 05 J2에 독립 정격 50 Ω 시험 부하를 연결한다. 기동·정상 운전·부하 및 상태 변화·종료·복전 때 검증된 계측 경로로 J2의 직류, 연속 전력과 펄스 피크·폭·반복률·에너지를 확인한다. 포트별 해당 허용치와 측정 오차를 고려한 여유가 확인된 조건에서만 연결한다. 펄스 허용 여부가 불명확하면 시험 부하에서 멈춘다. 결선은 모든 공급과 RF를 차단하고 방전한 후 바꾼다.</p>
 <p><strong>공통 접지</strong>05의 SMA 외피는 이어져 있다. VNA의 USB 전원 돌입전류·역급전, USB GND와 SMA 외피를 통한 접지 전류와 접지 단선 시 귀환 경로를 확인한다. DUT 전원은 절연된 출력 또는 한 점 접지를 사용하고 보호접지는 유지한다. PC 자체의 잡음도 구별한다.</p>
 <p><strong>수동 설정</strong>01·02는 전원과 역급전을 모두 차단하고 무부하·방전을 확인한 뒤 설정한다. 덮개를 닫으면 선택기에 손이 닿지 않고 LED와 실크가 보여야 한다. 실제 설정과 표시가 다르면 중지한다. LED로 방전이나 접점 도통을 판단하지 않는다. 시험 중 수동 설정은 바꾸지 않는다.</p>
-<p><strong>케이블과 지그</strong>연결·분리 전에 전원과 RF 출력을 끄고 케이블·지그의 정전기를 방전한다. 07·08·09는 외부 전원이 없는 상태에서 사용한다. 09의 양방향 교정은 수신용 05와 별도다.</p>
+<p><strong>케이블과 지그</strong>연결·분리 전에 전원과 RF 출력을 끄고 케이블·지그의 정전기를 방전한다. 07·08·09는 외부 전원이 없는 상태에서 사용한다. 09의 양방향 교정은 수신용 05와 별도다. 부록 A의 무전원·분리·방전된 01·02와 05 M4.2 소신호 전달 시험에 한해 P1·P2를 번갈아 송신할 수 있다. 포트별 설정은 −40 dBm에서 시작해 최대 −20 dBm(50 Ω 가용 전력 10 µW)이다. 통전 잡음 측정은 SA 수신 전용으로 두고 RF 송신과 추적 발생기를 끈다.</p>
 </div></details>
 <details class="note"><summary><span>측정값을 판정에 쓸 수 있는 조건</span></summary><div class="inside">
 <p><strong>보드 단독</strong>01 J5, 02 J10는 05와 외부 케이블을 제외하고 RF 단자를 50 Ω으로 종단한다. 수신기 보호용 고정 감쇠를 넣지 않은 조립 상태의 실제 단자값을 쓴다. 내부 소자의 손실을 계산으로 빼서 합격 처리하지 않는다. 해당 구성을 확인하지 못하면 미검증으로 남긴다.</p>
@@ -168,7 +168,7 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
 <div class="req"><dt>5 µH</dt><dd><a href="https://www.tekbox.com/product/TBL0510-1_Manual.pdf#page=6" target="_blank" rel="noopener noreferrer">Tekbox TBL0510-1 · 표 1</a>의 CISPR 25 구성과 비교한다. 150 kHz~108 MHz에서 기준 임피던스 크기 오차는 ±20% 이내다. 전달 손실은 150 kHz~30 MHz에서 1 dB 이하, 30 MHz 초과~108 MHz에서 2 dB 이하다.</dd></div>
 <div class="req"><dt>50 µH</dt><dd><a href="https://www.tekbox.com/product/TBL5016-1_LISN-Manual.pdf#page=8" target="_blank" rel="noopener noreferrer">Tekbox TBL5016-1 · 표 2</a>의 50 Ω ∥ 50 µH 구성과 비교한다. 150 kHz~30 MHz에서 기준 임피던스 크기 오차는 ±20% 이내, 위상 오차는 ±11.5° 이내다. 전원 차단량은 40 dB 이상, 전달 손실은 1 dB 이하다.</dd></div>
 <div class="req"><dt>전달 손실</dt><dd>선택한 선의 DUT 단자(J3 또는 J4)에서 50 Ω으로 종단한 J5까지의 보정 전 전압 손실이다. 20 log₁₀ |V_DUT / V_J5|로 계산하며 05A와 외부 케이블은 제외한다.</dd></div>
-<div class="req"><dt>장비 보호</dt><dd>역극성 연결 시 장치가 손상되지 않아야 한다. 대표 사용 조건에서 부하가 급감할 때 DUT 과전압과 05A 뒤 잔류 신호를 각각 확인한다. 전원·부하 특성이 크게 달라지면 두 항목을 다시 확인한다. 보호 검증 전에는 실제 VNA와 PC를 연결하지 않는다. 05A·B는 R3·R5 68.1 Ω, R4 154 Ω이다. 기동·종료와 상태 전환 때는 수신기를 분리한 정격 50 Ω 부하 경로를 쓴다. 통전 중 동축을 뽑지 않는다.</dd></div>
+<div class="req"><dt>장비 보호</dt><dd>역극성 연결 시 장치가 손상되지 않아야 한다. 대표 사용 조건에서 부하가 급감할 때 DUT 과전압과 05A 뒤 잔류 신호를 각각 확인한다. 전원·부하 특성이 크게 달라지면 두 항목을 다시 확인한다. 통전 시험은 보호 검증 전 실제 VNA와 PC를 분리한다. 05A·B는 R3·R5 68.1 Ω, R4 154 Ω이다. 초도에는 정격 50 Ω 시험 부하로 기동부터 종료까지 확인한다. 보호·접지·감도를 검증한 조건에서만 05와 수신기를 연결한 채 기동·운전·종료한다. 통전 중 동축을 뽑지 않는다.</dd></div>
 <div class="req"><dt>연결 단자</dt><dd>전원은 바나나 잭과 나사 단자를 지원한다. 잡음 신호는 SMA로 출력한다.</dd></div></dl><div class="faceExample" role="img" aria-label="덮개를 닫았을 때 LED와 상태 실크 예시, 50 µH · +선"><div class="faceCaption">덮개를 닫았을 때 · LED와 상태 실크<span>50 µH · +선</span></div><div class="lightrow two"><b>인덕턴스</b><span>5 µH</span><span class="lit" aria-label="50 µH 선택">50 µH</span></div><div class="lightrow"><b>RF 측정</b><span>−선</span><span class="lit" aria-label="+선 선택">+선</span><span>DM</span><span>CM</span></div></div><details class="learn"><summary><span>같은 1 mV가 왜 다른 잡음일까?<small>두 선의 위상차 바꿔 보기</small></span></summary><div class="inside"><p>같은 주파수에서 두 선의 잡음 크기를 각각 1 mV로 고정했다. 두 파형이 같이 움직이는지, 반대로 움직이는지 비교해 보자.</p>
 <div class="choose" id="angles" aria-label="두 선의 위상차"><button data-deg="0">0° · 같은 위상</button><button data-deg="90">90°</button><button data-deg="180">180° · 반대 위상</button></div>
 <svg id="graph" aria-label="같은 기준에 대한 두 선의 잡음 전압" role="img" viewBox="0 0 530 154">
@@ -186,7 +186,7 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
 </div></details>
 <details class="note"><summary><span>수신 연결과 설정</span></summary><div class="inside">
 <p><strong>결선</strong>01 J5에서 05A J1로 연결한다. J5가 아래인 부품면 기준으로 J2의 왼쪽 1번과 J4의 위쪽 1번이 +다. 바나나 잭과 나사 단자 중 한 조만 쓴다.</p>
-<p><strong>보호 검증</strong>05A J2에 독립된 정격 50 Ω 시험 부하를 연결한다. 05A는 DUT의 전원 과전압을 막지 못한다.</p>
+<p><strong>보호 검증</strong>초도에는 05A J2에 독립된 정격 50 Ω 시험 부하를 연결한다. 05A는 DUT의 전원 과전압을 막지 못한다.</p>
 <p><strong>표준 조립</strong>C6 10 µF, C10·11 각 2.2 µF, R25·28 0 Ω, R26·27·29 미실장, R35·37 4.7 Ω, R36·38 620 Ω이다. C14·15에 각각 5.6 pF를 수납땜한다. 05A M4.2와 케이블을 포함한 공차 계산 3,328행에서 5/50 µH 최대 임피던스 오차는 16.38%와 15.98%다. 50 µH 위상 오차는 최대 10.62°, 차단량은 최소 48.29 dB다.</p>
 <p><strong>실측 조정</strong>별도의 배선 기생성분 ±15% 가정에서는 5 µH 최대 오차가 21.46%였다. 기준을 넘으면 양 선의 3.3·5.6·8.2 pF를 비교해 전 대역의 크기·위상·차단·손실을 다시 측정한다. 01 전원 −와 J5 외피는 NT1으로 연결된다. 출력이 부동인 전원을 쓰고 보호접지는 유지한다.</p>
 <p><strong>표시 전원</strong>표시 전원이 없어도 두 선의 인덕턴스와 RF 측정 모드가 유지되어야 한다.</p>
@@ -214,7 +214,7 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
  <g font-size="14" font-weight="700" text-anchor="middle" fill="#153c40"><text x="40" y="33">02 ISN</text><text x="40" y="53">J10</text><text x="155" y="33" fill="white">05B</text><text x="155" y="53" fill="white">J1 → J2</text><text x="275" y="33">50 Ω</text><text x="275" y="53">시험 부하</text></g>
  <g font-size="13" text-anchor="middle" fill="#335353"><text x="40" y="86">신호 분배</text><text x="155" y="86">과입력 제한</text><text x="275" y="86">출력 확인</text></g>
 </svg>
-<p>05B는 SMA 외피의 접지 전류를 막지 못한다. RF 과입력과 접지 전류에 대한 보호를 확인하기 전에는 VNA와 PC를 연결하지 않는다.</p>
+<p>05B는 SMA 외피의 접지 전류를 막지 못한다. 통전 시험에서 RF 과입력과 접지 전류에 대한 보호를 확인하기 전에는 VNA와 PC를 연결하지 않는다.</p>
 <a class="openMap" href="EMC_Map.html#guide/isn">02 ISN 사용 절차 열기 →</a>
 </div></div></div><div class="layout">
  <section><h2>사용자 요구사항</h2><dl>
@@ -229,7 +229,7 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
 <details class="note"><summary><span>결선과 보호 확인</span></summary><div class="inside">
 <p><strong>RJ45</strong>센서는 J1, 통신 상대는 J5에 연결한다. J4와 J8은 비운다. 실제 쌍 수, 쓰지 않는 쌍의 종단과 실드 접속을 기록한다.</p>
 
-<p><strong>보호 검증</strong>02 J10 → 05B J1 → 05B J2 → 독립 정격 50 Ω 시험 부하 순서로 연결한다. 실제 VNA와 PC는 보호 검증 후에만 연결한다.</p>
+<p><strong>보호 검증</strong>초도에는 02 J10 → 05B J1 → 05B J2 → 독립 정격 50 Ω 시험 부하 순서로 연결한다. 기동부터 종료까지 보호·접지·감도를 확인한 조건에서만 전원 차단·방전 후 부하를 빼고 수신기를 연결한다.</p>
 </div></details>
 <details class="note"><summary><span>조립 후 실측과 보정</span></summary><div class="inside">
 <p><strong>R1.2 조립</strong>기존 R1 신호 회로를 유지하고 SW1 홀을 Ø1.90 mm로 변경했다. 2쌍·4쌍 각각 권선 극성, 차단량, 종방향 변환 손실(LCL), 직결 대비 패킷 오류와 실드 우회를 확인한다.</p>
@@ -243,7 +243,7 @@ nav{gap:9px}nav a{gap:6px;font-size:16px}
  <section><h2>사용자 요구사항</h2><dl><div class="req"><dt>장착과 재측정</dt><dd>한 번에 코일 한 개를 고정한다. 코일을 빼서 조정한 뒤 같은 리드 길이·높이·방향으로 다시 장착할 수 있어야 한다.</dd></div><div class="req"><dt>인덕턴스 측정</dt><dd>코일 목표값 2.5 µH ±10%에 대해 2.25 µH와 2.75 µH 경계의 안팎을 구별할 수 있어야 한다. 측정 주파수와 오차 범위를 함께 제시한다.</dd></div><div class="req"><dt>첫 자기 공진</dt><dd>코일의 첫 자기 공진이 120 MHz 이상인지 확인할 수 있도록 저주파부터 120 MHz 너머까지 측정한다. 코일 공진과 지그 자체의 공진을 구분해야 한다.</dd></div><div class="req"><dt>검증과 한계</dt><dd>특성을 아는 기준 시료로 각 경계 양쪽에서 지그의 측정 오차와 재장착 편차를 확인한다. 오차를 포함한 결과가 경계에 걸치거나 유효 대역이 부족하면 다시 측정한다.</dd></div></dl><details class="learn"><summary><span>판정이 애매한 경우<small>인덕턴스와 공진을 따로 확인하는 예시</small></span></summary><div class="inside"><p><strong>예시 · 2.26 µH, 확인한 오차 범위 ±0.03 µH</strong>가능한 범위가 2.23~2.29 µH로 하한을 가로지른다. 코일이 목표에 들어왔는지 판단하기 어렵다.</p><p><strong>예시 · 2.52 µH, 첫 공진 115 MHz로 확인</strong>인덕턴스가 범위에 들어도 공진 기준을 만족하지 못하므로 부적합이다.</p><p><strong>예시 · 빈 지그에도 같은 공진이 보일 때</strong>코일의 첫 공진으로 단정하기 어렵다. 지그와 리드의 영향을 확인할 때까지 다시 측정한다.</p></div></details>
  <details class="note"><summary><span>시험과 기록</span></summary><div class="inside"><p><strong>두 포트 연결</strong>LibreVNA 포트 1과 2를 각각 09 검사 지그의 J1과 J2에 연결한다. 검증된 보호 경로와 케이블은 교정 때부터 그대로 유지한다.</p><p><strong>인덕턴스</strong>코일 접점까지 지그 영향을 보정한다. 첫 공진보다 충분히 낮고 인덕턴스가 안정된 대역에서 주파수를 정해 임피던스의 허수부로 환산한다.</p><p><strong>공진 구분</strong>첫 임피던스 피크와 유도성에서 용량성으로 바뀌는 위상을 함께 본다. 빈 지그에서도 같은 피크가 보이거나 감도가 부족하면 다시 측정한다.</p><p><strong>범위</strong>다른 형상이나 정격의 코일에는 장착 조건과 유효 대역을 다시 확인한다. 01 LISN은 조립 후 양 선로를 각 모드에서 다시 검증한다.</p></div></details>
 <details class="note"><summary><span>무전원 코일과 양방향 교정</span></summary><div class="inside">
-<p><strong>포트 구분</strong>09 검사 지그와 케이블은 연결 전 정전기를 방전한다. 05는 수신 전용이므로 송신 중인 포트에 쓰지 않는다. 송수신 방향에 맞는 케이블과 기준면을 확인한다.</p>
+<p><strong>포트 구분</strong>09 검사 지그와 케이블은 연결 전 정전기를 방전한다. 09를 검사할 때는 송신 중인 포트에 수신용 05를 넣지 않는다. 송수신 방향에 맞는 케이블과 기준면을 확인한다.</p>
 <p><strong>시험 대상</strong>기판에서 분리한 무전원 코일만 장착한다. 09의 두 구멍은 01의 코일 다리 간격 32.56 mm와 같다. 보호 경로의 손실 때문에 공진을 구분할 수 없으면 측정을 중지한다.</p>
 <p><strong>교정 검증</strong>교정에 쓴 관통선의 모델을 제거한 뒤 남은 손실이 거의 0인지 확인한다. 별도의 검증선에서는 알려진 손실과 지연을 반영한다.</p>
 </div></details></section>

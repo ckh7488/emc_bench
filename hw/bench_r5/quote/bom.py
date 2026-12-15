@@ -12,6 +12,7 @@ Q = Path(__file__).resolve().parent
 H = Q.parent
 HAND = H.parents[1] / "test/r5_independent/assembly_check.csv"
 WIRE = "에나멜선 (규격 구매)"
+WIRE_METRES = 10  # Four 1 m blanks plus six for trial winding and rework.
 
 
 def rows(path):
@@ -118,7 +119,7 @@ def collect():
         m = r["제조사 품번"]
         if r["구분"] == "규격 구매":
             require(not m and r["단위"] == "m" and r["품명·사양"] == "도체 Ø0.90 mm 에나멜 동선"
-                    and r["1세트 필요량"] == str(handmade) and r["보드·위치별 배분"] == "01 L7~L10", "coil wire", r)
+                    and r["1세트 필요량"] == str(WIRE_METRES) and r["보드·위치별 배분"] == "01 L7~L10", "coil wire", r)
             by_spec.append(r)
             continue
         if not m:
@@ -185,7 +186,7 @@ def check():
                     code, "SMT_POS")
             for name in ("SMT_BOM.csv", "SMT_POS.csv"):
                 require(z.read(f"EMC_RFQ_8/{code}/{name}") == (Q / code / name).read_bytes(), code, name)
-    print(len(data)-1, "MPNs + 4 m wire / 175 SMT / 88 hand parts + 4 handmade coils / BOM, CAD and RFQ agree")
+    print(len(data)-1, f"MPNs + {WIRE_METRES} m wire / 175 SMT / 88 hand parts + 4 handmade coils / BOM, CAD and RFQ agree")
 
 
 if __name__ == "__main__":
